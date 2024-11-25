@@ -24,6 +24,7 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -128,8 +129,6 @@ namespace {
 using protos::pbzero::perfetto_pbzero_enum_KprobeEvent::KprobeType;
 using protozero::ConstBytes;
 using protozero::ProtoDecoder;
-
-constexpr char kInternconnectTrackName[] = "Interconnect Events";
 
 struct FtraceEventAndFieldId {
   uint32_t event_id;
@@ -344,8 +343,6 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
       cpu_id_(context->storage->InternString("cpu")),
-      linux_device_name_id_(
-          context->storage->InternString("linux_device_name")),
       suspend_resume_name_id_(
           context->storage->InternString("Suspend/Resume Latency")),
       suspend_resume_minimal_name_id_(
@@ -470,7 +467,6 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context->storage->InternString("event_type")),
       device_name_id_(context->storage->InternString("device_name")),
       block_io_id_(context->storage->InternString("block_io")),
-      block_io_device_id_(context->storage->InternString("block_device")),
       block_io_arg_sector_id_(context->storage->InternString("sector")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
@@ -1909,11 +1905,19 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
       evt.func_name(), tgid, evt.value());
 }
 
+namespace {
+
+constexpr auto kInterconnectTrackBlueprint =
+    tracks::Blueprint("interconnect_events",
+                      tracks::DimensionBlueprints(),
+                      tracks::StaticNameBlueprint("Interconnect Events"));
+
+}  // namespace
+
 void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::GoogleIccEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternGlobalTrack(
-      tracks::interconnect_events,
-      TrackTracker::LegacyCharArrayName(kInternconnectTrackName));
+  protos::pbzero::GoogleIccEventFtraceEvent::Decoder evt(blob);
+  TrackId track_id =
+      context_->track_tracker->InternTrack(kInterconnectTrackBlueprint);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_icc_event_id_,
@@ -1921,10 +1925,9 @@ void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
 }
 
 void FtraceParser::ParseGoogleIrmEvent(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::GoogleIrmEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternGlobalTrack(
-      tracks::interconnect_events,
-      TrackTracker::LegacyCharArrayName{kInternconnectTrackName});
+  protos::pbzero::GoogleIrmEventFtraceEvent::Decoder evt(blob);
+  TrackId track_id =
+      context_->track_tracker->InternTrack(kInterconnectTrackBlueprint);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_irm_event_id_,
@@ -3706,20 +3709,18 @@ StringId FtraceParser::GetRpmStatusStringId(int32_t rpm_status_val) {
 }
 
 void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
-  protos::pbzero::RpmStatusFtraceEvent::Decoder rpm_event(blob.data, blob.size);
+  protos::pbzero::RpmStatusFtraceEvent::Decoder rpm_event(blob);
 
   // Device here refers to anything managed by a Linux kernel driver.
-  std::string device_name = rpm_event.name().ToStdString();
-  StringId device_name_string_id = context_->storage->InternString(device_name);
-  TrackId track_id = context_->track_tracker->InternSingleDimensionTrack(
-      tracks::linux_rpm, linux_device_name_id_,
-      Variadic::String(device_name_string_id),
-      TrackTracker::LegacyStringIdName{device_name_string_id});
+  static constexpr auto kTrackBlueprint = tracks::Blueprint(
+      "linux_rpm",
+      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
+  TrackId track_id =
+      context_->track_tracker->InternTrack(kTrackBlueprint, {rpm_event.name()});
 
   // A `runtime_status` event implies a potential change in state. Hence, if an
   // active slice exists for this device, end that slice.
-  if (devices_with_active_rpm_slice_.find(device_name_string_id) !=
-      devices_with_active_rpm_slice_.end()) {
+  if (active_rpm_tracks_.find(track_id) != active_rpm_tracks_.end()) {
     context_->slice_tracker->End(ts, track_id);
   }
 
@@ -3728,13 +3729,13 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
   // this state.
   int32_t rpm_status = rpm_event.status();
   if (rpm_status == RPM_SUSPENDED) {
-    devices_with_active_rpm_slice_.erase(device_name_string_id);
+    active_rpm_tracks_.erase(track_id);
     return;
   }
 
   context_->slice_tracker->Begin(ts, track_id, /*category=*/kNullStringId,
                                  /*raw_name=*/GetRpmStatusStringId(rpm_status));
-  devices_with_active_rpm_slice_.insert(device_name_string_id);
+  active_rpm_tracks_.insert(track_id);
 }
 
 // Parses `device_pm_callback_start` events and begins corresponding slices in
@@ -3844,70 +3845,56 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
 
 void FtraceParser::ParseDeviceFrequency(int64_t ts,
                                         protozero::ConstBytes blob) {
+  static constexpr auto kTrackBlueprint = tracks::Blueprint(
+      "linux_device_frequency",
+      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
   protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
-  std::string dev_name = event.dev_name().ToStdString();
-
-  constexpr char kDelimiter[] = "devfreq_";
-  auto position = dev_name.find(kDelimiter);
-  if (position == std::string::npos) {
-    return;
-  }
-
-  // Get device name by getting substring after delimiter and keep existing
-  // naming convention (e.g. cpufreq, gpufreq) consistent by adding a suffix
-  // to the devfreq name (e.g. dsufreq, bcifreq)
-  StringId device_name = context_->storage->InternString(
-      (dev_name.substr(position + sizeof(kDelimiter) - 1) + "freq").c_str());
-
-  TrackId track_id = context_->track_tracker->InternSingleDimensionTrack(
-      tracks::linux_device_frequency, device_name_id_,
-      Variadic::String(device_name));
+  TrackId track_id =
+      context_->track_tracker->InternTrack(kTrackBlueprint, {event.dev_name()});
   context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
                                        track_id);
 }
 
 void FtraceParser::ParseParamSetValueCpm(protozero::ConstBytes blob) {
+  static constexpr auto kTrackBlueprint = tracks::Blueprint(
+      "pixel_cpm_trace",
+      tracks::DimensionBlueprints(tracks::kNameFromTraceDimensionBlueprint));
   protos::pbzero::ParamSetValueCpmFtraceEvent::Decoder event(blob);
-  TrackTracker::DimensionsBuilder dims_builder =
-      context_->track_tracker->CreateDimensionsBuilder();
-  // Store event body which denotes the name of the track.
-  dims_builder.AppendName(context_->storage->InternString(event.body()));
-  TrackId track_id = context_->track_tracker->InternTrack(
-      tracks::pixel_cpm_trace, std::move(dims_builder).Build());
+  TrackId track_id =
+      context_->track_tracker->InternTrack(kTrackBlueprint, {event.body()});
   context_->event_tracker->PushCounter(static_cast<int64_t>(event.timestamp()),
                                        event.value(), track_id);
 }
 
+namespace {
+constexpr auto kBlockTrackBlueprint =
+    tracks::Blueprint("block_io",
+                      tracks::DimensionBlueprints(
+                          tracks::UintDimensionBlueprint("block_device")));
+}
+
 void FtraceParser::ParseBlockIoStart(int64_t ts, protozero::ConstBytes blob) {
   protos::pbzero::BlockIoStartFtraceEvent::Decoder event(blob);
-
-  auto args_inserter = [this, &event](ArgsTracker::BoundInserter* inserter) {
-    inserter->AddArg(block_io_arg_sector_id_,
-                     Variadic::UnsignedInteger(event.sector()));
-  };
-
-  TrackTracker::DimensionsBuilder dims = context_->track_tracker->CreateDimensionsBuilder();
-  dims.AppendDimension(block_io_device_id_, Variadic::UnsignedInteger(event.dev()));
   TrackId track_id =
-      context_->track_tracker->InternTrack(tracks::block_io, std::move(dims).Build());
-  context_->slice_tracker->Begin(ts, track_id, kNullStringId, block_io_id_,
-                                  args_inserter);
+      context_->track_tracker->InternTrack(kBlockTrackBlueprint, {event.dev()});
+  context_->slice_tracker->Begin(
+      ts, track_id, kNullStringId, block_io_id_,
+      [this, &event](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(block_io_arg_sector_id_,
+                         Variadic::UnsignedInteger(event.sector()));
+      });
 }
 
 void FtraceParser::ParseBlockIoDone(int64_t ts, protozero::ConstBytes blob) {
   protos::pbzero::BlockIoDoneFtraceEvent::Decoder event(blob);
-
-  auto args_inserter = [this, &event](ArgsTracker::BoundInserter* inserter) {
-    inserter->AddArg(block_io_arg_sector_id_,
-                     Variadic::UnsignedInteger(event.sector()));
-  };
-
-  TrackTracker::DimensionsBuilder dims = context_->track_tracker->CreateDimensionsBuilder();
-  dims.AppendDimension(block_io_device_id_, Variadic::UnsignedInteger(event.dev()));
   TrackId track_id =
-      context_->track_tracker->InternTrack(tracks::block_io, std::move(dims).Build());
-  context_->slice_tracker->End(ts, track_id, kNullStringId, block_io_id_,
-                                  args_inserter);
+      context_->track_tracker->InternTrack(kBlockTrackBlueprint, {event.dev()});
+  context_->slice_tracker->End(
+      ts, track_id, kNullStringId, block_io_id_,
+      [this, &event](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(block_io_arg_sector_id_,
+                         Variadic::UnsignedInteger(event.sector()));
+      });
 }
 
 }  // namespace perfetto::trace_processor

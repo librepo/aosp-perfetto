@@ -35,12 +35,14 @@
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/common/tracks.h"
 #include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/slice_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/variadic.h"
 
 namespace perfetto::trace_processor {
 
@@ -288,8 +290,9 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
 
       TrackId track_id;
       if (scope == "g") {
-        track_id = context_->track_tracker->InternGlobalTrack(
-            tracks::legacy_chrome_global_instants, TrackTracker::AutoName(),
+        track_id = context_->track_tracker->InternTrack(
+            tracks::kLegacyGlobalInstantsBlueprint, tracks::Dimensions(),
+            tracks::BlueprintName(),
             [this](ArgsTracker::BoundInserter& inserter) {
               inserter.AddArg(
                   context_->storage->InternString("source"),

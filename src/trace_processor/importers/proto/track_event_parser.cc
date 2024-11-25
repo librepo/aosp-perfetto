@@ -42,6 +42,7 @@
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/common/tracks.h"
 #include "src/trace_processor/importers/common/virtual_memory_mapping.h"
 #include "src/trace_processor/importers/proto/args_parser.h"
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
@@ -515,8 +516,9 @@ class TrackEventParser::EventImporter {
             }
             break;
           case LegacyEvent::SCOPE_GLOBAL:
-            track_id_ = context_->track_tracker->InternGlobalTrack(
-                tracks::legacy_chrome_global_instants, TrackTracker::AutoName(),
+            track_id_ = context_->track_tracker->InternTrack(
+                tracks::kLegacyGlobalInstantsBlueprint, tracks::Dimensions(),
+                tracks::BlueprintName(),
                 [this](ArgsTracker::BoundInserter& inserter) {
                   inserter.AddArg(
                       context_->storage->InternString("source"),
