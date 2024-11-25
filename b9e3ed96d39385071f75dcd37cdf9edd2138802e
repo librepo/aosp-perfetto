@@ -467,6 +467,30 @@
       },
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab652ba_f8f2f73e",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-11-25T18:00:15Z",
+      "side": 1,
+      "message": "Ack. I can take a look at this sometime next week.\n\nin the meantime if there are other lower level changes you\u0027d recommend beyond the refractors you suggested, please let me know and i can address them together.",
+      "parentUuid": "e9232f85_647cc6ac",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
