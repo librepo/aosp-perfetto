@@ -520,6 +520,15 @@ class SharedMemoryABI {
   // partitioned it returns 0 (as if the page had no free chunks).
   uint32_t GetFreeChunks(size_t page_idx);
 
+  // Returns the number of chunks in each state for the page |page_idx|.
+  struct ChunkCount {
+    size_t free = 0;
+    size_t being_written = 0;
+    size_t being_read = 0;
+    size_t complete = 0;
+  };
+  ChunkCount GetChunkCount(size_t page_idx);
+
   // Tries to atomically partition a page with the given |layout|. Returns true
   // if the page was free and has been partitioned with the given |layout|,
   // false if the page wasn't free anymore by the time we got there.

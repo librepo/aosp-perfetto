@@ -144,7 +144,6 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
         auto layout = SharedMemoryArbiterImpl::default_page_layout;
 
         if (shmem_abi_.is_page_free(page_idx_)) {
-          // TODO(primiano): Use the |size_hint| here to decide the layout.
           is_new_page = shmem_abi_.TryPartitionPage(page_idx_, layout);
         }
         uint32_t free_chunks;
@@ -195,8 +194,32 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     }
 
     if (stall_count == kAssertAtNStalls) {
+      SharedMemoryABI::ChunkCount total_count;
+      {
+        std::unique_lock<std::mutex> scoped_lock(lock_);
+
+        const size_t initial_page_idx = page_idx_;
+        for (size_t i = 0; i < shmem_abi_.num_pages(); i++) {
+          page_idx_ = (initial_page_idx + i) % shmem_abi_.num_pages();
+
+          // TODO(primiano): make the page layout dynamic.
+          auto layout = SharedMemoryArbiterImpl::default_page_layout;
+
+          if (shmem_abi_.is_page_free(page_idx_)) {
+            shmem_abi_.TryPartitionPage(page_idx_, layout);
+          }
+          SharedMemoryABI::ChunkCount page_count = shmem_abi_.GetChunkCount(i);
+          total_count.being_read += page_count.being_read;
+          total_count.being_written += page_count.being_written;
+          total_count.complete += page_count.complete;
+          total_count.free += page_count.free;
+        }
+      }
       PERFETTO_FATAL(
-          "Shared memory buffer max stall count exceeded; possible deadlock");
+          "Shared memory buffer max stall count exceeded; possible deadlock "
+          "free=%zu bw=%zu br=%zu comp=%zu",
+          total_count.free, total_count.being_written, total_count.being_read,
+          total_count.complete);
     }
 
     // If the IPC thread itself is stalled because the current process has
