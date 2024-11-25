@@ -19,67 +19,70 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
+#include <string_view>
+#include <tuple>
+
+#include "perfetto/ext/base/hash.h"
+#include "perfetto/protozero/field.h"
+#include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/importers/common/tracks_internal.h"
 
 namespace perfetto::trace_processor::tracks {
 
-// The classification of a track indicates the "type of data" the track
-// contains.
-//
-// Every track is uniquely identified by the the combination of the
-// classification and a set of dimensions: classifications allow identifying a
-// set of tracks with the same type of data within the whole universe of tracks
-// while dimensions allow distinguishing between different tracks in that set.
-#define PERFETTO_TP_TRACKS(F)                    \
-  F(android_energy_estimation_breakdown_per_uid) \
-  F(android_energy_estimation_breakdown)         \
-  F(android_gpu_work_period)                     \
-  F(android_lmk)                                 \
-  F(block_io)                                    \
-  F(chrome_process_instant)                      \
-  F(cpu_capacity)                                \
-  F(cpu_frequency_throttle)                      \
-  F(cpu_frequency)                               \
-  F(cpu_funcgraph)                               \
-  F(cpu_idle_state)                              \
-  F(cpu_idle)                                    \
-  F(cpu_irq)                                     \
-  F(cpu_nr_running)                              \
-  F(cpu_mali_irq)                                \
-  F(cpu_max_frequency_limit)                     \
-  F(cpu_min_frequency_limit)                     \
-  F(cpu_napi_gro)                                \
-  F(cpu_softirq)                                 \
-  F(cpu_stat)                                    \
-  F(cpu_utilization)                             \
-  F(gpu_frequency)                               \
-  F(interconnect_events)                         \
-  F(irq_counter)                                 \
-  F(legacy_chrome_global_instants)               \
-  F(linux_device_frequency)                      \
-  F(linux_rpm)                                   \
-  F(pixel_cpm_trace)                             \
-  F(pkvm_hypervisor)                             \
-  F(softirq_counter)                             \
-  F(thread)                                      \
-  F(track_event)                                 \
-  F(triggers)                                    \
-  F(unknown)
+template <typename NB = NameBlueprintT::Auto, typename... D>
+constexpr auto Blueprint(const char classification[],
+                         DimensionBlueprintsT<D...> dimensions = {},
+                         NB name = NB{}) {
+  auto dims_array = std::apply(
+      [](auto&&... x) { return std::array<DimensionBlueprintBase, 8>{x...}; },
+      dimensions);
+  return BlueprintT<NB, D...>{
+      {
+          classification,
+          base::Hasher::CreatePartial(classification),
+          dims_array,
+      },
+      name,
+  };
+}
 
-#define PERFETTO_TP_TRACKS_CLASSIFICATION_ENUM(name) name,
-enum TrackClassification : size_t {
-  PERFETTO_TP_TRACKS(PERFETTO_TP_TRACKS_CLASSIFICATION_ENUM)
-};
+template <typename... DimensionBlueprint>
+constexpr auto DimensionBlueprints(DimensionBlueprint... dimensions) {
+  return DimensionBlueprintsT<DimensionBlueprint...>{dimensions...};
+}
 
-namespace internal {
+constexpr auto UintDimensionBlueprint(const char name[]) {
+  return DimensionBlueprintT<uint32_t>{{name, std::string_view(name) == "cpu"}};
+}
+constexpr auto StringDimensionBlueprint(const char name[]) {
+  return DimensionBlueprintT<protozero::ConstChars>{{name, false}};
+}
 
-#define PERFETTO_TP_TRACKS_CLASSIFICATION_STR(name) #name,
-constexpr std::array kTrackClassificationStr{
-    PERFETTO_TP_TRACKS(PERFETTO_TP_TRACKS_CLASSIFICATION_STR)};
+constexpr auto AutoNameBlueprint() {
+  return NameBlueprintT::Auto{};
+}
+constexpr auto StaticNameBlueprint(const char name[]) {
+  return NameBlueprintT::Static{name};
+}
+constexpr auto DynamicNameBlueprint() {
+  return NameBlueprintT::Dynamic{};
+}
+template <typename Fn>
+constexpr auto DimensionsFnBlueprint(Fn fn) {
+  return NameBlueprintT::DimensionsFn{fn};
+}
 
-}  // namespace internal
+template <typename... D>
+constexpr auto Dimensions(D... dimensions) {
+  return DimensionsT<D...>{dimensions...};
+}
 
-constexpr const char* ToString(TrackClassification c) {
-  return internal::kTrackClassificationStr[c];
+constexpr nullptr_t BlueprintName() {
+  return nullptr;
+}
+constexpr StringPool::Id DynamicName(StringPool::Id id) {
+  return id;
 }
 
 }  // namespace perfetto::trace_processor::tracks

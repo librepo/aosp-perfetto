@@ -21,19 +21,21 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
-#include <limits>
 #include <optional>
 #include <tuple>
+#include <type_traits>
 #include <variant>
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/protozero/field.h"
+#include "perfetto/public/compiler.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/global_args_tracker.h"
 #include "src/trace_processor/importers/common/tracks.h"
+#include "src/trace_processor/importers/common/tracks_internal.h"
 #include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -113,7 +115,7 @@ class TrackTracker {
 
    private:
     TrackTracker* tt_;
-    std::array<GlobalArgsTracker::CompactArg, 64> args_;
+    std::array<GlobalArgsTracker::CompactArg, 8> args_;
     uint32_t count_args = 0;
   };
 
@@ -183,26 +185,36 @@ class TrackTracker {
     return DimensionsBuilder(this);
   }
 
-  // Interns track into TrackTable. If the track created with below arguments
-  // already exists, returns the TrackTable::Id of the track.
-  //
-  // `name` is the display name of the track in trace processor and should
-  // always be `AutoName()` unless approved by a trace processor maintainer.
-  TrackId InternTrack(tracks::TrackClassification,
-                      std::optional<Dimensions>,
-                      const TrackName& name = AutoName(),
-                      const SetArgsCallback& callback = {});
-
-  // Interns a track with the given classification and one dimension into the
-  // `track` table. This is useful when interning global tracks which have a
-  // single uncommon dimension attached to them.
-  TrackId InternSingleDimensionTrack(tracks::TrackClassification classification,
-                                     StringId key,
-                                     const Variadic& value,
-                                     const TrackName& name = AutoName(),
-                                     const SetArgsCallback& callback = {}) {
-    return InternTrack(classification, SingleDimension(key, value), name,
-                       callback);
+  template <typename Blueprint>
+  PERFETTO_ALWAYS_INLINE TrackId
+  InternTrack(const Blueprint& bp,
+              typename Blueprint::dimensions_t dims = {},
+              typename Blueprint::name_t name = tracks::BlueprintName(),
+              const SetArgsCallback& args = {}) {
+    base::Hasher hasher(bp.hasher);
+    std::apply([&](auto&&... args) { ((hasher.Update(args)), ...); }, dims);
+    auto [it, inserted] = tracks_new_.Insert(hasher.digest(), {});
+    if (inserted) {
+      std::array<GlobalArgsTracker::CompactArg, 8> a;
+      DimensionsToArgs<0>(dims, bp.dimension_blueprints.data(), a.data());
+      StringId n;
+      if constexpr (std::is_same_v<typename Blueprint::name_blueprint_t,
+                                   tracks::NameBlueprintT::Auto>) {
+        n = kNullStringId;
+      } else if constexpr (std::is_same_v<typename Blueprint::name_blueprint_t,
+                                          tracks::NameBlueprintT::Static>) {
+        n = context_->storage->InternString(bp.name_blueprint.name);
+      } else if constexpr (std::is_base_of_v<
+                               tracks::NameBlueprintT::DimensionsFnBase,
+                               typename Blueprint::name_blueprint_t>) {
+        n = std::apply(bp.name_blueprint.fn, dims);
+      } else {
+        n = name;
+      }
+      *it = AddTrack(bp, n, a.data(),
+                     std::tuple_size_v<typename Blueprint::dimensions_t>, args);
+    }
+    return *it;
   }
 
   // Interns counter track into TrackTable. If the track created with below
@@ -210,11 +222,6 @@ class TrackTracker {
   TrackId InternCounterTrack(tracks::TrackClassification,
                              std::optional<Dimensions>,
                              const TrackName& = AutoName());
-
-  // Interns a unique track into the storage.
-  TrackId InternGlobalTrack(tracks::TrackClassification,
-                            const TrackName& = AutoName(),
-                            const SetArgsCallback& callback = {});
 
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid, const TrackName& = AutoName());
@@ -330,6 +337,34 @@ class TrackTracker {
   StringId StringIdFromTrackName(tracks::TrackClassification classification,
                                  const TrackTracker::TrackName& name);
 
+  TrackId AddTrack(const tracks::BlueprintBase&,
+                   StringId,
+                   GlobalArgsTracker::CompactArg*,
+                   uint32_t,
+                   const SetArgsCallback&);
+
+  template <size_t i, typename TupleDimensions>
+  void DimensionsToArgs(const TupleDimensions& dimensions,
+                        const tracks::DimensionBlueprintBase* dimensions_schema,
+                        GlobalArgsTracker::CompactArg* a) {
+    static constexpr size_t kTupleSize = std::tuple_size_v<TupleDimensions>;
+    if constexpr (i < kTupleSize) {
+      using elem_type = std::tuple_element_t<i, TupleDimensions>;
+      if constexpr (std::is_same_v<elem_type, uint32_t>) {
+        if (dimensions_schema[i].is_cpu) {
+          MarkCpuValid(std::get<i>(dimensions));
+        }
+        a[i].value = Variadic::Integer(std::get<i>(dimensions));
+      } else {
+        static_assert(std::is_same_v<elem_type, protozero::ConstChars>,
+                      "Unknown type for dimension");
+        a[i].value = Variadic::String(
+            context_->storage->InternString(std::get<i>(dimensions)));
+      }
+      DimensionsToArgs<i + 1>(dimensions, dimensions_schema, a);
+    }
+  }
+
   void MarkCpuValid(uint32_t cpu);
 
   Dimensions SingleDimension(StringId key, const Variadic& val) {
@@ -341,6 +376,8 @@ class TrackTracker {
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
   base::FlatHashMap<TrackMapKey, TrackId, MapHasher> tracks_;
+  base::FlatHashMap<uint64_t, TrackId, base::AlreadyHashed<uint64_t>>
+      tracks_new_;
 
   const StringId source_key_;
   const StringId trace_id_key_;
