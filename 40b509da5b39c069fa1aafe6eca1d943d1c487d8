@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813022a2_b1416531",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-11-25T18:09:43Z",
+      "side": 1,
+      "message": "could you add a small comment on top of every table to examplain how it is used? even if they\u0027re \"private\" ones. It\u0027s probably good to also document each column name here (as in the other public tables)",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "40b509da5b39c069fa1aafe6eca1d943d1c487d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9abff75_8c72176a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-11-25T18:09:43Z",
+      "side": 1,
+      "message": "nit: fix formatting",
+      "range": {
+        "startLine": 99,
+        "startChar": 35,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f3e1d91_60b1dffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "WITH distinct_slice_with_layer AS (\n    SELECT\n        cast_int!(name) AS frame_id,\n        CAST(STR_SPLIT(layer_name, \u0027#\u0027, 1) AS INTEGER) AS layer_id,\n        MIN(id) AS id,\n        MIN(ts) AS ts,\n        MAX(dur) AS dur,\n        MAX(ts + dur) AS ts_end,\n        upid\n    FROM actual_frame_timeline_slice\n    GROUP BY 1, 2\n),\nactual_slice_count AS (\n    SELECT\n        cast_int!(name) as frame_id,\n        count(*) as count\n    FROM actual_frame_timeline_slice\n    GROUP BY name\n)\nSELECT\n    d.frame_id,\n    layer_id,\n    id,\n    ts,\n    dur,\n    ts_end,\n    upid,\n    count\nFROM distinct_slice_with_layer d\nJOIN actual_slice_count a ON d.frame_id \u003d a.frame_id;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40b509da5b39c069fa1aafe6eca1d943d1c487d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a35ac05_0b58d3c1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-11-25T18:09:43Z",
+      "side": 1,
+      "message": "nit: specify which id this is, as it might be confusing (silce id?)",
+      "range": {
+        "startLine": 102,
+        "startChar": 16,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6965580_8865d02a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "     MIN(id) AS slice_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "        slice_id,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40b509da5b39c069fa1aafe6eca1d943d1c487d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

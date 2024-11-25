@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66450f5d_08796459",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-11-25T18:09:43Z",
+      "side": 1,
+      "message": "Devarshi, can the android_frames be generated from the android_layer_frames table, by taking some aggregation of duration among all layer ids in a frame? if so, I think we should do that. In the current state, it looks like there is too much duplication and it will be hard to maintain the 2 tables in parallel",
+      "parentUuid": "04d94954_ca8fbe5c",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22d24ced_1fb46b8c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 2
