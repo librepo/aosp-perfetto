@@ -60,6 +60,30 @@
       ],
       "revId": "e9ebd01a7bad62f517d370bafc14c544a80f7848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4828569f_4fa414c8",
+        "filename": "test/trace_processor/diff_tests/parser/ftrace/block_io_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-25T06:01:56Z",
+      "side": 1,
+      "message": "Thanks! fixed the query.",
+      "parentUuid": "8a504738_19f8803c",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "revId": "e9ebd01a7bad62f517d370bafc14c544a80f7848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
