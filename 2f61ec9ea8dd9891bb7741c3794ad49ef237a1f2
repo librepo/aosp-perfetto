@@ -16,6 +16,23 @@
       "message": "PTAnL, thanks!",
       "revId": "2f61ec9ea8dd9891bb7741c3794ad49ef237a1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2583f7_42eae126",
+        "filename": "python/tools/check_imports.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-25T11:56:24Z",
+      "side": 1,
+      "message": "can you reformat this with yapf?",
+      "revId": "2f61ec9ea8dd9891bb7741c3794ad49ef237a1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
