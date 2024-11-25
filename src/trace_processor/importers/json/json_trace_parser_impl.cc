@@ -54,7 +54,7 @@ std::optional<uint64_t> MaybeExtractFlowIdentifier(const Json::Value& value,
   std::string id_key = (version2 ? "bind_id" : "id");
   if (!value.isMember(id_key))
     return std::nullopt;
-  auto id = value[id_key];
+  const auto& id = value[id_key];
   if (id.isNumeric())
     return id.asUInt64();
   if (!id.isString())
@@ -90,7 +90,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
   FlowTracker* flow_tracker = context_->flow_tracker.get();
 
   const Json::Value& value = *opt_value;
-  auto& ph = value["ph"];
+  const auto& ph = value["ph"];
   if (!ph.isString())
     return;
   char phase = *ph.asCString();

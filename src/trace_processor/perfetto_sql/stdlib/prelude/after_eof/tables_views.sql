@@ -432,7 +432,7 @@ FROM
   __intrinsic_cpu_track;
 
 -- Tracks containing counter-like events associated to a CPU.
-CREATE PERFETTO VIEW cpu_counter_track (
+CREATE PERFETTO TABLE cpu_counter_track (
   -- Unique identifier for this cpu counter track.
   id ID,
   -- The name of the "most-specific" child table containing this row.
@@ -456,14 +456,129 @@ CREATE PERFETTO VIEW cpu_counter_track (
   cpu LONG
 ) AS
 SELECT
-  id,
-  type,
-  name,
-  parent_id,
-  source_arg_set_id,
-  machine_id,
-  unit,
-  description,
-  cpu
-FROM
-  __intrinsic_cpu_counter_track;
+  ct.id,
+  ct.type,
+  ct.name,
+  ct.parent_id,
+  ct.source_arg_set_id,
+  ct.machine_id,
+  ct.unit,
+  ct.description,
+  cpu.cpu AS cpu
+FROM counter_track AS ct
+JOIN args ON ct.dimension_arg_set_id = args.arg_set_id
+WHERE args.key = 'cpu';
+
+-- Tracks containing counter-like events associated to a GPU.
+CREATE PERFETTO TABLE gpu_counter_track (
+  -- Unique identifier for this gpu counter track.
+  id LONG,
+  -- The name of the "most-specific" child table containing this row.
+  type STRING,
+  -- Name of the track.
+  name STRING,
+  -- The track which is the "parent" of this track. Only non-null for tracks
+  -- created using Perfetto's track_event API.
+  parent_id LONG,
+  -- Args for this track which store information about "source" of this track in
+  -- the trace. For example: whether this track orginated from atrace, Chrome
+  -- tracepoints etc.
+  source_arg_set_id LONG,
+  -- Machine identifier, non-null for tracks on a remote machine.
+  machine_id LONG,
+  -- The units of the counter. This column is rarely filled.
+  unit STRING,
+  -- The description for this track. For debugging purposes only.
+  description STRING,
+  -- The GPU that the track is associated with.
+  gpu_id LONG
+) AS
+SELECT
+  ct.id,
+  ct.type,
+  ct.name,
+  ct.parent_id,
+  ct.source_arg_set_id,
+  ct.machine_id,
+  ct.unit,
+  ct.description,
+  args.int_value AS gpu_id
+FROM counter_track AS ct
+JOIN args ON ct.dimension_arg_set_id = args.arg_set_id
+WHERE args.key = 'gpu';
+
+-- Tracks containing counter-like events associated to a process.
+CREATE PERFETTO TABLE process_counter_track (
+  -- Unique identifier for this process counter track.
+  id LONG,
+  -- The name of the "most-specific" child table containing this row.
+  type STRING,
+  -- Name of the track.
+  name STRING,
+  -- The track which is the "parent" of this track. Only non-null for tracks
+  -- created using Perfetto's track_event API.
+  parent_id LONG,
+  -- Args for this track which store information about "source" of this track in
+  -- the trace. For example: whether this track orginated from atrace, Chrome
+  -- tracepoints etc.
+  source_arg_set_id LONG,
+  -- Machine identifier, non-null for tracks on a remote machine.
+  machine_id LONG,
+  -- The units of the counter. This column is rarely filled.
+  unit STRING,
+  -- The description for this track. For debugging purposes only.
+  description STRING,
+  -- The upid of the process that the track is associated with.
+  upid LONG
+) AS
+SELECT
+  ct.id,
+  ct.type,
+  ct.name,
+  ct.parent_id,
+  ct.source_arg_set_id,
+  ct.machine_id,
+  ct.unit,
+  ct.description,
+  args.int_value AS upid
+FROM counter_track AS ct
+JOIN args ON ct.dimension_arg_set_id = args.arg_set_id
+WHERE args.key = 'upid';
+
+-- Tracks containing counter-like events associated to a thread.
+CREATE PERFETTO TABLE thread_counter_track (
+  -- Unique identifier for this thread counter track.
+  id LONG,
+  -- The name of the "most-specific" child table containing this row.
+  type STRING,
+  -- Name of the track.
+  name STRING,
+  -- The track which is the "parent" of this track. Only non-null for tracks
+  -- created using Perfetto's track_event API.
+  parent_id LONG,
+  -- Args for this track which store information about "source" of this track in
+  -- the trace. For example: whether this track orginated from atrace, Chrome
+  -- tracepoints etc.
+  source_arg_set_id LONG,
+  -- Machine identifier, non-null for tracks on a remote machine.
+  machine_id LONG,
+  -- The units of the counter. This column is rarely filled.
+  unit STRING,
+  -- The description for this track. For debugging purposes only.
+  description STRING,
+  -- The utid of the thread that the track is associated with.
+  utid LONG
+) AS
+SELECT
+  ct.id,
+  ct.type,
+  ct.name,
+  ct.parent_id,
+  ct.source_arg_set_id,
+  ct.machine_id,
+  ct.unit,
+  ct.description,
+  args.int_value AS utid
+FROM counter_track AS ct
+JOIN args ON ct.dimension_arg_set_id = args.arg_set_id
+WHERE args.key = 'utid';

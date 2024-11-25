@@ -307,10 +307,12 @@ std::string ConstructCallbackPhaseName(const std::string& pm_ops,
   // The Linux kernel has a limitation where the `pm_ops` field in the
   // tracepoint is left empty if the phase is either prepare/complete.
   if (pm_ops == "") {
-    if (event_type == "suspend")
+    if (event_type == "suspend") {
       return callback_phase + ":prepare";
-    else if (event_type == "resume")
+    }
+    if (event_type == "resume") {
       return callback_phase + ":complete";
+    }
   }
 
   // Extract phase (if present) for slice details.
@@ -324,7 +326,6 @@ std::string ConstructCallbackPhaseName(const std::string& pm_ops,
       return callback_phase + ":" + valid_phase;
     }
   }
-
   return callback_phase;
 }
 
@@ -354,23 +355,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       ion_total_id_(context->storage->InternString("mem.ion")),
       ion_change_id_(context->storage->InternString("mem.ion_change")),
       ion_buffer_id_(context->storage->InternString("mem.ion_buffer")),
-      dma_heap_total_id_(context->storage->InternString("mem.dma_heap")),
-      dma_heap_change_id_(
-          context->storage->InternString("mem.dma_heap_change")),
       dma_buffer_id_(context->storage->InternString("mem.dma_buffer")),
       inode_arg_id_(context->storage->InternString("inode")),
-      ion_total_unknown_id_(context->storage->InternString("mem.ion.unknown")),
-      ion_change_unknown_id_(
-          context->storage->InternString("mem.ion_change.unknown")),
-      bcl_irq_id_(context_->storage->InternString("bcl_irq_id")),
-      bcl_irq_throttle_(context_->storage->InternString("bcl_irq_throttle")),
-      bcl_irq_cpu0_(context_->storage->InternString("bcl_irq_cpu0")),
-      bcl_irq_cpu1_(context_->storage->InternString("bcl_irq_cpu1")),
-      bcl_irq_cpu2_(context_->storage->InternString("bcl_irq_cpu2")),
-      bcl_irq_tpu_(context_->storage->InternString("bcl_irq_tpu")),
-      bcl_irq_gpu_(context_->storage->InternString("bcl_irq_gpu")),
-      bcl_irq_voltage_(context_->storage->InternString("bcl_irq_voltage")),
-      bcl_irq_capacity_(context_->storage->InternString("bcl_irq_capacity")),
       signal_generate_id_(context->storage->InternString("signal_generate")),
       signal_deliver_id_(context->storage->InternString("signal_deliver")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
@@ -491,25 +477,6 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
     }
     ftrace_message_strings_.emplace_back(ftrace_strings);
   }
-
-  // Array initialization causes a spurious warning due to llvm bug.
-  // See https://bugs.llvm.org/show_bug.cgi?id=21629
-  fast_rpc_delta_names_[0] =
-      context->storage->InternString("mem.fastrpc_change[ASDP]");
-  fast_rpc_delta_names_[1] =
-      context->storage->InternString("mem.fastrpc_change[MDSP]");
-  fast_rpc_delta_names_[2] =
-      context->storage->InternString("mem.fastrpc_change[SDSP]");
-  fast_rpc_delta_names_[3] =
-      context->storage->InternString("mem.fastrpc_change[CDSP]");
-  fast_rpc_total_names_[0] =
-      context->storage->InternString("mem.fastrpc[ASDP]");
-  fast_rpc_total_names_[1] =
-      context->storage->InternString("mem.fastrpc[MDSP]");
-  fast_rpc_total_names_[2] =
-      context->storage->InternString("mem.fastrpc[SDSP]");
-  fast_rpc_total_names_[3] =
-      context->storage->InternString("mem.fastrpc[CDSP]");
 
   mm_event_counter_names_ = {
       {MmEventCounterNames(
@@ -1705,57 +1672,52 @@ void FtraceParser::ParseSchedWaking(int64_t timestamp,
 }
 
 void FtraceParser::ParseSchedProcessFree(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::SchedProcessFreeFtraceEvent::Decoder ex(blob.data, blob.size);
+  protos::pbzero::SchedProcessFreeFtraceEvent::Decoder ex(blob);
   uint32_t pid = static_cast<uint32_t>(ex.pid());
   context_->process_tracker->EndThread(timestamp, pid);
 }
 
 void FtraceParser::ParseCpuFreq(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::CpuFrequencyFtraceEvent::Decoder freq(blob.data, blob.size);
-  uint32_t cpu = freq.cpu_id();
-  uint32_t new_freq_khz = freq.state();
-  TrackId track = context_->track_tracker->InternCpuCounterTrack(
-      tracks::cpu_frequency, cpu, TrackTracker::LegacyCharArrayName{"cpufreq"});
-  context_->event_tracker->PushCounter(timestamp, new_freq_khz, track);
+  protos::pbzero::CpuFrequencyFtraceEvent::Decoder freq(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kCpuFrequencyBlueprint, tracks::Dimensions(freq.cpu_id()));
+  context_->event_tracker->PushCounter(timestamp, freq.state(), track);
 }
 
 void FtraceParser::ParseCpuFreqThrottle(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::DcvshFreqFtraceEvent::Decoder freq(blob.data, blob.size);
-  uint32_t cpu = static_cast<uint32_t>(freq.cpu());
-  double new_freq_khz = static_cast<double>(freq.freq());
-  TrackId track = context_->track_tracker->InternCpuCounterTrack(
-      tracks::cpu_frequency_throttle, cpu,
-      TrackTracker::LegacyCharArrayName{"cpufreq_throttle"});
-  context_->event_tracker->PushCounter(timestamp, new_freq_khz, track);
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "cpu_frequency_throttle", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(tracks::kCpuDimensionBlueprint),
+      tracks::StaticNameBlueprint("cpufreq_throttle"));
+  protos::pbzero::DcvshFreqFtraceEvent::Decoder freq(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(static_cast<uint32_t>(freq.cpu())));
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(freq.freq()), track);
 }
 
 void FtraceParser::ParseGpuFreq(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::GpuFrequencyFtraceEvent::Decoder freq(blob.data, blob.size);
-  uint32_t gpu = freq.gpu_id();
-  uint32_t new_freq = freq.state();
-  TrackId track = context_->track_tracker->InternGpuCounterTrack(
-      tracks::gpu_frequency, gpu, TrackTracker::LegacyCharArrayName{"gpufreq"});
-  context_->event_tracker->PushCounter(timestamp, new_freq, track);
+  protos::pbzero::GpuFrequencyFtraceEvent::Decoder freq(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kGpuFrequencyBlueprint, tracks::Dimensions(freq.gpu_id()));
+  context_->event_tracker->PushCounter(timestamp, freq.state(), track);
 }
 
 void FtraceParser::ParseKgslGpuFreq(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::KgslGpuFrequencyFtraceEvent::Decoder freq(blob.data,
                                                             blob.size);
-  uint32_t gpu = freq.gpu_id();
   // Source data is frequency / 1000, so we correct that here:
   double new_freq = static_cast<double>(freq.gpu_freq()) * 1000.0;
-  TrackId track = context_->track_tracker->InternGpuCounterTrack(
-      tracks::gpu_frequency, gpu, TrackTracker::LegacyCharArrayName{"gpufreq"});
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kGpuFrequencyBlueprint, tracks::Dimensions(freq.gpu_id()));
   context_->event_tracker->PushCounter(timestamp, new_freq, track);
 }
 
 void FtraceParser::ParseCpuIdle(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::CpuIdleFtraceEvent::Decoder idle(blob.data, blob.size);
-  uint32_t cpu = idle.cpu_id();
-  uint32_t new_state = idle.state();
-  TrackId track = context_->track_tracker->InternCpuCounterTrack(
-      tracks::cpu_idle, cpu, TrackTracker::LegacyCharArrayName{"cpuidle"});
-  context_->event_tracker->PushCounter(timestamp, new_state, track);
+  protos::pbzero::CpuIdleFtraceEvent::Decoder idle(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kCpuIdleBlueprint, tracks::Dimensions(idle.cpu_id()));
+  context_->event_tracker->PushCounter(timestamp, idle.state(), track);
 }
 
 void FtraceParser::ParsePrint(int64_t timestamp,
@@ -1908,10 +1870,11 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
 
 namespace {
 
-constexpr auto kInterconnectTrackBlueprint =
-    tracks::Blueprint("interconnect_events",
-                      tracks::DimensionBlueprints(),
-                      tracks::StaticNameBlueprint("Interconnect Events"));
+constexpr auto kInterconnectTrackBlueprint = tracks::CounterBlueprint(
+    "interconnect_events",
+    tracks::UnknownUnitBlueprint(),
+    tracks::DimensionBlueprints(),
+    tracks::StaticNameBlueprint("Interconnect Events"));
 
 }  // namespace
 
@@ -1935,41 +1898,61 @@ void FtraceParser::ParseGoogleIrmEvent(int64_t timestamp, ConstBytes blob) {
                                   slice_name_id, 0);
 }
 
+namespace {
+
+constexpr auto kIonBlueprint = tracks::CounterBlueprint(
+    "ion",
+    tracks::UnknownUnitBlueprint(),
+    tracks::DimensionBlueprints(tracks::StringDimensionBlueprint("heap_name")),
+    tracks::FnNameBlueprint([](base::StringView heap_name) {
+      if (heap_name.size() > 0) {
+        return base::StackString<255>("mem.ion.%.*s", int(heap_name.size()),
+                                      heap_name.data());
+      }
+      return base::StackString<255>("mem.ion");
+    }));
+
+constexpr auto kIonChangeBlueprint = tracks::CounterBlueprint(
+    "ion_change",
+    tracks::UnknownUnitBlueprint(),
+    tracks::DimensionBlueprints(tracks::StringDimensionBlueprint("heap_name"),
+                                tracks::kThreadDimensionBlueprint),
+    tracks::FnNameBlueprint([](base::StringView heap_name, uint32_t) {
+      if (heap_name.size() > 0) {
+        return base::StackString<255>("mem.ion_change.%.*s",
+                                      int(heap_name.size()), heap_name.data());
+      }
+      return base::StackString<255>("mem.ion_change");
+    }));
+
+}  // namespace
+
 /** Parses ion heap events present in Pixel kernels. */
 void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
                                             uint32_t pid,
                                             ConstBytes blob,
                                             bool grow) {
-  protos::pbzero::IonHeapGrowFtraceEvent::Decoder ion(blob.data, blob.size);
-  int64_t change_bytes = static_cast<int64_t>(ion.len()) * (grow ? 1 : -1);
+  protos::pbzero::IonHeapGrowFtraceEvent::Decoder ion(blob);
+
   // The total_allocated ftrace event reports the value before the
   // atomic_long_add / sub takes place.
+  int64_t change_bytes = static_cast<int64_t>(ion.len()) * (grow ? 1 : -1);
   int64_t total_bytes = ion.total_allocated() + change_bytes;
-  StringId global_name_id = ion_total_unknown_id_;
-  StringId change_name_id = ion_change_unknown_id_;
 
-  if (ion.has_heap_name()) {
-    base::StringView heap_name = ion.heap_name();
-    base::StackString<255> ion_name("mem.ion.%.*s", int(heap_name.size()),
-                                    heap_name.data());
-    global_name_id = context_->storage->InternString(ion_name.string_view());
-
-    base::StackString<255> change_name("mem.ion_change.%.*s",
-                                       int(heap_name.size()), heap_name.data());
-    change_name_id = context_->storage->InternString(change_name.string_view());
-  }
+  base::StringView heap =
+      ion.has_heap_name() ? base::StringView(ion.heap_name()) : "unknown";
 
   // Push the global counter.
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kMemory, global_name_id);
+  TrackId track = context_->track_tracker->InternTrack(
+      kIonBlueprint, tracks::Dimensions(heap));
   context_->event_tracker->PushCounter(timestamp,
                                        static_cast<double>(total_bytes), track);
 
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track = context_->track_tracker->LegacyInternThreadCounterTrack(
-      change_name_id, utid);
+  track = context_->track_tracker->InternTrack(kIonChangeBlueprint,
+                                               tracks::Dimensions(heap, utid));
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(change_bytes), track);
 
@@ -1996,18 +1979,19 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
 void FtraceParser::ParseIonStat(int64_t timestamp,
                                 uint32_t pid,
                                 protozero::ConstBytes data) {
-  protos::pbzero::IonStatFtraceEvent::Decoder ion(data.data, data.size);
+  protos::pbzero::IonStatFtraceEvent::Decoder ion(data);
+
   // Push the global counter.
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kMemory, ion_total_id_);
+  TrackId track = context_->track_tracker->InternTrack(
+      kIonBlueprint, tracks::Dimensions(base::StringView()));
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(ion.total_allocated()), track);
 
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track = context_->track_tracker->LegacyInternThreadCounterTrack(
-      ion_change_id_, utid);
+  track = context_->track_tracker->InternTrack(
+      kIonChangeBlueprint, tracks::Dimensions(base::StringView(), utid));
   context_->event_tracker->PushCounter(timestamp,
                                        static_cast<double>(ion.len()), track);
 
@@ -2029,67 +2013,83 @@ void FtraceParser::ParseIonStat(int64_t timestamp,
 }
 
 void FtraceParser::ParseBclIrq(int64_t ts, protozero::ConstBytes data) {
-  protos::pbzero::BclIrqTriggerFtraceEvent::Decoder bcl(data.data, data.size);
+  protos::pbzero::BclIrqTriggerFtraceEvent::Decoder bcl(data);
   int throttle = bcl.throttle();
+
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "bcl_irq", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(tracks::StringDimensionBlueprint("bcl_key")),
+      tracks::FnNameBlueprint([](base::StringView key) {
+        return base::StackString<1024>("%.*s", int(key.size()), key.data());
+      }));
+
   // id
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_id_);
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_id"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.id() : -1, track);
   // throttle
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_throttle_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_throttle"));
   context_->event_tracker->PushCounter(ts, throttle, track);
   // cpu0_limit
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu0_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_cpu0"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu0_limit() : 0,
                                        track);
   // cpu1_limit
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu1_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_cpu1"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu1_limit() : 0,
                                        track);
   // cpu2_limit
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu2_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_cpu2"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu2_limit() : 0,
                                        track);
   // tpu_limit
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_tpu_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_tpu"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.tpu_limit() : 0,
                                        track);
   // gpu_limit
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_gpu_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_gpu"));
   context_->event_tracker->PushCounter(ts, throttle ? bcl.gpu_limit() : 0,
                                        track);
   // voltage
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_voltage_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_voltage"));
   context_->event_tracker->PushCounter(ts, bcl.voltage(), track);
   // capacity
-  track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_capacity_);
+  track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions("bcl_irq_capacity"));
   context_->event_tracker->PushCounter(ts, bcl.capacity(), track);
 }
 
 void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
                                     uint32_t pid,
                                     protozero::ConstBytes data) {
-  protos::pbzero::DmaHeapStatFtraceEvent::Decoder dma_heap(data.data,
-                                                           data.size);
+  protos::pbzero::DmaHeapStatFtraceEvent::Decoder dma_heap(data);
+
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "dma_heap", tracks::UnknownUnitBlueprint(), tracks::DimensionBlueprints(),
+      tracks::StaticNameBlueprint("mem.dma_heap"));
+
   // Push the global counter.
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kMemory, dma_heap_total_id_);
+  TrackId track = context_->track_tracker->InternTrack(kBlueprint);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(dma_heap.total_allocated()), track);
+
+  static constexpr auto kChangeBlueprint = tracks::CounterBlueprint(
+      "dma_heap_change", tracks::UnknownUnitBlueprint(),
+      tracks::Dimensions(tracks::kThreadDimensionBlueprint),
+      tracks::StaticNameBlueprint("mem.dma_heap_change"));
 
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track = context_->track_tracker->LegacyInternThreadCounterTrack(
-      dma_heap_change_id_, utid);
+  track = context_->track_tracker->InternTrack(kChangeBlueprint,
+                                               tracks::Dimensions(utid));
 
   auto opt_counter_id = context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(dma_heap.len()), track);
@@ -2146,8 +2146,7 @@ void FtraceParser::ParseSignalDeliver(int64_t timestamp,
 }
 
 void FtraceParser::ParseOOMScoreAdjUpdate(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::OomScoreAdjUpdateFtraceEvent::Decoder evt(blob.data,
-                                                            blob.size);
+  protos::pbzero::OomScoreAdjUpdateFtraceEvent::Decoder evt(blob);
   // The int16_t static cast is because older version of the on-device tracer
   // had a bug on negative varint encoding (b/120618641).
   int16_t oom_adj = static_cast<int16_t>(evt.oom_score_adj());
@@ -2285,8 +2284,8 @@ void FtraceParser::ParseTaskNewTask(int64_t timestamp,
 
   if (PERFETTO_UNLIKELY(new_tid == 0)) {
     // In the case of boot-time tracing (kernel is started with tracing
-    // enabled), the ftrace buffer will see /bin/init creating swapper/0 tasks:
-    // event {
+    // enabled), the ftrace buffer will see /bin/init creating swapper/0
+    // tasks: event {
     //  pid: 1
     //  task_newtask {
     //    pid: 0
@@ -2411,35 +2410,27 @@ void FtraceParser::ParseBinderUnlock(int64_t timestamp,
 }
 
 void FtraceParser::ParseClockSetRate(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::ClockSetRateFtraceEvent::Decoder evt(blob.data, blob.size);
-  static const char kSubtitle[] = "Frequency";
-  ClockRate(timestamp, evt.name(), kSubtitle, evt.state());
+  protos::pbzero::ClockSetRateFtraceEvent::Decoder evt(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kClockFrequencyBlueprint, tracks::Dimensions(evt.name()));
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(evt.state()), track);
 }
 
 void FtraceParser::ParseClockEnable(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::ClockEnableFtraceEvent::Decoder evt(blob.data, blob.size);
-  static const char kSubtitle[] = "State";
-  ClockRate(timestamp, evt.name(), kSubtitle, evt.state());
+  protos::pbzero::ClockEnableFtraceEvent::Decoder evt(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kClockStateBlueprint, tracks::Dimensions(evt.name()));
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(evt.state()), track);
 }
 
 void FtraceParser::ParseClockDisable(int64_t timestamp, ConstBytes blob) {
-  protos::pbzero::ClockDisableFtraceEvent::Decoder evt(blob.data, blob.size);
-  static const char kSubtitle[] = "State";
-  ClockRate(timestamp, evt.name(), kSubtitle, evt.state());
-}
-
-void FtraceParser::ClockRate(int64_t timestamp,
-                             base::StringView clock_name,
-                             base::StringView subtitle,
-                             uint64_t rate) {
-  base::StackString<255> counter_name("%.*s %.*s", int(clock_name.size()),
-                                      clock_name.data(), int(subtitle.size()),
-                                      subtitle.data());
-  StringId name = context_->storage->InternString(counter_name.c_str());
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kClockFrequency, name);
-  context_->event_tracker->PushCounter(timestamp, static_cast<double>(rate),
-                                       track);
+  protos::pbzero::ClockDisableFtraceEvent::Decoder evt(blob);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kClockStateBlueprint, tracks::Dimensions(evt.name()));
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(evt.state()), track);
 }
 
 void FtraceParser::ParseScmCallStart(int64_t timestamp,
@@ -2457,7 +2448,7 @@ void FtraceParser::ParseScmCallStart(int64_t timestamp,
 void FtraceParser::ParseScmCallEnd(int64_t timestamp,
                                    uint32_t pid,
                                    ConstBytes blob) {
-  protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob.data, blob.size);
+  protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->End(timestamp, track_id);
@@ -2704,10 +2695,9 @@ void FtraceParser::ParseSoftIrqExit(uint32_t cpu,
 
 void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
                                     protozero::ConstBytes data) {
-  protos::pbzero::GpuMemTotalFtraceEvent::Decoder gpu_mem_total(data.data,
-                                                                data.size);
+  protos::pbzero::GpuMemTotalFtraceEvent::Decoder gpu_mem_total(data);
 
-  TrackId track = kInvalidTrackId;
+  TrackId track;
   const uint32_t pid = gpu_mem_total.pid();
   if (pid == 0) {
     // Pid 0 is used to indicate the global total
@@ -2768,37 +2758,59 @@ void FtraceParser::ParseSchedBlockedReason(
 void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
                                        uint32_t pid,
                                        protozero::ConstBytes blob) {
-  protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder event(blob.data,
-                                                           blob.size);
+  protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder event(blob);
 
-  StringId name;
-  if (0 <= event.cid() &&
-      event.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
-    name = fast_rpc_delta_names_[static_cast<size_t>(event.cid())];
-  } else {
-    base::StackString<64> str("mem.fastrpc[%" PRId32 "]", event.cid());
-    name = context_->storage->InternString(str.string_view());
-  }
+  static constexpr auto kDimensionBlueprint =
+      tracks::UintDimensionBlueprint("cid");
 
-  StringId total_name;
-  if (0 <= event.cid() &&
-      event.cid() < static_cast<int32_t>(kFastRpcCounterSize)) {
-    total_name = fast_rpc_total_names_[static_cast<size_t>(event.cid())];
-  } else {
-    base::StackString<64> str("mem.fastrpc[%" PRId32 "]", event.cid());
-    total_name = context_->storage->InternString(str.string_view());
-  }
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "fastrpc", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(kDimensionBlueprint),
+      tracks::FnNameBlueprint([](uint32_t cid) {
+        switch (cid) {
+          case 0:
+            return base::StackString<128>("mem.fastrpc[ASDP]");
+          case 1:
+            return base::StackString<128>("mem.fastrpc[MDSP]");
+          case 2:
+            return base::StackString<128>("mem.fastrpc[SDSP]");
+          case 3:
+            return base::StackString<128>("mem.fastrpc[CDSP]");
+          default:
+            return base::StackString<128>("mem.fastrpc[%" PRIu32 "]", cid);
+        }
+      }));
 
   // Push the global counter.
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kMemory, total_name);
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(event.cid()));
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(event.total_allocated()), track);
 
+  static constexpr auto kChangeBlueprint = tracks::CounterBlueprint(
+      "fastrpc_change", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(kDimensionBlueprint,
+                                  tracks::kThreadDimensionBlueprint),
+      tracks::FnNameBlueprint([](uint32_t cid, uint32_t) {
+        switch (cid) {
+          case 0:
+            return base::StackString<128>("mem.fastrpc_change[ASDP]");
+          case 1:
+            return base::StackString<128>("mem.fastrpc_change[MDSP]");
+          case 2:
+            return base::StackString<128>("mem.fastrpc_change[SDSP]");
+          case 3:
+            return base::StackString<128>("mem.fastrpc_change[CDSP]");
+          default:
+            return base::StackString<128>("mem.fastrpc_change[%" PRIu32 "]",
+                                          cid);
+        }
+      }));
+
   // Push the change counter.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId delta_track =
-      context_->track_tracker->LegacyInternThreadCounterTrack(name, utid);
+  TrackId delta_track = context_->track_tracker->InternTrack(
+      kChangeBlueprint, tracks::Dimensions(event.cid(), utid));
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(event.len()), delta_track);
 }
@@ -2813,60 +2825,68 @@ void FtraceParser::ParseCpuhpPause(int64_t,
 void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu,
                                         int64_t timestamp,
                                         protozero::ConstBytes blob) {
-  protos::pbzero::NetifReceiveSkbFtraceEvent::Decoder event(blob.data,
-                                                            blob.size);
-  base::StringView net_device = event.name();
-  base::StackString<255> counter_name("%.*s Received KB",
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "net_receive", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(tracks::kNetworkInterfaceDimensionBlueprint),
+      tracks::FnNameBlueprint([](base::StringView net_device) {
+        return base::StackString<255>("%.*s Received KB",
                                       static_cast<int>(net_device.size()),
                                       net_device.data());
-  StringId name = context_->storage->InternString(counter_name.string_view());
+      }));
 
-  nic_received_bytes_[name] += event.len();
+  protos::pbzero::NetifReceiveSkbFtraceEvent::Decoder event(blob);
+  base::StringView net_device = event.name();
 
-  uint64_t nic_received_kilobytes = nic_received_bytes_[name] / 1024;
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kNetwork, name);
-  std::optional<CounterId> id = context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(nic_received_kilobytes), track);
-  if (!id) {
-    return;
-  }
-  // Store cpu & len as args for metrics computation
-  StringId cpu_key = context_->storage->InternString("cpu");
-  StringId len_key = context_->storage->InternString("len");
-  context_->args_tracker->AddArgsTo(*id)
-      .AddArg(cpu_key, Variadic::UnsignedInteger(cpu))
-      .AddArg(len_key, Variadic::UnsignedInteger(event.len()));
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(net_device));
+
+  uint64_t& received = nic_received_bytes_[net_device.ToStdString()];
+  received += event.len();
+
+  uint64_t nic_received_kb = received / 1024;
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(nic_received_kb), track,
+      [&, this](ArgsTracker::BoundInserter* inserter) {
+        StringId cpu_key = context_->storage->InternString("cpu");
+        StringId len_key = context_->storage->InternString("len");
+        inserter->AddArg(cpu_key, Variadic::UnsignedInteger(cpu));
+        inserter->AddArg(len_key, Variadic::UnsignedInteger(event.len()));
+      });
 }
 
 void FtraceParser::ParseNetDevXmit(uint32_t cpu,
                                    int64_t timestamp,
                                    protozero::ConstBytes blob) {
-  protos::pbzero::NetDevXmitFtraceEvent::Decoder evt(blob.data, blob.size);
-  base::StringView net_device = evt.name();
-  base::StackString<255> counter_name("%.*s Transmitted KB",
-                                      static_cast<int>(net_device.size()),
-                                      net_device.data());
-  StringId name = context_->storage->InternString(counter_name.string_view());
+  protos::pbzero::NetDevXmitFtraceEvent::Decoder evt(blob);
 
   // Make sure driver took care of packet.
   if (evt.rc() != 0) {
     return;
   }
-  nic_transmitted_bytes_[name] += evt.len();
 
-  uint64_t nic_transmitted_kilobytes = nic_transmitted_bytes_[name] / 1024;
-  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
-      TrackTracker::Group::kNetwork, name);
-  std::optional<CounterId> id = context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(nic_transmitted_kilobytes), track);
-  if (!id) {
-    return;
-  }
-  // Store cpu & len as args for metrics computation.
-  context_->args_tracker->AddArgsTo(*id)
-      .AddArg(cpu_id_, Variadic::UnsignedInteger(cpu))
-      .AddArg(len_arg_id_, Variadic::UnsignedInteger(evt.len()));
+  base::StringView net_device = evt.name();
+
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "net_tansmit", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(tracks::kNetworkInterfaceDimensionBlueprint),
+      tracks::FnNameBlueprint([](base::StringView net_device) {
+        return base::StackString<255>("%.*s Transmitted KB",
+                                      static_cast<int>(net_device.size()),
+                                      net_device.data());
+      }));
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(net_device));
+
+  uint64_t& transmitted = nic_transmitted_bytes_[net_device.ToStdString()];
+  transmitted += evt.len();
+
+  uint64_t nic_transmitted_kilobytes = transmitted / 1024;
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(nic_transmitted_kilobytes), track,
+      [&, this](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(cpu_id_, Variadic::UnsignedInteger(cpu));
+        inserter->AddArg(len_arg_id_, Variadic::UnsignedInteger(evt.len()));
+      });
 }
 
 void FtraceParser::ParseInetSockSetState(int64_t timestamp,
@@ -2984,8 +3004,7 @@ void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu,
 
 void FtraceParser::ParseCpuFrequencyLimits(int64_t timestamp,
                                            protozero::ConstBytes blob) {
-  protos::pbzero::CpuFrequencyLimitsFtraceEvent::Decoder evt(blob.data,
-                                                             blob.size);
+  protos::pbzero::CpuFrequencyLimitsFtraceEvent::Decoder evt(blob);
 
   TrackId max_track = context_->track_tracker->InternCpuCounterTrack(
       tracks::cpu_max_frequency_limit, evt.cpu_id(),
@@ -3014,16 +3033,15 @@ void FtraceParser::ParseKfreeSkb(int64_t timestamp,
 
   TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
       TrackTracker::Group::kNetwork, kfree_skb_name_id_);
-  std::optional<CounterId> id = context_->event_tracker->PushCounter(
-      timestamp, static_cast<double>(num_of_kfree_skb_ip_prot), track);
-  if (!id) {
-    return;
-  }
-  base::StackString<255> prot("%s", evt.protocol() == kEthPIp ? "IP" : "IPV6");
-  StringId prot_id = context_->storage->InternString(prot.string_view());
-  // Store protocol as args for metrics computation.
-  context_->args_tracker->AddArgsTo(*id).AddArg(protocol_arg_id_,
-                                                Variadic::String(prot_id));
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(num_of_kfree_skb_ip_prot), track,
+      [&, this](ArgsTracker::BoundInserter* inserter) {
+        base::StackString<255> prot("%s",
+                                    evt.protocol() == kEthPIp ? "IP" : "IPV6");
+        StringId prot_id = context_->storage->InternString(prot.string_view());
+        // Store protocol as args for metrics computation.
+        inserter->AddArg(protocol_arg_id_, Variadic::String(prot_id));
+      });
 }
 
 void FtraceParser::ParseCrosEcSensorhubData(int64_t timestamp,
@@ -3596,8 +3614,8 @@ void FtraceParser::ParseFuncgraphEntry(
     UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
     track = context_->track_tracker->InternThreadTrack(utid);
   } else {
-    // Idle threads (swapper) are implicit, and all share the same thread id 0.
-    // Therefore we cannot use a thread-scoped track because many instances
+    // Idle threads (swapper) are implicit, and all share the same thread id
+    // 0. Therefore we cannot use a thread-scoped track because many instances
     // of swapper might be running concurrently. Fall back onto global tracks
     // (one per cpu).
     track = context_->track_tracker->InternCpuTrack(
@@ -3713,14 +3731,14 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
   protos::pbzero::RpmStatusFtraceEvent::Decoder rpm_event(blob);
 
   // Device here refers to anything managed by a Linux kernel driver.
-  static constexpr auto kTrackBlueprint = tracks::Blueprint(
-      "linux_rpm",
+  static constexpr auto kTrackBlueprint = tracks::CounterBlueprint(
+      "linux_rpm", tracks::UnknownUnitBlueprint(),
       tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
   TrackId track_id =
       context_->track_tracker->InternTrack(kTrackBlueprint, {rpm_event.name()});
 
-  // A `runtime_status` event implies a potential change in state. Hence, if an
-  // active slice exists for this device, end that slice.
+  // A `runtime_status` event implies a potential change in state. Hence, if
+  // an active slice exists for this device, end that slice.
   if (active_rpm_tracks_.find(track_id) != active_rpm_tracks_.end()) {
     context_->slice_tracker->End(ts, track_id);
   }
@@ -3846,8 +3864,8 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
 
 void FtraceParser::ParseDeviceFrequency(int64_t ts,
                                         protozero::ConstBytes blob) {
-  static constexpr auto kTrackBlueprint = tracks::Blueprint(
-      "linux_device_frequency",
+  static constexpr auto kTrackBlueprint = tracks::CounterBlueprint(
+      "linux_device_frequency", tracks::UnknownUnitBlueprint(),
       tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
   protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
   TrackId track_id =
@@ -3857,8 +3875,8 @@ void FtraceParser::ParseDeviceFrequency(int64_t ts,
 }
 
 void FtraceParser::ParseParamSetValueCpm(protozero::ConstBytes blob) {
-  static constexpr auto kTrackBlueprint = tracks::Blueprint(
-      "pixel_cpm_trace",
+  static constexpr auto kTrackBlueprint = tracks::CounterBlueprint(
+      "pixel_cpm_trace", tracks::UnknownUnitBlueprint(),
       tracks::DimensionBlueprints(tracks::kNameFromTraceDimensionBlueprint));
   protos::pbzero::ParamSetValueCpmFtraceEvent::Decoder event(blob);
   TrackId track_id =
@@ -3868,10 +3886,11 @@ void FtraceParser::ParseParamSetValueCpm(protozero::ConstBytes blob) {
 }
 
 namespace {
-constexpr auto kBlockTrackBlueprint =
-    tracks::Blueprint("block_io",
-                      tracks::DimensionBlueprints(
-                          tracks::UintDimensionBlueprint("block_device")));
+constexpr auto kBlockTrackBlueprint = tracks::CounterBlueprint(
+    "block_io",
+    tracks::UnknownUnitBlueprint(),
+    tracks::DimensionBlueprints(
+        tracks::UintDimensionBlueprint("block_device")));
 }
 
 void FtraceParser::ParseBlockIoStart(int64_t ts, protozero::ConstBytes blob) {

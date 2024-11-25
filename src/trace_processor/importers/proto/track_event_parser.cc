@@ -574,7 +574,7 @@ class TrackEventParser::EventImporter {
   base::Status ParseCounterEvent() {
     // Tokenizer ensures that TYPE_COUNTER events are associated with counter
     // tracks and have values.
-    PERFETTO_DCHECK(storage_->counter_track_table().FindById(track_id_));
+    PERFETTO_DCHECK(storage_->track_table().FindById(track_id_));
     PERFETTO_DCHECK(event_.has_counter_value() ||
                     event_.has_double_counter_value());
 
@@ -594,16 +594,25 @@ class TrackEventParser::EventImporter {
     // EventTracker expects counters to be pushed in order of their timestamps.
     // One more reason to switch to split begin/end events.
     if (thread_timestamp_) {
-      TrackId track_id =
-          context_->track_tracker->LegacyInternThreadCounterTrack(
-              parser_->counter_name_thread_time_id_, *utid_);
+      static constexpr auto kThreadTime = tracks::CounterBlueprint(
+          "thread_time", tracks::UnknownUnitBlueprint(),
+          tracks::DimensionBlueprints(tracks::kThreadDimensionBlueprint),
+          tracks::DynamicNameBlueprint());
+      TrackId track_id = context_->track_tracker->InternTrack(
+          kThreadTime, tracks::Dimensions(*utid_),
+          tracks::DynamicName(parser_->counter_name_thread_time_id_));
       context_->event_tracker->PushCounter(
           ts_, static_cast<double>(*thread_timestamp_), track_id);
     }
     if (thread_instruction_count_) {
-      TrackId track_id =
-          context_->track_tracker->LegacyInternThreadCounterTrack(
-              parser_->counter_name_thread_instruction_count_id_, *utid_);
+      static constexpr auto kThreadTime = tracks::CounterBlueprint(
+          "thread_instructions", tracks::UnknownUnitBlueprint(),
+          tracks::DimensionBlueprints(tracks::kThreadDimensionBlueprint),
+          tracks::DynamicNameBlueprint());
+      TrackId track_id = context_->track_tracker->InternTrack(
+          kThreadTime, tracks::Dimensions(*utid_),
+          tracks::DynamicName(
+              parser_->counter_name_thread_instruction_count_id_));
       context_->event_tracker->PushCounter(
           ts_, static_cast<double>(*thread_instruction_count_), track_id);
     }
@@ -652,7 +661,7 @@ class TrackEventParser::EventImporter {
 
     std::optional<TrackId> track_id = track_event_tracker_->GetDescriptorTrack(
         *track_uuid_it, kNullStringId, packet_sequence_id_);
-    auto counter_row = storage_->counter_track_table().FindById(*track_id);
+    auto counter_row = storage_->track_table().FindById(*track_id);
 
     double value = event_data_->extra_counter_values[index];
     context_->event_tracker->PushCounter(ts_, value, *track_id);
@@ -1667,32 +1676,33 @@ void TrackEventParser::ParseCounterDescriptor(
   using protos::pbzero::CounterDescriptor;
 
   CounterDescriptor::Decoder decoder(counter_descriptor);
-  auto* counter_tracks = context_->storage->mutable_counter_track_table();
+  auto* tracks = context_->storage->mutable_track_table();
 
   size_t unit_index = static_cast<size_t>(decoder.unit());
   if (unit_index >= counter_unit_ids_.size())
     unit_index = CounterDescriptor::UNIT_UNSPECIFIED;
 
-  auto opt_rr = counter_tracks->FindById(track_id);
+  auto opt_rr = tracks->FindById(track_id);
   if (!opt_rr) {
     context_->storage->IncrementStats(stats::track_event_parser_errors);
     return;
   }
 
-  auto& rr = *opt_rr;
-  switch (decoder.type()) {
-    case CounterDescriptor::COUNTER_UNSPECIFIED:
-      break;
-    case CounterDescriptor::COUNTER_THREAD_TIME_NS:
-      unit_index = CounterDescriptor::UNIT_TIME_NS;
-      rr.set_name(counter_name_thread_time_id_);
-      break;
-    case CounterDescriptor::COUNTER_THREAD_INSTRUCTION_COUNT:
-      unit_index = CounterDescriptor::UNIT_COUNT;
-      rr.set_name(counter_name_thread_instruction_count_id_);
-      break;
-  }
-  rr.set_unit(counter_unit_ids_[unit_index]);
+  // TODO(lalitm): DNS this needs to be implemented.
+  // auto& rr = *opt_rr;
+  // switch (decoder.type()) {
+  //   case CounterDescriptor::COUNTER_UNSPECIFIED:
+  //     break;
+  //   case CounterDescriptor::COUNTER_THREAD_TIME_NS:
+  //     unit_index = CounterDescriptor::UNIT_TIME_NS;
+  //     rr.set_name(counter_name_thread_time_id_);
+  //     break;
+  //   case CounterDescriptor::COUNTER_THREAD_INSTRUCTION_COUNT:
+  //     unit_index = CounterDescriptor::UNIT_COUNT;
+  //     rr.set_name(counter_name_thread_instruction_count_id_);
+  //     break;
+  // }
+  // rr.set_unit(counter_unit_ids_[unit_index]);
 }
 
 void TrackEventParser::ParseTrackEvent(int64_t ts,

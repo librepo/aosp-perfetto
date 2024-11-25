@@ -17,12 +17,16 @@
 #include "src/traceconv/trace_to_json.h"
 
 #include <stdio.h>
+#include <memory>
+#include <ostream>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/temp_file.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/traceconv/trace_to_systrace.h"
 #include "src/traceconv/utils.h"
 
 namespace perfetto {
@@ -57,7 +61,7 @@ bool ExportUserspaceEvents(trace_processor::TraceProcessor* tp,
     return false;
   }
 
-  base::ScopedFstream source(fopen(file.path().c_str(), "r"));
+  base::ScopedFstream source(fopen(file.path().c_str(), "rbe"));
   if (!source) {
     PERFETTO_ELOG("Could not convert userspace events: Couldn't read file %s",
                   file.path().c_str());

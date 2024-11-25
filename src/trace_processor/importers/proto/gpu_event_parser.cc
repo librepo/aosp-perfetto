@@ -758,7 +758,7 @@ void GpuEventParser::ParseVulkanApiEvent(int64_t ts, ConstBytes blob) {
 }
 
 void GpuEventParser::ParseGpuMemTotalEvent(int64_t ts, ConstBytes blob) {
-  protos::pbzero::GpuMemTotalEvent::Decoder gpu_mem_total(blob.data, blob.size);
+  protos::pbzero::GpuMemTotalEvent::Decoder gpu_mem_total(blob);
 
   TrackId track = kInvalidTrackId;
   const uint32_t pid = gpu_mem_total.pid();
