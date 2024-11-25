@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d43dc3_333af760",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-25T15:03:18Z",
+      "side": 1,
+      "message": "Validate implies I\u0027m doing some action and will reject if it is not there. That\u0027s not what is happening here.",
+      "parentUuid": "0497bfa2_150bcf19",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "dbf709c43e3df9b29a62ed491f5878f608a1634a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b9d7cd5_b34fe94f",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "dbf709c43e3df9b29a62ed491f5878f608a1634a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea00c523_9a12768d",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-25T15:03:18Z",
+      "side": 1,
+      "message": "Validate implies I\u0027m doing some action and will reject if it is not there. That\u0027s not what is happening here.",
+      "parentUuid": "1b9d7cd5_b34fe94f",
+      "range": {
+        "startLine": 623,
+        "startChar": 19,
+        "endLine": 623,
+        "endChar": 31
+      },
       "revId": "dbf709c43e3df9b29a62ed491f5878f608a1634a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
