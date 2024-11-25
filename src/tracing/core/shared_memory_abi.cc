@@ -223,6 +223,31 @@ uint32_t SharedMemoryABI::GetFreeChunks(size_t page_idx) {
   return res;
 }
 
+SharedMemoryABI::ChunkCount SharedMemoryABI::GetChunkCount(size_t page_idx) {
+  uint32_t layout =
+      page_header(page_idx)->layout.load(std::memory_order_relaxed);
+  const uint32_t num_chunks = GetNumChunksForLayout(layout);
+  SharedMemoryABI::ChunkCount res;
+  for (uint32_t i = 0; i < num_chunks; i++) {
+    switch (static_cast<enum ChunkState>(layout & kChunkMask)) {
+      case kChunkFree:
+        res.free++;
+        break;
+      case kChunkBeingWritten:
+        res.being_written++;
+        break;
+      case kChunkBeingRead:
+        res.being_read++;
+        break;
+      case kChunkComplete:
+        res.complete++;
+        break;
+    }
+    layout >>= kChunkShift;
+  }
+  return res;
+}
+
 size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
                                      ChunkState desired_chunk_state) {
   PERFETTO_DCHECK(desired_chunk_state == kChunkComplete ||

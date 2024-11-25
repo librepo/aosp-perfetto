@@ -241,6 +241,9 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                                    uint16_t target_buffer_reservation_id,
                                    BufferID target_buffer_id);
 
+  // Returns the number of chunks in each state for this shared memory buffer.
+  SharedMemoryABI::ChunkCount GetChunkCount();
+
   // If any flush callbacks were queued up while the arbiter or any target
   // buffer reservation was unbound, this wraps the pending callbacks into a new
   // std::function and returns it. Otherwise returns an invalid std::function.
