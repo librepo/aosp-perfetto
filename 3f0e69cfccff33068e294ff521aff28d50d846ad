@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b10365_ebb7dd95",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2024-11-25T17:05:25Z",
+      "side": 1,
+      "message": "Is the Perfetto CI -1 a false positive?\n- Checks are green\n- The link shows a failure in test_recursive_resolver, but the failure is unrelated to this CL\n\nIf so, how can I retry it?",
+      "revId": "3f0e69cfccff33068e294ff521aff28d50d846ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
