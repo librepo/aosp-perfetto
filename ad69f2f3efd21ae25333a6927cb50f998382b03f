@@ -39,6 +39,30 @@
       },
       "revId": "ad69f2f3efd21ae25333a6927cb50f998382b03f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55669d8c_22a4c3c0",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-25T18:09:50Z",
+      "side": 1,
+      "message": "actually ignore this comment. just realized you have a cl on top of this, and it\u0027s not worth to waste time for a trailing \u0027s\u0027. leave it.",
+      "parentUuid": "dc5b565e_96ca3cbb",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "ad69f2f3efd21ae25333a6927cb50f998382b03f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
