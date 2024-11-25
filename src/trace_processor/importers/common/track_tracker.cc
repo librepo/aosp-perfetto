@@ -19,15 +19,17 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
-#include <string>
+#include <string_view>
 #include <utility>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
 #include "src/trace_processor/importers/common/tracks.h"
+#include "src/trace_processor/importers/common/tracks_internal.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
@@ -65,10 +67,7 @@ const char* GetNameForGroup(TrackTracker::Group group) {
 
 bool IsLegacyStringIdNameAllowed(tracks::TrackClassification classification) {
   // **DO NOT** add new values here. Use TrackTracker::AutoName instead.
-  return classification == tracks::android_energy_estimation_breakdown ||
-         classification ==
-             tracks::android_energy_estimation_breakdown_per_uid ||
-         classification == tracks::unknown;
+  return classification == tracks::unknown;
 }
 
 bool IsLegacyCharArrayNameAllowed(tracks::TrackClassification classification) {
@@ -88,12 +87,7 @@ bool IsLegacyCharArrayNameAllowed(tracks::TrackClassification classification) {
          classification == tracks::cpu_softirq ||
          classification == tracks::cpu_utilization ||
          classification == tracks::gpu_frequency ||
-         classification == tracks::interconnect_events ||
-         classification == tracks::irq_counter ||
-         classification == tracks::linux_rpm ||
-         classification == tracks::pkvm_hypervisor ||
-         classification == tracks::softirq_counter ||
-         classification == tracks::triggers;
+         classification == tracks::pkvm_hypervisor;
 }
 
 }  // namespace
@@ -223,23 +217,6 @@ TrackId TrackTracker::CreateThreadCounterTrack(
       .id;
 }
 
-TrackId TrackTracker::InternTrack(tracks::TrackClassification classification,
-                                  std::optional<Dimensions> dimensions,
-                                  const TrackName& name,
-                                  const SetArgsCallback& callback) {
-  auto* it = tracks_.Find({classification, dimensions});
-  if (it)
-    return *it;
-
-  TrackId id = CreateTrack(classification, dimensions, name);
-  tracks_[{classification, dimensions}] = id;
-  if (callback) {
-    ArgsTracker::BoundInserter inserter = context_->args_tracker->AddArgsTo(id);
-    callback(inserter);
-  }
-  return id;
-}
-
 TrackId TrackTracker::InternCounterTrack(
     tracks::TrackClassification classification,
     std::optional<Dimensions> dimensions,
@@ -358,13 +335,6 @@ TrackId TrackTracker::InternCpuTrack(tracks::TrackClassification classification,
       context_->storage->mutable_cpu_track_table()->Insert(row).id;
   tracks_[{classification, dims_id}] = track_id;
   return track_id;
-}
-
-TrackId TrackTracker::InternGlobalTrack(
-    tracks::TrackClassification classification,
-    const TrackName& name,
-    const SetArgsCallback& callback) {
-  return InternTrack(classification, std::nullopt, name, callback);
 }
 
 TrackId TrackTracker::LegacyInternGpuTrack(
@@ -530,17 +500,18 @@ TrackId TrackTracker::LegacyCreatePerfCounterTrack(
 }
 
 TrackId TrackTracker::InternTrackForGroup(TrackTracker::Group group) {
-  uint32_t group_idx = static_cast<uint32_t>(group);
-  const std::optional<TrackId>& group_id = group_track_ids_[group_idx];
-  if (group_id) {
-    return *group_id;
+  static constexpr auto kTrackBlueprint = tracks::Blueprint(
+      "global_group",
+      tracks::DimensionBlueprints(tracks::UintDimensionBlueprint("group_idx")),
+      tracks::DynamicNameBlueprint());
+  auto group_idx = static_cast<uint32_t>(group);
+  std::optional<TrackId>& group_id = group_track_ids_[group_idx];
+  if (!group_id) {
+    StringId name_id = context_->storage->InternString(GetNameForGroup(group));
+    group_id = InternTrack(kTrackBlueprint, tracks::Dimensions(group_idx),
+                           tracks::DynamicName(name_id));
   }
-
-  StringId name_id = context_->storage->InternString(GetNameForGroup(group));
-  TrackId track_id =
-      InternTrack(tracks::unknown, std::nullopt, LegacyStringIdName{name_id});
-  group_track_ids_[group_idx] = track_id;
-  return track_id;
+  return *group_id;
 }
 
 TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
@@ -619,6 +590,49 @@ StringId TrackTracker::StringIdFromTrackName(
   PERFETTO_FATAL("For GCC");
 }
 
+TrackId TrackTracker::AddTrack(const tracks::BlueprintBase& blueprint,
+                               StringId dynamic_name,
+                               GlobalArgsTracker::CompactArg* d_args,
+                               uint32_t d_size,
+                               const SetArgsCallback& args) {
+  using NB = tracks::NameBlueprint;
+  StringId name;
+  switch (blueprint.name_blueprint.name.index()) {
+    case base::variant_index<NB::Name, NB::Auto>():
+      name = kNullStringId;
+      break;
+    case base::variant_index<NB::Name, NB::Static>():
+      name = context_->storage->InternString(
+          std::get<NB::Static>(blueprint.name_blueprint.name).name);
+      break;
+    case base::variant_index<NB::Name, NB::Dynamic>():
+      name = dynamic_name;
+      break;
+  }
+
+  const auto* dims = blueprint.dimension_blueprints.data();
+  for (uint32_t i = 0; i < d_size; ++i) {
+    StringId key = context_->storage->InternString(
+        base::StringView(dims[i].name.data(), dims[i].name.size()));
+    d_args[i].key = key;
+    d_args[i].flat_key = key;
+  }
+
+  tables::TrackTable::Row row(name);
+  row.machine_id = context_->machine_id();
+  row.classification = context_->storage->InternString(base::StringView(
+      blueprint.classification.data(), blueprint.classification.size()));
+  if (d_size > 0) {
+    row.dimension_arg_set_id =
+        context_->global_args_tracker->AddArgSet(d_args, 0, d_size);
+  }
+  TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
+  if (args) {
+    auto inserter = context_->args_tracker->AddArgsTo(id);
+    args(inserter);
+  }
+  return id;
+}
 
 void TrackTracker::MarkCpuValid(uint32_t cpu) {
   context_->cpu_tracker->MarkCpuValid(cpu);

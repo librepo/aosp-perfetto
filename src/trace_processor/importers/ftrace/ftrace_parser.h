@@ -335,7 +335,6 @@ class FtraceParser {
   const StringId sched_wakeup_name_id_;
   const StringId sched_waking_name_id_;
   const StringId cpu_id_;
-  const StringId linux_device_name_id_;
   const StringId suspend_resume_name_id_;
   const StringId suspend_resume_minimal_name_id_;
   const StringId suspend_resume_minimal_slice_name_id_;
@@ -434,7 +433,6 @@ class FtraceParser {
   const StringId suspend_resume_event_type_arg_name_;
   const StringId device_name_id_;
   const StringId block_io_id_;
-  const StringId block_io_device_id_;
   const StringId block_io_arg_sector_id_;
 
   std::vector<StringId> syscall_arg_name_ids_;
@@ -506,7 +504,7 @@ class FtraceParser {
 
   // Tracks Linux devices with active runtime power management (RPM) status
   // slices.
-  std::unordered_set<StringId> devices_with_active_rpm_slice_;
+  std::unordered_set<TrackId> active_rpm_tracks_;
 
   // Tracks unique identifiers ("cookies") to create separate async tracks for
   // the Suspend/Resume UI track. The separation prevents unnestable slices from

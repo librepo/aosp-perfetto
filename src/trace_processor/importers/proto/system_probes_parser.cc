@@ -45,19 +45,21 @@
 #include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/common/tracks.h"
+#include "src/trace_processor/importers/common/tracks_common.h"
+#include "src/trace_processor/importers/common/tracks_internal.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/variadic.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/trace/ps/process_stats.pbzero.h"
 #include "protos/perfetto/trace/ps/process_tree.pbzero.h"
 #include "protos/perfetto/trace/system_info.pbzero.h"
 #include "protos/perfetto/trace/system_info/cpu_info.pbzero.h"
-#include "src/trace_processor/types/variadic.h"
 
 namespace {
 
@@ -156,7 +158,6 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       bytes_unit_id_(context->storage->InternString("bytes")),
       available_chunks_unit_id_(
           context->storage->InternString("available chunks")),
-      irq_id_(context->storage->InternString("irq")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
       num_softirq_total_name_id_(
@@ -166,7 +167,6 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       gpufreq_id(context->storage->InternString("gpufreq")),
       gpufreq_unit_id(context->storage->InternString("MHz")),
       cpu_stat_counter_name_id_(context->storage->InternString("counter_name")),
-      cpu_idle_state_id_(context_->storage->InternString("cpu_idle_state")),
       arm_cpu_implementer(
           context->storage->InternString("arm_cpu_implementer")),
       arm_cpu_architecture(
@@ -416,19 +416,25 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
   }
 
   for (auto it = sys_stats.num_irq(); it; ++it) {
+    static constexpr auto kTrackBlueprint = tracks::Blueprint(
+        "irq_counter",
+        tracks::DimensionBlueprints(tracks::kIrqDimensionBlueprint),
+        tracks::StaticNameBlueprint("num_irq"));
     protos::pbzero::SysStats::InterruptCount::Decoder ic(*it);
-    TrackId track = context_->track_tracker->InternSingleDimensionTrack(
-        tracks::irq_counter, irq_id_, Variadic::Integer(ic.irq()),
-        TrackTracker::LegacyCharArrayName{"num_irq"});
+    TrackId track = context_->track_tracker->InternTrack(
+        kTrackBlueprint, tracks::Dimensions(ic.irq()));
     context_->event_tracker->PushCounter(ts, static_cast<double>(ic.count()),
                                          track);
   }
 
   for (auto it = sys_stats.num_softirq(); it; ++it) {
+    static constexpr auto kTrackBlueprint = tracks::Blueprint(
+        "softirq_counter",
+        tracks::DimensionBlueprints(tracks::kIrqDimensionBlueprint),
+        tracks::StaticNameBlueprint("num_softirq"));
     protos::pbzero::SysStats::InterruptCount::Decoder ic(*it);
-    TrackId track = context_->track_tracker->InternSingleDimensionTrack(
-        tracks::softirq_counter, irq_id_, Variadic::Integer(ic.irq()),
-        TrackTracker::LegacyCharArrayName{"num_softirq"});
+    TrackId track = context_->track_tracker->InternTrack(
+        kTrackBlueprint, tracks::Dimensions(ic.irq()));
     context_->event_tracker->PushCounter(ts, static_cast<double>(ic.count()),
                                          track);
   }
@@ -524,21 +530,18 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
 }
 
 void SystemProbesParser::ParseCpuIdleStats(int64_t ts, ConstBytes blob) {
+  static constexpr auto kTrackBlueprint = tracks::Blueprint(
+      "cpu_idle_state",
+      tracks::DimensionBlueprints(
+          tracks::kCpuDimensionBlueprint,
+          tracks::StringDimensionBlueprint("cpu_idle_state")));
+
   protos::pbzero::SysStats::CpuIdleState::Decoder cpuidle_state(blob);
-  uint32_t cpu_id = cpuidle_state.cpu_id();
-  for (auto cpuidle_field = cpuidle_state.cpuidle_state_entry(); cpuidle_field;
-       ++cpuidle_field) {
-    protos::pbzero::SysStats::CpuIdleStateEntry::Decoder idle(*cpuidle_field);
-
-    TrackTracker::DimensionsBuilder dims_builder =
-        context_->track_tracker->CreateDimensionsBuilder();
-    dims_builder.AppendDimension(
-        cpu_idle_state_id_,
-        Variadic::String(context_->storage->InternString(idle.state())));
-    dims_builder.AppendCpu(cpu_id);
-    TrackId track = context_->track_tracker->InternTrack(
-        tracks::cpu_idle_state, std::move(dims_builder).Build());
-
+  uint32_t cpu = cpuidle_state.cpu_id();
+  for (auto f = cpuidle_state.cpuidle_state_entry(); f; ++f) {
+    protos::pbzero::SysStats::CpuIdleStateEntry::Decoder idle(*f);
+    TrackId track = context_->track_tracker->InternTrack(kTrackBlueprint,
+                                                         {cpu, idle.state()});
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(idle.duration_us()), track);
   }
