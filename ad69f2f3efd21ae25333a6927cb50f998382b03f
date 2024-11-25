@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "ad69f2f3efd21ae25333a6927cb50f998382b03f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5b565e_96ca3cbb",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-25T18:08:41Z",
+      "side": 1,
+      "message": "minor nit: I\u0027d proably just do style (without the tailing \u0027s\u0027) to keep it consistent with the main style.scss, otherwise it\u0027s a bit inconsistent.",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "ad69f2f3efd21ae25333a6927cb50f998382b03f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
