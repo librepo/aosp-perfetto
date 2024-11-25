@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3c5ea5_cfee5f65",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-25T06:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c664f095_6e5ac618",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae09bad_2f162423",
@@ -113,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940ded18_5da81335",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-25T06:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae09bad_2f162423",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6067edc_2baad812",
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08955335_a923a00e",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-25T06:07:34Z",
+      "side": 1,
+      "message": "I use major/minor numbers only for track labels and use the raw `dev` values for queries. Please let me keep is as a function in the script.",
+      "parentUuid": "c6067edc_2baad812",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 33
+      },
       "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
