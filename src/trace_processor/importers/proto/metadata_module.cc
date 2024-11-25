@@ -20,14 +20,10 @@
 #include <string>
 
 #include "perfetto/ext/base/base64.h"
-#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/uuid.h"
-<<<<<<< HEAD
-#include "src/trace_processor/importers/common/flow_tracker.h"
-=======
 #include "perfetto/trace_processor/ref_counted.h"
->>>>>>> faab376c4b (tp: revamp^2 of track interning system)
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
@@ -55,9 +51,10 @@ namespace {
 using perfetto::protos::pbzero::TracePacket;
 
 constexpr auto kTriggerTrackBlueprint =
-    tracks::Blueprint("triggers",
-                      tracks::DimensionBlueprints(),
-                      tracks::StaticNameBlueprint("Trace Triggers"));
+    tracks::CounterBlueprint("triggers",
+                             tracks::UnknownUnitBlueprint(),
+                             tracks::DimensionBlueprints(),
+                             tracks::StaticNameBlueprint("Trace Triggers"));
 
 }  // namespace
 

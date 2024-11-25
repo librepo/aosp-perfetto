@@ -15,21 +15,25 @@
  */
 #include "src/trace_processor/importers/proto/perf_sample_tracker.h"
 
-#include <stdio.h>
-
 #include <cinttypes>
+#include <cstdint>
+#include <optional>
+#include <utility>
+#include <vector>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 #include "protos/perfetto/common/perf_events.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_packet.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 // Follow perf tool naming convention.
@@ -216,5 +220,4 @@ tables::PerfSessionTable::Id PerfSampleTracker::CreatePerfSession() {
   return context_->storage->mutable_perf_session_table()->Insert({}).id;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

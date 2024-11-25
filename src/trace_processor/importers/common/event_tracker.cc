@@ -86,7 +86,7 @@ void EventTracker::FlushPendingEvents() {
     UniqueTid utid = pending_counter.utid;
     std::optional<UniquePid> upid = thread_table[utid].upid();
 
-    TrackId track_id = kInvalidTrackId;
+    TrackId track_id;
     if (upid.has_value()) {
       track_id = context_->track_tracker->LegacyInternProcessCounterTrack(
           pending_counter.name_id, *upid);

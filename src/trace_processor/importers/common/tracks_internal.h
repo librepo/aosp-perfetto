@@ -51,10 +51,12 @@ struct NameBlueprintT {
   struct Dynamic {
     using name_t = StringPool::Id;
   };
-  struct DimensionsFnBase {};
-  template <typename Fn>
-  struct DimensionsFn : DimensionsFnBase {
-    Fn fn;
+  struct FnBase {
+    using name_t = nullptr_t;
+  };
+  template <typename F>
+  struct Fn : FnBase {
+    F fn;
   };
 };
 
@@ -62,6 +64,7 @@ struct BlueprintBase {
   std::string_view classification;
   base::Hasher hasher;
   std::array<DimensionBlueprintBase, 8> dimension_blueprints;
+  const char* unit;
 };
 
 template <typename NB, typename... DB>
@@ -75,6 +78,10 @@ struct BlueprintT : BlueprintBase {
 template <typename... T>
 using DimensionBlueprintsT = std::tuple<T...>;
 
+struct UnitBlueprintT {
+  const char* name;
+};
+
 // The classification of a track indicates the "type of data" the track
 // contains.
 //
@@ -85,22 +92,11 @@ using DimensionBlueprintsT = std::tuple<T...>;
 #define PERFETTO_TP_TRACKS(T) \
   T(android_lmk)              \
   T(chrome_process_instant)   \
-  T(cpu_capacity)             \
-  T(cpu_frequency_throttle)   \
-  T(cpu_frequency)            \
   T(cpu_funcgraph)            \
-  T(cpu_idle_state)           \
-  T(cpu_idle)                 \
   T(cpu_irq)                  \
   T(cpu_mali_irq)             \
-  T(cpu_max_frequency_limit)  \
-  T(cpu_min_frequency_limit)  \
   T(cpu_napi_gro)             \
-  T(cpu_nr_running)           \
   T(cpu_softirq)              \
-  T(cpu_stat)                 \
-  T(cpu_utilization)          \
-  T(gpu_frequency)            \
   T(pkvm_hypervisor)          \
   T(thread)                   \
   T(track_event)              \
