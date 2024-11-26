@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18466754_b106bb22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-26T11:26:00Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "8bba2eb1f53b8678dd1b64e9bff1871406f21767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3f2fa6_acf1f1a4",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-26T11:26:00Z",
+      "side": 1,
+      "message": "Nit: Comment no longer relevant?",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "785e0b85_8ce7b3e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/engine.ts",
+              "range": {
+                "startLine": 449,
+                "startChar": 0,
+                "endLine": 450,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8bba2eb1f53b8678dd1b64e9bff1871406f21767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
