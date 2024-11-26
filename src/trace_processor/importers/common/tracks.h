@@ -24,27 +24,42 @@
 #include <tuple>
 
 #include "perfetto/ext/base/hash.h"
-#include "perfetto/protozero/field.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/common/tracks_internal.h"
 
 namespace perfetto::trace_processor::tracks {
 
-template <typename NB = NameBlueprintT::Auto, typename... D>
-constexpr auto Blueprint(const char classification[],
-                         DimensionBlueprintsT<D...> dimensions = {},
-                         NB name = NB{}) {
+template <typename NB = NameBlueprintT::Auto,
+          typename UB = UnitBlueprintT::Unknown,
+          typename... D>
+constexpr auto CounterBlueprint(const char classification[],
+                                UB unit,
+                                DimensionBlueprintsT<D...> dimensions = {},
+                                NB name = NB{}) {
   auto dims_array = std::apply(
       [](auto&&... x) { return std::array<DimensionBlueprintBase, 8>{x...}; },
       dimensions);
-  return BlueprintT<NB, D...>{
+  return BlueprintT<NB, UB, D...>{
       {
+          "counter",
           classification,
           base::Hasher::CreatePartial(classification),
           dims_array,
       },
       name,
+      unit,
   };
+}
+
+constexpr auto UnknownUnitBlueprint() {
+  return UnitBlueprintT::Unknown{};
+}
+constexpr auto StaticUnitBlueprint(const char unit[]) {
+  return UnitBlueprintT::Static{unit};
+}
+constexpr auto DynamicUnitBlueprint() {
+  return UnitBlueprintT::Dynamic{};
 }
 
 template <typename... DimensionBlueprint>
@@ -52,11 +67,14 @@ constexpr auto DimensionBlueprints(DimensionBlueprint... dimensions) {
   return DimensionBlueprintsT<DimensionBlueprint...>{dimensions...};
 }
 
+constexpr auto LongDimensionBlueprint(const char name[]) {
+  return DimensionBlueprintT<int64_t>{{name, false}};
+}
 constexpr auto UintDimensionBlueprint(const char name[]) {
   return DimensionBlueprintT<uint32_t>{{name, std::string_view(name) == "cpu"}};
 }
 constexpr auto StringDimensionBlueprint(const char name[]) {
-  return DimensionBlueprintT<protozero::ConstChars>{{name, false}};
+  return DimensionBlueprintT<base::StringView>{{name, false}};
 }
 
 constexpr auto AutoNameBlueprint() {
@@ -68,9 +86,9 @@ constexpr auto StaticNameBlueprint(const char name[]) {
 constexpr auto DynamicNameBlueprint() {
   return NameBlueprintT::Dynamic{};
 }
-template <typename Fn>
-constexpr auto DimensionsFnBlueprint(Fn fn) {
-  return NameBlueprintT::DimensionsFn{fn};
+template <typename F>
+constexpr auto FnNameBlueprint(F fn) {
+  return NameBlueprintT::Fn<F>{{}, fn};
 }
 
 template <typename... D>
@@ -82,6 +100,13 @@ constexpr nullptr_t BlueprintName() {
   return nullptr;
 }
 constexpr StringPool::Id DynamicName(StringPool::Id id) {
+  return id;
+}
+
+constexpr nullptr_t BlueprintUnit() {
+  return nullptr;
+}
+constexpr StringPool::Id DynamicUnit(StringPool::Id id) {
   return id;
 }
 
