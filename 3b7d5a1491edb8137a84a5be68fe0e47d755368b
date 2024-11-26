@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b7121c_2a238fcc",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17997,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:05:01Z",
+      "side": 1,
+      "message": "This file is not the source of truth for this. You have to change Android.bp.extras  as well.",
+      "range": {
+        "startLine": 17995,
+        "startChar": 11,
+        "endLine": 17997,
+        "endChar": 47
+      },
+      "revId": "3b7d5a1491edb8137a84a5be68fe0e47d755368b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
