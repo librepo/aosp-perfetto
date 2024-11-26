@@ -1,0 +1,247 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e07a14e_7cdac8fa",
+        "filename": "src/trace_processor/perfetto_sql/parser/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "This needs some unittests.",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 56
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d03c7a_6f4e9d41",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comment needed.",
+      "range": {
+        "startLine": 55,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c43973_8ec4c80b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comment needed.",
+      "range": {
+        "startLine": 81,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0aa603_cf27536b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comments needed.",
+      "range": {
+        "startLine": 135,
+        "startChar": 17,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2603f7c1_4c9057b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    -- Duration of the frame.\n    -- If `actual_frame_timeline_slice` is present, the duration is the same as\n    -- the duration of the `actual_frame_timeline_slice`.\n    -- If `actual_frame_timeline_slice` is not present, the duration is the time\n    -- between the `ts` and the end of the final `DrawFrame`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ebad62_9f74e6ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comments needed.",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed792cfa_dea2b0cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "    -- Duration of the frame, as defined by the duration of the corresponding\n    -- `actual_frame_timeline_slice` or, if not present the time between the\n    -- `ts` and the end of the final `DrawFrame`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09893fb_0b0b58ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comment needed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea690f6_a2928dc7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/screenshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comment needed.",
+      "range": {
+        "startLine": 16,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122e56fe_a840d996",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right.",
+      "range": {
+        "startLine": 156,
+        "startChar": 60,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85c48c4_86493ae2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T15:19:36Z",
+      "side": 1,
+      "message": "nit: better comment needed.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "6d9b7fea8b3b7f54f0c7b2da36615e1884a851c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
