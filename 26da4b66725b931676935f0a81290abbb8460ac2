@@ -16,6 +16,24 @@
       "message": "Looks like this is failing on the CI. Can you PTAL?",
       "revId": "26da4b66725b931676935f0a81290abbb8460ac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51842ba5_185a6457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-26T03:25:42Z",
+      "side": 1,
+      "message": "Ah sorry, I fixed Android.bp but presubmit still fails on ui build and I\u0027m not sure why this happens. `ui/build` succeeds on my local checkout.\n\n```\n[00:10:31] ../../ui/src/plugins/dev.perfetto.Io/index.ts(18,39): error TS2307: Cannot find module \u0027../../public/lib/tracks/query_counter_track\u0027 or its corresponding type declarations.\n```\nhttps://ci.perfetto.dev/#!/logs/20241126021027--cls-3351221-11--ui-clang-x86_64-release",
+      "parentUuid": "55dfc1e5_81a7a708",
+      "revId": "26da4b66725b931676935f0a81290abbb8460ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
