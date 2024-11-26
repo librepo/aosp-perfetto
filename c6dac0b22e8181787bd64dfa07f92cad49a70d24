@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fd6aa8_f8a1de04",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T17:40:53Z",
+      "side": 1,
+      "message": "Can we add something saying 24Q4 as well?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "revId": "c6dac0b22e8181787bd64dfa07f92cad49a70d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
