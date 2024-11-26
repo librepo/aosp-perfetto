@@ -34,6 +34,24 @@
       "parentUuid": "55dfc1e5_81a7a708",
       "revId": "26da4b66725b931676935f0a81290abbb8460ac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1509b3_f6fb0c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-26T10:29:27Z",
+      "side": 1,
+      "message": "Please rebase your local build on the latest tip of tree. THat file was removed in aosp/3367827",
+      "parentUuid": "51842ba5_185a6457",
+      "revId": "26da4b66725b931676935f0a81290abbb8460ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
