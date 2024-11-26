@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff71b13_2a9bc86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3744651
+      },
+      "writtenOn": "2024-11-26T22:17:19Z",
+      "side": 1,
+      "message": "Some perfetto changes are needed as a prerequisite for metrics recognizing \u0026 accounting for raster scroll types: https://chromium-review.googlesource.com/c/chromium/src/+/6031570",
+      "revId": "8dbc2fc1a97c59165d7399957e5b7a1eabc265a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
