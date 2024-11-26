@@ -106,8 +106,8 @@ CREATE PERFETTO FUNCTION cpu_cycles_per_thread_in_interval(
     dur LONG
 )
 RETURNS TABLE(
-  -- Unique thread id. Joinable with `thread.id`.
-  utid LONG,
+  -- Unique thread id.
+  utid JOINID(thread.id),
   -- Sum of CPU millicycles
   millicycles LONG,
   -- Sum of CPU megacycles

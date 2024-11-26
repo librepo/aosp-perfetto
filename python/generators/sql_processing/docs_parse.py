@@ -73,6 +73,7 @@ def get_module_prefix_error(name: str, path: str, module: str) -> Optional[str]:
 class Arg(NamedTuple):
   type: str
   description: str
+  joinid_column: Optional[str]
 
 
 class AbstractDocParser(ABC):
@@ -160,7 +161,12 @@ class AbstractDocParser(ABC):
       comment = '' if groups[0] is None else parse_comment(groups[0])
       name = groups[-3]
       type = groups[-2]
-      result[name] = Arg(type, comment)
+      
+      m = re.match(r'JOINID\(([_A-Za-z\.]*)\)', type)
+      if m:
+        result[name] = Arg('JOINID', comment, m.groups()[0])
+      else:
+        result[name] = Arg(type, comment, None)
       # Strip whitespace and comma and parse the next arg.
       remaining_args = groups[-1].lstrip().lstrip(',').lstrip()
 

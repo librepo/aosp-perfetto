@@ -27,12 +27,12 @@ CREATE PERFETTO TABLE _frames_maxsdk_28(
     -- Duration of the frame, defined as the duration until the last
     -- "DrawFrame" of this frame finishes.
     dur DURATION,
-    -- `slice.id` of "Choreographer#doFrame" slice.
-    do_frame_id LONG,
-    -- `slice.id` of "DrawFrame" slice. Fetched as one of the "DrawFrame"
+    -- "Choreographer#doFrame" slice.
+    do_frame_id JOINID(slice.id),
+    -- "DrawFrame" slice. Fetched as one of the "DrawFrame"
     -- slices that happen for the same process as "Choreographer#doFrame" slice
     -- and start after it started and before the next "doFrame" started.
-    draw_frame_id LONG,
+    draw_frame_id JOINID(slice.id),
     -- `utid` of the render thread.
     render_thread_utid LONG,
     -- `utid` of the UI thread.

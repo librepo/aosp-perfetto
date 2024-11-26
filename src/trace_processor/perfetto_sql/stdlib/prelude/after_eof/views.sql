@@ -114,7 +114,7 @@ WHERE dur = 0;
 -- Alternative alias of table `slice`.
 CREATE PERFETTO VIEW slices(
   -- Alias of `slice.id`.
-  id LONG,
+  id JOINID(slice.id),
   -- Alias of `slice.type`.
   type STRING,
   -- Alias of `slice.ts`.
@@ -122,7 +122,7 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.dur`.
   dur DURATION,
   -- Alias of `slice.track_id`.
-  track_id LONG,
+  track_id JOINID(track.id),
   -- Alias of `slice.category`.
   category STRING,
   -- Alias of `slice.name`.
@@ -134,7 +134,7 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.parent_stack_id`.
   parent_stack_id LONG,
   -- Alias of `slice.parent_id`.
-  parent_id LONG,
+  parent_id JOINID(slice.id),
   -- Alias of `slice.arg_set_id`.
   arg_set_id LONG,
   -- Alias of `slice.thread_ts`.
@@ -148,7 +148,7 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.cat`.
   cat STRING,
   -- Alias of `slice.slice_id`.
-  slice_id LONG
+  slice_id JOINID(slice.id)
 ) AS
 SELECT * FROM slice;
 
