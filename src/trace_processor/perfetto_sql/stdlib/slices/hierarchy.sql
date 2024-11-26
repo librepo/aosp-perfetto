@@ -19,8 +19,8 @@ CREATE PERFETTO FUNCTION _slice_ancestor_and_self(
   slice_id LONG
 )
 RETURNS TABLE(
-  -- Alias of `slice.id`.
-  id LONG,
+  -- Slice
+  id JOINID(slice.id),
   -- Alias of `slice.type`.
   type STRING,
   -- Alias of `slice.ts`.
@@ -28,7 +28,7 @@ RETURNS TABLE(
   -- Alias of `slice.dur`.
   dur DURATION,
   -- Alias of `slice.track_id`.
-  track_id LONG,
+  track_id JOINID(track.id),
   -- Alias of `slice.category`.
   category STRING,
   -- Alias of `slice.name`.
@@ -36,7 +36,7 @@ RETURNS TABLE(
   -- Alias of `slice.depth`.
   depth LONG,
   -- Alias of `slice.parent_id`.
-  parent_id LONG,
+  parent_id JOINID(slice.id),
   -- Alias of `slice.arg_set_id`.
   arg_set_id LONG,
   -- Alias of `slice.thread_ts`.
@@ -59,16 +59,16 @@ CREATE PERFETTO FUNCTION _slice_descendant_and_self(
   slice_id LONG
 )
 RETURNS TABLE(
-  -- Alias of `slice.id`.
-  id LONG,
+  -- Slice
+  id JOINID(slice.id),
   -- Alias of `slice.type`.
   type STRING,
   -- Alias of `slice.ts`.
   ts TIMESTAMP,
   -- Alias of `slice.dur`.
   dur DURATION,
-  -- Alias of `slice.track_id`.
-  track_id LONG,
+  -- Track.
+  track_id JOINID(track.id),
   -- Alias of `slice.category`.
   category STRING,
   -- Alias of `slice.name`.
@@ -76,7 +76,7 @@ RETURNS TABLE(
   -- Alias of `slice.depth`.
   depth LONG,
   -- Alias of `slice.parent_id`.
-  parent_id LONG,
+  parent_id JOINID(slice.id),
   -- Alias of `slice.arg_set_id`.
   arg_set_id LONG,
   -- Alias of `slice.thread_ts`.

@@ -23,14 +23,14 @@ CREATE PERFETTO FUNCTION _get_frame_table_with_id(
     -- String just before id.
     glob_str STRING
 ) RETURNS TABLE (
-    -- `slice.id` of the frame slice.
-    id LONG,
+    -- Frame slice.
+    id JOINID(slice.id),
     -- Parsed frame id.
     frame_id LONG,
     -- Utid.
-    utid LONG,
+    utid JOINID(thread.id),
     -- Upid.
-    upid LONG,
+    upid JOINID(process.id),
     -- Timestamp of the frame slice.
     ts TIMESTAMP
 ) AS
@@ -53,8 +53,8 @@ WHERE frame_id != 0;
 
 -- All of the `Choreographer#doFrame` slices with their frame id.
 CREATE PERFETTO TABLE android_frames_choreographer_do_frame(
-    -- `slice.id`
-    id LONG,
+    -- Choreographer#doFrame slice.
+    id JOINID(slice.id),
     -- Frame id
     frame_id LONG,
     -- Utid of the UI thread
@@ -79,8 +79,8 @@ FROM _get_frame_table_with_id('Choreographer#doFrame*');
 -- This happens when we are drawing multiple layers (e.g. status bar and
 -- notifications).
 CREATE PERFETTO TABLE android_frames_draw_frame(
-    -- `slice.id`
-    id LONG,
+    -- `DrawFrame` slice.
+    id JOINID(slice.id),
     -- Frame id
     frame_id LONG,
     -- Utid of the render thread
@@ -133,14 +133,14 @@ CREATE PERFETTO TABLE android_frames(
     -- `actual_frame_timeline_slice` or, if not present the time between the
     -- `ts` and the end of the final `DrawFrame`.
     dur DURATION,
-    -- `slice.id` of "Choreographer#doFrame" slice.
-    do_frame_id LONG,
-    -- `slice.id` of "DrawFrame" slice.
-    draw_frame_id LONG,
-    -- `slice.id` from `actual_frame_timeline_slice`
-    actual_frame_timeline_id LONG,
-    -- `slice.id` from `expected_frame_timeline_slice`
-    expected_frame_timeline_id LONG,
+    -- "Choreographer#doFrame" slice.
+    do_frame_id JOINID(slice.id),
+    -- "DrawFrame" slice.
+    draw_frame_id JOINID(slice.id),
+    -- actual_frame_timeline_slice` slice
+    actual_frame_timeline_id JOINID(slice.id),
+    -- `expected_frame_timeline_slice` slice.
+    expected_frame_timeline_id JOINID(slice.id),
     -- `utid` of the render thread.
     render_thread_utid LONG,
     -- `utid` of the UI thread.
@@ -222,14 +222,14 @@ RETURNS TABLE (
     ts TIMESTAMP,
     -- Duration of the frame.
     dur DURATION,
-    -- `slice.id` of "Choreographer#doFrame" slice.
-    do_frame_id LONG,
-    -- `slice.id` of "DrawFrame" slice.
-    draw_frame_id LONG,
-    -- `slice.id` from `actual_frame_timeline_slice`
-    actual_frame_timeline_id LONG,
-    -- `slice.id` from `expected_frame_timeline_slice`
-    expected_frame_timeline_id LONG,
+    -- "Choreographer#doFrame" slice.
+    do_frame_id JOINID(slice.id),
+    -- "DrawFrame" slice.
+    draw_frame_id JOINID(slice.id),
+    -- `actual_frame_timeline_slice` slice.
+    actual_frame_timeline_id JOINID(slice.id),
+    -- `expected_frame_timeline_slice` slice.
+    expected_frame_timeline_id JOINID(slice.id),
     -- `utid` of the render thread.
     render_thread_utid LONG,
     -- `utid` of the UI thread.

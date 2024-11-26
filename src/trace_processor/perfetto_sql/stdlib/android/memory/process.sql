@@ -40,9 +40,8 @@ CREATE PERFETTO TABLE memory_oom_score_with_rss_and_swap_per_process(
   process_name STRING,
   -- Pid of the process having an oom_adj update.
   pid LONG,
-  -- Slice of the latest oom_adj update in the system_server. Alias of
-  -- `slice.id`.
-  oom_adj_id LONG,
+  -- Slice of the latest oom_adj update in the system_server.
+  oom_adj_id JOINID(slice.id),
   -- Timestamp of the latest oom_adj update in the system_server.
   oom_adj_ts TIMESTAMP,
   -- Duration of the latest oom_adj update in the system_server.

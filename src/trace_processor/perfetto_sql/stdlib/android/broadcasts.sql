@@ -41,8 +41,8 @@ CREATE PERFETTO TABLE _android_broadcasts_minsdk_u(
   upid LONG,
   -- Id of the broacast queue the broadcast was dispatched from.
   queue_id LONG,
-  -- Slice id of the broadcast dispatch.
-  id LONG,
+  -- Broadcast dispatch slice.
+  id JOINID(slice.id),
   -- Timestamp the broadcast was dispatched.
   ts TIMESTAMP,
   -- Duration to dispatch the broadcast.
