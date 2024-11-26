@@ -1,6 +1,867 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48276b96_2763956c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "Okay I reviewed pretty much everything other than the allocator* stuff and tree.\nSome top level comments here:\n\n- Overall I really like the higher-level design / the way concers have been split. kudos for this.\n\n- I have one major open question  (better to discuss in person/VC) around what\u0027s the semantic/use of the cursors. I can\u0027t tell if you intend to use them as immutable structs that you pass around, but every time copy (which doe NOT seem to be the case), or if they are mutable.\nBUt if they are mutable, I think it would be nicer to think about it if there was one structure about the \"program execution state\" that was passed around (or just owned as a field of executor. I feel keep passing and returning these objects on every methods hurts a lot readability (and alos generates quite a lot of obj copies around)\n\n- The rest is all minor comments (why do you use inline headers so much rather than -cc files?). at some point I stopped looking at minor nits as it\u0027s easier to sort them out after we clarify the design.\n\nBut as a first pass, really great job. this is super cool.",
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad498e2_119757ed",
+        "filename": "protos/perfetto/protovm/instructions.proto",
+        "patchSetId": 38
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "can we prefix all these names with Vm? the perfetto.protos namespace it\u0027s getting quite polluted these days and this name is easy to clash with other stuff",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ac5afb8_a6e9873c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "message VmInstructions {\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  repeated VmInstruction instructions \u003d 2;\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "message VmInstruction {\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    VmOpSelect select \u003d 1;\n    VmOpRegLoad reg_load \u003d 2;\n    VmOpMerge merge \u003d 3;\n    VmOpSet set \u003d 4;\n    VmOpDel del \u003d 5;\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  repeated VmInstruction nested_instructions \u003d 7;\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "message VmOpSelect {\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "message VmOpRegLoad {\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "message VmOpMerge {}\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "message VmOpSet {}\n"
+            },
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "message VmOpDel {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dda992_cfa3f22e",
+        "filename": "protos/perfetto/protovm/instructions.proto",
+        "patchSetId": 38
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "naming-wise, maybe this should be VmProgram ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9e2622b_648a674a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/protovm/instructions.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "message VmProgram {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e84cdd9_a3f19622",
+        "filename": "src/protovm/abstract_executor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "which is the other implementation? is this only for tests?\nIf that\u0027s the case I think it\u0027s more pragmatic to only have an Executor class, make its methods virtual (but NOT pure-virtual) so they can be overriden, and just say in a comment \"// these mehtods are virtual so they can be overridden in tests\"\n\notherwise we have to maintain two headers here, for no good reasons",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96ead2d5_d34272c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/abstract_executor.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// AbstractExecutor is an interface for the executor.\n// It is used for testing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2be4e7_2a6253ff",
+        "filename": "src/protovm/executor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "same question, why these methods are not defined in the .cc files rather than inline?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e41fb4e_bbd69e53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  ~Executor() override \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6178ab9_2ced88a6",
+        "filename": "src/protovm/executor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "rocursor and rwcursor are passed around in most places.\nI start wondering if what you really need here is a\n\n```\nstruct ExecutorState {\n  RoCursor ro;\n  RwProto::Cursor rw;\n  state \u003d OK|ABORT|ERROR.\n  std::string error;\n}\n```\n\nand pass this around instead.\n\nI\u0027m also a bit unclear on whether it\u0027s right to copy these cursors on every call, because they hold onto a whole ProtoDecoder.\nI feel we should discuss this offline a bit.\nWoudln\u0027t it be better to have only one state around, owned by Executor, and passed around via pointer?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbff7aa6_e32b8531",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  ExecutorState EnterField(\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "      return {src, dst, status, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_RETURN_IF_STATUS_NOT_OK_2(status_has_field,\n                                       {src, dst, status_has_field, false});\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "      return {src, dst, Status::kError, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    return {src, dst, status_enter, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  ExecutorState EnterRepeatedFieldByIndex(\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "      return {src, dst, src.EnterRepeatedFieldByIndex(field_id, index), false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    return {src, dst, dst.EnterRepeatedFieldByIndex(field_id, index), false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  ExecutorState EnterRepeatedFieldByKey(\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "      return {src, dst, Status::kAbort, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_RETURN_IF_STATUS_NOT_OK_2(status_has_field,\n                                       {src, dst, status_has_field, false});\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "      return {src, dst, Status::kError, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    return {src, dst,\n            dst.EnterRepeatedFieldByKey(field_id, map_key_field_id, key),\n            false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  ExecutorState IterateRepeatedField(\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_RETURN_IF_STATUS_NOT_OK_2(status,\n                                         {src, dst, status, false});\n      return {src, dst, status, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_RETURN_IF_STATUS_NOT_OK_2(status, {src, dst, status, false});\n    return {src, dst, status, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "  ExecutorState ReadRegister(uint8_t reg_id) const override {\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "      return {-1, -1, Status::kAbort, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "      return {-1, -1, Status::kAbort, false};\n"
+            },
+            {
+              "path": "src/protovm/executor.h",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "    return {-1, *registers_[reg_id], Status::kOk, false};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4667fdab_7931d85a",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "out of curiosity is there a reason why this class is all inline (header-only), rather than having methods definitions in the .cc file like everything else?",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4644830_a46807d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59847ed2_fc883ef1",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "purely a naming thin, I feel this class really should be called Parser. as it takes a bunch of serialized instructions and turns them into real action (which the executor does).\n\nMy problem is that if you have something called \"interpreter\" and then \"executor\" then I feel somewhere there is a JIT or some compilation in the middle.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa1afa85_9c7e5285",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "class Parser {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  explicit Parser(std::string instructions, AbstractExecutor\u0026 executor)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0d0280_c63e0eff",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "nit: don\u0027t need explicit if you take \u003e1 arg",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60aecb44_5ce74019",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  Interpreter(std::string instructions, AbstractExecutor\u0026 executor)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fee0e6f_f9f0e0cd",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "it\u0027s a little bit odd to see taking an iterator as input. can do the same thing we do in trace processor and instead take a CosntBytes as input here, and do the parsing + iterate within this function?",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3459657d_249f6715",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "i can\u0027t tell right now yet if we are manipulating the state of these cursors or not. In either case it\u0027s a bit unexepcted to me to see them passed by value.\nimho they should be either\n\n`const RoCUrsor\u0026` if you take it as a read-only arg\nor\n`RoCursor*` if you manipulate it.",
+      "range": {
+        "startLine": 46,
+        "startChar": 31,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd3471b6_21c7a4c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  Status Run(const RoCursor\u0026 src, const RwProto::Cursor\u0026 dst) const {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "                               const RoCursor\u0026 src,\n                               const RwProto::Cursor\u0026 dst) const {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "      const RoCursor\u0026 src,\n      const RwProto::Cursor\u0026 dst) const {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "                 const RoCursor\u0026 src,\n                 const RwProto::Cursor\u0026 dst) const {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "                const RoCursor\u0026 src,\n                const RwProto::Cursor\u0026 dst) const {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "                   const RoCursor\u0026 src,\n                   const RwProto::Cursor\u0026 dst,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d6c553_aaa6465e",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "this code becomes a bit more readable if within this block you do  `using protos::pbzero::Instruction::AbortLevel`",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f70d971f_18d6ae6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "        using protos::pbzero::Instruction::AbortLevel;\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "                ? static_cast\u003cAbortLevel\u003e(instruction.abort_level())\n                : AbortLevel::SKIP_CURRENT_INSTRUCTION_AND_BREAK_OUTER;\n        if (abort_level \u003d\u003d\n            AbortLevel::SKIP_CURRENT_INSTRUCTION_AND_BREAK_OUTER) {\n"
+            },
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "        if (abort_level \u003d\u003d AbortLevel::ABORT) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf46179_f851c535",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "this is unecessary. if the proto field is not set, it\u0027s implicitly initialized to its default value (zero/false). it\u0027s safe to call accessors even if the field is not present. there are really rare cases when one should call the has_xxxx methods (it exists mostly for submessages, to tell the difference between a present-but-empty submessage or a non-present one, because that might have semantic differences)",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d848f09f_0287d226",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/interpreter.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "    bool create_if_not_exist \u003d select.create_if_not_exist();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952cfa9e_9ebc2901",
@@ -26,6 +887,436 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e497a92_98c63d02",
+        "filename": "src/protovm/repeated_field_iterator_pair.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "i\u0027m not fully sure I understand why this can be also a RoCursor and not just a RoCursor::RFI (same below for RW)",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d69c840_5e1ef4fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/repeated_field_iterator_pair.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "  // The source cursor can be either a read-only or read-write cursor.\n  //\n  // In the case of read-only cursor, the iterator is a read-only iterator.\n  // In the case of read-write cursor, the iterator is a read-write iterator.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e3c66f_bf523a14",
+        "filename": "src/protovm/ro_cursor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "I think you really want base/status_or.h, and make it a StatusOr\u003cRepeatedFieldIterator\u003e",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b52a027_6d230f83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"base/status_or.h\"\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cRoCursor\u003e EnterField(uint32_t field_id) {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "        return RoCursor(data_);\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    return Status::kNotFound;\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cRoCursor\u003e EnterRepeatedFieldByIndex(uint32_t field_id,\n                                               uint32_t index) {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "        return RoCursor(data_);\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "    return Status::kNotFound;\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cRepeatedFieldIterator\u003e IterateRepeatedField(uint32_t field_id) {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_RETURN_IF_STATUS_NOT_OK(status);\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "    return RepeatedFieldIterator(decoder, field_id);\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cScalar\u003e GetScalar() const {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "      return Status::kAbort;\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "    return Scalar{field.type(), field.as_uint64()};\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cprotozero::ConstBytes\u003e GetBytes() const {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "      return std::get\u003cprotozero::ConstBytes\u003e(data_);\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "      return Status::kAbort;\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "    return field.as_bytes();\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "  StatusOr\u003cprotozero::ConstBytes\u003e GetLengthDelimitedData() const {\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "        return Status::kAbort;\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "    return data;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a95901_bed82240",
+        "filename": "src/protovm/ro_cursor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "note for offline discussion, we should probably make these logs go somewhere else. if they ahppen nobody will read them (they won\u0027t make it back to the trace) and will just pollute logcat",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94c6ea31_6f10358f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_ELOG(\"Attempted to access length-delimited field as a scalar.\");\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "          \"Attempted to access field as length-delimited but actual wire type \"\n          \"is %u.\",\n"
+            },
+            {
+              "path": "src/protovm/ro_cursor.h",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "            \"Attempted to access field as length-delimited, but actual wire \"\n            \"type is %u.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4178ae_fdf4f34c",
+        "filename": "src/protovm/rw_proto.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "this class is so big that IMHO would be nice to move it below rather than inline. it\u0027s harder to read this header.\nsomething like\n\n```\nclass RwProto_Cursor;  // Fwd decl.\n\nclass RwProto {\n  using Cursor \u003d RwProto_Cursor;\n}\n\nclass RwProto_Cursor {\n...\n};\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fda723e_a7ebc424",
+        "filename": "src/protovm/rw_proto.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "all these things should all be StatusOr",
+      "range": {
+        "startLine": 576,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 46
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769f71c5_f9679d8e",
+        "filename": "src/protovm/scalar.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "if you provide an operator\u003d\u003d, then yo need to implement also !\u003d (just implement it as !(\u003d\u003d))",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb097cb9_48dc712a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/scalar.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\n  bool operator!\u003d(const Scalar\u0026 other) const { return !(*this \u003d\u003d other); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c371f0d_c0d712b6",
         "filename": "src/protovm/status.h",
         "patchSetId": 38
@@ -43,6 +1334,245 @@
         "endLine": 41,
         "endChar": 55
       },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9355f5f_505e6bd9",
+        "filename": "src/protovm/status.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "yeah I just noticed when coming to this file. imho you need your own VmStatus, because I think in case of errors would be nice to actually carrry the std::string of the error (and possibly the reference to the instructions where we are, if we have it)",
+      "parentUuid": "1c371f0d_c0d712b6",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 55
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74272289_c69cd4c4",
+        "filename": "src/protovm/test/utils.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "why do we need this?\nI\u0027m not a fan of this because it\u0027s very dangerous if you accidetnally use it on a temporary string, because returns a pointer from a string that will not exist soon, e.g. if you do\n\nAsConstBytes(obj.mehtodThatReturnsAStdString())",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9351c1f0_35a32b9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/test/utils.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// Returns a ConstBytes from a string.\n//\n// This is useful for tests that need to pass a string to a function that\n// expects a ConstBytes.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b61b9b_e9877264",
+        "filename": "src/protovm/unique_ptr.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "wait who actually does the deletion?\n this seems to do nothing 😊",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c24c6ca_052bb3e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/unique_ptr.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "// Custom deleter for std::unique_ptr to ensure the resource is released upon\n// destruction.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115a1d91_62789c01",
+        "filename": "src/protovm/vm.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "imho the allocator pool shoud be per-trace, not global. so we can configure in the traceconfig and say, for each trace \"i am willing to pay at most X mb for the incremental state of this thing\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2623902a_e8e54ef4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/vm.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "      // TODO: how do we want to configure memory usage policies? E.g. at the\n      // trace level and the allocator should be shared among all VM instances.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd0299d_21eb0b32",
+        "filename": "src/protovm/vm.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "nit: include paths should always be absolut, so \"src/protovm/executor.h\"\nit\u0027s to avoid accidentally picking up libc/libc++ headers with the same name (and also to hepl codesearch)",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c47b46b_fce672fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/vm.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/protovm/executor.h\"\n#include \"src/protovm/interpreter.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54da160c_17e5b552",
+        "filename": "src/protovm/vm.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-26T13:35:01Z",
+      "side": 1,
+      "message": "why the input is a std::String? isn\u0027t this going to be a probo message? hence shouldn\u0027t be a ConstBYtes as well?",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3e0f69b_7b96c935",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protovm/vm.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  Vm(protozero::ConstBytes instructions);\n"
+            },
+            {
+              "path": "src/protovm/vm.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  protozero::ConstBytes instructions_;\n"
+            }
+          ]
+        }
+      ],
       "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
