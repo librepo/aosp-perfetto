@@ -22,6 +22,63 @@
       },
       "revId": "c6dac0b22e8181787bd64dfa07f92cad49a70d24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02b79ff_b11a93b3",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5051,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-26T17:56:24Z",
+      "side": 1,
+      "message": "````\nif (in_process_)\n  return false;\n````",
+      "revId": "c6dac0b22e8181787bd64dfa07f92cad49a70d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a431e24_fdd12835",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5051,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-26T17:56:24Z",
+      "side": 1,
+      "message": "```\nif (pid() \u003d\u003d base::kInvalidPid)\n  return false;\n```\n\nchromium call CreateProducer with InvalidPid, let\u0027s skip it in that case.",
+      "revId": "c6dac0b22e8181787bd64dfa07f92cad49a70d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab29754b_5713e0a8",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5053,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-26T17:56:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure how much of a stable interface \"/sys/fs/cgroup/uid_%\" PRIu32 \"/pid_%\" is, so my suggestion would be to limit this to PERFETTO_ANDROID_BUILD.\n\nThat way, if the cgroup changes, we can make the change here as well and we don\u0027t have to worry about backwards compatibility.\n\nUltimately up to you though.",
+      "range": {
+        "startLine": 5053,
+        "startChar": 0,
+        "endLine": 5053,
+        "endChar": 69
+      },
+      "revId": "c6dac0b22e8181787bd64dfa07f92cad49a70d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
