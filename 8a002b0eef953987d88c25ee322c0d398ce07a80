@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "8a002b0eef953987d88c25ee322c0d398ce07a80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1820f4f9_96239417",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T14:53:55Z",
+      "side": 1,
+      "message": "I\u0027d associate this with https://github.com/google/perfetto/issues/884",
+      "range": {
+        "startLine": 354,
+        "startChar": 10,
+        "endLine": 355,
+        "endChar": 27
+      },
+      "revId": "8a002b0eef953987d88c25ee322c0d398ce07a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
