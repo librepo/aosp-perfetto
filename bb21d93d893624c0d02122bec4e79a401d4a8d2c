@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695bcea2_2482fa56",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:47:41Z",
+      "side": 1,
+      "message": "The difference between these two functions is very confusing to me hoenstly. Isn\u0027t `getTable` also returning a description in some sense? What makes the two different? Why do we need both?",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "31d21a0a_f1261ea8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "          return module.getSqlTableDescription(dataObj);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "  getSqlTableDescription(sqlTable: SqlTable): SqlTableDescription {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb21d93d893624c0d02122bec4e79a401d4a8d2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
