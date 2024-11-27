@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a846972_27f8a4d2",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-27T18:53:49Z",
+      "side": 1,
+      "message": "!!!\n\nWow, thanks a lot for fixing this as well.\n\nThis seems it could have a big impact, probably in a positive way, do you mind splitting it into a separate cl so that we can cherry-pick it/revert it if we need to?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "d59f681840c93c47c195268c8f81ff93ecb10c1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
