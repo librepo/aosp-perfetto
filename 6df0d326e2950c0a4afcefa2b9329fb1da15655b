@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c56779_e75608fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T13:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533560f8_216703ff",
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4db5d0_0ecb7640",
@@ -94,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e05e0_26cdb7e8",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T13:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4db5d0_0ecb7640",
+      "range": {
+        "startLine": 1626,
+        "startChar": 1,
+        "endLine": 1687,
+        "endChar": 47
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caa9ddf2_a88cb040",
@@ -107,6 +149,30 @@
       "writtenOn": "2024-11-20T16:08:07Z",
       "side": 1,
       "message": "Please don\u0027t do custom cflags for this. There should be a way to generate a build flag directly from GN instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbb412c_a762fb84",
+        "filename": "src/trace_processor/etm/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T13:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa9ddf2_a88cb040",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -164,6 +230,30 @@
           ]
         }
       ],
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72ce063_2024eb21",
+        "filename": "src/trace_processor/etm/etm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T13:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4082c636_4134b00e",
+      "range": {
+        "startLine": 34,
+        "startChar": 75,
+        "endLine": 35,
+        "endChar": 54
+      },
       "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -257,6 +347,30 @@
       "side": 1,
       "message": "That doesn\u0027t matter. We need tables to be centralised to make sure we are doing consistent stuff across the whole table surface area and to allow us to make changes easily. The more decentralised they are, the more difficult it is to deal with this.",
       "parentUuid": "b7b1da18_98442e25",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4ee418_f6049a3b",
+        "filename": "src/trace_processor/etm/storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T13:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0166e3da_9db5ea4e",
       "range": {
         "startLine": 31,
         "startChar": 66,
