@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Fzf} from 'fzf';
+import {Fzf, FzfResultItem, Selector} from 'fzf';
 import {SyncOptionsTuple} from 'fzf/dist/types/finders';
 
 export interface FuzzySegment {
@@ -27,6 +27,15 @@ export interface FuzzyResult<T> {
 
 export type KeyLookup<T> = (x: T) => string;
 
+// Tiebreaker which prioritizes shorter items (after trimming)
+function byTrimmedLengthAsc<U>(
+  a: FzfResultItem<U>,
+  b: FzfResultItem<U>,
+  selector: Selector<U>,
+): number {
+  return selector(a.item).trim().length - selector(b.item).trim().length;
+}
+
 // Finds approx matching in arbitrary lists of items.
 export class FuzzyFinder<T> {
   private readonly fzf: Fzf<ReadonlyArray<T>>;
@@ -37,9 +46,17 @@ export class FuzzyFinder<T> {
     items: ReadonlyArray<T>,
     private readonly keyLookup: KeyLookup<T>,
   ) {
-    // NOTE(stevegolton): This type assertion because FZF appears to be very
-    // fussy about its input types.
-    const options = [{selector: keyLookup}] as SyncOptionsTuple<T>;
+    // These are the options used by the fzf command line tool.
+    // https://fzf.netlify.app/docs/latest#usage-making-it-behave-like-fzf-cli
+    const options = [
+      {
+        selector: keyLookup,
+        tiebreakers: [byTrimmedLengthAsc],
+      },
+      // NOTE(stevegolton): This type assertion is because FZF appears to be
+      // fussy about its input types.
+    ] as SyncOptionsTuple<T>;
+
     this.fzf = new Fzf<ReadonlyArray<T>>(items, ...options);
   }
 
