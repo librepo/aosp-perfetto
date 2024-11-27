@@ -171,6 +171,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "importers/archive",
       "importers/art_method",
       "importers/common",
+      "importers/etm",
       "importers/etw:full",
       "importers/ftrace:full",
       "importers/fuchsia:full",
