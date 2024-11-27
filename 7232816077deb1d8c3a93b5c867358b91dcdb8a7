@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a8da81_5e51fe84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T15:46:38Z",
+      "side": 1,
+      "message": "PTAL, reworked the BUILD files a bit. LMKWYT",
+      "revId": "7232816077deb1d8c3a93b5c867358b91dcdb8a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
