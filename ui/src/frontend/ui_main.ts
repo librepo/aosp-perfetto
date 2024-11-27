@@ -352,8 +352,7 @@ export class UiMainPerTrace implements m.ClassComponent {
             });
           }
         },
-        // TODO(stevegolton): Decide on a sensible hotkey.
-        // defaultHotkey: 'L',
+        defaultHotkey: 'N',
       },
       {
         id: 'perfetto.ToggleDrawer',
