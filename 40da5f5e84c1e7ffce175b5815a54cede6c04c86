@@ -67,6 +67,30 @@
       ],
       "revId": "40da5f5e84c1e7ffce175b5815a54cede6c04c86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f34c32_667d1636",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-27T14:08:42Z",
+      "side": 1,
+      "message": "\u003e why this? This seems unnecessary for logging (And might have side effects if there is some subtle bug i\u0027m not thinking about).\n\nGood point, done. We\u0027re about to crash anyway, so this didn\u0027t matter much\n\n\u003e Move this whole new code to a new function std::string GetSMBStats() (or even better if you pass a char buf of fixed size in input to avoid alloc)\n\nI moved it to a function that returns the counts for all the pages instead. No reason to allocate a string, I suppose. WDYT?\n\n\u003e Also, I would probably not take the mutex here. IIRC the SMB never gets shut down really (other than tests) and you don\u0027t really need the mutex as you are reading a bunch of atomics.\n\nYou\u0027re probably right, but the locking here is complicated and shmem_abi_ is marked as protected by the mutex. Since we\u0027re about to crash I thought I\u0027d do the more straightforward thing and take the lock anyway.",
+      "parentUuid": "09d9da84_36f42d66",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "40da5f5e84c1e7ffce175b5815a54cede6c04c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
