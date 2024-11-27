@@ -39,6 +39,26 @@ source_set("operators") {
     "../../../util",
     "../../engine",
   ]
+  if (enable_perfetto_etm_importer) {
+    deps += [ ":etm" ]
+  }
+}
+
+if (enable_perfetto_etm_importer) {
+  source_set("etm") {
+    sources = [
+      "etm_decode_trace_vtable.cc",
+      "etm_decode_trace_vtable.h",
+    ]
+    deps = [
+      "../../../../../gn:default_deps",
+      "../../../../base",
+      "../../../importers/etm:etm_lib",
+      "../../../sqlite",
+      "../../../storage",
+      "../../../util",
+    ]
+  }
 }
 
 perfetto_unittest_source_set("unittests") {

@@ -39,4 +39,6 @@ void SetupContext(TraceProcessorContext* context) {
       PERF_AUXTRACE_CS_ETM, CreateIncrementErrorStatTokenizer);
 }
 
+void RegisterWithEngine(PerfettoSqlEngine&, TraceStorage*) {}
+
 }  // namespace perfetto::trace_processor::etm

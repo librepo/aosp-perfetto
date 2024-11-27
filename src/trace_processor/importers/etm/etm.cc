@@ -19,6 +19,8 @@
 #include "src/trace_processor/importers/etm/etm_tracker.h"
 #include "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.h"
 #include "src/trace_processor/importers/perf/perf_tracker.h"
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto::trace_processor::etm {
@@ -27,6 +29,11 @@ void SetupContext(TraceProcessorContext* context) {
   context->etm_tracker.reset(new EtmTracker(context));
   perf_importer::PerfTracker::GetOrCreate(context)->RegisterAuxTokenizer(
       PERF_AUXTRACE_CS_ETM, &EtmV4StreamDemultiplexer::Create);
+}
+
+void RegisterWithEngine(PerfettoSqlEngine& engine, TraceStorage* storage) {
+  engine.sqlite_engine()->RegisterVirtualTableModule<EtmDecodeTraceVtable>(
+      "__intrinsic_etm_decode_trace", storage);
 }
 
 }  // namespace perfetto::trace_processor::etm

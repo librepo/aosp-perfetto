@@ -1112,6 +1112,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   for (const auto& package : manually_registered_sql_packages_) {
     RegisterSqlPackage(package);
   }
+
+  etm::RegisterWithEngine(*engine_, context_.storage.get());
 }
 
 void TraceProcessorImpl::IncludeBeforeEofPrelude() {
