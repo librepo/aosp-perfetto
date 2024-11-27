@@ -454,10 +454,12 @@ export class UiMainPerTrace implements m.ClassComponent {
       };
     });
 
-    // Sort by recentsIndex then by alphabetical order
+    // Sort recentsIndex first
     const sorted = commandsWithHeuristics.sort((a, b) => {
+      // If recentsIndex is the same, retain original ordering. Note: These
+      // values will be -1 if the command does not appear in the recents at all
       if (b.recentsIndex === a.recentsIndex) {
-        return a.cmd.name.localeCompare(b.cmd.name);
+        return 0;
       } else {
         return b.recentsIndex - a.recentsIndex;
       }

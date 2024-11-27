@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Fzf} from 'fzf';
-import {SyncOptionsTuple} from 'fzf/dist/types/finders';
+import Fuse from 'fuse.js';
 
 export interface FuzzySegment {
   matching: boolean;
@@ -29,33 +28,84 @@ export type KeyLookup<T> = (x: T) => string;
 
 // Finds approx matching in arbitrary lists of items.
 export class FuzzyFinder<T> {
-  private readonly fzf: Fzf<ReadonlyArray<T>>;
+  private readonly fuse: Fuse<T>;
+
   // Because we operate on arbitrary lists, a key lookup function is required to
   // so we know which part of the list is to be be searched. It should return
   // the relevant search string for each item.
   constructor(
-    items: ReadonlyArray<T>,
+    private readonly items: ReadonlyArray<T>,
     private readonly keyLookup: KeyLookup<T>,
   ) {
-    // NOTE(stevegolton): This type assertion because FZF appears to be very
-    // fussy about its input types.
-    const options = [{selector: keyLookup}] as SyncOptionsTuple<T>;
-    this.fzf = new Fzf<ReadonlyArray<T>>(items, ...options);
+    const options = {
+      includeMatches: true,
+      keys: [{name: 'key', getFn: (item: T) => keyLookup(item)}],
+    };
+    this.fuse = new Fuse(items, options);
   }
 
   // Return a list of items that match any of the search terms.
   find(searchTerm: string): FuzzyResult<T>[] {
-    return this.fzf.find(searchTerm).map((m) => {
-      const normalisedTerm = this.keyLookup(m.item);
+    if (searchTerm === '') {
+      return this.items.map((item) => {
+        const normalisedTerm = this.keyLookup(item);
+        return {
+          item,
+          segments: [
+            {
+              matching: false,
+              value: normalisedTerm,
+            },
+          ],
+        };
+      });
+    }
+    return this.fuse.search(searchTerm).map((m) => {
+      const match = m.matches![0];
+      const term = match.value!;
       return {
         item: m.item,
-        segments: indiciesToSegments(
-          Array.from(m.positions).sort((a, b) => a - b),
-          normalisedTerm,
-        ),
+        segments: convertIndexRangesToSegments(match.indices, term),
       };
     });
   }
+}
+
+function convertIndexRangesToSegments(
+  matches: ReadonlyArray<[number, number]>,
+  text: string,
+): FuzzySegment[] {
+  const segments: FuzzySegment[] = [];
+  let currentIndex = 0;
+
+  for (const [start, end] of matches) {
+    // Add non-matching segment if there's a gap before this match
+    if (currentIndex < start) {
+      segments.push({
+        matching: false,
+        value: text.slice(currentIndex, start),
+      });
+    }
+
+    // Add the matching segment
+    segments.push({
+      matching: true,
+      value: text.slice(start, end + 1),
+    });
+
+    // Update the current index to the end of this match
+    currentIndex = end + 1;
+  }
+
+  // Add any remaining non-matching segment after the last match
+  if (currentIndex < text.length) {
+    segments.push({
+      matching: false,
+      value: text.slice(currentIndex),
+    });
+  }
+
+  return segments;
 }
 
 // Given a list of indicies of matching chars, and the original value, produce
