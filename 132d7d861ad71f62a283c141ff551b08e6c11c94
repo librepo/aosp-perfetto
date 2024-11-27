@@ -16,6 +16,24 @@
       "message": "Removed failing dummy test that is no longer needed (we have a real ETM impl now). PTAL \n\nAlso Lalit, what build config is used to run the diff tests, as these new ETM tests will fail if the importer is not enabled.",
       "revId": "132d7d861ad71f62a283c141ff551b08e6c11c94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac813398_4ae41ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T21:16:17Z",
+      "side": 1,
+      "message": "Diff tests use a standard standalone build. They only need to work in that configuration.",
+      "parentUuid": "b5fd04d5_ffa4279d",
+      "revId": "132d7d861ad71f62a283c141ff551b08e6c11c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
