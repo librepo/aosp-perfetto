@@ -50,10 +50,12 @@ namespace {
 
 using perfetto::protos::pbzero::TracePacket;
 
+// TODO(lalitm): not a counter.
 constexpr auto kTriggerTrackBlueprint =
-    tracks::Blueprint("triggers",
-                      tracks::DimensionBlueprints(),
-                      tracks::StaticNameBlueprint("Trace Triggers"));
+    tracks::CounterBlueprint("triggers",
+                             tracks::UnknownUnitBlueprint(),
+                             tracks::DimensionBlueprints(),
+                             tracks::StaticNameBlueprint("Trace Triggers"));
 
 }  // namespace
 

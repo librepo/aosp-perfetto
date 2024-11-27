@@ -40,7 +40,7 @@ export default class implements PerfettoPlugin {
         t.uid as uid,
         t.gpu_id as gpuId,
         iif(g.cnt = 1, g.package_name, 'UID ' || t.uid) as packageName
-      from android_gpu_work_period_track t
+      from track t
       left join grouped_packages g using (uid)
       order by uid
     `);
