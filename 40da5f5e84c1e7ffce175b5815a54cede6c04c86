@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ffeb74_a3d31d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-27T10:23:36Z",
+      "side": 1,
+      "message": "Thanks for this. some comments below",
+      "revId": "40da5f5e84c1e7ffce175b5815a54cede6c04c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d9da84_36f42d66",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-27T10:23:36Z",
+      "side": 1,
+      "message": "why this? This seems unnecessary for logging (And might have side effects if there is some subtle bug i\u0027m not thinking about).\nIt might be actually nicer if you logged separately the number of free pages.\nMaybe what id\u0027 do is:\n\n1. Move this whole new code to a new function `std::string GetSMBStats()` (or even better if you pass a char buf of fixed size in input to avoid alloc)\n2. Do this for loop inside the fuunction\n3. If a page is free, count it separately as \"free_pages\"\n4. If not... do the GetChunkCount code inline \n\nAlso, I would probably not take the mutex here. IIRC the SMB never gets shut down really (other than tests) and you don\u0027t really need the mutex as you are reading a bunch of atomics.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8961084_ff6de8cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/core/shared_memory_arbiter_impl.cc",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/tracing/core/shared_memory_arbiter_impl.cc",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "            shmem_abi_.TryPartitionPage(\n                page_idx_, SharedMemoryArbiterImpl::default_page_layout);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40da5f5e84c1e7ffce175b5815a54cede6c04c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
