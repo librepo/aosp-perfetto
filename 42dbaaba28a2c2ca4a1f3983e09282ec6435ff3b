@@ -172,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2093a60_c46da495",
+        "filename": "src/trace_processor/importers/etm/etm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T14:32:14Z",
+      "side": 1,
+      "message": "Yes please. As I said, we will need to properly modularize TP next year but I\u0027d prefer everything be in one place so it\u0027s easy to audit and refactor.",
+      "parentUuid": "2fd45d9e_0d24411b",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7109fda_08d4d8ee",
         "filename": "src/trace_processor/importers/etm/storage_handle.h",
         "patchSetId": 5
