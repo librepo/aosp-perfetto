@@ -49,13 +49,13 @@ ORDER BY sum DESC;
 -- Aggregates f2fs_write stats by inode and thread.
 CREATE PERFETTO VIEW _android_io_f2fs_write_stats(
   -- Utid of the thread.
-  utid JOINID(thread.id),
+  utid LONG,
   -- Tid of the thread.
   tid LONG,
   -- Name of the thread.
   thread_name STRING,
   -- Upid of the process.
-  upid JOINID(process.id),
+  upid LONG,
   -- Pid of the process.
   pid LONG,
   -- Name of the thread.

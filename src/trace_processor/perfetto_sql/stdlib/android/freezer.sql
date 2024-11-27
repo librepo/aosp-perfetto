@@ -90,7 +90,7 @@ SELECT
 -- All frozen processes and their frozen duration.
 CREATE PERFETTO TABLE android_freezer_events (
   -- Upid of frozen process
-  upid JOINID(process.id),
+  upid LONG,
   -- Pid of frozen process
   pid LONG,
   -- Timestamp process was frozen.

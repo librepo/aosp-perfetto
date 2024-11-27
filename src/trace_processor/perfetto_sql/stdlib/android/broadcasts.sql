@@ -38,17 +38,17 @@ CREATE PERFETTO TABLE _android_broadcasts_minsdk_u(
   -- Pid of the process the broadcast was sent to.
   pid LONG,
   -- Upid of the process the broadcast was sent to.
-  upid JOINID(process.id),
+  upid LONG,
   -- Id of the broacast queue the broadcast was dispatched from.
   queue_id LONG,
-  -- Broadcast dispatch slice.
-  id JOINID(slice.id),
+  -- Slice id of the broadcast dispatch.
+  id LONG,
   -- Timestamp the broadcast was dispatched.
   ts TIMESTAMP,
   -- Duration to dispatch the broadcast.
   dur DURATION,
   -- Track id the broadcast was dispatched from.
-  track_id JOINID(track.id)
+  track_id LONG
 ) AS
 WITH
   broadcast_queues AS (

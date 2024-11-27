@@ -89,7 +89,7 @@ CREATE PERFETTO VIEW memory_rss_and_swap_per_process(
   -- Duration
   dur DURATION,
   -- Upid of the process
-  upid JOINID(process.id),
+  upid LONG,
   -- Pid of the process
   pid LONG,
   -- Name of the process

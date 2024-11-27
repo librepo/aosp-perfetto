@@ -80,13 +80,13 @@ CREATE PERFETTO TABLE android_dmabuf_allocs (
   -- utid of thread responsible for the allocation
   -- if a dmabuf is allocated by gralloc we follow the binder transaction
   -- to the requesting thread (requires binder tracing)
-  utid JOINID(thread.id),
+  utid LONG,
   -- tid of thread responsible for the allocation
   tid LONG,
   -- thread name
   thread_name STRING,
   -- upid of process responsible for the allocation (matches utid)
-  upid JOINID(process.id),
+  upid LONG,
   -- pid of process responsible for the allocation
   pid LONG,
   -- process name

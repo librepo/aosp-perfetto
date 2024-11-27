@@ -44,8 +44,7 @@ COLUMN_TYPES = [
     # Special types
     'TIMESTAMP',
     'DURATION',
-    'ID',
-    'JOINID'
+    'ID'
 ]
 
 MACRO_ARG_TYPES = ['TABLEORSUBQUERY', 'EXPR', 'COLUMNNAME']
@@ -53,10 +52,9 @@ MACRO_ARG_TYPES = ['TABLEORSUBQUERY', 'EXPR', 'COLUMNNAME']
 NAME = r'[a-zA-Z_\d\{\}]+'
 ANY_WORDS = r'[^\s].*'
 ANY_NON_QUOTE = r'[^\']*.*'
-TYPE = r'[_a-zA-Z\(\)\.]+'
+TYPE = r'[a-zA-Z]+'
 SQL = r'[\s\S]*?'
 WS = r'\s*'
-
 COMMENT = r' --[^\n]*\n'
 COMMENTS = rf'(?:{COMMENT})*'
 ARG = rf'{COMMENTS} {NAME} {TYPE}'

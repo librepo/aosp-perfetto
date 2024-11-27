@@ -17,7 +17,7 @@
 -- Events when CPU entered hypervisor.
 CREATE PERFETTO VIEW pkvm_hypervisor_events(
   -- Id of the corresponding slice in slices table.
-  slice_id JOINID(slice.id),
+  slice_id LONG,
   -- CPU that entered hypervisor.
   cpu LONG,
   -- Timestamp when CPU entered hypervisor.

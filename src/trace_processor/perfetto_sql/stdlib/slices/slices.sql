@@ -18,8 +18,8 @@
 -- with thread- and process-related columns set to NULL if the slice
 -- is not associated with a thread or a process.
 CREATE PERFETTO VIEW _slice_with_thread_and_process_info(
-  -- Slice
-  id JOINID(slice.id),
+  -- Alias for `slice.id`.
+  id LONG,
   -- Alias for `slice.type`.
   type STRING,
   -- Alias for `slice.ts`.
@@ -31,19 +31,19 @@ CREATE PERFETTO VIEW _slice_with_thread_and_process_info(
   -- Alias for `slice.name`.
   name STRING,
   -- Alias for `slice.track_id`.
-  track_id JOINID(track.id),
+  track_id LONG,
   -- Alias for `track.name`.
   track_name STRING,
   -- Alias for `thread.name`.
   thread_name STRING,
   -- Alias for `thread.utid`.
-  utid JOINID(thread.id),
+  utid LONG,
   -- Alias for `thread.tid`
   tid LONG,
   -- Alias for `process.name`.
   process_name STRING,
   -- Alias for `process.upid`.
-  upid JOINID(process.id),
+  upid LONG,
   -- Alias for `process.pid`.
   pid LONG,
   -- Alias for `slice.depth`.

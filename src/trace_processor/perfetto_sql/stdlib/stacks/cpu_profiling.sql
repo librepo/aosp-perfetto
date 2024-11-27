@@ -30,7 +30,7 @@ CREATE PERFETTO TABLE cpu_profiling_samples(
   -- The timestamp of the sample.
   ts TIMESTAMP,
   -- The utid of the thread of the sample, if available.
-  utid JOINID(thread.id),
+  utid LONG,
   -- The tid of the sample, if available.
   tid LONG,
   -- The thread name of thread of the sample, if available.

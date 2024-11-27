@@ -18,7 +18,7 @@ CREATE PERFETTO VIEW linux_perf_spe_record(
   -- Timestap when the operation was sampled
   ts TIMESTAMP,
   -- Thread the operation executed in
-  utid JOINID(thread.id),
+  utid LONG,
   -- Exception level the instruction was executed in
   exception_level STRING,
   -- Instruction virtual address
