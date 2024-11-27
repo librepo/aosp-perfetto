@@ -50,6 +50,30 @@
       ],
       "revId": "bb21d93d893624c0d02122bec4e79a401d4a8d2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc1cdd6_8c1b7e80",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-27T15:44:42Z",
+      "side": 1,
+      "message": "I will change it all after I do the cleanup of columns. Currently there is a big difference between one and the other - one has imports and TableColumns, one has descriptions and is 1:1 mapping from json. I\u0027d rather not mix it right now, when I\u0027m sure SqlTableDescription can\u0027t stay the way it is",
+      "parentUuid": "695bcea2_2482fa56",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "revId": "bb21d93d893624c0d02122bec4e79a401d4a8d2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
