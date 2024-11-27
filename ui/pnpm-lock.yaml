@@ -77,9 +77,9 @@ dependencies:
   events:
     specifier: ^3.3.0
     version: 3.3.0
-  fzf:
-    specifier: ^0.5.2
-    version: 0.5.2
+  fuse.js:
+    specifier: ^7.0.0
+    version: 7.0.0
   hsluv:
     specifier: ^0.1.0
     version: 0.1.0
@@ -3261,8 +3261,9 @@ packages:
   /function-bind@1.1.1:
     resolution: {integrity: sha512-yIovAzMX49sF8Yl58fSCWJ5svSLuaibPxXQJFLmBObTuCr0Mf1KiPopGM9NiFjiYBCbfaa2Fh6breQ6ANVTI0A==}
 
-  /fzf@0.5.2:
-    resolution: {integrity: sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q==}
+  /fuse.js@7.0.0:
+    resolution: {integrity: sha512-14F4hBIxqKvD4Zz/XjDc3y94mNZN6pRv3U13Udo0lNLCWRBUsrMv2xwcF/y/Z5sV6+FQW+/ow68cHpm4sunt8Q==}
+    engines: {node: '>=10'}
     dev: false
 
   /gensync@1.0.0-beta.2:

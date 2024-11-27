@@ -274,13 +274,13 @@ def flatten_rules(rules):
 def get_node_modules(graph):
   """Infers the dependencies onto NPM packages (node_modules)
 
-  An import is guessed to be a node module if doesn't contain any . or .. in the
-  path, and optionally starts with @.
+  An import is guessed to be a node module if doesn't start with a . or .., and
+  optionally starts with @.
   """
   node_modules = set()
   for _, imports in graph.items():
     for dst in imports:
-      if re.match(r'^[@a-z][a-z0-9-_/]+$', dst):
+      if re.match(r'^[@a-z][a-z0-9-_/\.]+$', dst):
         node_modules.add(dst)
   return node_modules
 
@@ -317,6 +317,7 @@ def check_one_import(src, dst, allowlist, plugin_declared_deps, node_modules):
     if dst_plugin in declared_deps:
       return True
   print('Import not allowed %s -> %s %s' % (src, dst, extra_err))
+  print(node_modules)
   return False
 
 
