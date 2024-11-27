@@ -1823,19 +1823,15 @@ TEST_F(ExportJsonTest, MemorySnapshotOsDumpEvent) {
                          ->Insert({kTimestamp, track, level_of_detail_id})
                          .id;
 
-  StringId peak_resident_set_size_id =
-      context_.storage->InternString("chrome.peak_resident_set_kb");
-  TrackId peak_resident_set_size_counter =
-      context_.track_tracker->LegacyInternProcessCounterTrack(
-          peak_resident_set_size_id, upid);
+  TrackId peak_resident_set_size_counter = context_.track_tracker->InternTrack(
+      tracks::kChromeProcessStatsBlueprint,
+      tracks::Dimensions(upid, "peak_resident_set_kb"));
   context_.event_tracker->PushCounter(kTimestamp, kPeakResidentSetSize,
                                       peak_resident_set_size_counter);
 
-  StringId private_footprint_bytes_id =
-      context_.storage->InternString("chrome.private_footprint_kb");
-  TrackId private_footprint_bytes_counter =
-      context_.track_tracker->LegacyInternProcessCounterTrack(
-          private_footprint_bytes_id, upid);
+  TrackId private_footprint_bytes_counter = context_.track_tracker->InternTrack(
+      tracks::kChromeProcessStatsBlueprint,
+      tracks::Dimensions(upid, "private_footprint_kb"));
   context_.event_tracker->PushCounter(kTimestamp, kPrivateFootprintBytes,
                                       private_footprint_bytes_counter);
 

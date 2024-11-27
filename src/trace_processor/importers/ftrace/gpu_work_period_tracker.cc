@@ -40,8 +40,9 @@ void GpuWorkPeriodTracker::ParseGpuWorkPeriodEvent(int64_t timestamp,
                                                    protozero::ConstBytes blob) {
   protos::pbzero::GpuWorkPeriodFtraceEvent::Decoder evt(blob);
 
-  static constexpr auto kTrackBlueprint = tracks::Blueprint(
-      "android_gpu_work_period",
+  // TODO(lalitm): not a counter.
+  static constexpr auto kTrackBlueprint = tracks::CounterBlueprint(
+      "android_gpu_work_period", tracks::UnknownUnitBlueprint(),
       tracks::DimensionBlueprints(tracks::kGpuDimensionBlueprint,
                                   tracks::kUidDimensionBlueprint));
   TrackId track_id = context_->track_tracker->InternTrack(
