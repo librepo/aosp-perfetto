@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b51295b_dcbb4a26",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T14:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18d3e28_018393e4",
+      "range": {
+        "startLine": 344,
+        "startChar": 48,
+        "endLine": 346,
+        "endChar": 12
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed5e164_f7047e16",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-27T13:56:14Z",
       "side": 1,
       "message": "nit: year",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf64334_218c6909",
+        "filename": "src/trace_processor/importers/etm/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T14:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed5e164_f7047e16",
       "range": {
         "startLine": 1,
         "startChar": 16,
@@ -100,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fd45d9e_0d24411b",
+        "filename": "src/trace_processor/importers/etm/etm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T14:04:29Z",
+      "side": 1,
+      "message": "That would mean I need to surround the code with and ifdef and add a build flag and thus \"pollute\" the BUILD.gn file here with etm related stuff. Was trying to avoid all that. But happy to change it you rather have the registration more explicitly inline here.",
+      "parentUuid": "55c0ac64_f1d1c26c",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7109fda_08d4d8ee",
         "filename": "src/trace_processor/importers/etm/storage_handle.h",
         "patchSetId": 5
@@ -111,6 +183,30 @@
       "writtenOn": "2024-11-27T13:56:14Z",
       "side": 1,
       "message": "Seems unused?",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33048f48_19de1ba9",
+        "filename": "src/trace_processor/importers/etm/storage_handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T14:04:29Z",
+      "side": 1,
+      "message": "See EtmTracker",
+      "parentUuid": "a7109fda_08d4d8ee",
       "range": {
         "startLine": 31,
         "startChar": 20,
@@ -134,6 +230,30 @@
       "writtenOn": "2024-11-27T13:56:14Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 4
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c454c8e5_5740bce3",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-27T14:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe785140_a2a0e54d",
       "range": {
         "startLine": 327,
         "startChar": 0,
