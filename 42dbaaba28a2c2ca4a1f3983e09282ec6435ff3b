@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18d3e28_018393e4",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:56:14Z",
+      "side": 1,
+      "message": "nit: needs to be rephrased.",
+      "range": {
+        "startLine": 344,
+        "startChar": 48,
+        "endLine": 346,
+        "endChar": 12
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed5e164_f7047e16",
+        "filename": "src/trace_processor/importers/etm/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:56:14Z",
+      "side": 1,
+      "message": "nit: year",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c0ac64_f1d1c26c",
+        "filename": "src/trace_processor/importers/etm/etm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:56:14Z",
+      "side": 1,
+      "message": "Nit: please just move to TraceProcessorImpl.",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e3c6769_90c8aa3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/etm/etm.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/etm/etm.cc",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "void SetupContext(TraceProcessorContext\u0026 context) {\n  context.etm_tracker.reset(new EtmTracker(\u0026context));\n  perf_importer::PerfTracker::GetOrCreate(\u0026context)-\u003eRegisterAuxTokenizer(\n      PERF_AUXTRACE_CS_ETM, \u0026EtmV4StreamDemultiplexer::Create, \u0026context);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7109fda_08d4d8ee",
+        "filename": "src/trace_processor/importers/etm/storage_handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:56:14Z",
+      "side": 1,
+      "message": "Seems unused?",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe785140_a2a0e54d",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-27T13:56:14Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 4
+      },
+      "revId": "42dbaaba28a2c2ca4a1f3983e09282ec6435ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
