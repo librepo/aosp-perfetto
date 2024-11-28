@@ -46,6 +46,30 @@
       },
       "revId": "d59f681840c93c47c195268c8f81ff93ecb10c1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730f45e6_594cb7cf",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-11-28T16:10:47Z",
+      "side": 1,
+      "message": "discussed offline, splitting the changes since they\u0027re unrelated, regardless of potential impact.",
+      "parentUuid": "501549d0_dc5a431e",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "d59f681840c93c47c195268c8f81ff93ecb10c1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
