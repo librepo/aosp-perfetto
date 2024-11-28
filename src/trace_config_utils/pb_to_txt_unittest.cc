@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,29 +14,10 @@
  * limitations under the License.
  */
 
-#ifndef SRC_PERFETTO_CMD_PBTXT_TO_PB_H_
-#define SRC_PERFETTO_CMD_PBTXT_TO_PB_H_
+#include "src/trace_config_utils/pb_to_txt.h"
 
-#include <stdint.h>
-
-#include <string>
-#include <vector>
+#include "test/gtest_and_gmock.h"
 
 namespace perfetto {
-
-class ErrorReporter {
- public:
-  ErrorReporter();
-  virtual ~ErrorReporter();
-  virtual void AddError(size_t row,
-                        size_t column,
-                        size_t size,
-                        const std::string& message) = 0;
-};
-
-std::vector<uint8_t> PbtxtToPb(const std::string& input,
-                               ErrorReporter* reporter);
-
+namespace {}  // namespace
 }  // namespace perfetto
-
-#endif  // SRC_PERFETTO_CMD_PBTXT_TO_PB_H_
