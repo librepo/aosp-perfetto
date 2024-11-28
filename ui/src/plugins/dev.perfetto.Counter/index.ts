@@ -12,144 +12,474 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM_NULL,
-  STR_NULL,
-  LONG_NULL,
-  NUM,
-  STR,
-} from '../../trace_processor/query_result';
+import {assertExists} from '../../base/logging';
+import {CounterOptions} from '../../components/tracks/base_counter_track';
+import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {COUNTER_TRACK_KIND} from '../../public/track_kinds';
-import {PerfettoPlugin} from '../../public/plugin';
-import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {CounterOptions} from '../../components/tracks/base_counter_track';
-import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
-import {exists} from '../../base/utils';
-import {TrackNode} from '../../public/workspace';
-import {CounterSelectionAggregator} from './counter_selection_aggregator';
+import {TrackNode, Workspace} from '../../public/workspace';
+import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 import ProcessThreadGroupsPlugin from '../dev.perfetto.ProcessThreadGroups';
+import StandardGroupsPlugin, {
+  StandardGroup,
+} from '../dev.perfetto.StandardGroups';
 
-const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
-const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
+import {CounterSelectionAggregator} from './counter_selection_aggregator';
+import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
 
-type Modes = CounterOptions['yMode'];
+type CounterMode = CounterOptions['yMode'];
 
-// Sets the default 'mode' for counter tracks. If the regex matches
-// then the paired mode is used. Entries are in priority order so the
-// first match wins.
-const COUNTER_REGEX: [RegExp, Modes][] = [
-  // Power counters make more sense in rate mode since you're typically
-  // interested in the slope of the graph rather than the absolute
-  // value.
-  [new RegExp('^power..*$'), 'rate'],
-  // Same for cumulative PSI stall time counters, e.g., psi.cpu.some.
-  [new RegExp('^psi..*$'), 'rate'],
-  // Same for network counters.
-  [NETWORK_TRACK_REGEX, 'rate'],
-  // Entity residency
-  [ENTITY_RESIDENCY_REGEX, 'rate'],
+interface GroupSchema {
+  name: string;
+  expanded?: true;
+}
+
+interface ClassificationSchema {
+  classification: string;
+  group: string | GroupSchema | undefined;
+  scope: 'PROCESS' | 'THREAD' | StandardGroup | undefined;
+  shareYAxis?: true;
+  mode?: CounterMode;
+}
+
+const SCHEMAS: ReadonlyArray<ClassificationSchema> = [
+  {
+    classification: 'acpm_cooling_device_counter',
+    group: 'ACPM Cooling Devices',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'acpm_thermal_temperature',
+    group: 'ACPM Temperature',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'android_energy_estimation_breakdown_per_uid',
+    group: 'Android Energy Estimates (per uid)',
+    scope: 'POWER',
+  },
+  {
+    classification: 'android_energy_estimation_breakdown',
+    group: 'Android Energy Estimates',
+    scope: 'POWER',
+  },
+  {
+    classification: 'atrace_counter',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'battery_counter',
+    group: 'Battery Counters',
+    scope: 'POWER',
+  },
+  {
+    classification: 'battery_stats',
+    group: 'Battery Stats',
+    scope: 'POWER',
+  },
+  {
+    classification: 'bcl_irq',
+    group: 'BCL IRQ',
+    scope: undefined,
+  },
+  {
+    classification: 'block_io',
+    group: 'Block IO',
+    scope: 'IO',
+  },
+  {
+    classification: 'buddyinfo',
+    group: 'Buddyinfo',
+    scope: 'MEMORY',
+  },
+  {
+    classification: 'chrome_process_stats',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'clock_frequency',
+    group: 'Clock Frequency',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'clock_state',
+    group: 'Clock State',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'cooling_device_counter',
+    group: 'Cooling Devices',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'cpu_capacity',
+    group: 'CPU Capacity',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_frequency_throttle',
+    group: 'CPU Frequency Throttling',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_idle_state',
+    group: 'CPU Idle State',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_max_frequency_limit',
+    group: 'CPU Max Frequency',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_min_frequency_limit',
+    group: 'CPU Min Frequency',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_nr_running',
+    group: 'CPU Number Running',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpu_utilization',
+    group: 'CPU Utilization',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cpustat',
+    group: 'CPU Stat',
+    scope: 'CPU',
+  },
+  {
+    classification: 'cros_ec_sensorhub_data',
+    group: 'ChromeOS EC Sensorhub',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'diskstat',
+    group: 'Diskstat',
+    scope: 'IO',
+  },
+  {
+    classification: 'entity_state',
+    group: 'Entity Residency',
+    shareYAxis: true,
+    mode: 'rate',
+    scope: 'POWER',
+  },
+  {
+    classification: 'f2fs_iostat_latency',
+    group: 'F2FS IOStat Latency',
+    scope: 'IO',
+  },
+  {
+    classification: 'f2fs_iostat',
+    group: 'F2FS IOStat',
+    scope: 'IO',
+  },
+  {
+    classification: 'fastrpc_change',
+    group: 'Fastrpc',
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'fastrpc',
+    group: 'Fastrpc',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'fuchsia_counter',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'global_track_event',
+    group: undefined,
+    scope: undefined,
+  },
+  {
+    classification: 'gpu_counter',
+    group: 'GPU Counters',
+    scope: 'GPU',
+  },
+  // TODO(lalitm): move this to plugin.
+  // {
+  //   classification: 'gpu_frequency',
+  //   group: 'GPU Frequency',
+  //   shareYAxis: true,
+  //   scope: 'GPU',
+  // },
+  {
+    classification: 'gpu_memory',
+    group: undefined,
+    scope: 'GPU',
+  },
+  {
+    classification: 'ion_change',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'ion',
+    group: undefined,
+    scope: 'MEMORY',
+  },
+  {
+    classification: 'json_counter_thread_fallback',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'json_counter',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'linux_device_frequency',
+    group: 'Linux Device Frequency',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'linux_rpm',
+    group: 'Linux RPM',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'meminfo',
+    group: 'Meminfo',
+    scope: 'MEMORY',
+  },
+  {
+    classification: 'metatrace_counter',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'mm_event_thread_fallback',
+    group: 'MM Event',
+    scope: 'THREAD',
+  },
+  {
+    classification: 'mm_event',
+    group: 'MM Event',
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'net_kfree_skb',
+    group: 'Network Packet Frees',
+    scope: 'NETWORK',
+  },
+  {
+    classification: 'net_receive',
+    group: 'Network Receive',
+    mode: 'rate',
+    scope: 'NETWORK',
+  },
+  {
+    classification: 'net_transmit',
+    group: 'Network Send',
+    mode: 'rate',
+    scope: 'NETWORK',
+  },
+  {
+    classification: 'num_forks',
+    group: undefined,
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'num_irq_total',
+    group: undefined,
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'num_irq',
+    group: 'IRQ Count',
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'num_softirq_total',
+    group: undefined,
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'num_softirq',
+    group: 'Softirq Count',
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'oom_score_adj_thread_fallback',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'oom_score_adj',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'perf_counter',
+    group: 'perf counters',
+    scope: 'HARDWARE',
+  },
+  {
+    classification: 'pixel_cpm_counters',
+    group: 'CPM Counters',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'power_rails',
+    group: 'Power Rails',
+    shareYAxis: true,
+    mode: 'rate',
+    scope: 'POWER',
+  },
+  {
+    classification: 'proc_stat_runtime',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'process_counter_track_event',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'process_gpu_memory',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'process_memory_thread_fallback',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'process_memory',
+    group: undefined,
+    scope: 'PROCESS',
+  },
+  {
+    classification: 'psi',
+    group: 'PSI',
+    mode: 'rate',
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'screen_state',
+    group: 'Screen State',
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'smaps',
+    group: 'smaps',
+    scope: 'MEMORY',
+  },
+  {
+    classification: 'sysprop_counter',
+    group: undefined,
+    scope: 'SYSTEM',
+  },
+  {
+    classification: 'thermal_temperature_sys',
+    group: 'Temperature (/sys)',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'thermal_temperature',
+    group: 'Temperature',
+    scope: 'THERMALS',
+  },
+  {
+    classification: 'thread_counter_track_event',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'thread_instructions',
+    group: undefined,
+    scope: 'THREAD',
+  },
+  {
+    classification: 'ufs_clkgating',
+    group: undefined,
+    scope: 'IO',
+  },
+  {
+    classification: 'ufs_command_count',
+    group: undefined,
+    scope: 'IO',
+  },
+  {
+    classification: 'virtgpu_latency',
+    group: 'Virtgpu Latency',
+    scope: 'GPU',
+  },
+  {
+    classification: 'virtgpu_num_free',
+    group: 'Virtgpu num_free',
+    scope: 'GPU',
+  },
+  {
+    classification: 'vmstat',
+    group: 'vmstat',
+    scope: 'MEMORY',
+  },
+  {
+    classification: 'vulkan_device_mem_allocation',
+    group: 'Vulkan Allocations',
+    scope: 'GPU',
+  },
+  {
+    classification: 'vulkan_device_mem_bind',
+    group: 'Vulkan Binds',
+    scope: 'GPU',
+  },
+  {
+    classification: 'vulkan_driver_mem',
+    group: 'Vulkan Driver Memory',
+    scope: 'GPU',
+  },
 ];
-
-function getCounterMode(name: string): Modes | undefined {
-  for (const [re, mode] of COUNTER_REGEX) {
-    if (name.match(re)) {
-      return mode;
-    }
-  }
-  return undefined;
-}
-
-function getDefaultCounterOptions(name: string): Partial<CounterOptions> {
-  const options: Partial<CounterOptions> = {};
-  options.yMode = getCounterMode(name);
-
-  if (name.endsWith('_pct')) {
-    options.yOverrideMinimum = 0;
-    options.yOverrideMaximum = 100;
-    options.unit = '%';
-  }
-
-  if (name.startsWith('power.')) {
-    options.yRangeSharingKey = 'power';
-  }
-
-  // TODO(stevegolton): We need to rethink how this works for virtual memory.
-  // The problem is we can easily have > 10GB virtual memory which dwarfs
-  // physical memory making other memory tracks difficult to read.
-
-  // if (name.startsWith('mem.')) {
-  //   options.yRangeSharingKey = 'mem';
-  // }
-
-  // All 'Entity residency: foo bar1234' tracks should share a y-axis
-  // with 'Entity residency: foo baz5678' etc tracks:
-  {
-    const r = new RegExp('Entity residency: ([^ ]+) ');
-    const m = r.exec(name);
-    if (m) {
-      options.yRangeSharingKey = `entity-residency-${m[1]}`;
-    }
-  }
-
-  {
-    const r = new RegExp('GPU .* Frequency');
-    const m = r.exec(name);
-    if (m) {
-      options.yRangeSharingKey = 'gpu-frequency';
-    }
-  }
-
-  return options;
-}
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.Counter';
-  static readonly dependencies = [ProcessThreadGroupsPlugin];
+  static readonly dependencies = [
+    ProcessThreadGroupsPlugin,
+    StandardGroupsPlugin,
+  ];
 
   async onTraceLoad(ctx: Trace): Promise<void> {
-    await this.addCounterTracks(ctx);
-    await this.addGpuFrequencyTracks(ctx);
-    await this.addCpuFreqLimitCounterTracks(ctx);
-    await this.addCpuTimeCounterTracks(ctx);
-    await this.addCpuPerfCounterTracks(ctx);
-    await this.addThreadCounterTracks(ctx);
-    await this.addProcessCounterTracks(ctx);
-
-    ctx.selection.registerAreaSelectionAggregator(
-      new CounterSelectionAggregator(),
-    );
-  }
-
-  private async addCounterTracks(ctx: Trace) {
     const result = await ctx.engine.query(`
-      select name, id, unit
-      from (
-        select name, id, unit
-        from counter_track
-        join _counter_track_summary using (id)
-        where is_legacy_global
-        union
-        select name, id, unit
-        from gpu_counter_track
-        join _counter_track_summary using (id)
-        where name != 'gpufreq'
-      )
-      order by name
+      select
+        ct.classification,
+        ct.name,
+        ct.id,
+        ct.unit,
+        extract_arg(ct.dimension_arg_set_id, 'utid') as utid,
+        extract_arg(ct.dimension_arg_set_id, 'upid') as upid
+      from counter_track ct
+      join _counter_track_summary using (id)
+      order by ct.name
     `);
 
-    // Add global or GPU counter tracks that are not bound to any pid/tid.
+    const schemas = new Map(SCHEMAS.map((x) => [x.classification, x]));
     const it = result.iter({
+      classification: STR,
       name: STR,
-      unit: STR_NULL,
       id: NUM,
+      unit: STR_NULL,
+      utid: NUM_NULL,
+      upid: NUM_NULL,
     });
-
     for (; it.valid(); it.next()) {
-      const trackId = it.id;
-      const title = it.name;
-      const unit = it.unit ?? undefined;
-
+      const {classification, id: trackId, name: title, utid, upid, unit} = it;
+      const schema = schemas.get(classification);
+      if (schema === undefined) {
+        continue;
+      }
       const uri = `/counter_${trackId}`;
       ctx.tracks.registerTrack({
         uri,
@@ -162,255 +492,76 @@ export default class implements PerfettoPlugin {
           ctx,
           uri,
           {
-            ...getDefaultCounterOptions(title),
-            unit,
+            yMode: schema.mode,
+            yRangeSharingKey: schema.shareYAxis ? it.classification : undefined,
+            unit: unit ?? undefined,
           },
           trackId,
           title,
         ),
       });
       const track = new TrackNode({uri, title});
-      ctx.workspace.addChildInOrder(track);
+      switch (schema.scope) {
+        case 'PROCESS': {
+          const process = assertExists(
+            ctx.plugins
+              .getPlugin(ProcessThreadGroupsPlugin)
+              .getGroupForProcess(assertExists(upid)),
+          );
+          getGroupByName(process, schema.group, upid).addChildInOrder(track);
+          break;
+        }
+        case 'THREAD': {
+          const thread = assertExists(
+            ctx.plugins
+              .getPlugin(ProcessThreadGroupsPlugin)
+              .getGroupForThread(assertExists(utid)),
+          );
+          getGroupByName(thread, schema.group, utid).addChildInOrder(track);
+          break;
+        }
+        case undefined:
+          getGroupByName(ctx.workspace, schema.group, upid).addChildInOrder(
+            track,
+          );
+          break;
+        default:
+          const group = ctx.plugins
+            .getPlugin(StandardGroupsPlugin)
+            .getOrCreatStandardGroup(ctx.workspace, schema.scope);
+          getGroupByName(group, schema.group, upid).addChildInOrder(track);
+          break;
+      }
     }
+
+    ctx.selection.registerAreaSelectionAggregator(
+      new CounterSelectionAggregator(),
+    );
   }
+}
 
-  async addCpuFreqLimitCounterTracks(ctx: Trace): Promise<void> {
-    const cpuFreqLimitCounterTracksSql = `
-      select name, id
-      from cpu_counter_track
-      join _counter_track_summary using (id)
-      where name glob "Cpu * Freq Limit"
-      order by name asc
-    `;
-
-    this.addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql, 'cpuFreqLimit');
+function getGroupByName(
+  node: TrackNode | Workspace,
+  group: string | GroupSchema | undefined,
+  scopeId: number | null,
+) {
+  if (group === undefined) {
+    return node;
   }
-
-  async addCpuTimeCounterTracks(ctx: Trace): Promise<void> {
-    const cpuTimeCounterTracksSql = `
-      select name, id
-      from cpu_counter_track
-      join _counter_track_summary using (id)
-      where name glob "cpu.times.*"
-      order by name asc
-    `;
-    this.addCpuCounterTracks(ctx, cpuTimeCounterTracksSql, 'cpuTime');
+  const name = typeof group === 'string' ? group : group.name;
+  const expanded = typeof group === 'string' ? false : group.expanded ?? false;
+  const groupId = `counter_group_${scopeId}_${name.toLowerCase().replace(' ', '_')}`;
+  const groupNode = node.getTrackById(groupId);
+  if (groupNode) {
+    return groupNode;
   }
-
-  async addCpuPerfCounterTracks(ctx: Trace): Promise<void> {
-    // Perf counter tracks are bound to CPUs, follow the scheduling and
-    // frequency track naming convention ("Cpu N ...").
-    // Note: we might not have a track for a given cpu if no data was seen from
-    // it. This might look surprising in the UI, but placeholder tracks are
-    // wasteful as there's no way of collapsing global counter tracks at the
-    // moment.
-    const addCpuPerfCounterTracksSql = `
-      select printf("Cpu %u %s", cpu, name) as name, id
-      from perf_counter_track as pct
-      join _counter_track_summary using (id)
-      order by perf_session_id asc, pct.name asc, cpu asc
-    `;
-    this.addCpuCounterTracks(ctx, addCpuPerfCounterTracksSql, 'cpuPerf');
-  }
-
-  async addCpuCounterTracks(
-    ctx: Trace,
-    sql: string,
-    scope: string,
-  ): Promise<void> {
-    const result = await ctx.engine.query(sql);
-
-    const it = result.iter({
-      name: STR,
-      id: NUM,
-    });
-
-    for (; it.valid(); it.next()) {
-      const name = it.name;
-      const trackId = it.id;
-      const uri = `counter.cpu.${trackId}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title: name,
-        tags: {
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [trackId],
-          scope,
-        },
-        track: new TraceProcessorCounterTrack(
-          ctx,
-          uri,
-          getDefaultCounterOptions(name),
-          trackId,
-          name,
-        ),
-      });
-      const trackNode = new TrackNode({uri, title: name, sortOrder: -20});
-      ctx.workspace.addChildInOrder(trackNode);
-    }
-  }
-
-  async addThreadCounterTracks(ctx: Trace): Promise<void> {
-    const result = await ctx.engine.query(`
-      select
-        thread_counter_track.name as trackName,
-        utid,
-        upid,
-        tid,
-        thread.name as threadName,
-        thread_counter_track.id as trackId,
-        thread.start_ts as startTs,
-        thread.end_ts as endTs
-      from thread_counter_track
-      join _counter_track_summary using (id)
-      join thread using(utid)
-      where thread_counter_track.name != 'thread_time'
-    `);
-
-    const it = result.iter({
-      startTs: LONG_NULL,
-      trackId: NUM,
-      endTs: LONG_NULL,
-      trackName: STR_NULL,
-      utid: NUM,
-      upid: NUM_NULL,
-      tid: NUM_NULL,
-      threadName: STR_NULL,
-    });
-    for (; it.valid(); it.next()) {
-      const utid = it.utid;
-      const upid = it.upid;
-      const tid = it.tid;
-      const trackId = it.trackId;
-      const trackName = it.trackName;
-      const threadName = it.threadName;
-      const kind = COUNTER_TRACK_KIND;
-      const name = getTrackName({
-        name: trackName,
-        utid,
-        tid,
-        kind,
-        threadName,
-        threadTrack: true,
-      });
-      const uri = `${getThreadUriPrefix(upid, utid)}_counter_${trackId}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title: name,
-        tags: {
-          kind,
-          trackIds: [trackId],
-          utid,
-          upid: upid ?? undefined,
-          scope: 'thread',
-        },
-        track: new TraceProcessorCounterTrack(
-          ctx,
-          uri,
-          getDefaultCounterOptions(name),
-          trackId,
-          name,
-        ),
-      });
-      const group = ctx.plugins
-        .getPlugin(ProcessThreadGroupsPlugin)
-        .getGroupForThread(utid);
-      const track = new TrackNode({uri, title: name, sortOrder: 30});
-      group?.addChildInOrder(track);
-    }
-  }
-
-  async addProcessCounterTracks(ctx: Trace): Promise<void> {
-    const result = await ctx.engine.query(`
-    select
-      process_counter_track.id as trackId,
-      process_counter_track.name as trackName,
-      upid,
-      process.pid,
-      process.name as processName
-    from process_counter_track
-    join _counter_track_summary using (id)
-    join process using(upid);
-  `);
-    const it = result.iter({
-      trackId: NUM,
-      trackName: STR_NULL,
-      upid: NUM,
-      pid: NUM_NULL,
-      processName: STR_NULL,
-    });
-    for (let i = 0; it.valid(); ++i, it.next()) {
-      const trackId = it.trackId;
-      const pid = it.pid;
-      const trackName = it.trackName;
-      const upid = it.upid;
-      const processName = it.processName;
-      const kind = COUNTER_TRACK_KIND;
-      const name = getTrackName({
-        name: trackName,
-        upid,
-        pid,
-        kind,
-        processName,
-        ...(exists(trackName) && {trackName}),
-      });
-      const uri = `/process_${upid}/counter_${trackId}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title: name,
-        tags: {
-          kind,
-          trackIds: [trackId],
-          upid,
-          scope: 'process',
-        },
-        track: new TraceProcessorCounterTrack(
-          ctx,
-          uri,
-          getDefaultCounterOptions(name),
-          trackId,
-          name,
-        ),
-      });
-      const group = ctx.plugins
-        .getPlugin(ProcessThreadGroupsPlugin)
-        .getGroupForProcess(upid);
-      const track = new TrackNode({uri, title: name, sortOrder: 20});
-      group?.addChildInOrder(track);
-    }
-  }
-
-  private async addGpuFrequencyTracks(ctx: Trace) {
-    const engine = ctx.engine;
-
-    const result = await engine.query(`
-      select id, gpu_id as gpuId
-      from gpu_counter_track
-      join _counter_track_summary using (id)
-      where name = 'gpufreq'
-    `);
-    const it = result.iter({id: NUM, gpuId: NUM});
-    for (; it.valid(); it.next()) {
-      const uri = `/gpu_frequency_${it.gpuId}`;
-      const name = `Gpu ${it.gpuId} Frequency`;
-      ctx.tracks.registerTrack({
-        uri,
-        title: name,
-        tags: {
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [it.id],
-          scope: 'gpuFreq',
-        },
-        track: new TraceProcessorCounterTrack(
-          ctx,
-          uri,
-          getDefaultCounterOptions(name),
-          it.id,
-          name,
-        ),
-      });
-      const track = new TrackNode({uri, title: name, sortOrder: -20});
-      ctx.workspace.addChildInOrder(track);
-    }
-  }
+  const newGroup = new TrackNode({
+    uri: `/${group}`,
+    id: groupId,
+    isSummary: true,
+    title: name,
+    collapsed: !expanded,
+  });
+  node.addChildInOrder(newGroup);
+  return newGroup;
 }
