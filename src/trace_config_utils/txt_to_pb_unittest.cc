@@ -14,50 +14,34 @@
  * limitations under the License.
  */
 
-#include "src/perfetto_cmd/pbtxt_to_pb.h"
+#include "src/trace_config_utils/txt_to_pb.h"
 
 #include <memory>
 #include <string>
 
 #include "test/gtest_and_gmock.h"
 
-#include "perfetto/tracing/core/data_source_config.h"
-#include "perfetto/tracing/core/trace_config.h"
-
+#include "protos/perfetto/config/data_source_config.gen.h"
 #include "protos/perfetto/config/ftrace/ftrace_config.gen.h"
 #include "protos/perfetto/config/test_config.gen.h"
+#include "protos/perfetto/config/trace_config.gen.h"
 
 namespace perfetto {
 namespace {
 
 using ::testing::Contains;
 using ::testing::ElementsAre;
+using ::testing::HasSubstr;
 using ::testing::StrictMock;
-
-class MockErrorReporter : public ErrorReporter {
- public:
-  MockErrorReporter() {}
-  ~MockErrorReporter() override = default;
-  MOCK_METHOD(void,
-              AddError,
-              (size_t line,
-               size_t column_start,
-               size_t column_end,
-               const std::string& message),
-              (override));
-};
+using TraceConfig = ::perfetto::protos::gen::TraceConfig;
 
 TraceConfig ToProto(const std::string& input) {
-  StrictMock<MockErrorReporter> reporter;
-  std::vector<uint8_t> output = PbtxtToPb(input, &reporter);
-  EXPECT_FALSE(output.empty());
+  base::StatusOr<std::vector<uint8_t>> output = TraceConfigTxtToPb(input);
+  EXPECT_TRUE(output.ok());
+  EXPECT_FALSE(output->empty());
   TraceConfig config;
-  config.ParseFromArray(output.data(), output.size());
+  config.ParseFromArray(output->data(), output->size());
   return config;
-}
-
-void ToErrors(const std::string& input, MockErrorReporter* reporter) {
-  std::vector<uint8_t> output = PbtxtToPb(input, reporter);
 }
 
 TEST(PbtxtToPb, OneField) {
@@ -424,145 +408,129 @@ data_sources {
 }
 
 TEST(PbtxtToPb, UnknownField) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter,
-              AddError(2, 5, 11,
-                       "No field named \"not_a_label\" in proto TraceConfig"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     not_a_label: false
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(),
+              HasSubstr("No field named \"not_a_label\" in proto TraceConfig"));
 }
 
 TEST(PbtxtToPb, UnknownNestedField) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(
-      reporter,
-      AddError(
-          4, 5, 16,
-          "No field named \"not_a_field_name\" in proto DataSourceConfig"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
 data_sources {
   config {
     not_a_field_name {
     }
   }
 }
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(
+      res.status().message(),
+      HasSubstr(
+          "No field named \"not_a_field_name\" in proto DataSourceConfig"));
 }
 
 TEST(PbtxtToPb, BadBoolean) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(2, 22, 3,
-                                 "Expected 'true' or 'false' for boolean field "
-                                 "write_into_file in proto TraceConfig instead "
-                                 "saw 'foo'"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     write_into_file: foo;
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(),
+              HasSubstr("Expected 'true' or 'false' for boolean field "
+                        "write_into_file in proto TraceConfig instead "
+                        "saw 'foo'"));
 }
 
 TEST(PbtxtToPb, MissingBoolean) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(3, 3, 0, "Unexpected end of input"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     write_into_file:
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(), HasSubstr("Unexpected end of input"));
 }
 
 TEST(PbtxtToPb, RootProtoMustNotEndWithBrace) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(2, 5, 0, "Unmatched closing brace"));
-  ToErrors(R"(
-    }
-  )",
-           &reporter);
+  auto res = TraceConfigTxtToPb("  }");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(), HasSubstr("Unmatched closing brace"));
 }
 
 TEST(PbtxtToPb, SawNonRepeatedFieldTwice) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(
-      reporter,
-      AddError(3, 5, 15,
-               "Saw non-repeating field 'write_into_file' more than once"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     write_into_file: true;
     write_into_file: true;
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(
+      res.status().message(),
+      HasSubstr("Saw non-repeating field 'write_into_file' more than once"));
 }
 
 TEST(PbtxtToPb, WrongTypeBoolean) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter,
-              AddError(2, 18, 4,
-                       "Expected value of type uint32 for field duration_ms in "
-                       "proto TraceConfig instead saw 'true'"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     duration_ms: true;
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(
+      res.status().message(),
+      HasSubstr("Expected value of type uint32 for field duration_ms in "
+                "proto TraceConfig instead saw 'true'"));
 }
 
 TEST(PbtxtToPb, WrongTypeNumber) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter,
-              AddError(2, 14, 3,
-                       "Expected value of type message for field buffers in "
-                       "proto TraceConfig instead saw '100'"));
-  ToErrors(R"(
+  auto res = TraceConfigTxtToPb(R"(
     buffers: 100;
-  )",
-           &reporter);
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(),
+              HasSubstr("Expected value of type message for field buffers in "
+                        "proto TraceConfig instead saw '100'"));
 }
 
 TEST(PbtxtToPb, NestedMessageDidNotTerminate) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(2, 15, 0, "Nested message not closed"));
-  ToErrors(R"(
-    buffers: {)",
-           &reporter);
+  auto res = TraceConfigTxtToPb(R"(
+    buffers: {
+  )");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(), HasSubstr("Nested message not closed"));
 }
 
 TEST(PbtxtToPb, BadEscape) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(5, 23, 2,
-                                 "Unknown string escape in ftrace_events in "
-                                 "proto FtraceConfig: '\\p'"));
-  ToErrors(R"(
-data_sources {
-  config {
-    ftrace_config {
-      ftrace_events: "\p"
+  auto res = TraceConfigTxtToPb(R"(
+  data_sources {
+    config {
+      ftrace_config {
+        ftrace_events: "\p"
+      }
     }
-  }
-})",
-           &reporter);
+  })");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(),
+              HasSubstr("Unknown string escape in ftrace_events in "
+                        "proto FtraceConfig: '\\p'"));
 }
 
 TEST(PbtxtToPb, BadEnumValue) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(1, 18, 3,
-                                 "Unexpected value 'FOO' for enum field "
-                                 "compression_type in proto TraceConfig"));
-  ToErrors(R"(compression_type: FOO)", &reporter);
+  auto res = TraceConfigTxtToPb("compression_type: FOO");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(),
+              HasSubstr("Unexpected value 'FOO' for enum field "
+                        "compression_type in proto TraceConfig"));
 }
 
 TEST(PbtxtToPb, UnexpectedBracket) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(1, 0, 0, "Unexpected character '{'"));
-  ToErrors(R"({)", &reporter);
+  auto res = TraceConfigTxtToPb("{");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(), HasSubstr("Unexpected character '{'"));
 }
 
 TEST(PbtxtToPb, UnknownNested) {
-  MockErrorReporter reporter;
-  EXPECT_CALL(reporter, AddError(1, 0, 3,
-                                 "No field named \"foo\" in "
-                                 "proto TraceConfig"));
-  ToErrors(R"(foo {}; bar: 42)", &reporter);
+  auto res = TraceConfigTxtToPb("foo {}; bar: 42");
+  EXPECT_FALSE(res.ok());
+  EXPECT_THAT(res.status().message(), HasSubstr("No field named \"foo\" in "
+                                                "proto TraceConfig"));
 }
 
 // TODO(hjd): Add these tests.
