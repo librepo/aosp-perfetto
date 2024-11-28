@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4107b86e_e312b766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-28T18:58:10Z",
+      "side": 1,
+      "message": "I found the use of the term layout confusing, so I added a rename commit before this. PTAL, thanks!",
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab641884_a955d21f",
@@ -65,6 +82,30 @@
           ]
         }
       ],
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4609655a_c87fb6b1",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-28T18:58:10Z",
+      "side": 1,
+      "message": "I only have one function now, GetStats()",
+      "parentUuid": "ab641884_a955d21f",
+      "range": {
+        "startLine": 226,
+        "startChar": 45,
+        "endLine": 226,
+        "endChar": 58
+      },
       "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +161,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4457f1c_512b6f55",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-28T18:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67c3488_ad501971",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "319bcfcd_c1da00d7",
@@ -157,6 +222,30 @@
           ]
         }
       ],
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99abe0b3_2c98025f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-28T18:58:10Z",
+      "side": 1,
+      "message": "I changed the implementation to a single function. Now I\u0027m also logging separately the pages.",
+      "parentUuid": "319bcfcd_c1da00d7",
+      "range": {
+        "startLine": 761,
+        "startChar": 4,
+        "endLine": 761,
+        "endChar": 5
+      },
       "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
