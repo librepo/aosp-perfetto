@@ -40,6 +40,8 @@ TRACK_TABLE = Table(
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppString()),
         C("dimension_arg_set_id", CppOptional(CppUint32())),
+        C("event_type", CppString()),
+        C("counter_unit", CppOptional(CppString())),
     ],
     wrapping_sql_view=WrappingSqlView('track'),
     tabledoc=TableDoc(
@@ -174,7 +176,7 @@ GPU_TRACK_TABLE = Table(
 COUNTER_TRACK_TABLE = Table(
     python_module=__file__,
     class_name='CounterTrackTable',
-    sql_name='counter_track',
+    sql_name='__intrinsic_counter_track',
     columns=[
         C('unit', CppString()),
         C('description', CppString()),
@@ -197,7 +199,7 @@ COUNTER_TRACK_TABLE = Table(
 THREAD_COUNTER_TRACK_TABLE = Table(
     python_module=__file__,
     class_name='ThreadCounterTrackTable',
-    sql_name='thread_counter_track',
+    sql_name='__intrinsic_thread_counter_track',
     columns=[
         C('utid', CppUint32()),
     ],
@@ -216,7 +218,7 @@ THREAD_COUNTER_TRACK_TABLE = Table(
 PROCESS_COUNTER_TRACK_TABLE = Table(
     python_module=__file__,
     class_name='ProcessCounterTrackTable',
-    sql_name='process_counter_track',
+    sql_name='__intrinsic_process_counter_track',
     columns=[
         C('upid', CppUint32()),
     ],
@@ -252,7 +254,7 @@ CPU_COUNTER_TRACK_TABLE = Table(
 GPU_COUNTER_TRACK_TABLE = Table(
     python_module=__file__,
     class_name='GpuCounterTrackTable',
-    sql_name='gpu_counter_track',
+    sql_name='__intrinsic_gpu_counter_track',
     columns=[
         C('gpu_id', CppUint32()),
     ],
