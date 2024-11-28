@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e241ab_5d68c67d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-28T10:50:59Z",
+      "side": 1,
+      "message": "I thought we were going to do M \u003d mark area + create area selection.\nMy problem is not about which hotkey we use, it\u0027s just having too many similar-but-different cases which poeople have to remember. can we have just one that does the thing that (hopefully) 90% of people want?\n\nMy theory is that if you make the M command behave as a union of:\n- Create an ephemeral timeline area note (as it is today)\n- AND create an area selection around the current slice\n\nThat covers both cases",
+      "revId": "8a002b0eef953987d88c25ee322c0d398ce07a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1820f4f9_96239417",
