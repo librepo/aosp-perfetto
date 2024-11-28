@@ -51,7 +51,7 @@ CREATE PERFETTO VIEW _slice_with_thread_and_process_info(
   -- Alias for `slice.parent_id`.
   parent_id LONG,
   -- Alias for `slice.arg_set_id`.
-  arg_set_id LONG,
+  arg_set_id ARG,
   -- Alias for `slice.thread_ts`.
   thread_ts TIMESTAMP,
   -- Alias for `slice.thread_dur`.
