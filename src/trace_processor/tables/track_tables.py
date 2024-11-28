@@ -40,6 +40,8 @@ TRACK_TABLE = Table(
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppString()),
         C("dimension_arg_set_id", CppOptional(CppUint32())),
+        C("event_type", CppString()),
+        C("counter_unit", CppOptional(CppString())),
     ],
     wrapping_sql_view=WrappingSqlView('track'),
     tabledoc=TableDoc(
@@ -171,108 +173,11 @@ GPU_TRACK_TABLE = Table(
                 'The context id for the GPU this track is associated to.'
         }))
 
-COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='CounterTrackTable',
-    sql_name='counter_track',
-    columns=[
-        C('unit', CppString()),
-        C('description', CppString()),
-    ],
-    parent=TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='''
-          Tracks containing counter-like events. See
-          https://perfetto.dev/docs/analysis/trace-processor#events for a
-          defintion and examples of counters.
-        ''',
-        group='Tracks',
-        columns={
-            'unit':
-                'The units of the counter. This column is rarely filled.',
-            'description':
-                'The description for this track. For debugging purposes only.'
-        }))
-
-THREAD_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='ThreadCounterTrackTable',
-    sql_name='thread_counter_track',
-    columns=[
-        C('utid', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a thread.',
-        group='Counter Tracks',
-        columns={
-            'utid':
-                ColumnDoc(
-                    doc='The thread associated with this track',
-                    joinable='thread.utid',
-                )
-        }))
-
-PROCESS_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='ProcessCounterTrackTable',
-    sql_name='process_counter_track',
-    columns=[
-        C('upid', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='''
-          Tracks containing counter-like events associated to a process.
-        ''',
-        group='Counter Tracks',
-        columns={
-            'upid':
-                ColumnDoc(
-                    doc='The process associated with this track',
-                    joinable='process.upid')
-        }))
-
-CPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='CpuCounterTrackTable',
-    sql_name='__intrinsic_cpu_counter_track',
-    columns=[
-        C('cpu', CppUint32()),
-    ],
-    wrapping_sql_view=WrappingSqlView('cpu_counter_track'),
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a CPU.',
-        group='Counter Tracks',
-        columns={
-            'cpu': 'The unique CPU identifier associated with this track.'
-        }))
-
-GPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='GpuCounterTrackTable',
-    sql_name='gpu_counter_track',
-    columns=[
-        C('gpu_id', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a GPU',
-        group='Counter Tracks',
-        columns={'gpu_id': 'The identifier for the GPU.'}))
-
-
 # Keep this list sorted.
 ALL_TABLES = [
-    COUNTER_TRACK_TABLE,
-    CPU_COUNTER_TRACK_TABLE,
     CPU_TRACK_TABLE,
-    GPU_COUNTER_TRACK_TABLE,
     GPU_TRACK_TABLE,
-    PROCESS_COUNTER_TRACK_TABLE,
     PROCESS_TRACK_TABLE,
-    THREAD_COUNTER_TRACK_TABLE,
     THREAD_TRACK_TABLE,
     TRACK_TABLE,
 ]
