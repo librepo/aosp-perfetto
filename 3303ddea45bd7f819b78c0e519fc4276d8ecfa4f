@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40e549f_c9b5d062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-28T10:48:57Z",
+      "side": 1,
+      "message": "sorry few comments  still",
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab641884_a955d21f",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-28T10:48:57Z",
+      "side": 1,
+      "message": "imho GetPageStats is a slightly better name. THis name is imho too easy to confuse too much with  GetNumChunksForLayout or similar.",
+      "range": {
+        "startLine": 226,
+        "startChar": 45,
+        "endLine": 226,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8ee010a_2b45f8d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/core/shared_memory_abi.cc",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "SharedMemoryABI::PageStats SharedMemoryABI::GetPageStats(size_t page_idx) {\n"
+            },
+            {
+              "path": "src/tracing/core/shared_memory_abi.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "  SharedMemoryABI::PageStats res;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67c3488_ad501971",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-28T10:48:57Z",
+      "side": 1,
+      "message": "switch(GetChunkStateFromLayout(layout, i))\n\nso you avoid having to bake another \u003e\u003e\u003d below",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "114b1c32_e7b7814c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/core/shared_memory_abi.cc",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "    switch (GetChunkStateFromLayout(layout, i)) {\n"
+            },
+            {
+              "path": "src/tracing/core/shared_memory_abi.cc",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319bcfcd_c1da00d7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-28T10:48:57Z",
+      "side": 1,
+      "message": "2 comments herE:\n\n1. isn\u0027t this missing a continue?\n2. I would consider accounting separately unpartitioned pages (as a new enum value) since you are doing this (just to rule out odd bugs around page partitioning)\n\nI\u0027m more worried about the case where, in the near future, we might start making use of two layouts (for slow vs fast data sources) and if we do we will 90% forget to update this code that will return lies and cause headachaes.\n\nAlso if you call the function below GetChunkCount -\u003e GetPageStats (because that\u0027s what it does actually), you can move that accounting in the function so this one does just the for loop",
+      "range": {
+        "startLine": 761,
+        "startChar": 4,
+        "endLine": 761,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bf7a479_bdf0e092",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/core/shared_memory_arbiter_impl.cc",
+              "range": {
+                "startLine": 761,
+                "startChar": 0,
+                "endLine": 761,
+                "endChar": 0
+              },
+              "replacement": "      continue;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3303ddea45bd7f819b78c0e519fc4276d8ecfa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
