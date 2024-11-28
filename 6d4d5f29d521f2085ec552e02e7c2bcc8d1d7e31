@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bc87d2_fcb532c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-11-28T20:00:58Z",
+      "side": 1,
+      "message": "PTAL, minimal fixes to the erroneous data. The interruptCtx override is a bit hacky, but I didn\u0027t want to grow the scope to a code restructuring.",
+      "revId": "6d4d5f29d521f2085ec552e02e7c2bcc8d1d7e31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
