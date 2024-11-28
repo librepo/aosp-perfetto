@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526795fd_89409be9",
+        "filename": "src/trace_config_utils/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-28T21:59:15Z",
+      "side": 1,
+      "message": "If we\u0027re doing this, should we also move the protozero_to_text code to this folder as well?",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "c52e67971b5e62906135cc67adbed6bef09da956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
