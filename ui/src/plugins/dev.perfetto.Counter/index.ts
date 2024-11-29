@@ -128,7 +128,7 @@ export default class implements PerfettoPlugin {
         select name, id, unit
         from counter_track
         join _counter_track_summary using (id)
-        where is_legacy_global
+        where is_legacy_global or counter_track.event_type = 'counter'
         union
         select name, id, unit
         from gpu_counter_track
