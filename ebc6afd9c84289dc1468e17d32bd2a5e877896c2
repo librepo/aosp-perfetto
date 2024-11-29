@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a76e346_de355d52",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-29T12:02:40Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to fail?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4b8d12f_3e25ed54",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/sql_processing/docs_parse.py",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ebc6afd9c84289dc1468e17d32bd2a5e877896c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
