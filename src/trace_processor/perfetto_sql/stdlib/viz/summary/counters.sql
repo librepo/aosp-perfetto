@@ -20,7 +20,7 @@ WITH distinct_ids AS (
 )
 SELECT
   distinct_ids.id,
-  COUNT(
+  SUM(
     args.key = 'upid'
     OR args.key = 'utid'
     OR args.key = 'cpu'
