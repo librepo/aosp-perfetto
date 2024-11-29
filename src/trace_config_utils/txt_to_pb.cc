@@ -143,9 +143,9 @@ struct ParserDelegateContext {
   std::set<std::string> seen_fields;
 };
 
-class LoggingErrorReporter {
+class StringBuilderReporter {
  public:
-  LoggingErrorReporter(std::string file_name, const char* config)
+  StringBuilderReporter(std::string file_name, const char* config)
       : file_name_(std::move(file_name)), config_(config) {}
 
   void AddError(size_t row,
@@ -196,7 +196,7 @@ class ParserDelegate {
   ParserDelegate(
       const DescriptorProto* descriptor,
       protozero::Message* message,
-      LoggingErrorReporter* reporter,
+      StringBuilderReporter* reporter,
       std::map<std::string, const DescriptorProto*> name_to_descriptor,
       std::map<std::string, const EnumDescriptorProto*> name_to_enum)
       : reporter_(reporter),
@@ -563,7 +563,7 @@ class ParserDelegate {
   }
 
   std::stack<ParserDelegateContext> ctx_;
-  LoggingErrorReporter* reporter_;
+  StringBuilderReporter* reporter_;
   std::map<std::string, const DescriptorProto*> name_to_descriptor_;
   std::map<std::string, const EnumDescriptorProto*> name_to_enum_;
 };
@@ -783,7 +783,7 @@ perfetto::base::StatusOr<std::vector<uint8_t>> TraceConfigTxtToPb(
 
   protozero::HeapBuffered<protozero::Message> message;
 
-  LoggingErrorReporter reporter(file_name, input.c_str());
+  StringBuilderReporter reporter(file_name, input.c_str());
 
   ParserDelegate delegate(descriptor, message.get(), &reporter,
                           std::move(name_to_descriptor),
