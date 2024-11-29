@@ -22,6 +22,30 @@
       },
       "revId": "c52e67971b5e62906135cc67adbed6bef09da956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99f0ad8_120ae94a",
+        "filename": "src/trace_config_utils/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-29T12:08:52Z",
+      "side": 1,
+      "message": "So intially I was tempted to do that... but then that pulls in src/trace_processor/util/descriptors.h\n\narguably some of taht stuff should be moved to protozero or some proto_utils... but then this CL scope creeps a lot and felt too much.",
+      "parentUuid": "526795fd_89409be9",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "c52e67971b5e62906135cc67adbed6bef09da956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
