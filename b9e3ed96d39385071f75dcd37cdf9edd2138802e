@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f259a36c_5e94e3c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea012f33_d92d13e8",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf0ae4f1_02444eca",
@@ -91,6 +109,30 @@
           ]
         }
       ],
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37215ae3_cd1f00e1",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf0ae4f1_02444eca",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 78
+      },
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -207,6 +249,30 @@
           ]
         }
       ],
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b27b94_8b0cfbf7",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event_parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "removed use of LegacyInternGlobalCounterTrack, with the goal of mimicking how battery_stats atrace counters are handled post aosp/3381116",
+      "parentUuid": "83a20540_3bf721ef",
+      "range": {
+        "startLine": 121,
+        "startChar": 62,
+        "endLine": 127,
+        "endChar": 59
+      },
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -346,6 +412,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfbce3a8_6fb9aa45",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "state is not maintained internally, so i moved this to string_util.cc",
+      "parentUuid": "80303265_a14d32c9",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f6a920f_500704d3",
         "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
         "patchSetId": 3
@@ -375,6 +459,24 @@
       "side": 1,
       "message": "Ack.",
       "parentUuid": "5f6a920f_500704d3",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7b5a62_6f6a3e4a",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796b43a2_15d44b2b",
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -410,6 +512,24 @@
       "side": 1,
       "message": "Yup makes sense.",
       "parentUuid": "f048e275_2a855804",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a87299_eefe725b",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb50cf0_116f0f43",
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -471,6 +591,30 @@
           ]
         }
       ],
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140281e1_120cb120",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10a8249_f6fe0a3f",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 0
+      },
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -680,6 +824,30 @@
       "side": 1,
       "message": "Couple of small nits but overall looks good!",
       "parentUuid": "3ab652ba_f8f2f73e",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5236aebc_898a1e91",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-01T19:59:31Z",
+      "side": 1,
+      "message": "\u003e Minimize the amount of work done pre-sorting to either\n\nDone\n\n\u003e Change AndroidBatteryStatsEvent to have an std::string of each event + maybe an enum\n\nDone\n\n\u003e Switch to using the kAndroidDumpstateTraceType\n\nI removed the kAndroidBatteryStateTraceType I will leave the addition of kAndroidDumpstateTraceType standalone parsing to another CL.\n\n\u003e Well except those sort of things should be handled pre-parsing actually and stored in trackers so they can be picked up on the other side.\n\nI created a android_battery_stats_history_string_tracker.cc for this purpose. This tracker differs from all others i\u0027ve seen in that it does does not intern the string in the trace processor storage. Interning can\u0027t be done at this point. as to derive the final slice name, as this is only a partial string which needs to be concatinated with part of the raw event string.\n\nNot sure this is an issue, but just wanted to call out why this may look different than what you expect.",
+      "parentUuid": "a33f5860_0cb6ca0e",
       "range": {
         "startLine": 131,
         "startChar": 31,
