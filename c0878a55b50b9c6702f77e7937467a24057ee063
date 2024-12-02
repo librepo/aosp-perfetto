@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5771f0bc_cf5f47ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-02T20:30:07Z",
+      "side": 1,
+      "message": "I see the cause of the CI failure. We simply need to ignore two lines in the bugreport that we deliberately don\u0027t parse and return success in that case instead of error. I will fix this alongside the StringSplitter change.",
+      "revId": "c0878a55b50b9c6702f77e7937467a24057ee063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
