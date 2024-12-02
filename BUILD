@@ -1848,7 +1848,6 @@ perfetto_filegroup(
         "src/trace_processor/importers/etm/error_logger.cc",
         "src/trace_processor/importers/etm/error_logger.h",
         "src/trace_processor/importers/etm/etm_tracker.cc",
-        "src/trace_processor/importers/etm/etm_tracker.h",
         "src/trace_processor/importers/etm/etm_v4_decoder.cc",
         "src/trace_processor/importers/etm/etm_v4_decoder.h",
         "src/trace_processor/importers/etm/etm_v4_stream.cc",
@@ -1856,14 +1855,20 @@ perfetto_filegroup(
         "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
         "src/trace_processor/importers/etm/frame_decoder.cc",
         "src/trace_processor/importers/etm/frame_decoder.h",
+        "src/trace_processor/importers/etm/mapping_version.cc",
+        "src/trace_processor/importers/etm/mapping_version.h",
         "src/trace_processor/importers/etm/storage_handle.cc",
         "src/trace_processor/importers/etm/storage_handle.h",
+        "src/trace_processor/importers/etm/target_memory.cc",
+        "src/trace_processor/importers/etm/target_memory.h",
         "src/trace_processor/importers/etm/target_memory_reader.cc",
         "src/trace_processor/importers/etm/target_memory_reader.h",
         "src/trace_processor/importers/etm/types.cc",
         "src/trace_processor/importers/etm/types.h",
         "src/trace_processor/importers/etm/util.cc",
         "src/trace_processor/importers/etm/util.h",
+        "src/trace_processor/importers/etm/virtual_address_space.cc",
+        "src/trace_processor/importers/etm/virtual_address_space.h",
     ],
 )
 
@@ -1871,6 +1876,7 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_importers_etm_public_hdr",
     srcs = [
+        "src/trace_processor/importers/etm/etm_tracker.h",
         "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.h",
     ],
 )
