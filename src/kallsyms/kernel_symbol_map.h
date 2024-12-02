@@ -17,6 +17,8 @@
 #ifndef SRC_KALLSYMS_KERNEL_SYMBOL_MAP_H_
 #define SRC_KALLSYMS_KERNEL_SYMBOL_MAP_H_
 
+#include "perfetto/ext/base/scoped_file.h"
+
 #include <stdint.h>
 
 #include <array>
@@ -123,7 +125,7 @@ class KernelSymbolMap {
   static size_t kTokenIndexSampling;
 
   // Parses a kallsyms file. Returns the number of valid symbols decoded.
-  size_t Parse(const std::string& kallsyms_path);
+  size_t Parse(base::ScopedFile fd);
 
   // Looks up the closest symbol (i.e. the one with the highest address <=
   // |addr|) from its absolute 64-bit address.

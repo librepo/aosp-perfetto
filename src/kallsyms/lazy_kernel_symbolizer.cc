@@ -37,7 +37,6 @@ namespace {
 
 const char kKallsymsPath[] = "/proc/kallsyms";
 const char kPtrRestrictPath[] = "/proc/sys/kernel/kptr_restrict";
-const char kLowerPtrRestrictAndroidProp[] = "security.lower_kptr_restrict";
 
 // This class takes care of temporarily lowering kptr_restrict and putting it
 // back to the original value if necessary. It solves the following problem:
@@ -69,17 +68,34 @@ class ScopedKptrUnrestrict {
  private:
   static void WriteKptrRestrict(const std::string&);
 
-  static const bool kUseAndroidProperty;
   std::string initial_value_;
   bool restore_on_dtor_ = true;
 };
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-// This is true only on Android in-tree builds (not on standalone).
-const bool ScopedKptrUnrestrict::kUseAndroidProperty = true;
-#else
-const bool ScopedKptrUnrestrict::kUseAndroidProperty = false;
+base::ScopedFile GetProcKallsymsFdAndroid() {
+  // prototype: this is //@:/proc/kallsyms
+  const char* file_fd = getenv("ANDROID_FILE______proc_kallsyms");
+  if (file_fd == nullptr)
+    PERFETTO_FATAL("Did not inherit fd from init.");
+  char* end = nullptr;
+  int raw_fd = static_cast<int>(strtol(file_fd, &end, 10));
+  if (*end != '\0')
+    PERFETTO_FATAL("Invalid env variable format. Expected decimal integer.");
+  // need to retain the original fd for future kallsyms reparsing as we cannot
+  // reacquire it.
+  int duped_fd = fcntl(raw_fd, F_DUPFD_CLOEXEC, /*min_fd=*/3);
+  return base::ScopedFile(duped_fd);
+}
 #endif
+
+base::ScopedFile GetProcKallsymsFd() {
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  return GetProcKallsymsFdAndroid();
+#else
+  return base::OpenFile(kKallsymsPath, O_RDONLY);
+#endif
+}
 
 ScopedKptrUnrestrict::ScopedKptrUnrestrict() {
   if (LazyKernelSymbolizer::CanReadKernelSymbolAddresses()) {
@@ -88,24 +104,6 @@ ScopedKptrUnrestrict::ScopedKptrUnrestrict() {
     restore_on_dtor_ = false;
     return;
   }
-
-  if (kUseAndroidProperty) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-    __system_property_set(kLowerPtrRestrictAndroidProp, "1");
-#endif
-    // Init takes some time to react to the property change.
-    // Unfortunately, we cannot read kptr_restrict because of SELinux. Instead,
-    // we detect this by reading the initial lines of kallsyms and checking
-    // that they are non-zero. This loop waits for at most 250ms (50 * 5ms).
-    for (int attempt = 1; attempt <= 50; ++attempt) {
-      usleep(5000);
-      if (LazyKernelSymbolizer::CanReadKernelSymbolAddresses())
-        return;
-    }
-    PERFETTO_ELOG("kallsyms addresses are still masked after setting %s",
-                  kLowerPtrRestrictAndroidProp);
-    return;
-  }  // if (kUseAndroidProperty)
 
   // On Linux and Android standalone, read the kptr_restrict value and lower it
   // if needed.
@@ -126,11 +124,7 @@ ScopedKptrUnrestrict::ScopedKptrUnrestrict() {
 ScopedKptrUnrestrict::~ScopedKptrUnrestrict() {
   if (!restore_on_dtor_)
     return;
-  if (kUseAndroidProperty) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-    __system_property_set(kLowerPtrRestrictAndroidProp, "0");
-#endif
-  } else if (!initial_value_.empty()) {
+  if (!initial_value_.empty()) {
     WriteKptrRestrict(initial_value_);
   }
 }
@@ -156,10 +150,21 @@ KernelSymbolMap* LazyKernelSymbolizer::GetOrCreateKernelSymbolMap() {
 
   symbol_map_.reset(new KernelSymbolMap());
 
+  // prototype: skip checking that kallsyms are readable on android
+#if !PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   // If kptr_restrict is set, try temporarily lifting it (it works only if
   // traced_probes is run as a privileged user).
   ScopedKptrUnrestrict kptr_unrestrict;
-  symbol_map_->Parse(kKallsymsPath);
+#endif
+
+  base::ScopedFile kallsyms_fd = GetProcKallsymsFd();
+  PERFETTO_CHECK(kallsyms_fd);
+
+  // prototype:
+  // TODO: flock on android, can't use the shared fd, have to probably reopen
+  // /proc/kallsyms for the purposes of lock coordination alone
+
+  symbol_map_->Parse(std::move(kallsyms_fd));
   return symbol_map_.get();
 }
 
@@ -170,6 +175,7 @@ void LazyKernelSymbolizer::Destroy() {
 }
 
 // static
+// prototype: skipped updating this function since it's not used on android now
 bool LazyKernelSymbolizer::CanReadKernelSymbolAddresses(
     const char* ksyms_path_for_testing) {
   auto* path = ksyms_path_for_testing ? ksyms_path_for_testing : kKallsymsPath;
