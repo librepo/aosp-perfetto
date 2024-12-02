@@ -130,6 +130,9 @@ base::Status TraceProcessorStorageImpl::NotifyEndOfFile() {
     PacketAnalyzer::Get(&context_)->NotifyEndOfFile();
   }
 
+  if (context_.etm_tracker) {
+    RETURN_IF_ERROR(context_.etm_tracker->Finalize());
+  }
   context_.event_tracker->FlushPendingEvents();
   context_.slice_tracker->FlushPendingSlices();
   context_.args_tracker->Flush();

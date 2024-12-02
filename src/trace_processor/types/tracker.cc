@@ -13,8 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "src/trace_processor/types/tracker.h"
 
-#include "src/trace_processor/importers/etm/mapping.h"
+#include "perfetto/base/status.h"
 
-namespace perfetto::trace_processor::etm {
-}  // namespace perfetto::trace_processor::etm
+namespace perfetto {
+namespace trace_processor {
+
+Tracker::~Tracker() = default;
+base::Status Tracker::Finalize() {
+  return base::OkStatus();
+}
+
+}  // namespace trace_processor
+}  // namespace perfetto

@@ -23,6 +23,8 @@ source_set("types") {
     "task_state.h",
     "tcp_state.h",
     "trace_processor_context.h",
+    "tracker.cc",
+    "tracker.h",
     "variadic.h",
     "version_number.h",
   ]
