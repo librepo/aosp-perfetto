@@ -294,6 +294,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdee9992_8cf4b8d9",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a340a1db_d584f6e2",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c380b6d_1554f4f2",
@@ -375,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39da3164_68f8da73",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c380b6d_1554f4f2",
+      "range": {
+        "startLine": 166,
+        "startChar": 58,
+        "endLine": 166,
+        "endChar": 79
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0fa8932_4e6b56b6",
@@ -424,6 +466,24 @@
       "side": 1,
       "message": "state is not maintained internally, so i moved this to string_util.cc",
       "parentUuid": "80303265_a14d32c9",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fab8cc2_3d1649a7",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbce3a8_6fb9aa45",
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

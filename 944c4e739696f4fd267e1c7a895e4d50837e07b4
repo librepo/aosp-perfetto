@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f021c0ad_98dc1093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "This looks great! Just a few more comments.",
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a090075_c27116be",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "A comment here would be good.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 69
+      },
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e74778_1160744c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Please add some comments here, specifically around why you are not interning into the string pool (otherwise, I will be very confused when I read this code in the future)\u003e",
+      "range": {
+        "startLine": 42,
+        "startChar": 57,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b25ceb6_f77f4333",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// This class is used to track the string pool items used by the\n// AndroidBatteryStatsHistoryImporter.\n//\n// The AndroidBatteryStatsHistoryImporter uses a string pool to store the\n// strings used in the history section of the battery stats. This class is used\n// to track the string pool items used by the importer.\n//\n// The string pool items are stored in a vector. The vector is indexed by the\n// index of the string pool item. The vector contains the uid and the string for\n// the string pool item.\n//\n// The string pool items are added to the vector using the SetStringPoolItem\n// method. The SetStringPoolItem method is called by the\n// AndroidBatteryStatsHistoryImporter when it encounters a string pool item.\n//\n// The string pool items are accessed using the GetUid and GetString methods.\n// The GetUid method returns the uid of the string pool item. The GetString\n// method returns the string of the string pool item.\n//\n// The string pool items are not interned into the string pool. This is because\n// the string pool items are not used by any other part of the trace processor.\n// The string pool items are only used by the AndroidBatteryStatsHistoryImporter\n// to store the strings used in the history section of the battery stats.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58682436_d4fc6bec",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Could we use base::StringSplitter instead of this? Or base::SplitString? Seems strange to have a custom `NextCsvItem` method.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab37d18d_cbf7467d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/ext/base/string_splitter.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  base::StringSplitter splitter(line, \u0027,\u0027);\n  const base::StringView possible_event_type \u003d splitter.Next();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    ASSIGN_OR_RETURN(uint64_t index,\n                     StringToStatusOrUInt64(splitter.Next().value()));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "        base::StringToInt32(splitter.Next().value().ToStdString());\n    const base::StringView hsp_string \u003d splitter.Next().value();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    const base::StringView possible_timestamp \u003d splitter.Next().value();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "      for (base::StringView item \u003d splitter.Next().value(); !item.empty();\n           item \u003d splitter.Next().value()) {\n        RETURN_IF_ERROR(ProcessBatteryStatsHistoryEvent(item.value()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3717643f_8215c158",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 172,
+        "startChar": 46,
+        "endLine": 172,
+        "endChar": 52
+      },
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
