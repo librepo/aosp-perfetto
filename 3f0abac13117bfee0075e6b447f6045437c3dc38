@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb06dc0a_a4dd6b3d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:51:48Z",
+      "side": 1,
+      "message": "Right that\u0027s how SQLite works tho: HIDDEN is a hint to SQLite that it\u0027s an input column, you can do stuff like:\n```\nselect *\nfrom __intrinsic_etm_trace t\njoin __intrinsic_etm_decode_trace(t.id);\n```",
+      "parentUuid": "13e7a1b6_2d0aef60",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14a62561_43ce7ba0",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
         "patchSetId": 6
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e957a3_e0ecc455",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:51:48Z",
+      "side": 1,
+      "message": "I would not be too defensive.",
+      "parentUuid": "14a62561_43ce7ba0",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 9
+      },
       "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
