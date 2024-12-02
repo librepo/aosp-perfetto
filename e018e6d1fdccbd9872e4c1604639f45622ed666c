@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44aad2a8_49203566",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:48:56Z",
+      "side": 1,
+      "message": "-1 Please put this in TraceProcessorImpl.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e39af1e_5839e4d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_storage_impl.cc",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e018e6d1fdccbd9872e4c1604639f45622ed666c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03afec6_40465a9b",
+        "filename": "src/trace_processor/types/tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:48:56Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary with the above change.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "e018e6d1fdccbd9872e4c1604639f45622ed666c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
