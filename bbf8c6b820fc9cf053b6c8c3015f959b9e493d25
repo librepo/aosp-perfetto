@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2759a380_0172e674",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/runnable.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:28:57Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3054da36_a1b1f1b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/runnable.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    -- Running thread state\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf8c6b820fc9cf053b6c8c3015f959b9e493d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
