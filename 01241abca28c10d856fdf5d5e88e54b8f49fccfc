@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3528388_6f6984f7",
+        "filename": "src/base/weak_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-02T11:13:43Z",
+      "side": 1,
+      "message": "can you say something like: \"this is for classes to post tasks on itself\"? so becomes clearer how to use it?",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "072a23b9_384e31ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/weak_runner.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// This is a wrapper around a `base::TaskRunner*`. It is intended to be used by\n// classes that want to post tasks on themselves. When the object is destroyed,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01241abca28c10d856fdf5d5e88e54b8f49fccfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
