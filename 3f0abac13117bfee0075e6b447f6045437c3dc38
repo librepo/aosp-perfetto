@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4319c3f_2aafaa4f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:46:32Z",
+      "side": 1,
+      "message": "Some of these columns should probably hidden (the ones which are input).",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f93484e_e6e8bc4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "      trace_id INTEGER PRIMARY KEY,\n      trace_index INTEGER HIDDEN,\n      element_index INTEGER HIDDEN,\n      element_type TEXT HIDDEN,\n      timestamp INTEGER HIDDEN,\n      cycle_count INTEGER HIDDEN,\n      exception_level INTEGER HIDDEN,\n      context_id INTEGER HIDDEN,\n      isa TEXT HIDDEN,\n      start_address INTEGER HIDDEN,\n      end_address INTEGER HIDDEN,\n      mapping_id INTEGER HIDDEN\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
