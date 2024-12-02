@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "920d130b_2f921ae4",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T18:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44aad2a8_49203566",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "revId": "e018e6d1fdccbd9872e4c1604639f45622ed666c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03afec6_40465a9b",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-12-02T15:48:56Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary with the above change.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "e018e6d1fdccbd9872e4c1604639f45622ed666c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acfc089_b1ce6cf6",
+        "filename": "src/trace_processor/types/tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T18:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03afec6_40465a9b",
       "range": {
         "startLine": 21,
         "startChar": 0,
