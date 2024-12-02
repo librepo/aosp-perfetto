@@ -25,6 +25,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/types/destructible.h"
+#include "src/trace_processor/types/tracker.h"
 
 namespace perfetto::trace_processor {
 
@@ -163,7 +164,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> protolog_message_decoder;     // ProtoLogMessageDecoder
   std::unique_ptr<Destructible> instruments_row_data_tracker; // RowDataTracker
   std::unique_ptr<Destructible> perf_tracker;                 // PerfTracker
-  std::unique_ptr<Destructible> etm_tracker;                  // EtmTracker
+  std::unique_ptr<Tracker>      etm_tracker;                  // EtmTracker
   // clang-format on
 
   std::unique_ptr<ProtoTraceParser> proto_trace_parser;

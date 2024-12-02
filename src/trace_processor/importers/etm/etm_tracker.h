@@ -18,16 +18,17 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_ETM_ETM_TRACKER_H_
 
 #include "perfetto/base/flat_set.h"
+#include "perfetto/base/status.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/etm/types.h"
 #include "src/trace_processor/tables/etm_tables_py.h"
-#include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/tracker.h"
 
 namespace perfetto::trace_processor {
 namespace etm {
 
-class EtmTracker : public Destructible {
+class EtmTracker : public Tracker {
  public:
   static EtmTracker* GetOrCreate(TraceProcessorContext* context) {
     if (!context->etm_tracker) {
@@ -37,6 +38,8 @@ class EtmTracker : public Destructible {
   }
 
   ~EtmTracker() override;
+
+  base::Status Finalize() override;
 
   void AddSessionData(tables::EtmV4SessionTable::Id session_id,
                       std::vector<TraceBlobView> traces);
