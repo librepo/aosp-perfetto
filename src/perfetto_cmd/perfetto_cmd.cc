@@ -943,12 +943,26 @@ int PerfettoCmd::ConnectToServiceAndRun() {
     std::this_thread::sleep_for(std::chrono::milliseconds(dist(minstd)));
   }
 
+<<<<<<< HEAD   (7bead5 Merge "stdlib: Add ARGSETID type" into main)
   if (is_clone()) {
     if (!snapshot_trigger_info_.has_value()) {
+||||||| BASE
+  if (clone_tsid_) {
+    if (snapshot_trigger_name_.empty()) {
+=======
+  if (clone_tsid_) {
+    if (snapshot_trigger_name_.empty()) {
+>>>>>>> BRANCH (f1a68e perfetto_cmd: add a new logging atom when the session is clo)
       LogUploadEvent(PerfettoStatsdAtom::kCmdCloneTraceBegin);
     } else {
       LogUploadEvent(PerfettoStatsdAtom::kCmdCloneTriggerTraceBegin,
+<<<<<<< HEAD   (7bead5 Merge "stdlib: Add ARGSETID type" into main)
                      snapshot_trigger_info_->trigger_name);
+||||||| BASE
+                     snapshot_trigger_name_);
+=======
+                     snapshot_trigger_name_);
+>>>>>>> BRANCH (f1a68e perfetto_cmd: add a new logging atom when the session is clo)
     }
   } else if (trace_config_->trigger_config().trigger_timeout_ms() == 0) {
     LogUploadEvent(PerfettoStatsdAtom::kTraceBegin);
@@ -1346,11 +1360,20 @@ void PerfettoCmd::OnSessionCloned(const OnSessionClonedArgs& args) {
   uuid_ = args.uuid.ToString();
 
   // Log the new UUID with the clone tag.
+<<<<<<< HEAD   (7bead5 Merge "stdlib: Add ARGSETID type" into main)
   if (!snapshot_trigger_info_.has_value()) {
     LogUploadEvent(PerfettoStatsdAtom::kCmdOnSessionClone);
   } else {
     LogUploadEvent(PerfettoStatsdAtom::kCmdOnTriggerSessionClone,
                    snapshot_trigger_info_->trigger_name);
+||||||| BASE
+=======
+  if (snapshot_trigger_name_.empty()) {
+    LogUploadEvent(PerfettoStatsdAtom::kCmdOnSessionClone);
+  } else {
+    LogUploadEvent(PerfettoStatsdAtom::kCmdOnTriggerSessionClone,
+                   snapshot_trigger_name_);
+>>>>>>> BRANCH (f1a68e perfetto_cmd: add a new logging atom when the session is clo)
   }
   ReadbackTraceDataAndQuit(full_error);
 }

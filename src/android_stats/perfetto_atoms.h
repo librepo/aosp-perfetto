@@ -30,8 +30,14 @@ enum class PerfettoStatsdAtom {
   kCmdCloneTraceBegin = 55,
   kCmdCloneTriggerTraceBegin = 56,
   kOnConnect = 3,
+<<<<<<< HEAD   (7bead5 Merge "stdlib: Add ARGSETID type" into main)
   kCmdOnSessionClone = 58,
   kCmdOnTriggerSessionClone = 59,
+||||||| BASE
+=======
+  kCmdOnSessionClone = 57,
+  kCmdOnTriggerSessionClone = 58,
+>>>>>>> BRANCH (f1a68e perfetto_cmd: add a new logging atom when the session is clo)
 
   // Guardrails inside perfetto_cmd before tracing is finished.
   kOnTimeout = 16,
