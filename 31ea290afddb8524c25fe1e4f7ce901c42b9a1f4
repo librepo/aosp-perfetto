@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f46e5c_c4cebfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T15:15:56Z",
+      "side": 1,
+      "message": "I had to add a bunch of build configs to make the bazel build work. I still need to fix some gcc issue.",
+      "revId": "31ea290afddb8524c25fe1e4f7ce901c42b9a1f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
