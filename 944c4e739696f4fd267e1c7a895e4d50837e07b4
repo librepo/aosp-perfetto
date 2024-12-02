@@ -289,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9ee140b_f874cd0a",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-02T17:45:56Z",
+      "side": 1,
+      "message": "perhaps not, i did not measure though.\n\nI expect we\u0027d process on the order of 10k-100k events here. (the bugreport in test/data has ~25k lines in its battery stats checkin)",
+      "parentUuid": "f62809a2_a5ca9530",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3717643f_8215c158",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 5
