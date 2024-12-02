@@ -12,11 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {addDebugSliceTrack} from '../../components/tracks/debug_tracks';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin} from '../../public/plugin';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {addQueryResultsTab} from '../../components/query_table/query_result_tab';
+import {
+  addDebugCounterTrack,
+  addDebugSliceTrack,
+  addPivotedTracks,
+} from '../../components/tracks/debug_tracks';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.AndroidPerf';
@@ -214,6 +218,73 @@ export default class implements PerfettoPlugin {
         for (const reason of startReason) {
           await this.addAppProcessStartsDebugTrack(ctx, reason, 'intent');
         }
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'dev.perfetto.AndroidPerf#CounterByFtraceEventArgs',
+      name: 'Add counter tracks by ftrace event arguments',
+      callback: async (evt, val, flt, flt_val) => {
+        if (evt === undefined) {
+          evt = prompt('Enter the name of the targeted ftrace event', '');
+          if (evt === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT * FROM ftrace_event WHERE name = '${evt}' LIMIT 1
+          `);
+          if (resp.numRows() === 0) return;
+        }
+        if (val === undefined) {
+          val = prompt('Enter the name of arguments as counter value', '');
+          if (val === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT *
+            FROM ftrace_event
+            JOIN args
+              USING (arg_set_id)
+            WHERE name = '${evt}' AND key = '${val}'
+            LIMIT 1
+          `);
+          if (resp.numRows() === 0) return;
+        }
+        if (flt === undefined) {
+          flt = prompt('Enter the name of arguments to pivot', '');
+          if (flt === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT *
+            FROM ftrace_event
+            JOIN args
+              USING (arg_set_id)
+            WHERE name = '${evt}' AND key = '${flt}'
+            LIMIT 1
+          `);
+          if (resp.numRows() === 0) return;
+        }
+        if (flt_val === undefined) {
+          flt_val = prompt('List the target pivot values (separate by comma) to present\n' +
+                           'ex1: 123,456 \n' +
+                           'ex2: "task_name1","task_name2"\n', '');
+          if (flt_val === null) return;
+        }
+        await addPivotedTracks(
+          ctx,
+          {
+            sqlSource: `
+              SELECT
+                ts,
+                EXTRACT_ARG(arg_set_id, '${val}') AS value,
+                EXTRACT_ARG(arg_set_id, '${flt}') AS pivot
+              FROM ftrace_event
+                WHERE name = '${evt}' AND pivot IN (${flt_val})`
+          },
+          evt + '#' + val + '@' + flt,
+          'pivot',
+          async (ctx, data, trackName) =>
+            addDebugCounterTrack({
+              trace: ctx,
+              data,
+              title: trackName,
+            }),
+        );
       },
     });
   }
