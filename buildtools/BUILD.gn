@@ -1632,9 +1632,6 @@ if (enable_perfetto_etm_importer) {
     cflags = [
       perfetto_isystem_cflag,
       rebase_path("open_csd/decoder/include", root_build_dir),
-
-      # Needed for GCC
-      "-fexceptions",
     ]
     defines = [ "ENABLE_LARGE_TRACE_SOURCES" ]
   }

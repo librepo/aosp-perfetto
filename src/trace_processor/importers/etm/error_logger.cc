@@ -125,7 +125,6 @@ base::StatusOr<bool> ErrorLogger::ToErrorOrKeepGoing(
     case OCSD_RESP_WARN_WAIT:
       return false;
   }
-  PERFETTO_CHECK(false);  // For GCC.
 }
 
 }  // namespace perfetto::trace_processor::etm
