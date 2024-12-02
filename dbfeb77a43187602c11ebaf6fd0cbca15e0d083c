@@ -50,6 +50,30 @@
       ],
       "revId": "dbfeb77a43187602c11ebaf6fd0cbca15e0d083c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b6f13b_8cb36843",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-02T15:57:23Z",
+      "side": 0,
+      "message": "I extended the CL message.",
+      "parentUuid": "65fd5d1c_7d90fded",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "dbfeb77a43187602c11ebaf6fd0cbca15e0d083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
