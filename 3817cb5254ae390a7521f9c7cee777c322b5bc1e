@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0e68ec_9944490f",
+        "filename": "python/perfetto/trace_processor/protos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:21:54Z",
+      "side": 1,
+      "message": "As stated on YAQS this needs a comment",
+      "range": {
+        "startLine": 45,
+        "startChar": 77,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "3817cb5254ae390a7521f9c7cee777c322b5bc1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
