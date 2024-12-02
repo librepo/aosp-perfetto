@@ -15,21 +15,13 @@
  */
 
 #include "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h"
-
-#include <cstdint>
-
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "perfetto/ext/base/string_view.h"
-#include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/virtio_gpu.pbzero.h"
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/common/tracks.h"
-#include "src/trace_processor/storage/trace_storage.h"
 
 enum virtio_gpu_ctrl_type {
   VIRTIO_GPU_UNDEFINED = 0,
@@ -126,14 +118,8 @@ static const char* virtio_gpu_ctrl_name(uint32_t type) {
   }
 }
 
-namespace perfetto::trace_processor {
-
-namespace {
-
-constexpr auto kVirtgpuNameDimension =
-    tracks::StringDimensionBlueprint("virtgpu_name");
-
-}
+namespace perfetto {
+namespace trace_processor {
 
 VirtioGpuTracker::VirtioGpuTracker(TraceProcessorContext* context)
     : virtgpu_control_queue_(context, "Control"),
@@ -159,26 +145,23 @@ void VirtioGpuTracker::ParseVirtioGpu(int64_t timestamp,
       break;
   }
 }
-
 VirtioGpuTracker::VirtioGpuQueue::VirtioGpuQueue(TraceProcessorContext* context,
                                                  const char* name)
-    : context_(context),
-      queue_track_id_(context->storage->InternString(
-          base::StackString<255>("Virtgpu %s Queue", name).string_view())),
-      name_(name) {}
+    : context_(context) {
+  base::StackString<255> num_free_name("Virtgpu %s Free", name);
+  base::StackString<255> latency_name("Virtgpu %s Latency", name);
+  base::StackString<255> queue_track_name("Virtgpu %s Queue", name);
+
+  num_free_id_ = context->storage->InternString(num_free_name.string_view());
+  latency_id_ = context->storage->InternString(latency_name.string_view());
+  queue_track_id_ =
+      context->storage->InternString(queue_track_name.string_view());
+}
 
 void VirtioGpuTracker::VirtioGpuQueue::HandleNumFree(int64_t timestamp,
                                                      uint32_t num_free) {
-  static constexpr auto kBlueprint = tracks::CounterBlueprint(
-      "virtgpu_num_free", tracks::UnknownUnitBlueprint(),
-      tracks::DimensionBlueprints(kVirtgpuNameDimension),
-      tracks::FnNameBlueprint([](base::StringView name) {
-        return base::StackString<255>("Virtgpu %.*s Free", int(name.size()),
-                                      name.data());
-      }));
-
-  TrackId track = context_->track_tracker->InternTrack(
-      kBlueprint, tracks::Dimensions(name_));
+  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
+      TrackTracker::Group::kVirtio, num_free_id_);
   context_->event_tracker->PushCounter(timestamp, static_cast<double>(num_free),
                                        track);
 }
@@ -213,24 +196,16 @@ void VirtioGpuTracker::VirtioGpuQueue::HandleCmdResponse(int64_t timestamp,
   context_->slice_tracker->End(timestamp, end_id);
 
   int64_t* start_timestamp = start_timestamps_.Find(seqno);
-  if (!start_timestamp) {
+  if (!start_timestamp)
     return;
-  }
 
   int64_t duration = timestamp - *start_timestamp;
 
-  static constexpr auto kBlueprint = tracks::CounterBlueprint(
-      "virtgpu_latency", tracks::UnknownUnitBlueprint(),
-      tracks::DimensionBlueprints(kVirtgpuNameDimension),
-      tracks::FnNameBlueprint([](base::StringView name) {
-        return base::StackString<255>("Virtgpu %.*s Latency", int(name.size()),
-                                      name.data());
-      }));
-
-  TrackId track = context_->track_tracker->InternTrack(
-      kBlueprint, tracks::Dimensions(name_));
+  TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
+      TrackTracker::Group::kVirtio, latency_id_);
   context_->event_tracker->PushCounter(timestamp, static_cast<double>(duration),
                                        track);
+
   start_timestamps_.Erase(seqno);
 }
 
@@ -267,4 +242,5 @@ void VirtioGpuTracker::ParseVirtioGpuCmdResponse(int64_t timestamp,
   }
 }
 
-}  // namespace perfetto::trace_processor
+}  // namespace trace_processor
+}  // namespace perfetto
