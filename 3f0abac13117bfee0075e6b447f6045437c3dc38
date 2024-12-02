@@ -114,6 +114,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dbb88f_d4150b1e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T16:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505ae868_1ad0f5d8",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a62561_43ce7ba0",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "I have seen this happen in the presence of joins. But the constraints were always the same.\n\nWill remove the extra check.",
       "parentUuid": "81e957a3_e0ecc455",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 9
+      },
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6a422b_e4ae5df6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T16:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f719288f_9c458b43",
       "range": {
         "startLine": 163,
         "startChar": 0,
