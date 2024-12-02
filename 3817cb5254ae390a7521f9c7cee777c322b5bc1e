@@ -22,6 +22,30 @@
       },
       "revId": "3817cb5254ae390a7521f9c7cee777c322b5bc1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31027291_c9f1f1d1",
+        "filename": "python/perfetto/trace_processor/protos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3327992
+      },
+      "writtenOn": "2024-12-02T15:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0e68ec_9944490f",
+      "range": {
+        "startLine": 45,
+        "startChar": 77,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "3817cb5254ae390a7521f9c7cee777c322b5bc1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
