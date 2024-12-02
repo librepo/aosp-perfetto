@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7786cd89_ddb4e533",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T16:40:25Z",
+      "side": 1,
+      "message": "Yep, wanted to make sure this is what you had in mind.",
+      "parentUuid": "36795332_31ac0eab",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ab82c8_fb57ba64",
         "filename": "src/trace_processor/importers/common/BUILD.gn",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2024-12-02T16:02:59Z",
       "side": 1,
       "message": "Why is this in common? Why not in ETM?",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1dbd29_1b3e6f99",
+        "filename": "src/trace_processor/importers/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T16:40:25Z",
+      "side": 1,
+      "message": "Felt common enough to add it here. In the future you could use the elf_tracker to get symbols for symbolization.\n\nHappy to move to etm and gate them behind the same etm ifdef. Just let me know.",
+      "parentUuid": "58ab82c8_fb57ba64",
       "range": {
         "startLine": 31,
         "startChar": 21,
@@ -128,6 +176,30 @@
           ]
         }
       ],
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97402a2f_6d7a54ba",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-02T16:40:25Z",
+      "side": 1,
+      "message": "Sounds good about the name.\n\nWRT documentation, I did put this behins a dev_flag, should it stay there?",
+      "parentUuid": "716c8a45_85b95c86",
+      "range": {
+        "startLine": 1622,
+        "startChar": 1,
+        "endLine": 1638,
+        "endChar": 0
+      },
       "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
