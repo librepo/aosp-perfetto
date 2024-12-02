@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bf9605_881ac7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-02T21:23:21Z",
+      "side": 1,
+      "message": "Updated with the following changes:\n- now using StringSplitter to parse the CSV\n- fixed failing diff test in CI",
+      "revId": "64286a141e74f21b0561e26af5d91e39a82681cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

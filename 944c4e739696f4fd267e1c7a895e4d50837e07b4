@@ -433,6 +433,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71088032_7f488b04",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-02T21:23:21Z",
+      "side": 1,
+      "message": "replaced NextCsvItem() with StringSplitter although it is a bit less convenient to use, now needing two function calls where one was used previously.",
+      "parentUuid": "78d5cddd_20b06d3e",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "944c4e739696f4fd267e1c7a895e4d50837e07b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3717643f_8215c158",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 5
