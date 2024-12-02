@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664ebded_eca9e43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-12-02T13:55:54Z",
+      "side": 1,
+      "message": "I\u0027ve experimented with different ways of inlining PostTask and PostDelayed task.\n\n# Current implementation: 1605112 bytes\n\nAt the end of this chain (https://r.android.com/c/3380995/1), libperfetto.so stripped, optimized weighs `1605112 bytes`.\n\n# Inline with std::function: 1605848 bytes\n\nI.e., with the following diff\n\n```\ndiff --git a/src/base/weak_runner.cc b/src/base/weak_runner.cc\nindex ba63b673bc..4ddb2ce56e 100644\n--- a/src/base/weak_runner.cc\n+++ b/src/base/weak_runner.cc\n@@ -27,25 +27,4 @@ WeakRunner::~WeakRunner() {\n   *destroyed_ \u003d true;                 \n }\n                           \n-void WeakRunner::PostTask(std::function\u003cvoid()\u003e f) const {\n-  task_runner_-\u003ePostTask([destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n-    if (*destroyed) {               \n-      return;   \n-    }                                                                                                   \n-    f();\n-  });                                          \n-}                                                                                                       \n-                            \n-void WeakRunner::PostDelayedTask(std::function\u003cvoid()\u003e f,\n-                                 uint32_t delay_ms) const {              \n-  task_runner_-\u003ePostDelayedTask(\n-      [destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n-        if (*destroyed) {\n-          return;\n-        }\n-        f();\n-      },\n-      delay_ms);            \n-}                                                                                                       \n-                                  \n }  // namespace perfetto::base                                                                          \ndiff --git a/src/base/weak_runner.h b/src/base/weak_runner.h\nindex 03c7cdb661..5fc585cd46 100644\n--- a/src/base/weak_runner.h\n+++ b/src/base/weak_runner.h\n@@ -20,6 +20,8 @@\n #include \u003cfunctional\u003e\n #include \u003cmemory\u003e\n  \n+#include \"perfetto/base/task_runner.h\"\n+                                       \n namespace perfetto::base {                                                                              \n                                                                                                         \n class TaskRunner;                           \n@@ -35,8 +37,26 @@ class WeakRunner {        \n   ~WeakRunner();                                                                                        \n   base::TaskRunner* task_runner() const { return task_runner_; }                  \n                                                                                                         \n-  void PostTask(std::function\u003cvoid()\u003e f) const;\n-  void PostDelayedTask(std::function\u003cvoid()\u003e f, uint32_t delay_ms) const;\n+  void PostTask(std::function\u003cvoid()\u003e f) const {\n+    task_runner_-\u003ePostTask([destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n+      if (*destroyed) {\n+        return;\n+      }\n+      f();\n+    });\n+  }\n+\n+  void PostDelayedTask(std::function\u003cvoid()\u003e f,\n+                                   uint32_t delay_ms) const {\n+    task_runner_-\u003ePostDelayedTask(\n+        [destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n+          if (*destroyed) {\n+            return;\n+          }\n+          f();\n+        },\n+        delay_ms);\n+  }\n  \n  private:\n   base::TaskRunner* const task_runner_;\n```\n\n# Inline, with template lambdas: 1607352 bytes\n\n```\ndiff --git a/src/base/weak_runner.cc b/src/base/weak_runner.cc\nindex ba63b673bc..4ddb2ce56e 100644                                                                      \n--- a/src/base/weak_runner.cc\n+++ b/src/base/weak_runner.cc                   \n@@ -27,25 +27,4 @@ WeakRunner::~WeakRunner() {                                                           \n   *destroyed_ \u003d true;       \n }                                                                                                       \n                                                                                                         \n-void WeakRunner::PostTask(std::function\u003cvoid()\u003e f) const {\n-  task_runner_-\u003ePostTask([destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n-    if (*destroyed) {    \n-      return;    \n-    }    \n-    f();    \n-  });   \n-}                           \n-                                                                                                        \n-void WeakRunner::PostDelayedTask(std::function\u003cvoid()\u003e f,\n-                                 uint32_t delay_ms) const {                                             \n-  task_runner_-\u003ePostDelayedTask(                                                                        \n-      [destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n-        if (*destroyed) {  \n-          return;          \n-        }       \n-        f();         \n-      },         \n-      delay_ms);\n-}                                     \n-                                       \n }  // namespace perfetto::base                                                                          \ndiff --git a/src/base/weak_runner.h b/src/base/weak_runner.h                                             \nindex 03c7cdb661..29b41edc11 100644          \n--- a/src/base/weak_runner.h                 \n+++ b/src/base/weak_runner.h                                                                             \n@@ -20,6 +20,8 @@                                                                                        \n #include \u003cfunctional\u003e                                                                                   \n #include \u003cmemory\u003e                              \n                                                                                                         \n+#include \"perfetto/base/task_runner.h\"          \n+                                                                                                        \n namespace perfetto::base {\n                \n class TaskRunner;\n@@ -35,8 +37,27 @@ class WeakRunner {\n   ~WeakRunner();\n   base::TaskRunner* task_runner() const { return task_runner_; }\n \n-  void PostTask(std::function\u003cvoid()\u003e f) const;\n-  void PostDelayedTask(std::function\u003cvoid()\u003e f, uint32_t delay_ms) const;\n+  template \u003ctypename Lambda\u003e      \n+  void PostTask(Lambda f) const {                                                                       \n+    task_runner_-\u003ePostTask([destroyed \u003d destroyed_, f \u003d std::move(f)]() {\n+      if (*destroyed) {\n+        return;\n+      }       \n+      f();\n+    });           \n+  }\n+ \n+  template \u003ctypename Lambda\u003e\n+  void PostDelayedTask(Lambda f, uint32_t delay_ms) const {\n+    task_runner_-\u003ePostDelayedTask(                                                                                                                                                                                \n+        [destroyed \u003d destroyed_, f \u003d std::move(f)]() {                                   \n+          if (*destroyed) {                 \n+            return;                         \n+          }                                 \n+          f();                                                                                          \n+        },                                                                                              \n+        delay_ms);                \n+  }                         \n                             \n  private:                                    \n   base::TaskRunner* const task_runner_;\n```",
+      "revId": "01241abca28c10d856fdf5d5e88e54b8f49fccfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3528388_6f6984f7",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "01241abca28c10d856fdf5d5e88e54b8f49fccfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432ea5a0_6a9d4ed3",
+        "filename": "src/base/weak_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-12-02T13:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3528388_6f6984f7",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 28,
+        "endChar": 33
+      },
       "revId": "01241abca28c10d856fdf5d5e88e54b8f49fccfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
