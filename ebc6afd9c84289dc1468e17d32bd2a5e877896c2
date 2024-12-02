@@ -40,6 +40,30 @@
       ],
       "revId": "ebc6afd9c84289dc1468e17d32bd2a5e877896c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6d54d0_fa4606dc",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-02T08:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a76e346_de355d52",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 71
+      },
+      "revId": "ebc6afd9c84289dc1468e17d32bd2a5e877896c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
