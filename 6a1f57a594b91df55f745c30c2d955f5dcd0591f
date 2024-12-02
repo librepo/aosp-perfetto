@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa36fc0_3031182d",
+        "filename": "src/trace_processor/importers/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:29:26Z",
+      "side": 1,
+      "message": "Please do. We can move it out later if someone would implement it.",
+      "parentUuid": "2b1dbd29_1b3e6f99",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "716c8a45_85b95c86",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 1
@@ -194,6 +218,30 @@
       "side": 1,
       "message": "Sounds good about the name.\n\nWRT documentation, I did put this behins a dev_flag, should it stay there?",
       "parentUuid": "716c8a45_85b95c86",
+      "range": {
+        "startLine": 1622,
+        "startChar": 1,
+        "endLine": 1638,
+        "endChar": 0
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81b0ec3_4e2ebd27",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:29:26Z",
+      "side": 1,
+      "message": "I don\u0027t think it is necessary, seems fine to also do on production.",
+      "parentUuid": "97402a2f_6d7a54ba",
       "range": {
         "startLine": 1622,
         "startChar": 1,
