@@ -202,6 +202,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8072a6_dfbb0dc2",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be999f85_7f9ea8ec",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a20540_3bf721ef",
@@ -277,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e8cfbe_76cfec31",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event_parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b27b94_8b0cfbf7",
+      "range": {
+        "startLine": 121,
+        "startChar": 62,
+        "endLine": 127,
+        "endChar": 59
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a340a1db_d584f6e2",
@@ -305,6 +353,24 @@
         "id": 1080238
       },
       "writtenOn": "2024-12-02T16:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a340a1db_d584f6e2",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dddfde8_b0dc19fa",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:31:13Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "a340a1db_d584f6e2",
@@ -908,6 +974,30 @@
       "side": 1,
       "message": "\u003e Minimize the amount of work done pre-sorting to either\n\nDone\n\n\u003e Change AndroidBatteryStatsEvent to have an std::string of each event + maybe an enum\n\nDone\n\n\u003e Switch to using the kAndroidDumpstateTraceType\n\nI removed the kAndroidBatteryStateTraceType I will leave the addition of kAndroidDumpstateTraceType standalone parsing to another CL.\n\n\u003e Well except those sort of things should be handled pre-parsing actually and stored in trackers so they can be picked up on the other side.\n\nI created a android_battery_stats_history_string_tracker.cc for this purpose. This tracker differs from all others i\u0027ve seen in that it does does not intern the string in the trace processor storage. Interning can\u0027t be done at this point. as to derive the final slice name, as this is only a partial string which needs to be concatinated with part of the raw event string.\n\nNot sure this is an issue, but just wanted to call out why this may look different than what you expect.",
       "parentUuid": "a33f5860_0cb6ca0e",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c19b3e_456d134d",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T17:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5236aebc_898a1e91",
       "range": {
         "startLine": 131,
         "startChar": 31,
