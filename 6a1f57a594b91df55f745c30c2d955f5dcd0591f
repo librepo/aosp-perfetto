@@ -33,6 +33,103 @@
       "message": "Lalit, this is a bit WIP, want to know if this is the approach you had in mind with the new file content API",
       "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36795332_31ac0eab",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:02:59Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ab82c8_fb57ba64",
+        "filename": "src/trace_processor/importers/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:02:59Z",
+      "side": 1,
+      "message": "Why is this in common? Why not in ETM?",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716c8a45_85b95c86",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T16:02:59Z",
+      "side": 1,
+      "message": "This feels too specific given that this is a very generic API. Can we name it so that it\u0027s clear that as register all files in folder? Also this needs to be documented in the shell docs.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 1,
+        "endLine": 1638,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8217bb0_9bef7077",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 1624,
+                "startChar": 0,
+                "endLine": 1625,
+                "endChar": 0
+              },
+              "replacement": "base::Status RegisterAllFilesInFolder(const std::string\u0026 path,\n                                      TraceProcessor\u0026 tp) {\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 1696,
+                "startChar": 0,
+                "endLine": 1697,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(\n        RegisterAllFilesInFolder(config.dev_flags[\"index-path\"], *tp));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
