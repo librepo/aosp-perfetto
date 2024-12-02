@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fd5d1c_7d90fded",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-02T15:26:41Z",
+      "side": 0,
+      "message": "What\u0027s the plan? Do we plan on reintroducing? If so how and when?\n\nWould like to see some plan here, so far it is feeling very ad-hoc what we are adding/removing.",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55d5023f_4bf9c050",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dbfeb77a43187602c11ebaf6fd0cbca15e0d083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
