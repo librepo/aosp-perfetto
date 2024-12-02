@@ -23,12 +23,14 @@
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "src/trace_processor/importers/common/address_range.h"
+#include "src/trace_processor/importers/common/elf_tracker.h"
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/virtual_memory_mapping.h"
 #include "src/trace_processor/importers/perf/aux_data_tokenizer.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/spe_tokenizer.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 
 namespace perfetto::trace_processor::perf_importer {
 namespace {
@@ -163,22 +165,33 @@ void PerfTracker::CreateKernelMemoryMapping(int64_t trace_ts,
       params.memory_range.size() == std::numeric_limits<uint64_t>::max()) {
     return;
   }
-  const KernelMemoryMapping* mapping =
-      &context_->mapping_tracker->CreateKernelMemoryMapping(std::move(params));
-
-  context_->storage->mutable_mmap_record_table()->Insert(
-      {trace_ts, std::nullopt, mapping->mapping_id()});
+  AddMapping(
+      trace_ts, std::nullopt,
+      context_->mapping_tracker->CreateKernelMemoryMapping(std::move(params)));
 }
 
 void PerfTracker::CreateUserMemoryMapping(int64_t trace_ts,
                                           UniquePid upid,
                                           CreateMappingParams params) {
-  const UserMemoryMapping* mapping =
-      &context_->mapping_tracker->CreateUserMemoryMapping(upid,
-                                                          std::move(params));
+  AddMapping(trace_ts, upid,
+             context_->mapping_tracker->CreateUserMemoryMapping(
+                 upid, std::move(params)));
+}
 
-  context_->storage->mutable_mmap_record_table()->Insert(
-      {trace_ts, upid, mapping->mapping_id()});
+void PerfTracker::AddMapping(int64_t trace_ts,
+                             std::optional<UniquePid> upid,
+                             const VirtualMemoryMapping& mapping) {
+  tables::MmapRecordTable::Row row;
+  row.ts = trace_ts;
+  row.upid = upid;
+  row.mapping_id = mapping.mapping_id();
+  if (mapping.build_id()) {
+    if (auto id = context_->elf_tracker->FindBuildId(*mapping.build_id()); id) {
+      row.file_id =
+          context_->storage->elf_file_table().FindById(*id)->file_id();
+    }
+  }
+  context_->storage->mutable_mmap_record_table()->Insert(row);
 }
 
 void PerfTracker::NotifyEndOfFile() {

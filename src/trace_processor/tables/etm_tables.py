@@ -25,6 +25,8 @@ from python.generators.trace_processor_table.public import CppTableId
 from python.generators.trace_processor_table.public import CppUint32
 from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
+from src.trace_processor.tables.metadata_tables import FILE_TABLE
+from src.trace_processor.tables.profiler_tables import STACK_PROFILE_MAPPING_TABLE
 
 ETM_V4_CONFIGURATION = Table(
     python_module=__file__,

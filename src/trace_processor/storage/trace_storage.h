@@ -612,6 +612,10 @@ class TraceStorage {
   tables::TraceFileTable* mutable_trace_file_table() {
     return &trace_file_table_;
   }
+  const tables::FileTable& file_table() const { return file_table_; }
+  tables::FileTable* mutable_file_table() { return &file_table_; }
+  const tables::ElfFileTable& elf_file_table() const { return elf_file_table_; }
+  tables::ElfFileTable* mutable_elf_file_table() { return &elf_file_table_; }
 
   const tables::CpuProfileStackSampleTable& cpu_profile_stack_sample_table()
       const {
@@ -1162,6 +1166,8 @@ class TraceStorage {
   tables::ProfilerSmapsTable profiler_smaps_table_{&string_pool_};
 
   tables::TraceFileTable trace_file_table_{&string_pool_};
+  tables::FileTable file_table_{&string_pool_};
+  tables::ElfFileTable elf_file_table_{&string_pool_};
 
   // Symbol tables (mappings from frames to symbol names)
   tables::SymbolTable symbol_table_{&string_pool_};

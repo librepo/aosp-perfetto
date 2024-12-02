@@ -22,6 +22,7 @@ import sys
 import tempfile
 from binascii import unhexlify
 from dataclasses import dataclass
+from itertools import chain, product
 from typing import List, Tuple, Optional
 
 from google.protobuf import text_format, message_factory, descriptor_pool
@@ -211,6 +212,9 @@ class TestCaseRunner:
         tmp_perf_file.name,
         trace_path,
     ]
+    if len(self.test.dev_flags) != 0:
+      cmd += ['--dev']
+      cmd += list(chain(*product(['--dev-flag'], self.test.dev_flags)))
     for sql_module_path in self.override_sql_module_paths:
       cmd += ['--override-sql-module', sql_module_path]
     tp = subprocess.Popen(
@@ -274,6 +278,9 @@ class TestCaseRunner:
         tmp_perf_file.name,
         trace_path,
     ]
+    if len(self.test.dev_flags) != 0:
+      cmd += ['--dev']
+      cmd += list(chain(*product(['--dev-flag'], self.test.dev_flags)))
     for sql_module_path in self.override_sql_module_paths:
       cmd += ['--override-sql-module', sql_module_path]
     tp = subprocess.Popen(

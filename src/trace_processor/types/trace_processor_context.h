@@ -40,8 +40,10 @@ class ClockTracker;
 class CpuTracker;
 class DeobfuscationMappingTable;
 class DescriptorPool;
+class ElfTracker;
 class EtwModule;
 class EventTracker;
+class FileTracker;
 class FlowTracker;
 class ForwardingTraceParser;
 class FtraceModule;
@@ -137,6 +139,8 @@ class TraceProcessorContext {
   std::unique_ptr<CpuTracker> cpu_tracker;
   std::unique_ptr<TraceFileTracker> trace_file_tracker;
   std::unique_ptr<LegacyV8CpuProfileTracker> legacy_v8_cpu_profile_tracker;
+  std::unique_ptr<ElfTracker> elf_tracker;
+  std::unique_ptr<FileTracker> file_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass

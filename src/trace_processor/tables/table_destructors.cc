@@ -72,6 +72,8 @@ FiledescriptorTable::~FiledescriptorTable() = default;
 ClockSnapshotTable::~ClockSnapshotTable() = default;
 MachineTable::~MachineTable() = default;
 TraceFileTable::~TraceFileTable() = default;
+FileTable::~FileTable() = default;
+ElfFileTable::~ElfFileTable() = default;
 
 // perf_tables.py
 MmapRecordTable::~MmapRecordTable() = default;

@@ -54,6 +54,7 @@
 #include "src/trace_processor/importers/art_method/art_method_parser_impl.h"
 #include "src/trace_processor/importers/art_method/art_method_tokenizer.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
+#include "src/trace_processor/importers/common/file_tracker.h"
 #include "src/trace_processor/importers/common/trace_file_tracker.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h"
@@ -942,6 +943,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_process_table());
   RegisterStaticTable(storage->mutable_filedescriptor_table());
   RegisterStaticTable(storage->mutable_trace_file_table());
+  RegisterStaticTable(storage->mutable_elf_file_table());
+  RegisterStaticTable(storage->mutable_file_table());
 
   RegisterStaticTable(storage->mutable_slice_table());
   RegisterStaticTable(storage->mutable_flow_table());
@@ -1218,6 +1221,11 @@ base::Status TraceProcessorImpl::DisableAndReadMetatrace(
       });
   *trace_proto = trace.SerializeAsArray();
   return base::OkStatus();
+}
+
+base::Status TraceProcessorImpl::RegisterFileContent(const std::string& path,
+                                                     TraceBlobView content) {
+  return context_.file_tracker->AddFile(path, std::move(content));
 }
 
 }  // namespace perfetto::trace_processor

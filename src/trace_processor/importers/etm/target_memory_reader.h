@@ -20,11 +20,14 @@
 #include <opencsd.h>
 #include <cstdint>
 #include <optional>
+#include "src/trace_processor/importers/common/address_range.h"
 
 namespace perfetto::trace_processor::etm {
 
 class MappingVersion;
 class TargetMemory;
+class MemoryContentProvider;
+class BinaryIndex;
 
 class TargetMemoryReader : public ITargetMemAccess {
  public:

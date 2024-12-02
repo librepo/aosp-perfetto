@@ -27,7 +27,9 @@
 #include "src/trace_processor/importers/common/clock_converter.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
+#include "src/trace_processor/importers/common/elf_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/file_tracker.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/global_args_tracker.h"
 #include "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h"
@@ -106,6 +108,8 @@ TraceProcessorContext::TraceProcessorContext(const InitArgs& args)
       });
 
   trace_file_tracker = std::make_unique<TraceFileTracker>(this);
+  elf_tracker = std::make_unique<ElfTracker>(this);
+  file_tracker = std::make_unique<FileTracker>(this);
   legacy_v8_cpu_profile_tracker =
       std::make_unique<LegacyV8CpuProfileTracker>(this);
 }

@@ -486,6 +486,69 @@ TRACE_FILE_TABLE = Table(
                 '''In which order where the files were processed.''',
         }))
 
+FILE_TABLE = Table(
+    python_module=__file__,
+    class_name='FileTable',
+    sql_name='__intrinsic_file',
+    columns=[
+        C('name', CppString()),
+        C('size', CppInt64()),
+    ],
+    tabledoc=TableDoc(
+        doc='''
+            Metadata related to the trace file parsed. Note the order in which
+            the files appear in this table corresponds to the order in which
+            they are read and sent to the tokenization stage.
+        ''',
+        group='Misc',
+        columns={
+            'parent_id':
+                '''
+                  Parent file. E.g. files contained in a zip file will point to
+                  the zip file.
+                ''',
+            'name':
+                '''File name, if known, NULL otherwise''',
+            'size':
+                '''Size in bytes''',
+            'trace_type':
+                '''Trace type''',
+            'processing_order':
+                '''In which order where the files were processed.''',
+        }))
+
+ELF_FILE_TABLE = Table(
+    python_module=__file__,
+    class_name='ElfFileTable',
+    sql_name='__intrinsic_elf_file',
+    columns=[
+        C('file_id', CppTableId(FILE_TABLE)),
+        C('load_bias', CppInt64()),
+        C('build_id', CppOptional(CppString())),
+    ],
+    tabledoc=TableDoc(
+        doc='''
+            Metadata related to the trace file parsed. Note the order in which
+            the files appear in this table corresponds to the order in which
+            they are read and sent to the tokenization stage.
+        ''',
+        group='Misc',
+        columns={
+            'parent_id':
+                '''
+                  Parent file. E.g. files contained in a zip file will point to
+                  the zip file.
+                ''',
+            'name':
+                '''File name, if known, NULL otherwise''',
+            'size':
+                '''Size in bytes''',
+            'trace_type':
+                '''Trace type''',
+            'processing_order':
+                '''In which order where the files were processed.''',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     ARG_TABLE,
@@ -501,4 +564,6 @@ ALL_TABLES = [
     RAW_TABLE,
     THREAD_TABLE,
     TRACE_FILE_TABLE,
+    FILE_TABLE,
+    ELF_FILE_TABLE,
 ]

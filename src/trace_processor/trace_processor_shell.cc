@@ -47,6 +47,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"  // IWYU pragma: keep
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/scoped_mmap.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -55,6 +56,8 @@
 #include "perfetto/trace_processor/iterator.h"
 #include "perfetto/trace_processor/metatrace_config.h"
 #include "perfetto/trace_processor/read_trace.h"
+#include "perfetto/trace_processor/trace_blob.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/profiling/deobfuscator.h"
 #include "src/profiling/symbolizer/local_symbolizer.h"
@@ -1618,6 +1621,21 @@ base::Status MaybeUpdateSqlModules(const CommandLineOptions& options) {
   return base::OkStatus();
 }
 
+base::Status IndexPath(const std::string& path, TraceProcessor& tp) {
+  std::vector<std::string> files;
+  RETURN_IF_ERROR(base::ListFilesRecursive(path, files));
+  for (std::string file : files) {
+    file = path + "/" + file;
+    base::ScopedMmap mmap = base::ReadMmapWholeFile(file.c_str());
+    if (!mmap.IsValid()) {
+      return base::ErrStatus("Failed to mmap file: %s", file.c_str());
+    }
+    RETURN_IF_ERROR(tp.RegisterFileContent(
+        file, TraceBlobView(TraceBlob::FromMmap(std::move(mmap)))));
+  }
+  return base::OkStatus();
+}
+
 base::Status TraceProcessorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
@@ -1672,6 +1690,10 @@ base::Status TraceProcessorMain(int argc, char** argv) {
     metatrace_config.override_buffer_size = options.metatrace_buffer_capacity;
     metatrace_config.categories = options.metatrace_categories;
     tp->EnableMetatrace(metatrace_config);
+  }
+
+  if (config.dev_flags.count("index-path")) {
+    RETURN_IF_ERROR(IndexPath(config.dev_flags["index-path"], *tp));
   }
 
   // Descriptor pool used for printing output as textproto. Building on top of
