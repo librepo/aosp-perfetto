@@ -160,6 +160,8 @@ class IntructionCursor : public sqlite::Module<EtmIterateRangeVtable>::Cursor {
         StorageHandle(storage_).GetEtmV4Config(range->config_id);
     instr_info_.pe_type.arch = config.etm_v4_config().archVersion();
     instr_info_.pe_type.profile = config.etm_v4_config().coreProfile();
+    instr_info_.dsb_dmb_waypoints = 0;  // Not used in ETM
+    instr_info_.wfi_wfe_branch = config.etm_v4_config().wfiwfeBranch();
     instr_info_.isa = range->isa;
     instr_info_.instr_addr = range->st_addr;
 
