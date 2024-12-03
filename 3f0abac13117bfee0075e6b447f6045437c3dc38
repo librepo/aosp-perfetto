@@ -162,6 +162,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42ea06d_f852f3fe",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T09:32:36Z",
+      "side": 1,
+      "message": "Ups, forgot to upload.",
+      "parentUuid": "da97ee43_143ee7e1",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a62561_43ce7ba0",
@@ -299,6 +323,30 @@
       "side": 1,
       "message": "AS above?",
       "parentUuid": "ac6a422b_e4ae5df6",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 9
+      },
+      "revId": "3f0abac13117bfee0075e6b447f6045437c3dc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09108e0e_fb9f67f3",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T09:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c174ea7_15146f24",
       "range": {
         "startLine": 163,
         "startChar": 0,
