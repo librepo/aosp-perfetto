@@ -18,14 +18,17 @@
 #define INCLUDE_PERFETTO_TRACE_PROCESSOR_TRACE_PROCESSOR_H_
 
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
+#include "perfetto/base/status.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/iterator.h"
 #include "perfetto/trace_processor/metatrace_config.h"
 #include "perfetto/trace_processor/status.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
 
 namespace perfetto {
@@ -143,6 +146,9 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   // functionality to |RegisterSqlModule()| and the only difference is in
   // the argument, which is directly translatable to |SqlPackage|.
   virtual base::Status RegisterSqlModule(SqlModule) = 0;
+
+  virtual base::Status RegisterFileContent(const std::string& path,
+                                           TraceBlobView content) = 0;
 };
 
 }  // namespace trace_processor
