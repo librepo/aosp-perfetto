@@ -1628,8 +1628,10 @@ if (enable_perfetto_grpc) {
 if (enable_perfetto_etm_importer) {
   config("open_csd_config") {
     visibility = _buildtools_visibility
-    include_dirs = [ "open_csd/decoder/include" ]
     cflags = [
+      # Using -isystem instead of include_dirs (-I), so we don't need to
+      # suppress warnings coming from third-party headers. Doing so would mask
+      # warnings in our own code.
       perfetto_isystem_cflag,
       rebase_path("open_csd/decoder/include", root_build_dir),
     ]
