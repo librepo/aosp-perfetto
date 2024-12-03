@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0eae481_f04e9fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T09:22:10Z",
+      "side": 1,
+      "message": "Ok I was able to fix the GCC issues. It seems that one of the opencsd header files has some inline functions that throw exceptions. This was causing some trouble when compiling some of the perfetto files (as we do compile with no exceptions). We do not really use those headers at all, so maybe that is why clang was not complaining. Anyway, I guess compiling all perfetto etm code with exceptions and rtti to fix the issue would have fixed it, but that seemed a bit too big of a change, so instead I created my own opencsd.h header where I only include the relevant headers and that did the trick.\n\nLalit PTAL and let me know what you think of the approach.",
+      "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
