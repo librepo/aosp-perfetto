@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d140b227_92d127a3",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-03T15:14:16Z",
+      "side": 1,
+      "message": "Having an empty string seems strange. Should we use \"unknown\" or similar if we don\u0027t know? That\u0027s what we do elsewhere in trace processor.",
+      "range": {
+        "startLine": 303,
+        "startChar": 29,
+        "endLine": 303,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5233e3e_1a356d4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "          tracks::Dimensions(\"unk\", \"capacity_pct\"));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "          tracks::Dimensions(\"unk\", \"charge_uah\"));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "          tracks::Dimensions(\"unk\", \"voltage_uv\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5b7cdaa1d503438b05082671f36567f138b9f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
