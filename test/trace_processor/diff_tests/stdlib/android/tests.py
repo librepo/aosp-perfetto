@@ -1146,6 +1146,33 @@ class AndroidStdlib(TestSuite):
         3556,3549,"HeapTaskDaemon","com.android.externalstorage","collector_transition",0,0.450000,2.038000,2.488000,166379142,123781761,32547509,0,0,10049872
         """))
 
+  def test_garbage_collection_tuning_metrics(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.garbage_collection;
+        SELECT
+        allocation_rate,
+        heap_utilization,
+        gc_cpu_rate,
+        gc_android_startup_rate,
+        efficiency,
+        android_startup_efficiency,
+        gc_metrics_window_dur,
+        gc_cpu,
+        heap_allocated_mb,
+        gc_during_android_startup_n,
+        gc_during_android_startup_d,
+        heap_utilization_numerator,
+        heap_utilization_denominator
+        FROM android_garbage_collection_tuning_metrics
+        JOIN android_garbage_collection_tuning_metrics_unagg
+      """,
+        out=Csv("""
+        "allocation_rate","heap_utilization","gc_cpu_rate","gc_android_startup_rate","efficiency","android_startup_efficiency","gc_metrics_window_dur","gc_cpu","heap_allocated_mb","gc_during_android_startup_n","gc_during_android_startup_d","heap_utilization_numerator","heap_utilization_denominator"
+        2.062690,0.704263,0.163211,"[NULL]",30.096314,"[NULL]",3448409265,562818530,7.113000,"[NULL]","[NULL]",2490100462.023000,3535754398.599000
+        """))
+
   def test_input_events(self):
     return DiffTestBlueprint(
         trace=DataPath('post_boot_trace.atr'),
