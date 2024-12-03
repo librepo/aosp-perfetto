@@ -22,7 +22,6 @@ import {
 } from './css_constants';
 import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
 import {Size2D} from '../base/geom';
-import {Panel} from './panel_container';
 import {canvasClip} from '../base/canvas_utils';
 import {TimeScale} from '../base/time_scale';
 import {TraceImpl} from '../core/trace_impl';
@@ -133,9 +132,8 @@ function drawIBar(
   ctx.fillText(label, xPosLabel, yMid);
 }
 
-export class TimeSelectionPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class TimeSelectionPanel {
+  readonly height = 10;
 
   constructor(private readonly trace: TraceImpl) {}
 
@@ -176,7 +174,7 @@ export class TimeSelectionPanel implements Panel {
       }
     }
 
-    const localArea = this.trace.timeline.selectedArea;
+    const localArea = this.trace.timeline.temporaryArea;
     const selection = this.trace.selection.selection;
     if (localArea !== undefined) {
       const start = Time.min(localArea.start, localArea.end);
