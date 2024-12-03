@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03c3d40_e9883403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T11:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f7b8e62_f3f522cb",
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36795332_31ac0eab",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yep, wanted to make sure this is what you had in mind.",
       "parentUuid": "36795332_31ac0eab",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be54cf3_5ca54481",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T11:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7786cd89_ddb4e533",
       "range": {
         "startLine": 148,
         "startChar": 56,
@@ -143,6 +185,30 @@
       "side": 1,
       "message": "Please do. We can move it out later if someone would implement it.",
       "parentUuid": "2b1dbd29_1b3e6f99",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a203448b_a5cb3d3f",
+        "filename": "src/trace_processor/importers/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T11:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa36fc0_3031182d",
       "range": {
         "startLine": 31,
         "startChar": 21,
@@ -242,6 +308,30 @@
       "side": 1,
       "message": "I don\u0027t think it is necessary, seems fine to also do on production.",
       "parentUuid": "97402a2f_6d7a54ba",
+      "range": {
+        "startLine": 1622,
+        "startChar": 1,
+        "endLine": 1638,
+        "endChar": 0
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c35ecf_d24fe903",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T11:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81b0ec3_4e2ebd27",
       "range": {
         "startLine": 1622,
         "startChar": 1,
