@@ -164,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dd3f50_897bbcd4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-03T06:26:10Z",
+      "side": 1,
+      "message": "Made changes Based on this: go/android-frames-perfetto-changes",
+      "parentUuid": "66450f5d_08796459",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d24ced_1fb46b8c",
