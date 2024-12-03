@@ -36,6 +36,19 @@ export class HighPrecisionTimeSpan {
    * @param start The start of the span.
    * @param end The end of the span.
    */
+  static fromHpTime(
+    start: HighPrecisionTime,
+    end: HighPrecisionTime,
+  ): HighPrecisionTimeSpan {
+    return new HighPrecisionTimeSpan(start, Number(end.sub(start)));
+  }
+
+  /**
+   * Create a new span from integral start and end points.
+   *
+   * @param start The start of the span.
+   * @param end The end of the span.
+   */
   static fromTime(start: time, end: time): HighPrecisionTimeSpan {
     return new HighPrecisionTimeSpan(
       new HighPrecisionTime(start),

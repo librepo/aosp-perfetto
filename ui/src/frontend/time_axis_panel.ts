@@ -23,17 +23,15 @@ import {
   TickType,
 } from './gridline_helper';
 import {Size2D} from '../base/geom';
-import {Panel} from './panel_container';
 import {TimeScale} from '../base/time_scale';
 import {canvasClip} from '../base/canvas_utils';
 import {Trace} from '../public/trace';
 import {assertUnreachable} from '../base/logging';
 import {TimestampFormat} from '../public/timeline';
 
-export class TimeAxisPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class TimeAxisPanel {
   readonly id = 'time-axis-panel';
+  readonly height = 22;
 
   constructor(private readonly trace: Trace) {}
 
