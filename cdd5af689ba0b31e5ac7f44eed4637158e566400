@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc7c9f1_383ff084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T20:17:03Z",
+      "side": 1,
+      "message": "With lalitm@ OOO for a week, I\u0027m comfortable giving a +2 on this to land it.  But no worries if you\u0027d prefer wait for lalitm@ to review.",
+      "revId": "cdd5af689ba0b31e5ac7f44eed4637158e566400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
