@@ -14,6 +14,7 @@
 -- limitations under the License.
 --
 
+INCLUDE PERFETTO MODULE android.startup.startups;
 INCLUDE PERFETTO MODULE slices.with_context;
 
 -- Collect all GC slices. There's typically one enclosing slice but sometimes the
@@ -216,3 +217,153 @@ SELECT
   SUM(IIF(state = 'S', dur, 0)) AS gc_int_dur
 FROM agg_events
 GROUP BY gc_id;
+
+-- A window of the trace to use for GC tuning metrics.
+-- We can't reliably use trace_dur(), because often it spans far outside the
+-- range of relevant data. Instead pick the window based on when we have
+-- 'Heap size (KB)' data available.
+CREATE PERFETTO VIEW _gc_metrics_window
+AS
+SELECT
+  MIN(ts) AS gc_metrics_window_start,
+  MAX(ts) AS gc_metrics_window_end,
+  MAX(ts) - MIN(ts) AS gc_metrics_window_dur
+FROM counter AS c
+LEFT JOIN process_counter_track AS t on c.track_id = t.id
+WHERE t.name='Heap size (KB)';
+
+-- Count heap allocations by summing positive changes to the 'Heap size (KB)'
+-- counter.
+CREATE PERFETTO VIEW _gc_heap_allocated
+AS
+SELECT
+  CASE WHEN LAG(c.value) OVER (PARTITION BY upid ORDER BY ts) < c.value THEN c.value - LAG(c.value) OVER (PARTITION BY upid ORDER BY ts) ELSE 0 END as allocated
+FROM counter AS c
+LEFT JOIN process_counter_track AS t on c.track_id = t.id
+WHERE t.name='Heap size (KB)';
+
+-- Span join startup events with GC events to get GC time spent during
+-- startup. This is a proxy metric representing the cost of GC to startup, due
+-- to pauses on relevant mutator threads and/or CPU contention.
+CREATE VIRTUAL TABLE _gc_android_startups
+USING
+  SPAN_JOIN(android_startups PARTITIONED startup_id, _gc_slice_heap);
+
+-- Estimate heap utilization across the trace.
+-- We weight the utilization by gc_period, which is meant to represent the time
+-- since the previous GC. We approximate gc_period as time to the start of the
+-- process or metrics utilization in case there is no previous GC for the
+-- process.
+CREATE PERFETTO VIEW _gc_heap_utilization AS
+SELECT
+  SUM(gc_period * min_heap_mb) AS heap_utilization_numerator,
+  SUM(gc_period * max_heap_mb) AS heap_utilization_denominator
+FROM (
+  SELECT
+    gc_ts + gc_dur - LAG(gc_ts + gc_dur) OVER (PARTITION BY upid ORDER BY gc_ts) AS gc_period,
+    min_heap_mb,
+    max_heap_mb
+  FROM (
+    SELECT
+      upid, gc_ts, gc_dur, min_heap_mb, max_heap_mb
+    FROM android_garbage_collection_events
+    UNION SELECT
+      upid,
+      (CASE WHEN start_ts IS NULL THEN gc_metrics_window_start ELSE MAX(start_ts, gc_metrics_window_start) END) as gc_ts,
+      0 as gc_dur,
+      0 as min_heap_mb,
+      0 as max_heap_mb
+    FROM process
+    JOIN _gc_metrics_window
+  )
+  WHERE min_heap_mb IS NOT NULL
+);
+
+-- Pre-aggregated GC tuning metrics for the trace.
+-- Suitable for consumption by metrics pipelines interested in aggregating
+-- across multiple traces. Not much use to humans.
+CREATE PERFETTO TABLE android_garbage_collection_tuning_metrics_unagg (
+  -- Duration of time that the tuning metrics apply to.
+  gc_metrics_window_dur DURATION,
+  -- Total CPU time spent Running in GC threads, in nanoseconds.
+  gc_cpu DURATION,
+  -- Total MB of allocations made on the heap.
+  heap_allocated_mb DOUBLE,
+  -- Time GC is running during app startup.
+  gc_during_android_startup_n DURATION,
+  -- Time in the trace spent doing android startup.
+  gc_during_android_startup_d DURATION,
+  -- Numerator for heap utilization calculation
+  heap_utilization_numerator DOUBLE,
+  -- Denominator for heap utilization calculation
+  heap_utilization_denominator DOUBLE
+  )
+AS
+SELECT
+  gc_metrics_window_dur,
+  gc_cpu,
+  heap_allocated_mb,
+  gc_during_android_startup_n,
+  gc_during_android_startup_d,
+  heap_utilization_numerator,
+  heap_utilization_denominator
+FROM _gc_metrics_window
+JOIN (
+  SELECT SUM(gc_running_dur) AS gc_cpu
+  FROM android_garbage_collection_events
+)
+JOIN (
+  SELECT SUM(allocated)/1e3 AS heap_allocated_mb
+  FROM _gc_heap_allocated
+)
+JOIN (
+  SELECT SUM(dur) AS gc_during_android_startup_n
+  FROM _gc_android_startups
+)
+JOIN (
+  SELECT SUM(dur) AS gc_during_android_startup_d
+  FROM android_startups
+)
+JOIN (
+  SELECT heap_utilization_numerator, heap_utilization_denominator
+  FROM _gc_heap_utilization
+);
+
+-- Aggregated GC tuning metrics for the trace.
+-- Gives human readable metrics for a particular trace. Not much use
+-- in aggregating across multiple traces.
+CREATE PERFETTO TABLE android_garbage_collection_tuning_metrics (
+  -- Overall rate of heap allocations in MB per second. This gives a sense of
+  -- how much allocation activity is going on during the trace.
+  allocation_rate DOUBLE,
+  -- Overall heap utilization. This gives a sense of how aggressive GC is
+  -- during this trace.
+  heap_utilization DOUBLE,
+  -- CPU time spent doing GC, as a fraction of the duration of the trace.
+  -- This gives a sense of the battery cost of GC.
+  gc_cpu_rate DOUBLE,
+  -- Time GC is running during app startup, as a fraction of startup time in
+  -- the trace. This gives a sense of how much potential interference there
+  -- is between GC and application startup.
+  gc_android_startup_rate DOUBLE,
+  -- A measure of how efficient GC is, independent of how aggressively GC is
+  -- tuned. Larger values indicate more efficient GC, so larger is better.
+  efficiency DOUBLE,
+  -- A measure of how efficient GC is with regards to application startup
+  -- interference, independent of how aggressively GC is tuned. Larger
+  -- values indicate more efficient GC, so larger is better.
+  android_startup_efficiency DOUBLE
+  )
+AS
+SELECT
+  allocation_rate, heap_utilization, gc_cpu_rate, gc_android_startup_rate,
+  allocation_rate * heap_utilization / (gc_cpu_rate * (1 - heap_utilization)) AS efficiency,
+  allocation_rate * heap_utilization / (gc_android_startup_rate * (1 - heap_utilization)) AS android_startup_efficiency
+FROM (
+  SELECT
+    gc_cpu * 1.0 / gc_metrics_window_dur AS gc_cpu_rate,
+    gc_during_android_startup_n * 1.0 / gc_during_android_startup_d AS gc_android_startup_rate,
+    heap_allocated_mb * 1e9 / gc_metrics_window_dur AS allocation_rate,
+    heap_utilization_numerator / heap_utilization_denominator AS heap_utilization
+  FROM android_garbage_collection_tuning_metrics_unagg
+);

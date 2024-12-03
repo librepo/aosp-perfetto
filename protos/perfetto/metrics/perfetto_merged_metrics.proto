@@ -474,6 +474,55 @@ message AndroidFrameTimelineMetric {
 
 // End of protos/perfetto/metrics/android/android_frame_timeline_metric.proto
 
+// Begin of protos/perfetto/metrics/android/android_garbage_collection_tuning_metric.proto
+
+message AndroidGarbageCollectionTuningMetric {
+  // Overall rate of heap allocations in MB per second. This gives a sense of
+  // how much allocation activity is going on during the trace.
+  optional double allocation_rate = 1;
+  // Overall heap utilization. This gives a sense of how aggressive GC is
+  // during this trace.
+  optional double heap_utilization = 2;
+  // CPU time spent doing GC, as a fraction of the duration of the trace.
+  // This gives a sense of the battery cost of GC.
+  optional double gc_cpu_rate = 3;
+  // Time GC is running during app startup, as a fraction of startup time in
+  // the trace. This gives a sense of how much potential interference there
+  // is between GC and application startup.
+  optional double gc_android_startup_rate = 4;
+  // A measure of how efficient GC is, independent of how aggressively GC is
+  // tuned. Larger values indicate more efficient GC, so larger is better.
+  optional double efficiency = 5;
+  // A measure of how efficient GC is with regards to application startup
+  // interference, independent of how aggressively GC is tuned. Larger
+  // values indicate more efficient GC, so larger is better.
+  optional double android_startup_efficiency = 6;
+}
+
+
+// End of protos/perfetto/metrics/android/android_garbage_collection_tuning_metric.proto
+
+// Begin of protos/perfetto/metrics/android/android_garbage_collection_tuning_unagg_metric.proto
+
+message AndroidGarbageCollectionTuningUnaggMetric {
+  // Duration of time in nanoseconds that the tuning metrics apply to.
+  optional int64 gc_metrics_window_dur = 1;
+  // Total CPU time spent Running in GC threads, in nanoseconds.
+  optional int64 gc_cpu = 2;
+  // Total MB of allocations made on the heap.
+  optional double heap_allocated_mb = 3;
+  // Time GC is running during app startup, in nanoseconds.
+  optional int64 gc_during_android_startup_n = 4;
+  // Time in the trace spent doing android startup, in nanoseconds.
+  optional int64 gc_during_android_startup_d = 5;
+  // Numerator for heap utilization calculation
+  optional double heap_utilization_numerator = 6;
+  // Denominator for heap utilization calculation
+  optional double heap_utilization_denominator = 7;
+}
+
+// End of protos/perfetto/metrics/android/android_garbage_collection_tuning_unagg_metric.proto
+
 // Begin of protos/perfetto/metrics/android/android_oom_adjuster_metric.proto
 
 message AndroidOomAdjusterMetric {
@@ -3075,7 +3124,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 76
+// Next id: 78
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -3292,6 +3341,12 @@ message TraceMetrics {
 
   // Android Wattson estimate during time windows defined by atrace apps.
   optional AndroidWattsonTimePeriodMetric wattson_atrace_apps_rails = 75;
+
+  // Android garbage collection tuning metrics
+  optional AndroidGarbageCollectionTuningUnaggMetric
+      android_garbage_collection_tuning_unagg = 76;
+  optional AndroidGarbageCollectionTuningMetric
+      android_garbage_collection_tuning = 77;
 
   // Android
   // Demo extensions.
