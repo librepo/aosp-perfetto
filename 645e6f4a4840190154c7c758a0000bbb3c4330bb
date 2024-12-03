@@ -39,6 +39,30 @@
       },
       "revId": "645e6f4a4840190154c7c758a0000bbb3c4330bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570200ec_b0e97be9",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-03T22:54:49Z",
+      "side": 1,
+      "message": "Should this still be readonly if the state is updated in the child component when the user selects a table?",
+      "parentUuid": "65dc01e3_a6aef728",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "645e6f4a4840190154c7c758a0000bbb3c4330bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
