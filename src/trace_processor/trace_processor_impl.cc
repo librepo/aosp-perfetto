@@ -148,6 +148,7 @@
 #include "src/trace_processor/importers/etm/file_tracker.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/etm_iterate_range_vtable.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/operators/symbolize_vtable.h"
 #endif
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -898,6 +899,10 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   engine_->sqlite_engine()->RegisterVirtualTableModule<SliceMipmapOperator>(
       "__intrinsic_slice_mipmap",
       std::make_unique<SliceMipmapOperator::Context>(engine_.get()));
+  if (config_.dev_flags.count("index-path")) {
+    engine_->sqlite_engine()->RegisterVirtualTableModule<SymbolizeVtable>(
+        "__intrinsic_symbolize", storage);
+  }
 #if PERFETTO_BUILDFLAG(PERFETTO_ENABLE_ETM_IMPORTER)
   engine_->sqlite_engine()
       ->RegisterVirtualTableModule<etm::EtmDecodeTraceVtable>(
