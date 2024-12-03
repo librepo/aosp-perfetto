@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8e61ac_38f4bd64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-03T23:50:34Z",
+      "side": 1,
+      "message": "CL for the StringViewSplitter discussed in aosp/3368462",
+      "revId": "08d1b008dcd711b1c98de25d3fc3861292d7ffa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
