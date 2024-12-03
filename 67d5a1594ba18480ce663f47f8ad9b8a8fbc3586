@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1055a92_636b620c",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-03T15:06:37Z",
+      "side": 1,
+      "message": "Has Google3 been fixed now?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "67d5a1594ba18480ce663f47f8ad9b8a8fbc3586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
