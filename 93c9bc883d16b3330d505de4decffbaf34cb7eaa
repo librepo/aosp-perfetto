@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a077791_dbe14906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T13:32:46Z",
+      "side": 1,
+      "message": "Rasika this is the patch I was referring to.\n\nLalit, this is just FYI, I don\u0027t know if it would be acceptable to land this given that the library would now be spawning a new process. I think the proper way of doing this would be to either pass a Symbolizer interface into TP from shell (and let shell deal with the impl detail) or we would need to link agains llvm and use the module that does symbolization. In any case I will not be doing any of that, so Rasika I\u0027ll leave it to you.",
+      "revId": "93c9bc883d16b3330d505de4decffbaf34cb7eaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
