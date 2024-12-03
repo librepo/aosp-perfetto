@@ -50,6 +50,8 @@ source_set("etm_impl") {
   sources = [
     "element_cursor.cc",
     "element_cursor.h",
+    "elf_tracker.cc",
+    "elf_tracker.h",
     "error_logger.cc",
     "error_logger.h",
     "etm_tracker.cc",
@@ -58,6 +60,8 @@ source_set("etm_impl") {
     "etm_v4_stream.cc",
     "etm_v4_stream.h",
     "etm_v4_stream_demultiplexer.cc",
+    "file_tracker.cc",
+    "file_tracker.h",
     "frame_decoder.cc",
     "frame_decoder.h",
     "mapping_version.cc",
