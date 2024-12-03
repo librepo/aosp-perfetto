@@ -247,6 +247,24 @@ class AndroidMetrics(TestSuite):
         query=Metric('android_garbage_collection_unagg'),
         out=Path('android_garbage_collection_unagg.out'))
 
+  def test_android_garbage_collection_stats(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query=Metric('android_garbage_collection_stats'),
+        out=TextProto(r"""
+          android_garbage_collection_stats {
+            ts: 1737049397430
+            dur: 3448409265
+            heap_size_mb: 47.71382935139487
+            allocation_rate: 2.062690201013597
+            heap_live_mbs: 2.4901004620230003
+            heap_total_mbs: 3.535754398599
+            heap_utilization: 0.7042628478408095
+            gc_cpu_rate: 0.16321105957821977
+            gc_cpu_efficiency: 30.09631427439396
+          }
+         """))
+
   def test_android_auto_multiuser_switch(self):
     return DiffTestBlueprint(
         trace=TextProto(r"""
