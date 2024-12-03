@@ -13,239 +13,173 @@
 // limitations under the License.
 
 /**
- * Canvases have limits on their maximum size (which is determined by the
- * system). Usually, this limit is fairly large, but can be as small as
- * 4096x4096px on some machines.
+ * VirtualCanvas - A Mithril Component for Virtual Canvas Rendering
  *
- * If we need a super large canvas, we need to use a different approach.
+ * This module provides a Mithril component that acts as a scrolling container
+ * for tall and/or wide content. It overlays a floating canvas on top of its
+ * content rendered inside it, which stays in the viewport of scrolling
+ * container element as the user scrolls, allowing for rendering of large-scale
+ * visualizations which would be too large for a normal HTML canvas element.
  *
- * Unless the user has a huge monitor, most of the time any sufficiently large
- * canvas will overflow it's container, so we assume this container is set to
- * scroll so that the user can actually see all of the canvas. We can take
- * advantage of the fact that users may only see a small portion of the canvas
- * at a time. So, if we position a small floating canvas element over the
- * viewport of the scrolling container, we can approximate a huge canvas using a
- * much smaller one.
- *
- * Given a target element and it's scrolling container, VirtualCanvas turns an
- * empty HTML element into a "virtual" canvas with virtually unlimited size
- * using the "floating" canvas technique described above.
+ * Key Features:
+ * - Supports horizontal, vertical, or both axes scrolling, moving the canvas
+ *   while the user scrolls to keep it in the viewport.
+ * - Automatically handles canvas resizing using resize observers, including
+ *   scaling for high DPI displays.
+ * - Calls a callback whenever the canvas needs to be redrawn.
  */
 
+import m from 'mithril';
 import {DisposableStack} from '../base/disposable_stack';
-import {Bounds2D, Rect2D, Size2D} from '../base/geom';
+import {findRef, toHTMLElement} from '../base/dom_utils';
+import {Rect2D, Size2D} from '../base/geom';
+import {assertExists} from '../base/logging';
+import {raf} from '../core/raf_scheduler';
+import {VirtualCanvasHelper} from './virtual_canvas_helper';
 
-export type LayoutShiftListener = (
-  canvas: HTMLCanvasElement,
-  rect: Rect2D,
-) => void;
+const CANVAS_CONTAINER_REF = 'canvas-container';
+const CANVAS_OVERDRAW_PX = 300;
+const CANVAS_TOLERANCE_PX = 100;
 
-export type CanvasResizeListener = (
-  canvas: HTMLCanvasElement,
-  width: number,
-  height: number,
-) => void;
+export interface VirtualCanvasPaintContext {
+  // Canvas rendering context.
+  readonly ctx: CanvasRenderingContext2D;
 
-export interface VirtualCanvasOpts {
-  // How much buffer to add above and below the visible window.
-  overdrawPx: number;
+  // The size of the virtual canvas element.
+  readonly virtualCanvasSize: Size2D;
 
-  // If true, the canvas will remain within the bounds on the target element at
-  // all times.
-  //
-  // If false, the canvas is allowed to overflow the bounds of the target
-  // element to avoid resizing unnecessarily.
-  avoidOverflowingContainer: boolean;
+  // The bounding box of the actual canvas W.R.T to the virtual canvas element.
+  readonly floatingCanvasRect: Rect2D;
 }
 
-export class VirtualCanvas implements Disposable {
-  private readonly _trash = new DisposableStack();
-  private readonly _canvasElement: HTMLCanvasElement;
-  private readonly _targetElement: HTMLElement;
+export interface VirtualCanvasAttrs {
+  // Additional class name applied to the root element.
+  readonly className?: string;
 
-  // Describes the offset of the canvas w.r.t. the "target" container
-  private _canvasRect: Rect2D;
-  private _layoutShiftListener?: LayoutShiftListener;
-  private _canvasResizeListener?: CanvasResizeListener;
+  // Which axes should be scrollable.
+  readonly scrollAxes?: 'none' | 'x' | 'y' | 'both';
 
-  /**
-   * @param targetElement The element to turn into a virtual canvas. The
-   * dimensions of this element are used to size the canvas, so ensure this
-   * element is sized appropriately.
-   * @param containerElement The scrolling container to be used for determining
-   * the size and position of the canvas. The targetElement should be a child of
-   * this element.
-   * @param opts Setup options for the VirtualCanvas.
-   */
-  constructor(
-    targetElement: HTMLElement,
-    containerElement: Element,
-    opts?: Partial<VirtualCanvasOpts>,
-  ) {
-    const {overdrawPx = 100, avoidOverflowingContainer} = opts ?? {};
+  // Called when the canvas needs to be repainted due to a layout shift or
+  // or resize.
+  onCanvasRepaint?(ctx: VirtualCanvasPaintContext): void;
 
-    // Returns what the canvas rect should look like
-    const getCanvasRect = () => {
-      const containerRect = new Rect2D(
-        containerElement.getBoundingClientRect(),
-      );
-      const targetElementRect = targetElement.getBoundingClientRect();
+  // Called when the canvas is resized. This ill immediately be followed by a
+  // call to onCanvasRedraw().
+  onCanvasResized?(size: Size2D): void;
+}
 
-      // Calculate the intersection of the container's viewport and the target
-      const intersection = containerRect.intersect(targetElementRect);
+// This mithril component acts as scrolling container for tall and/or wide
+// content. Adds a virtually scrolling canvas over the top of any child elements
+// rendered inside it.
+export class VirtualCanvas implements m.ClassComponent<VirtualCanvasAttrs> {
+  private readonly trash = new DisposableStack();
+  private ctx?: CanvasRenderingContext2D;
+  private virtualCanvas?: VirtualCanvasHelper;
+  private attrs?: VirtualCanvasAttrs;
 
-      // Pad the intersection by the overdraw amount
-      const intersectionExpanded = intersection.expand(overdrawPx);
+  view({attrs, children}: m.CVnode<VirtualCanvasAttrs>) {
+    this.attrs = attrs;
+    return m(
+      '.pf-virtual-canvas', // The scrolling container
+      {
+        className: attrs.className,
+        style: {
+          overflowY:
+            attrs.scrollAxes === 'both' || attrs.scrollAxes === 'y'
+              ? 'auto'
+              : 'visible',
+          overflowX:
+            attrs.scrollAxes === 'both' || attrs.scrollAxes === 'x'
+              ? 'auto'
+              : 'visible',
+        },
+      },
+      m(
+        '.pf-content-container', // Container for scrolling element, used for sizing the canvas
+        children,
+        // Put canvas container after content so it appears on top. An actual
+        // canvas element will be created inside here by the
+        // VirtualCanvasHelper.
+        m('.pf-canvas-container', {ref: CANVAS_CONTAINER_REF}),
+      ),
+    );
+  }
 
-      // Intersect with the original target rect unless we want to avoid resizes
-      const canvasTargetRect = avoidOverflowingContainer
-        ? intersectionExpanded.intersect(targetElementRect)
-        : intersectionExpanded;
-
-      return canvasTargetRect.reframe(targetElementRect);
-    };
-
-    const updateCanvas = () => {
-      let repaintRequired = false;
-
-      const canvasRect = getCanvasRect();
-      const canvasRectPrev = this._canvasRect;
-      this._canvasRect = canvasRect;
-
-      if (
-        canvasRectPrev.width !== canvasRect.width ||
-        canvasRectPrev.height !== canvasRect.height
-      ) {
-        // Canvas needs to change size, update its size
-        canvas.style.width = `${canvasRect.width}px`;
-        canvas.style.height = `${canvasRect.height}px`;
-        this._canvasResizeListener?.(
-          canvas,
-          canvasRect.width,
-          canvasRect.height,
-        );
-        repaintRequired = true;
-      }
-
-      if (
-        canvasRectPrev.left !== canvasRect.left ||
-        canvasRectPrev.top !== canvasRect.top
-      ) {
-        // Canvas needs to move, update the transform
-        canvas.style.transform = `translate(${canvasRect.left}px, ${canvasRect.top}px)`;
-        repaintRequired = true;
-      }
-
-      repaintRequired && this._layoutShiftListener?.(canvas, canvasRect);
-    };
-
-    containerElement.addEventListener('scroll', updateCanvas, {
-      passive: true,
-    });
-    this._trash.defer(() =>
-      containerElement.removeEventListener('scroll', updateCanvas),
+  oncreate({attrs, dom}: m.CVnodeDOM<VirtualCanvasAttrs>) {
+    const canvasContainerElement = toHTMLElement(
+      assertExists(findRef(dom, CANVAS_CONTAINER_REF)),
     );
 
-    // Resize observer callbacks are called once immediately
-    const resizeObserver = new ResizeObserver(() => {
-      updateCanvas();
+    // Create the virtual canvas inside the canvas container element. We assume
+    // the scrolling container is the root level element of this component so we
+    // can just use `dom`.
+    const virtualCanvas = new VirtualCanvasHelper(canvasContainerElement, dom, {
+      overdrawPx: CANVAS_OVERDRAW_PX,
+      tolerancePx: CANVAS_TOLERANCE_PX,
+      scrollAxes: attrs.scrollAxes,
+    });
+    this.trash.use(virtualCanvas);
+    this.virtualCanvas = virtualCanvas;
+
+    // Create the canvas rendering context
+    this.ctx = assertExists(virtualCanvas.canvasElement.getContext('2d'));
+
+    // When the container resizes, we might need to resize the canvas. This can
+    // be slow so we don't want to do it every render cycle. VirtualCanvas will
+    // tell us when we need to do this.
+    virtualCanvas.setCanvasResizeListener((canvas, width, height) => {
+      const dpr = window.devicePixelRatio;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      assertExists(this.attrs).onCanvasResized?.(virtualCanvas.size);
     });
 
-    resizeObserver.observe(containerElement);
-    resizeObserver.observe(targetElement);
-    this._trash.defer(() => {
-      resizeObserver.disconnect();
+    // Whenever the canvas changes size or moves around (e.g. when scrolling),
+    // we'll need to trigger a re-render to keep canvas content aligned with the
+    // DOM elements underneath.
+    virtualCanvas.setLayoutShiftListener(() => {
+      this.paintCanvas();
     });
 
-    // Ensures the canvas doesn't change the size of the target element
-    targetElement.style.overflow = 'hidden';
+    // Register for raf canvas redraw callbacks. This ensures the canvas is kept
+    // up to date on state changes.
+    //
+    // TODO(stevegolton): This arguably shouldn't be done here so that this
+    // could be turned into a widget (no dependencies on raf), but it's super
+    // convenient so let's leave it in!
+    this.trash.use(raf.addCanvasRedrawCallback(() => this.paintCanvas()));
+  }
 
-    const canvas = document.createElement('canvas');
-    canvas.style.position = 'absolute';
-    targetElement.appendChild(canvas);
-    this._trash.defer(() => {
-      targetElement.removeChild(canvas);
+  onremove() {
+    this.trash.dispose();
+  }
+
+  private paintCanvas() {
+    const ctx = assertExists(this.ctx);
+    const virtualCanvas = assertExists(this.virtualCanvas);
+
+    // Reset & clear canvas
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+    // Adjust scaling according pixel ratio. This makes sure the canvas remains
+    // sharp on high DPI screens.
+    const dpr = window.devicePixelRatio;
+    ctx.scale(dpr, dpr);
+
+    // Align canvas rendering offset with the canvas container, not the actual
+    // canvas. This means we can ignore the fact that we are using a virtual
+    // canvas and just render assuming (0, 0) is at the top left of the canvas
+    // container.
+    ctx.translate(
+      -virtualCanvas.floatingCanvasRect.left,
+      -virtualCanvas.floatingCanvasRect.top,
+    );
+
+    assertExists(this.attrs).onCanvasRepaint?.({
+      ctx,
+      virtualCanvasSize: virtualCanvas.size,
+      floatingCanvasRect: virtualCanvas.floatingCanvasRect,
     });
-
-    this._canvasElement = canvas;
-    this._targetElement = targetElement;
-    this._canvasRect = new Rect2D({
-      left: 0,
-      top: 0,
-      bottom: 0,
-      right: 0,
-    });
-  }
-
-  /**
-   * Set the callback that gets called when the canvas element is moved or
-   * resized, thus, invalidating the contents, and should be re-painted.
-   *
-   * @param cb The new callback.
-   */
-  setLayoutShiftListener(cb: LayoutShiftListener) {
-    this._layoutShiftListener = cb;
-  }
-
-  /**
-   * Set the callback that gets called when the canvas element is resized. This
-   * might be a good opportunity to update the size of the canvas' draw buffer.
-   *
-   * @param cb The new callback.
-   */
-  setCanvasResizeListener(cb: CanvasResizeListener) {
-    this._canvasResizeListener = cb;
-  }
-
-  /**
-   * The floating canvas element.
-   */
-  get canvasElement(): HTMLCanvasElement {
-    return this._canvasElement;
-  }
-
-  /**
-   * The target element, i.e. the one passed to our constructor.
-   */
-  get targetElement(): HTMLElement {
-    return this._targetElement;
-  }
-
-  /**
-   * The size of the target element, aka the size of the virtual canvas.
-   */
-  get size(): Size2D {
-    return {
-      width: this._targetElement.clientWidth,
-      height: this._targetElement.clientHeight,
-    };
-  }
-
-  /**
-   * Returns the rect of the floating canvas with respect to the target element.
-   * This will need to be subtracted from any drawing operations to get the
-   * right alignment within the virtual canvas.
-   */
-  get canvasRect(): Rect2D {
-    return this._canvasRect;
-  }
-
-  /**
-   * Stop listening to DOM events.
-   */
-  [Symbol.dispose]() {
-    this._trash.dispose();
-  }
-
-  /**
-   * Return true if a rect overlaps the floating canvas.
-   * @param rect The rect to test.
-   * @returns true if rect overlaps, false otherwise.
-   */
-  overlapsCanvas(rect: Bounds2D): boolean {
-    const c = this._canvasRect;
-    const y = rect.top < c.bottom && rect.bottom > c.top;
-    const x = rect.left < c.right && rect.right > c.left;
-    return x && y;
   }
 }

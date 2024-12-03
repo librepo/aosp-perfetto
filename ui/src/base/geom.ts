@@ -45,8 +45,9 @@ export class Vector2D implements Point2D {
    * @param point - The point to add.
    * @returns A new Vector2D instance representing the result.
    */
-  add(point: Point2D): Vector2D {
-    return new Vector2D({x: this.x + point.x, y: this.y + point.y});
+  add(point: Partial<Point2D>): Vector2D {
+    const {x = 0, y = 0} = point;
+    return new Vector2D({x: this.x + x, y: this.y + y});
   }
 
   /**
@@ -55,8 +56,9 @@ export class Vector2D implements Point2D {
    * @param point - The point to subtract.
    * @returns A new Vector2D instance representing the result.
    */
-  sub(point: Point2D): Vector2D {
-    return new Vector2D({x: this.x - point.x, y: this.y - point.y});
+  sub(point: Partial<Point2D>): Vector2D {
+    const {x = 0, y = 0} = point;
+    return new Vector2D({x: this.x - x, y: this.y - y});
   }
 
   /**
@@ -128,6 +130,27 @@ export class Rect2D implements Bounds2D, Size2D {
   readonly bottom: number;
   readonly width: number;
   readonly height: number;
+  readonly x: number;
+  readonly y: number;
+
+  static fromPointAndSize(a: Point2D & Size2D) {
+    const {x, y, width, height} = a;
+    return new Rect2D({
+      top: y,
+      left: x,
+      right: x + width,
+      bottom: y + height,
+    });
+  }
+
+  static fromPoints(a: Point2D, b: Point2D) {
+    return new Rect2D({
+      top: Math.min(a.y, b.y),
+      left: Math.min(a.x, b.x),
+      right: Math.max(a.x, b.x),
+      bottom: Math.max(a.y, b.y),
+    });
+  }
 
   constructor({left, top, right, bottom}: Bounds2D) {
     this.left = left;
@@ -136,6 +159,8 @@ export class Rect2D implements Bounds2D, Size2D {
     this.bottom = bottom;
     this.width = right - left;
     this.height = bottom - top;
+    this.x = left;
+    this.y = top;
   }
 
   /**
@@ -161,13 +186,25 @@ export class Rect2D implements Bounds2D, Size2D {
    * @param amount - The amount to expand the rectangle by.
    * @returns A new Rect2D instance representing the expanded rectangle.
    */
-  expand(amount: number): Rect2D {
-    return new Rect2D({
-      top: this.top - amount,
-      left: this.left - amount,
-      bottom: this.bottom + amount,
-      right: this.right + amount,
-    });
+  expand(amount: number): Rect2D;
+  expand(amount: Size2D): Rect2D;
+  expand(amount: Size2D | number): Rect2D {
+    if (typeof amount === 'number') {
+      return new Rect2D({
+        top: this.top - amount,
+        left: this.left - amount,
+        bottom: this.bottom + amount,
+        right: this.right + amount,
+      });
+    } else {
+      const {width, height} = amount;
+      return new Rect2D({
+        top: this.top - height,
+        left: this.left - width,
+        bottom: this.bottom + height,
+        right: this.right + width,
+      });
+    }
   }
 
   /**
@@ -197,6 +234,36 @@ export class Rect2D implements Bounds2D, Size2D {
       bounds.bottom > this.bottom ||
       bounds.left < this.left ||
       bounds.right > this.right
+    );
+  }
+
+  /**
+   * Checks if this rectangle contains a point in 2D space.
+   *
+   * @param point - The point to check.
+   * @returns True if this rectangle contains the given point, false otherwise.
+   */
+  containsPoint(point: Point2D): boolean {
+    return (
+      point.y >= this.top &&
+      point.y < this.bottom &&
+      point.x >= this.left &&
+      point.x < this.right
+    );
+  }
+
+  /**
+   * Checks if this rectangle overlaps another set of bounds.
+   *
+   * @param bounds - The bounds to check overlap for.
+   * @returns rue if this rectangle overlaps the given bounds, false otherwise.
+   */
+  overlaps(bounds: Bounds2D): boolean {
+    return (
+      this.left < bounds.right &&
+      this.right > bounds.left &&
+      this.top < bounds.bottom &&
+      this.bottom > bounds.top
     );
   }
 
