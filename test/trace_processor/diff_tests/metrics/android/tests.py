@@ -247,6 +247,18 @@ class AndroidMetrics(TestSuite):
         query=Metric('android_garbage_collection_unagg'),
         out=Path('android_garbage_collection_unagg.out'))
 
+  def test_android_garbage_collection_tuning(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query=Metric('android_garbage_collection_tuning'),
+        out=Path('android_garbage_collection_tuning.out'))
+
+  def test_android_garbage_collection_tuning_unagg(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query=Metric('android_garbage_collection_tuning_unagg'),
+        out=Path('android_garbage_collection_tuning_unagg.out'))
+
   def test_android_auto_multiuser_switch(self):
     return DiffTestBlueprint(
         trace=TextProto(r"""

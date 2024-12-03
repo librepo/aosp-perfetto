@@ -1,0 +1,7 @@
+android_garbage_collection_tuning_unagg {
+  gc_metrics_window_dur: 3448409265
+  gc_cpu: 562818530
+  heap_allocated_mb: 7.113000
+  heap_utilization_n: 2490100462.0230002
+  heap_utilization_d: 3535754398.599000
+}
