@@ -60,6 +60,30 @@
       ],
       "revId": "c5b7cdaa1d503438b05082671f36567f138b9f33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939ce426_dd387834",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-03T16:56:32Z",
+      "side": 1,
+      "message": "I agree, this looks a little strange, but I\u0027m trying to match the existing track names emitted by android_probes_parser.cc for the same data coming from battery stats.\n\nthe existing convention set forth by android_probes_parser.cc omits the battery name from the track if it is not present/not known, which is what i\u0027m doing here so behavior is similar.\n\nbasically I emit a track named `batt.capacity_pct` instead of `batt.unk.capacity_pct`",
+      "parentUuid": "d140b227_92d127a3",
+      "range": {
+        "startLine": 303,
+        "startChar": 29,
+        "endLine": 303,
+        "endChar": 31
+      },
+      "revId": "c5b7cdaa1d503438b05082671f36567f138b9f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
