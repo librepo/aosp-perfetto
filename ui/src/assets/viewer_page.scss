@@ -12,87 +12,75 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-.viewer-page {
+.pf-viewer-page {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   overflow: hidden;
 
-  .pinned-panel-container {
-    max-height: 50%;
-    box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
-    z-index: 1;
-    flex-grow: 0;
-    flex-shrink: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
-
-  .scrolling-panel-container {
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-    flex: 1 1 auto;
-    will-change: transform; // Force layer creation.
-  }
-
-  .details-panel-container {
-    box-shadow: #0000003b 0px 0px 3px 1px;
-    overflow: auto;
-  }
-
-  .pf-timeline-header {
-    display: flex;
-    flex-direction: row;
-    box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
-    z-index: 2;
-
-    .header-panel-container {
-      flex-grow: 1;
-    }
-
-    .scrollbar-spacer-vertical {
-      scrollbar-gutter: stable;
-      overflow-y: scroll;
-      visibility: hidden;
-    }
-  }
-
-  .pan-and-zoom-content {
-    flex: 1;
-    position: relative;
-    display: flex;
-    flex-flow: column nowrap;
-    overflow: hidden;
-  }
-
-  .overview-timeline {
+  .pf-overview-timeline {
     height: 70px;
   }
 
-  .time-axis-panel {
-    height: 22px;
-  }
+  .pf-timeline {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 
-  .tickbar {
-    height: 5px;
-  }
+    .pf-timeline-header {
+      flex: 0 0 auto;
+      display: flex;
+      box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
+      z-index: 2;
 
-  .notes-panel {
-    height: 20px;
-    .pf-toolbar {
-      width: var(--track-shell-width);
-      padding-inline: 3px;
+      .pf-timeline-header-canvas {
+        flex: 1 1 auto;
+      }
 
-      > .pf-text-input {
-        flex: auto;
+      &:after {
+        content: "";
+        scrollbar-gutter: stable;
+        overflow-y: scroll;
+        visibility: hidden;
+        flex: 0 0 auto;
       }
     }
-  }
 
-  .time-selection-panel {
-    height: 10px;
+    .time-axis-panel {
+      height: 22px;
+    }
+
+    .tickbar {
+      height: 5px;
+    }
+
+    .notes-panel {
+      height: 20px;
+
+      .pf-toolbar {
+        width: var(--track-shell-width);
+        padding-inline: 3px;
+
+        > .pf-text-input {
+          flex: auto;
+        }
+      }
+    }
+
+    .time-selection-panel {
+      height: 10px;
+    }
+
+    .pf-pinned-tracks {
+      flex: 0 0 auto;
+      max-height: 40%;
+      z-index: 1;
+      box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
+    }
+
+    .pf-scrolling-tracks {
+      flex: 1 1 auto;
+    }
   }
 
   .helpful-hint {
@@ -109,12 +97,4 @@
     padding: 8px;
     box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
   }
-}
-
-.pf-track-crash-popup {
-  font-family: $pf-font;
-  max-width: 300px;
-  display: flex;
-  flex-direction: column;
-  row-gap: 6px;
 }

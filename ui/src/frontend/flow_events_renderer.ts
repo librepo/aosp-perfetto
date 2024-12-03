@@ -13,13 +13,13 @@
 // limitations under the License.
 
 import {ArrowHeadStyle, drawBezierArrow} from '../base/canvas/bezier_arrow';
-import {Size2D, Point2D, HorizontalBounds} from '../base/geom';
+import {Size2D, Point2D, HorizontalBounds, VerticalBounds} from '../base/geom';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
 import {Flow} from '../core/flow_types';
-import {RenderedPanelInfo} from './panel_container';
 import {TimeScale} from '../base/time_scale';
 import {TrackNode} from '../public/workspace';
 import {TraceImpl} from '../core/trace_impl';
+import {TrackRenderer} from '../core/track_manager';
 
 const TRACK_GROUP_CONNECTION_OFFSET = 5;
 const TRIANGLE_SIZE = 5;
@@ -40,6 +40,12 @@ type VerticalEdgeOrPoint =
   | ({kind: 'vertical_edge'} & Point2D)
   | ({kind: 'point'} & Point2D);
 
+export interface RenderedTrackInfo {
+  readonly node: TrackNode;
+  readonly renderer?: TrackRenderer;
+  readonly verticalBounds: VerticalBounds;
+}
+
 /**
  * Renders the flows overlay on top of the timeline, given the set of panels and
  * a canvas to draw on.
@@ -56,19 +62,13 @@ export function renderFlows(
   trace: TraceImpl,
   ctx: CanvasRenderingContext2D,
   size: Size2D,
-  panels: ReadonlyArray<RenderedPanelInfo>,
+  panels: ReadonlyArray<RenderedTrackInfo>,
   trackRoot: TrackNode,
+  timescale: TimeScale,
 ): void {
-  const timescale = new TimeScale(trace.timeline.visibleWindow, {
-    left: 0,
-    right: size.width,
-  });
-
   // Create an index of track node instances to panels. This doesn't need to be
   // a WeakMap because it's thrown away every render cycle.
-  const panelsByTrackNode = new Map(
-    panels.map((panel) => [panel.panel.trackNode, panel]),
-  );
+  const panelsByTrackNode = new Map(panels.map((panel) => [panel.node, panel]));
 
   const drawFlow = (flow: Flow, hue: number) => {
     const flowStartTs =
@@ -135,8 +135,9 @@ export function renderFlows(
 
     const trackPanel = panelsByTrackNode.get(track);
     if (trackPanel) {
-      const trackRect = trackPanel.rect;
-      const sliceRectRaw = trackPanel.panel.getSliceVerticalBounds?.(depth);
+      const trackRect = trackPanel.verticalBounds;
+      const sliceRectRaw =
+        trackPanel.renderer?.track.getSliceVerticalBounds?.(depth);
       if (sliceRectRaw) {
         const sliceRect = {
           top: sliceRectRaw.top + trackRect.top,
@@ -164,7 +165,7 @@ export function renderFlows(
         return {
           kind: 'point',
           x,
-          y: groupPanel.rect.bottom - TRACK_GROUP_CONNECTION_OFFSET,
+          y: groupPanel.verticalBounds.bottom - TRACK_GROUP_CONNECTION_OFFSET,
         };
       }
     }

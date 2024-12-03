@@ -22,7 +22,6 @@ import {Button, ButtonBar} from '../widgets/button';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
 import {Size2D} from '../base/geom';
-import {Panel} from './panel_container';
 import {Timestamp} from '../components/widgets/timestamp';
 import {assertUnreachable} from '../base/logging';
 import {DetailsPanel} from '../public/details_panel';
@@ -52,13 +51,12 @@ function getStartTimestamp(note: Note | SpanNote) {
   }
 }
 
-export class NotesPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class NotesPanel {
   private readonly trace: TraceImpl;
   private timescale?: TimeScale; // The timescale from the last render()
   private hoveredX: null | number = null;
   private mouseDragging = false;
+  readonly height = 20;
 
   constructor(trace: TraceImpl) {
     this.trace = trace;

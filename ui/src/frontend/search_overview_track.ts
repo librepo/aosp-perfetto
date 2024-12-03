@@ -17,7 +17,7 @@ import {AsyncDisposableStack} from '../base/disposable_stack';
 import {Size2D} from '../base/geom';
 import {Duration, Time, TimeSpan, duration, time} from '../base/time';
 import {TimeScale} from '../base/time_scale';
-import {calculateResolution} from '../common/resolution';
+import {calculateResolution} from '../base/resolution';
 import {TraceImpl} from '../core/trace_impl';
 import {LONG, NUM} from '../trace_processor/query_result';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
