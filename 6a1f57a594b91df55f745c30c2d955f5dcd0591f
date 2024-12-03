@@ -148,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8799fba8_d6de51cc",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T22:28:16Z",
+      "side": 1,
+      "message": "No idea why the changes did not upload.",
+      "parentUuid": "f75d503a_822f4e78",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ab82c8_fb57ba64",
@@ -380,6 +404,30 @@
       "side": 1,
       "message": "Name seems not changed?",
       "parentUuid": "f1c35ecf_d24fe903",
+      "range": {
+        "startLine": 1622,
+        "startChar": 1,
+        "endLine": 1638,
+        "endChar": 0
+      },
+      "revId": "6a1f57a594b91df55f745c30c2d955f5dcd0591f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3460c1bd_cfd8e5ad",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-03T22:28:16Z",
+      "side": 1,
+      "message": "No idea what is going on, with this upload. Seems changed now.",
+      "parentUuid": "54e55e3e_8ac23117",
       "range": {
         "startLine": 1622,
         "startChar": 1,
