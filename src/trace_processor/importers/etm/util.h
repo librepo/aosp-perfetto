@@ -21,6 +21,7 @@
 namespace perfetto::trace_processor::etm {
 
 const char* ToString(ocsd_gen_trc_elem_t type);
+std::optional<ocsd_gen_trc_elem_t> FromString(const char* type_str);
 const char* ToString(ocsd_isa isa);
 const char* ToString(ocsd_instr_type type);
 const char* ToString(ocsd_instr_subtype sub_type);
