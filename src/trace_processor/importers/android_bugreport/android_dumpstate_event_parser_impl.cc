@@ -287,15 +287,43 @@ base::Status AndroidDumpstateEventParserImpl::ProcessBatteryStatsHistoryItem(
     return base::OkStatus();
   } else if (!key.StartsWith("+") && !key.StartsWith("-") && !value.empty()) {
     // process history state of form "state=12345" or "state=abcde"
+    TrackId counter_track;
     uint64_t counter_value;
-    ASSIGN_OR_RETURN(item_name,
-                     GetStateAndValueFromShortName(key, value, &counter_value));
-    TrackId track = context_->track_tracker->InternTrack(
-        tracks::kAndroidBatteryStatsBlueprint,
-        tracks::Dimensions(
-            base::StringView(std::string("battery_stats.").append(item_name))));
+    base::StatusOr<std::string> possible_history_state_item =
+        GetStateAndValueFromShortName(key, value, &counter_value);
+    if (possible_history_state_item.ok()) {
+      item_name = possible_history_state_item.value();
+      counter_track = context_->track_tracker->InternTrack(
+          tracks::kAndroidBatteryStatsBlueprint,
+          tracks::Dimensions(base::StringView(
+              std::string("battery_stats.").append(item_name))));
+    } else if (key == "Bl") {
+      counter_track = context_->track_tracker->InternTrack(
+          tracks::kBatteryCounterBlueprint,
+          tracks::Dimensions("", "capacity_pct"));
+      ASSIGN_OR_RETURN(counter_value, StringToStatusOrUInt64(value));
+    } else if (key == "Bcc") {
+      counter_track = context_->track_tracker->InternTrack(
+          tracks::kBatteryCounterBlueprint,
+          tracks::Dimensions("", "charge_uah"));
+      ASSIGN_OR_RETURN(counter_value, StringToStatusOrUInt64(value));
+      // battery stats gives us charge in milli-amp-hours, but the track
+      // expects the value to be in micro-amp-hours
+      counter_value *= 1000;
+    } else if (key == "Bv") {
+      counter_track = context_->track_tracker->InternTrack(
+          tracks::kBatteryCounterBlueprint,
+          tracks::Dimensions("", "voltage_uv"));
+      ASSIGN_OR_RETURN(counter_value, StringToStatusOrUInt64(value));
+      // battery stats gives us charge in milli-volts, but the track
+      // expects the value to be in micro-volts
+      counter_value *= 1000;
+    } else {
+      return base::ErrStatus("Unhandled event");
+    }
+
     context_->event_tracker->PushCounter(ts, static_cast<double>(counter_value),
-                                         track);
+                                         counter_track);
     return base::OkStatus();
   } else {
     return base::ErrStatus("Unhandled event");
