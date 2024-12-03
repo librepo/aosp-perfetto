@@ -48,23 +48,24 @@ export type CanvasResizeListener = (
 
 export interface VirtualCanvasOpts {
   // How much buffer to add above and below the visible window.
-  overdrawPx: number;
+  readonly overdrawPx: number;
 
-  // If true, the canvas will remain within the bounds on the target element at
-  // all times.
-  //
-  // If false, the canvas is allowed to overflow the bounds of the target
-  // element to avoid resizing unnecessarily.
-  avoidOverflowingContainer: boolean;
+  // When scrolling, this figure controls how close we can get to the edge of
+  // the canvas before triggering a redraw.
+  readonly tolerancePx?: number;
+
+  // Which axes should we consider to be scrollable?
+  readonly scrollAxes?: 'none' | 'x' | 'y' | 'both';
 }
 
-export class VirtualCanvas implements Disposable {
+export class VirtualCanvasHelper implements Disposable {
   private readonly _trash = new DisposableStack();
   private readonly _canvasElement: HTMLCanvasElement;
   private readonly _targetElement: HTMLElement;
 
   // Describes the offset of the canvas w.r.t. the "target" container
   private _canvasRect: Rect2D;
+  private _viewportLimits: Rect2D;
   private _layoutShiftListener?: LayoutShiftListener;
   private _canvasResizeListener?: CanvasResizeListener;
 
@@ -82,10 +83,14 @@ export class VirtualCanvas implements Disposable {
     containerElement: Element,
     opts?: Partial<VirtualCanvasOpts>,
   ) {
-    const {overdrawPx = 100, avoidOverflowingContainer} = opts ?? {};
+    const {
+      overdrawPx = 200,
+      tolerancePx = 100,
+      scrollAxes = 'none',
+    } = opts ?? {};
 
-    // Returns what the canvas rect should look like
-    const getCanvasRect = () => {
+    // Returns the rect of the container's viewport W.R.T the target element.
+    function getViewportRect() {
       const containerRect = new Rect2D(
         containerElement.getBoundingClientRect(),
       );
@@ -94,15 +99,27 @@ export class VirtualCanvas implements Disposable {
       // Calculate the intersection of the container's viewport and the target
       const intersection = containerRect.intersect(targetElementRect);
 
-      // Pad the intersection by the overdraw amount
-      const intersectionExpanded = intersection.expand(overdrawPx);
+      return intersection.reframe(targetElementRect);
+    }
 
-      // Intersect with the original target rect unless we want to avoid resizes
-      const canvasTargetRect = avoidOverflowingContainer
-        ? intersectionExpanded.intersect(targetElementRect)
-        : intersectionExpanded;
+    const getCanvasRect = () => {
+      const viewport = getViewportRect();
 
-      return canvasTargetRect.reframe(targetElementRect);
+      if (this._viewportLimits.contains(viewport)) {
+        return this._canvasRect;
+      } else {
+        const canvasRect = viewport.expand({
+          height: scrollAxes === 'both' || scrollAxes === 'y' ? overdrawPx : 0,
+          width: scrollAxes === 'both' || scrollAxes === 'x' ? overdrawPx : 0,
+        });
+
+        this._viewportLimits = viewport.expand({
+          height: scrollAxes === 'both' || scrollAxes === 'y' ? tolerancePx : 0,
+          width: scrollAxes === 'both' || scrollAxes === 'x' ? tolerancePx : 0,
+        });
+
+        return canvasRect;
+      }
     };
 
     const updateCanvas = () => {
@@ -146,8 +163,8 @@ export class VirtualCanvas implements Disposable {
       containerElement.removeEventListener('scroll', updateCanvas),
     );
 
-    // Resize observer callbacks are called once immediately
-    const resizeObserver = new ResizeObserver(() => {
+    // Resize observer callbacks are called once immediately after registration
+    const resizeObserver = new ResizeObserver((_cb) => {
       updateCanvas();
     });
 
@@ -175,6 +192,7 @@ export class VirtualCanvas implements Disposable {
       bottom: 0,
       right: 0,
     });
+    this._viewportLimits = this._canvasRect;
   }
 
   /**
