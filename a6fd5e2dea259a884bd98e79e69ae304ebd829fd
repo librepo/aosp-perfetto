@@ -1,5 +1,131 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080f5b20_5dbd5bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "I know that this CL is mostly moving preexisting code around.  But that triggered in my static analysis, and so I figured I\u0027d add some comments in case it\u0027s something we might want to consider changing.\n\nSpecifically, it looks like we\u0027re passing around `Token` structures by copy in a number of functions.  I think it would be a (small) performance improvement to pass these by const reference (i.e. `const Token\u0026 key`), so I\u0027ve noted some places.\n\nThis is in case we\u0027re looking to do further work in this library and/or it is heavily used in areas we\u0027d like a small performance bump.  None of these instances were introduced in this CL.",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6c9031_cd0131dc",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715c71dd_8fe1ccbf",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea00f6f_328867d7",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0df0af_8b001986",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232af0b7_25c72302",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430fff85_9ff5ca4e",
+        "filename": "src/trace_config_utils/txt_to_pb.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-12-03T14:06:13Z",
+      "side": 1,
+      "message": "Pass by const reference?",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 0
+      },
+      "revId": "a6fd5e2dea259a884bd98e79e69ae304ebd829fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
