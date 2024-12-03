@@ -83,8 +83,11 @@ export class PerfettoTestHelper {
   }
 
   locateTrackGroup(name: string): Locator {
+    // There is no such thing as a group any more since nowadays every track can
+    // have children, the closest analogy (and what most people would think of
+    // as a 'group') is a summary track.
     return this.page
-      .locator('.pf-panel-group')
+      .locator('.pf-track.pf-summary')
       .filter({has: this.page.locator(`h1[ref="${name}"]`)});
   }
 

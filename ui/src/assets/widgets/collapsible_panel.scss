@@ -13,6 +13,8 @@
 // limitations under the License.
 
 .collapsible-panel {
+  overflow: hidden;
+
   .details-panel-container {
     box-shadow: #0000003b 0px 0px 3px 1px;
     overflow: auto;
