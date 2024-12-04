@@ -33,6 +33,41 @@
       "message": "PTAL",
       "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1ac890_c5c1d14b",
+        "filename": "src/trace_processor/tables/etm_tables.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-12-04T12:34:36Z",
+      "side": 1,
+      "message": "what does \"maximum speculation depth\" mean?",
+      "fixSuggestions": [
+        {
+          "fixId": "33238413_1f760308",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/etm_tables.py",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "                \u0027Maximum speculation depth of the core. This is the maximum number of instructions that can be speculatively executed before the core needs to wait for the execution of the previous instruction to complete.\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
