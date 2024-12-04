@@ -84,6 +84,30 @@
       },
       "revId": "c5b7cdaa1d503438b05082671f36567f138b9f33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc6879c_0417e2ba",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T03:25:02Z",
+      "side": 1,
+      "message": "Should we maybe do base::StringView() here instead? Maybe as a named constant with a comment so it\u0027s obvious why we\u0027re doing this.",
+      "parentUuid": "939ce426_dd387834",
+      "range": {
+        "startLine": 303,
+        "startChar": 29,
+        "endLine": 303,
+        "endChar": 31
+      },
+      "revId": "c5b7cdaa1d503438b05082671f36567f138b9f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
