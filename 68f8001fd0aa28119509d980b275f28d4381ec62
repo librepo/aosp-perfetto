@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7dfadbe_05366d07",
+        "filename": "ui/src/plugins/dev.perfetto.ChromettoTables/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:18:12Z",
+      "side": 1,
+      "message": "The plugin should be should be `org.chromium.OpenTableCommands` IMO",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 87
+      },
+      "revId": "68f8001fd0aa28119509d980b275f28d4381ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
