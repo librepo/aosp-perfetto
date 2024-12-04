@@ -21,15 +21,15 @@ import {
   StandardColumn,
   ThreadColumnSet,
   TimestampColumn,
-} from '../../components/widgets/sql/table/well_known_columns';
-import {SqlTableState} from '../../components/widgets/sql/table/state';
-import {SqlTable} from '../../components/widgets/sql/table/table';
+} from '../../components/widgets/sql/legacy_table/well_known_columns';
+import {SqlTableState} from '../../components/widgets/sql/legacy_table/state';
+import {SqlTable} from '../../components/widgets/sql/legacy_table/table';
 import {exists} from '../../base/utils';
 import {Menu, MenuItem, MenuItemAttrs} from '../../widgets/menu';
 import {
   TableColumn,
   TableColumnSet,
-} from '../../components/widgets/sql/table/column';
+} from '../../components/widgets/sql/legacy_table/column';
 import {Button} from '../../widgets/button';
 import {Icons} from '../../base/semantic_icons';
 import {DetailsShell} from '../../widgets/details_shell';

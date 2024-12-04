@@ -24,11 +24,11 @@ import {
   SqlTable,
   SqlTableFunction,
 } from './sql_modules';
-import {SqlTableDescription} from '../../components/widgets/sql/table/table_description';
+import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 import {
   TableColumn,
   TableColumnSet,
-} from '../../components/widgets/sql/table/column';
+} from '../../components/widgets/sql/legacy_table/column';
 import {
   ArgSetColumnSet,
   DurationColumn,
@@ -41,7 +41,7 @@ import {
   ThreadIdColumn,
   ThreadStateIdColumn,
   TimestampColumn,
-} from '../../components/widgets/sql/table/well_known_columns';
+} from '../../components/widgets/sql/legacy_table/well_known_columns';
 
 export class SqlModulesImpl implements SqlModules {
   readonly packages: SqlPackage[];

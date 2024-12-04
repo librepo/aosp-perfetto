@@ -15,8 +15,8 @@
 import {
   TableColumn,
   TableColumnSet,
-} from '../../components/widgets/sql/table/column';
-import {SqlTableDescription} from '../../components/widgets/sql/table/table_description';
+} from '../../components/widgets/sql/legacy_table/column';
+import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 
 // Handles the access to all of the Perfetto SQL modules accessible to Trace
 //  Processor.

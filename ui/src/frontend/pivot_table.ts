@@ -37,10 +37,10 @@ import {
 import {ReorderableCell, ReorderableCellGroup} from './reorderable_cells';
 import {AttributeModalHolder} from './tables/attribute_modal_holder';
 import {DurationWidget} from '../components/widgets/duration';
-import {getSqlTableDescription} from '../components/widgets/sql/table/sql_table_registry';
+import {getSqlTableDescription} from '../components/widgets/sql/legacy_table/sql_table_registry';
 import {assertExists, assertFalse} from '../base/logging';
-import {Filter, SqlColumn} from '../components/widgets/sql/table/column';
-import {argSqlColumn} from '../components/widgets/sql/table/well_known_columns';
+import {Filter, SqlColumn} from '../components/widgets/sql/legacy_table/column';
+import {argSqlColumn} from '../components/widgets/sql/legacy_table/well_known_columns';
 import {TraceImpl} from '../core/trace_impl';
 import {PivotTableManager} from '../core/pivot_table_manager';
 import {extensions} from '../components/extensions';
