@@ -20,6 +20,189 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d6e80c9_0c3059ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:30:49Z",
+      "side": 1,
+      "message": "Could you re-format everything a bit better for the next revision? I\u0027ll have a look at the rest afterwards! Thanks Devarshi!",
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffce27c9_15d2a428",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:30:49Z",
+      "side": 1,
+      "message": "do you mean \"slice name\" here by \"slice\"?\n\nprobably it\u0027s better to write also the reason why this happens, as it might look like a bug otherwise.",
+      "range": {
+        "startLine": 19,
+        "startChar": 50,
+        "endLine": 19,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95743349_7928b88e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "-- `actual_frame_timeline_slice` returns the same slice name on different tracks.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "-- `expected_frame_timeline_slice` returns the same slice name on different tracks.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a739cd1_4ba3c85e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:30:49Z",
+      "side": 1,
+      "message": "Could you add why this would happen in the comment above?",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9502ea20_d5a3090f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "-- This can happen when the frame is dropped and the slice is not closed properly.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bc15d0_f0d94ecd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:30:49Z",
+      "side": 1,
+      "message": "nit: maybe just `actual_timeline_with_layer`?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cfd0598_7ea67a84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "WITH actual_timeline_with_layer AS (SELECT\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "FROM actual_timeline_with_layer d JOIN actual_slice_count a ON d.frame_id \u003d a.frame_id AND d.upid \u003d a.upid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17a8a97_cacb9f50",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:30:49Z",
+      "side": 1,
+      "message": "can you format this a bit better? \n\n@lalitm@google.com, have you considered some auto-formatter for sql?",
+      "range": {
+        "startLine": 103,
+        "startChar": 35,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a101ccf2_585779d2",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 5
