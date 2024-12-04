@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79ff45a_f575a303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-04T19:53:36Z",
+      "side": 1,
+      "message": "Thanks for the suggestions i will look into those.\n\nis there any high level info on the goals of these blueprints and classifications and what their intended use is? Without high content on the motivation for moving track creation to this new API is not entirely clear to me how to make sensible decisions when creating new tracks.",
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0be62959_449b89c9",
