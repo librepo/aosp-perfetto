@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be62959_449b89c9",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-04T11:04:42Z",
+      "side": 1,
+      "message": "maybe enum type? It is not an unknown unit blueprint.",
+      "range": {
+        "startLine": 331,
+        "startChar": 32,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3863ed0_d244dbd4",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-04T11:04:42Z",
+      "side": 1,
+      "message": "Plug type is not specific enough. Battery plug type?",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3d80e12_f3fad79b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 356,
+                "startChar": 0,
+                "endLine": 357,
+                "endChar": 0
+              },
+              "replacement": "          tracks::CounterBlueprint(\"battery_plug_type\",\n                                   tracks::UnknownUnitBlueprint(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
