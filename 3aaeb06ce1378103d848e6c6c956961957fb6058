@@ -35,6 +35,51 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79dbc2d_a8c4fd4f",
+        "filename": "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-12-04T13:02:45Z",
+      "side": 1,
+      "message": "Maybe add a diagram to show the difference between the traces from ETR and TRBE",
+      "fixSuggestions": [
+        {
+          "fixId": "0595afc2_df6ee777",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "// In the former (ETR) all CPUs write their data to the ETR and once trace is\n// stopped on all CPUs it is written to system memory. Thus data for all CPUs\n// arrives in one AUX record for the CPU that collected the data. The actual\n// trace data will be in frame formatted form and needs to be passed to a decoder\n// to extract the various streams. AUX data is passed by the perf importer to the\n// CPU specific `AuxDataStream`, but as we just said we need to first decode this\n// data to extract the real per CPU streams, so the `EtmV4Stream` classes\n// (`AuxDataStream` subclasses) forward such data to this class, that will decode\n// the streams and finally forward them back to the CPU specific `EtmV4Stream`\n// where it can now be handled.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "// For the TRBE the data that arrives in the AUX record is unformatted and is the\n// data for that given CPU so it can be directly processed by the `EtmV4Stream`\n// class without needing to decode it first.\n//\n// ETR:\n//\n// +-----------------------------------------------------------------+\n// | CPU 0 | CPU 1 | CPU 2 | CPU 3 | CPU 4 | CPU 5 | CPU 6 | CPU 7 |\n// +-----------------------------------------------------------------+\n// | ETR Data | ETR Data | ETR Data | ETR Data | ETR Data | ETR Data | ETR Data | ETR Data |\n// +-----------------------------------------------------------------+\n//\n// TRBE:\n//\n// +-----------------------------------------------------------------+\n// | CPU 0 | CPU 1 | CPU 2 | CPU 3 | CPU 4 | CPU 5 | CPU 6 | CPU 7 |\n// +-----------------------------------------------------------------+\n// | CPU 0 Data | CPU 1 Data | CPU 2 Data | CPU 3 Data | CPU 4 Data | CPU 5 Data | CPU 6 Data | CPU 7 Data |\n// +-----------------------------------------------------------------+\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cb1ac890_c5c1d14b",
