@@ -191,7 +191,8 @@ class TablesCounters(TestSuite):
           value
         FROM counter c
         JOIN cpu_counter_track t ON c.track_id = t.id
-        WHERE t.cpu = 1;
+        JOIN cpu ON t.ucpu = cpu.id
+        WHERE cpu.cpu = 1;
         """,
         out=Csv("""
         "ts","dur","value"

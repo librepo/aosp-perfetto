@@ -417,8 +417,12 @@ CREATE PERFETTO VIEW cpu_track (
   source_arg_set_id LONG,
   -- Machine identifier, non-null for tracks on a remote machine.
   machine_id LONG,
-  -- The CPU that the track is associated with.
-  cpu LONG
+  -- The CPU that the track is associated with (meaningful only in single
+  -- machine traces). For multi-machine, join with the `cpu` table on `ucpu` to
+  -- get the CPU identifier of each machine.
+  cpu LONG,
+  -- The unique CPU identifier that this track is associated with.
+  ucpu LONG
 ) AS
 SELECT
   id,
@@ -427,7 +431,8 @@ SELECT
   parent_id,
   source_arg_set_id,
   machine_id,
-  cpu
+  ucpu AS cpu,
+  ucpu
 FROM
   __intrinsic_cpu_track;
 
@@ -452,8 +457,12 @@ CREATE PERFETTO VIEW cpu_counter_track (
   unit STRING,
   -- The description for this track. For debugging purposes only.
   description STRING,
-  -- The CPU that the track is associated with.
-  cpu LONG
+  -- The CPU that the track is associated with (meaningful only in single
+  -- machine traces). For multi-machine, join with the `cpu` table on `ucpu` to
+  -- get the CPU identifier of each machine.
+  cpu LONG,
+  -- The unique CPU identifier that this track is associated with.
+  ucpu LONG
 ) AS
 SELECT
   id,
@@ -464,6 +473,7 @@ SELECT
   machine_id,
   unit,
   description,
-  cpu
+  ucpu AS cpu,
+  ucpu
 FROM
   __intrinsic_cpu_counter_track;

@@ -378,13 +378,14 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
       continue;
     }
 
+    auto ucpu = context_->cpu_tracker->GetOrCreateCpu(ct.cpu_id());
     auto intern_track =
         [&, this](TrackTracker::LegacyCharArrayName name) -> TrackId {
       auto builder = context_->track_tracker->CreateDimensionsBuilder();
       builder.AppendDimension(
           cpu_stat_counter_name_id_,
           Variadic::String(context_->storage->InternString(name.name)));
-      builder.AppendCpu(ct.cpu_id());
+      builder.AppendUcpu(ucpu);
       return context_->track_tracker->InternCounterTrack(
           tracks::cpu_stat, std::move(builder).Build(), name);
     };
@@ -526,6 +527,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
 void SystemProbesParser::ParseCpuIdleStats(int64_t ts, ConstBytes blob) {
   protos::pbzero::SysStats::CpuIdleState::Decoder cpuidle_state(blob);
   uint32_t cpu_id = cpuidle_state.cpu_id();
+  auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu_id);
   for (auto cpuidle_field = cpuidle_state.cpuidle_state_entry(); cpuidle_field;
        ++cpuidle_field) {
     protos::pbzero::SysStats::CpuIdleStateEntry::Decoder idle(*cpuidle_field);
@@ -535,7 +537,7 @@ void SystemProbesParser::ParseCpuIdleStats(int64_t ts, ConstBytes blob) {
     dims_builder.AppendDimension(
         cpu_idle_state_id_,
         Variadic::String(context_->storage->InternString(idle.state())));
-    dims_builder.AppendCpu(cpu_id);
+    dims_builder.AppendUcpu(ucpu);
     TrackId track = context_->track_tracker->InternTrack(
         tracks::cpu_idle_state, std::move(dims_builder).Build());
 
