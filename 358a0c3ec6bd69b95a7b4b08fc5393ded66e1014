@@ -33,6 +33,331 @@
       "message": "Android.bp",
       "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc3de90_6ebb0714",
+        "filename": "ui/src/base/geom.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:05:49Z",
+      "side": 1,
+      "message": "Uhhhh this is strange. Why are we doing this rather than just the below?",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bef9e45_2766fe0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/geom.ts",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "  expand(amount: Size2D): Rect2D {\n    const {width, height} \u003d amount;\n    return new Rect2D({\n      top: this.top - height,\n      left: this.left - width,\n      bottom: this.bottom + height,\n      right: this.right + width,\n    });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3f72d3_cd4f49dd",
+        "filename": "ui/src/frontend/interactions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:05:49Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of this class name. To me, it does not feel like it describes what this class is doing. Maybe ElementInteractionHandler or similar?",
+      "range": {
+        "startLine": 116,
+        "startChar": 13,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae981330_0bc3a7e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/interactions.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": " * The `InteractionManager` class listens to various DOM events on a given DOM\n"
+            },
+            {
+              "path": "ui/src/frontend/interactions.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "export class InteractionManager implements Disposable {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff41f9c_9f7c48ca",
+        "filename": "ui/src/frontend/timeline_header.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:05:49Z",
+      "side": 1,
+      "message": "Class comment would be helpful.",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e0ccc28_c32e4814",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/timeline_header.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "/**\n * The header for the timeline. This is the area that is always visible\n * at the top of the timeline.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a14443_b3580c91",
+        "filename": "ui/src/frontend/timeline_interactions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:05:49Z",
+      "side": 1,
+      "message": "Why are these noth methods on the timeline? Feels weird that we have utility methods here for this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7332924_fecb416c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {Timeline} from \u0027../core/timeline\u0027;\n"
+            },
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  timeline: Timeline,\n"
+            },
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "        timeline.panVisibleWindow(timescale.pxToDuration(-e.deltaSinceLastEvent.x));\n"
+            },
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  timeline: Timeline,\n"
+            },
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "        timeline.panVisibleWindow(tDelta);\n"
+            },
+            {
+              "path": "ui/src/frontend/timeline_interactions.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "          timeline.zoomVisibleWindow(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a96489_d07a220f",
+        "filename": "ui/src/frontend/track_stack.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T15:05:49Z",
+      "side": 1,
+      "message": "The word stack to me has a very specific meaning: it has a push and pop operations and operates like a stack. This does not really do this so IMO should not be named \"Stack\". Can we call it TrackNodeList or similar instead?",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bfc617be_3481aa35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": " * This module provides a TrackList mithril component, which is responsible for\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "export interface TrackListAttrs {\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "export class TrackList implements m.ClassComponent\u003cTrackListAttrs\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  constructor({attrs}: m.Vnode\u003cTrackListAttrs\u003e) {\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  view({attrs}: m.Vnode\u003cTrackListAttrs\u003e): m.Children {\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "        className: classNames(className, \u0027pf-track-list\u0027),\n"
+            },
+            {
+              "path": "ui/src/frontend/track_stack.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "  oncreate({attrs, dom}: m.VnodeDOM\u003cTrackListAttrs\u003e) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
