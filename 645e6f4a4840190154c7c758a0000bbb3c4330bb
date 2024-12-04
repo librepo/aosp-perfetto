@@ -63,6 +63,30 @@
       },
       "revId": "645e6f4a4840190154c7c758a0000bbb3c4330bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d67886_34a5fc90",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-04T17:27:10Z",
+      "side": 1,
+      "message": "Nvm, I misunderstood this!",
+      "parentUuid": "570200ec_b0e97be9",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "645e6f4a4840190154c7c758a0000bbb3c4330bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
