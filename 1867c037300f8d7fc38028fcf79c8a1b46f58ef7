@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e2ac4a_66e23174",
+        "filename": "protos/perfetto/metrics/android/android_blocking_call_per_frame.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bacc94b_4755c6cb",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d411263_c4bd968f",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbebb9a3_3da7e8b2",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d411263_c4bd968f",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
       "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -165,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8357381c_12efcded",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b732525_b921088f",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533d6ae4_5b094780",
@@ -206,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91c95c7_bc4e2688",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533d6ae4_5b094780",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0767be90_19b5e04b",
@@ -243,6 +339,30 @@
           ]
         }
       ],
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6fe209_768a393f",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0767be90_19b5e04b",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 86
+      },
       "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -312,6 +432,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5642101_90a351cd",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b7ee488_c05953cc",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34bd249_8535a170",
@@ -349,6 +493,30 @@
           ]
         }
       ],
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b88189c_13e0b688",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34bd249_8535a170",
+      "range": {
+        "startLine": 50,
+        "startChar": 83,
+        "endLine": 52,
+        "endChar": 73
+      },
       "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -414,6 +582,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9bb089_e4a2c41e",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34715267_ebb86a2a",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e057a107_50266054",
@@ -451,6 +643,30 @@
           ]
         }
       ],
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c317853_b2e2cfec",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Yes makes sense. Done",
+      "parentUuid": "e057a107_50266054",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 17
+      },
       "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -642,6 +858,30 @@
           ]
         }
       ],
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d4f39c_f40528de",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-04T10:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0406a45_b682056e",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 31
+      },
       "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
