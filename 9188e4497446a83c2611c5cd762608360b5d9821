@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6b85fc_c1420cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:43:46Z",
+      "side": 1,
+      "message": "Devarshi, would you mind formatting this a bit better? Thanks!",
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b87a712_f2845638",
+        "filename": "protos/perfetto/metrics/android/android_blocking_call_per_frame.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:43:46Z",
+      "side": 1,
+      "message": "probably `max_dur_per_frame_ms` instead? I think it\u0027s easy to misinterpreter otherwise and think this is the max duration of the blocking call",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "777e58e0_8bb72d4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/android_blocking_call_per_frame.proto",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    optional double max_dur_per_frame_ms \u003d 2;\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/android_blocking_call_per_frame.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    optional int64 max_dur_per_frame_ns \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2055ce_101d3b8b",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:43:46Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67a5b280_c1a144d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "         (ts + dur) as ts_end\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32842b8f_c52c32d1",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-04T15:43:46Z",
+      "side": 1,
+      "message": "let\u0027s use integers",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
