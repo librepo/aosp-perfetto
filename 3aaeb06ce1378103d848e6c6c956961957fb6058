@@ -100,6 +100,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b51ea8d8_d4e26562",
+        "filename": "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-04T14:27:41Z",
+      "side": 1,
+      "message": "Will do in a followup then.",
+      "parentUuid": "b7d68e68_ea45a361",
+      "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb1ac890_c5c1d14b",
         "filename": "src/trace_processor/tables/etm_tables.py",
         "patchSetId": 20
@@ -129,6 +147,24 @@
           ]
         }
       ],
+      "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f6e756_c2ec9387",
+        "filename": "src/trace_processor/tables/etm_tables.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-04T14:27:41Z",
+      "side": 1,
+      "message": "This is how many instructions can be in speculated state at max (in the ETM on chip tracer, not in the core). That is, we do not know if they committed or not. AFAICT is is 0 for most ETM impls. This is a parameter of the CPU that the decoder library needs to know (for I guess allocate buffers or something). This table just exports all the info in the ETMV4 config struct, mostly for debugging purposes.",
+      "parentUuid": "cb1ac890_c5c1d14b",
       "revId": "3aaeb06ce1378103d848e6c6c956961957fb6058",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
