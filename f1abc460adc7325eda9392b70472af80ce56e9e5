@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db774cc2_6bb74b41",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T03:27:16Z",
+      "side": 1,
+      "message": "I still think the name \"IndexPath\" is not very descriptive and does not jive well with the RegisterFileContent name of the API",
+      "range": {
+        "startLine": 799,
+        "startChar": 66,
+        "endLine": 805,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f6dda2f_4f6bee1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 739,
+                "startChar": 0,
+                "endLine": 740,
+                "endChar": 0
+              },
+              "replacement": "  std::string external_file_directory;\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 800,
+                "startChar": 0,
+                "endLine": 806,
+                "endChar": 0
+              },
+              "replacement": " --external-file-directory PATH       The contents of all files in this\n                                      directory and subdirectories will be\n                                      registered with the trace processor runtime\n                                      using RegisterFileContent. Some importers\n                                      can use this data to augment trace data\n                                      (e.g. decode ETM instruction streams).\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 870,
+                "startChar": 0,
+                "endLine": 871,
+                "endChar": 0
+              },
+              "replacement": "    OPT_EXTERNAL_FILE_DIRECTORY,\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 906,
+                "startChar": 0,
+                "endLine": 907,
+                "endChar": 0
+              },
+              "replacement": "      {\"external-file-directory\", required_argument, nullptr,\n       OPT_EXTERNAL_FILE_DIRECTORY},\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 1061,
+                "startChar": 0,
+                "endLine": 1063,
+                "endChar": 0
+              },
+              "replacement": "    if (option \u003d\u003d OPT_EXTERNAL_FILE_DIRECTORY) {\n      command_line_options.external_file_directory \u003d optarg;\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_shell.cc",
+              "range": {
+                "startLine": 1711,
+                "startChar": 0,
+                "endLine": 1713,
+                "endChar": 0
+              },
+              "replacement": "  if (!options.external_file_directory.empty()) {\n    RETURN_IF_ERROR(\n        RegisterAllFilesInFolder(options.external_file_directory, *tp));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1abc460adc7325eda9392b70472af80ce56e9e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
