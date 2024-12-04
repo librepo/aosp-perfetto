@@ -186,9 +186,10 @@ class HeapTracker {
   }
 
   void RecordFree(uint64_t address,
+                  uint64_t size,
                   uint64_t sequence_number,
                   uint64_t timestamp) {
-    RecordOperation(sequence_number, {address, timestamp});
+    RecordOperation(sequence_number, {address, size, timestamp});
   }
 
   void ClearFrameCache() { frame_cache_.clear(); }
@@ -251,6 +252,7 @@ class HeapTracker {
 
   struct PendingOperation {
     uint64_t allocation_address;
+    uint64_t size;
     uint64_t timestamp;
   };
 
@@ -280,6 +282,8 @@ class HeapTracker {
   // CallstackAllocation::freed and delete the allocation.
   void CommitOperation(uint64_t sequence_number,
                        const PendingOperation& operation);
+
+  uint64_t GetAllocationAddressForSize(const PendingOperation& operation);
 
   void AddToCallstackAllocations(uint64_t ts, const Allocation& alloc) {
     if (dump_at_max_mode_) {
@@ -325,6 +329,15 @@ class HeapTracker {
     } else {
       alloc.callstack_allocations()->value.totals.freed += alloc.sample_size;
       alloc.callstack_allocations()->value.totals.free_count++;
+    }
+  }
+
+  void SubtractFromCallstackAllocationsForSize(const Allocation& alloc, uint64_t size) {
+    if (dump_at_max_mode_) {
+      current_unfreed_ -= size;
+      alloc.callstack_allocations()->value.retain_max.cur -= size;
+    } else {
+      alloc.callstack_allocations()->value.totals.freed += size;
     }
   }
 

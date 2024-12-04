@@ -86,7 +86,7 @@ void HeapTracker::RecordMalloc(
                                     MaybeCreateCallstackAllocations(node)));
   }
 
-  RecordOperation(sequence_number, {address, timestamp});
+  RecordOperation(sequence_number, {address, alloc_size, timestamp});
 }
 
 void HeapTracker::RecordOperation(uint64_t sequence_number,
@@ -118,15 +118,33 @@ void HeapTracker::CommitOperation(uint64_t sequence_number,
 
   // We will see many frees for addresses we do not know about.
   auto leaf_it = allocations_.find(address);
-  if (leaf_it == allocations_.end())
+  if (leaf_it == allocations_.end() && operation.size > 0) {
+    uint64_t allocation_address = GetAllocationAddressForSize(operation);
+    if (allocation_address > 0) {
+      Allocation& alloc_value = allocations_[allocation_address];
+      if (alloc_value.sequence_number < sequence_number) {
+        alloc_value.alloc_size -= operation.size;
+        alloc_value.sample_size -= operation.size;
+        SubtractFromCallstackAllocationsForSize(alloc_value, operation.size);
+      }
+    }
     return;
+  }
 
   Allocation& value = leaf_it->second;
   if (value.sequence_number == sequence_number) {
     AddToCallstackAllocations(operation.timestamp, value);
   } else if (value.sequence_number < sequence_number) {
-    SubtractFromCallstackAllocations(value);
-    allocations_.erase(leaf_it);
+    if (operation.size == 0 || operation.size == value.alloc_size) {
+      SubtractFromCallstackAllocations(value);
+      allocations_.erase(leaf_it);
+    } else if (operation.size > 0 && operation.size < value.alloc_size) {
+      value.alloc_size -= operation.size;
+      value.sample_size -= operation.size;
+      SubtractFromCallstackAllocationsForSize(value, operation.size);
+    } else {
+      PERFETTO_DFATAL("Invalid size");
+    }
   }
   // else (value.sequence_number > sequence_number:
   //  This allocation has been replaced by a newer one in RecordMalloc.
@@ -134,6 +152,20 @@ void HeapTracker::CommitOperation(uint64_t sequence_number,
   //  that must have happened, as there is now a new allocation at the same
   //  address). This means that this operation, be it a malloc or a free, must
   //  be treated as a no-op.
+}
+
+uint64_t HeapTracker::GetAllocationAddressForSize(const PendingOperation& operation){
+  uint64_t address = operation.allocation_address;
+  uint64_t size = operation.size;
+  uint64_t allocation_address = 0;
+  for (auto it = allocations_.begin(); it!= allocations_.end(); ++it) {
+    allocation_address = it->first;
+    if (address >= allocation_address &&
+        address + size < allocation_address + it->second.alloc_size) {
+      return allocation_address;
+    }
+  }
+  return 0;
 }
 
 uint64_t HeapTracker::GetSizeForTesting(

@@ -59,6 +59,10 @@ AHeapProfile_reportSample(uint32_t, uint64_t, uint64_t) {
   return false;
 }
 
+__attribute__((visibility("default"))) void AHeapProfile_reportFreeForSize(uint32_t,
+                                                                           uint64_t,
+                                                                           uint64_t) {}
+
 __attribute__((visibility("default"))) void AHeapProfile_reportFree(uint32_t,
                                                                     uint64_t) {}
 

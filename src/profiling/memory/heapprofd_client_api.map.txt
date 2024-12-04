@@ -2,6 +2,7 @@ HEAPPROFD_API_S { # introduced=S
   global:
     AHeapProfileEnableCallbackInfo_getSamplingInterval; # systemapi
     AHeapProfile_reportSample; # systemapi
+    AHeapProfile_reportFreeForSize; # systemapi
     AHeapProfile_reportFree; # systemapi
     AHeapProfile_reportAllocation; # systemapi
     AHeapProfile_registerHeap; # systemapi

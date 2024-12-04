@@ -185,6 +185,8 @@ bool AHeapProfile_reportSample(uint32_t heap_id,
 // change the output.
 void AHeapProfile_reportFree(uint32_t heap_id, uint64_t alloc_id);
 
+void AHeapProfile_reportFreeForSize(uint32_t heap_id, uint64_t alloc_id, uint64_t size);
+
 #ifdef __cplusplus
 }
 #endif

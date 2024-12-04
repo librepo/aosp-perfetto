@@ -17,6 +17,7 @@
 #include <bionic/malloc.h>
 #include <malloc.h>
 #include <private/bionic_malloc_dispatch.h>
+#include <pthread.h>
 
 #include <atomic>
 #include <cinttypes>
@@ -63,8 +64,21 @@ int heapprofd_malloc_iterate(uintptr_t base,
                                               size_t size,
                                               void* arg),
                              void* arg);
+void* heapprofd_mmap64(void* addr,
+                      size_t size,
+                      int prot,
+                      int flags,
+                      int fd,
+                      off64_t offset);
+int heapprofd_munmap(void* addr, size_t size);
+void* heapprofd_mremap(void* old_address,
+                      size_t old_size,
+                      size_t new_size,
+                      int flags,
+                      void* new_address);
 void heapprofd_malloc_disable();
 void heapprofd_malloc_enable();
+
 
 #if defined(HAVE_DEPRECATED_MALLOC_FUNCS)
 void* heapprofd_pvalloc(size_t bytes);
@@ -74,6 +88,8 @@ void* heapprofd_valloc(size_t size);
 #pragma GCC visibility pop
 
 namespace {
+
+pthread_key_t guard;
 
 // The real malloc function pointers we get in initialize. Set once in the first
 // initialize invocation, and never changed afterwards. Because bionic does a
@@ -126,35 +142,83 @@ void heapprofd_finalize() {
   // any specific action to take, and cleanup can be left to the OS.
 }
 
+/**
+ * Function: Wraps the malloc function to record heap allocation information
+ * Parameters:
+ * - size: The size of the memory to be allocated
+ * Return:
+ * - The address of the allocated memory
+ */
 void* heapprofd_malloc(size_t size) {
-  return perfetto::profiling::wrap_malloc(g_heap_id, GetDispatch()->malloc,
-                                          size);
+  // Check if the guard variable is set for the current thread
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_malloc(g_heap_id, GetDispatch()->malloc, size);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->malloc(size);
+  }
 }
 
 void* heapprofd_calloc(size_t nmemb, size_t size) {
-  return perfetto::profiling::wrap_calloc(g_heap_id, GetDispatch()->calloc,
-                                          nmemb, size);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_calloc(g_heap_id, GetDispatch()->calloc,
+                                                    nmemb, size);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->calloc(nmemb, size);
+  }
 }
 
 void* heapprofd_aligned_alloc(size_t alignment, size_t size) {
   // aligned_alloc is the same as memalign.
-  return perfetto::profiling::wrap_memalign(
-      g_heap_id, GetDispatch()->aligned_alloc, alignment, size);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_memalign(
+        g_heap_id, GetDispatch()->aligned_alloc, alignment, size);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->aligned_alloc(alignment, size);
+  }
 }
 
 void* heapprofd_memalign(size_t alignment, size_t size) {
-  return perfetto::profiling::wrap_memalign(g_heap_id, GetDispatch()->memalign,
-                                            alignment, size);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_memalign(
+        g_heap_id, GetDispatch()->memalign, alignment, size);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->memalign(alignment, size);
+  }
 }
 
 int heapprofd_posix_memalign(void** memptr, size_t alignment, size_t size) {
-  return perfetto::profiling::wrap_posix_memalign(
-      g_heap_id, GetDispatch()->posix_memalign, memptr, alignment, size);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    int ret = perfetto::profiling::wrap_posix_memalign(
+        g_heap_id, GetDispatch()->posix_memalign, memptr, alignment, size);
+    pthread_setspecific(guard, (void *) 0);
+    return ret;
+  } else {
+    return GetDispatch()->posix_memalign(memptr, alignment, size);
+  }
 }
 
 void heapprofd_free(void* pointer) {
-  return perfetto::profiling::wrap_free(g_heap_id, GetDispatch()->free,
-                                        pointer);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    perfetto::profiling::wrap_free(g_heap_id, GetDispatch()->free, pointer);
+    pthread_setspecific(guard, (void *) 0);
+    return;
+  } else {
+    return GetDispatch()->free(pointer);
+  }
 }
 
 // Approach to recording realloc: under the initial lock, get a safe copy of the
@@ -166,8 +230,61 @@ void heapprofd_free(void* pointer) {
 // implementation to make sure the address is still exclusive while we're
 // processing it.
 void* heapprofd_realloc(void* pointer, size_t size) {
-  return perfetto::profiling::wrap_realloc(g_heap_id, GetDispatch()->realloc,
-                                           pointer, size);
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* result = perfetto::profiling::wrap_realloc(g_heap_id, GetDispatch()->realloc, pointer, size);
+    pthread_setspecific(guard, (void *) 0);
+    return result;
+  } else {
+    return GetDispatch()->realloc(pointer, size);
+  }
+}
+
+void* heapprofd_mmap64(void* addr,
+                       size_t size,
+                       int prot,
+                       int flags,
+                       int fd,
+                       off64_t offset) {
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_mmap64(g_heap_id, GetDispatch()->mmap64,
+                                     addr, size, prot, flags, fd, offset);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->mmap64(addr, size, prot, flags, fd, offset);
+  }
+}
+
+int heapprofd_munmap(void* addr, size_t size) {
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    int result = perfetto::profiling::wrap_munmap(g_heap_id, GetDispatch()->munmap,
+                                          addr, size);
+    pthread_setspecific(guard, (void *) 0);
+    return result;
+  } else {
+    return GetDispatch()->munmap(addr, size);
+  }
+}
+
+void* heapprofd_mremap(void* old_address,
+                      size_t old_size,
+                      size_t new_size,
+                      int flags,
+                      void* new_address) {
+  if (!(uintptr_t) pthread_getspecific(guard)) {
+    pthread_setspecific(guard, (void *) 1);
+    void* address = perfetto::profiling::wrap_mremap(g_heap_id, GetDispatch()->mremap,
+                                                     old_address, old_size, new_size, flags,
+                                                     new_address);
+    pthread_setspecific(guard, (void *) 0);
+    return address;
+  } else {
+    return GetDispatch()->mremap(old_address, old_size, new_size, flags,
+                                 new_address);
+  }
 }
 
 void heapprofd_dump_heap(const char*) {}

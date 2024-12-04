@@ -134,5 +134,44 @@ void* wrap_reallocarray(uint32_t heap_id,
   return addr;
 }
 
+void* wrap_mmap64(uint32_t heap_id, void* (*fn)(void*, size_t, int, int, int, off64_t),
+                  void* addr,
+                  size_t length,
+                  int prot,
+                  int flags,
+                  int fd,
+                  off64_t offset) {
+  void* ret = fn(addr, length, prot, flags, fd, offset);
+  AHeapProfile_reportAllocation(heap_id, reinterpret_cast<uint64_t>(ret),
+                                length);
+  return ret;
+}
+
+int wrap_munmap(uint32_t heap_id, int (*fn)(void*, size_t), void* addr,
+                size_t length) {
+  if (addr == nullptr) {
+    return -1;
+  }
+  AHeapProfile_reportFreeForSize(heap_id, reinterpret_cast<uint64_t>(addr), length);
+  return fn(addr, length);
+}
+
+void* wrap_mremap(uint32_t heap_id,
+                  void* (*fn)(void*, size_t, size_t, int, void*),
+                  void* old_address,
+                  size_t old_size,
+                  size_t new_size,
+                  int flags,
+                  void* new_address) {
+  if (old_address) {
+    AHeapProfile_reportFreeForSize(heap_id, reinterpret_cast<uint64_t>(old_address),
+                                   old_size);
+  }
+  void* ret = fn(old_address, old_size, new_size, flags, new_address);
+  AHeapProfile_reportAllocation(heap_id, reinterpret_cast<uint64_t>(ret),
+                                new_size);
+  return ret;
+}
+
 }  // namespace profiling
 }  // namespace perfetto

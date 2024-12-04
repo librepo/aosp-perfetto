@@ -76,7 +76,7 @@ TEST(BookkeepingTest, EmptyStack) {
 
   hd.RecordMalloc({}, {}, 0x1, 5, 5, sequence_number, 100 * sequence_number);
   sequence_number++;
-  hd.RecordFree(0x1, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x1, 0, sequence_number, 100 * sequence_number);
   hd.GetCallstackAllocations([](const HeapTracker::CallstackAllocations&) {});
 }
 
@@ -110,12 +110,12 @@ TEST(BookkeepingTest, Basic) {
   ASSERT_EQ(hd.GetSizeForTesting(stack(), DummyBuildIds(stack().size())), 5u);
   ASSERT_EQ(hd.GetSizeForTesting(stack2(), DummyBuildIds(stack2().size())), 2u);
   ASSERT_EQ(hd.GetTimestampForTesting(), 100 * (sequence_number - 1));
-  hd.RecordFree(0x2, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x2, 0, sequence_number, 100 * sequence_number);
   sequence_number++;
   ASSERT_EQ(hd.GetSizeForTesting(stack(), DummyBuildIds(stack().size())), 5u);
   ASSERT_EQ(hd.GetSizeForTesting(stack2(), DummyBuildIds(stack2().size())), 0u);
   ASSERT_EQ(hd.GetTimestampForTesting(), 100 * (sequence_number - 1));
-  hd.RecordFree(0x1, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x1, 0, sequence_number, 100 * sequence_number);
   sequence_number++;
   ASSERT_EQ(hd.GetSizeForTesting(stack(), DummyBuildIds(stack().size())), 0u);
   ASSERT_EQ(hd.GetSizeForTesting(stack2(), DummyBuildIds(stack2().size())), 0u);
@@ -133,9 +133,9 @@ TEST(BookkeepingTest, Max) {
   hd.RecordMalloc(stack2(), DummyBuildIds(stack2().size()), 0x2, 2, 2,
                   sequence_number, 100 * sequence_number);
   sequence_number++;
-  hd.RecordFree(0x2, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x2, 0, sequence_number, 100 * sequence_number);
   sequence_number++;
-  hd.RecordFree(0x1, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x1, 0, sequence_number, 100 * sequence_number);
   sequence_number++;
   hd.RecordMalloc(stack2(), DummyBuildIds(stack2().size()), 0x2, 1, 2,
                   sequence_number, 100 * sequence_number);
@@ -156,7 +156,7 @@ TEST(BookkeepingTest, Max2) {
   hd.RecordMalloc(stack(), DummyBuildIds(stack().size()), 0x1, 10u, 10u,
                   sequence_number, 100 * sequence_number);
   sequence_number++;
-  hd.RecordFree(0x1, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x1, 0, sequence_number, 100 * sequence_number);
   sequence_number++;
   hd.RecordMalloc(stack2(), DummyBuildIds(stack2().size()), 0x2, 15u, 15u,
                   sequence_number, 100 * sequence_number);
@@ -164,7 +164,7 @@ TEST(BookkeepingTest, Max2) {
   hd.RecordMalloc(stack3(), DummyBuildIds(stack3().size()), 0x3, 15u, 15u,
                   sequence_number, 100 * sequence_number);
   sequence_number++;
-  hd.RecordFree(0x2, sequence_number, 100 * sequence_number);
+  hd.RecordFree(0x2, 0, sequence_number, 100 * sequence_number);
   EXPECT_EQ(hd.dump_timestamp(), 400u);
   EXPECT_EQ(hd.GetMaxForTesting(stack(), DummyBuildIds(stack().size())), 0u);
   EXPECT_EQ(hd.GetMaxForTesting(stack2(), DummyBuildIds(stack2().size())), 15u);
@@ -232,7 +232,7 @@ TEST(BookkeepingTest, ManyAllocations) {
   for (uint64_t sequence_number = 1; sequence_number < 1000;) {
     if (batch_frees.size() > 10) {
       for (const auto& p : batch_frees)
-        hd.RecordFree(p.first, p.second, 100 * p.second);
+        hd.RecordFree(p.first, 0, p.second, 100 * p.second);
       batch_frees.clear();
     }
 
@@ -289,7 +289,7 @@ TEST(BookkeepingTest, ArbitraryOrder) {
       const Operation& operation = *it;
 
       if (operation.type == OperationType::kFree) {
-        hd.RecordFree(operation.address, operation.sequence_number,
+        hd.RecordFree(operation.address, 0, operation.sequence_number,
                       100 * operation.sequence_number);
       } else if (operation.type == OperationType::kAlloc) {
         hd.RecordMalloc(*operation.stack, DummyBuildIds(stack().size()),

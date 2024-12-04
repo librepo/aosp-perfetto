@@ -1127,7 +1127,8 @@ void HeapprofdProducer::HandleFreeRecord(FreeRecord free_rec) {
 
   const FreeEntry& entry = free_rec.entry;
   HeapTracker& heap_tracker = process_state.GetHeapTracker(entry.heap_id);
-  heap_tracker.RecordFree(entry.addr, entry.sequence_number, 0);
+  heap_tracker.RecordFree(entry.addr, entry.size, entry.sequence_number,
+                          0);
 }
 
 void HeapprofdProducer::HandleHeapNameRecord(HeapNameRecord rec) {

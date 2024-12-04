@@ -39,6 +39,8 @@ int wrap_posix_memalign(uint32_t heap_id,
                         size_t alignment,
                         size_t size);
 void wrap_free(uint32_t heap_id, void (*fn)(void*), void* pointer);
+void wrap_free(uint32_t heap_id, void (*fn)(void*), void* pointer, size_t size);
+
 void* wrap_realloc(uint32_t heap_id,
                    void* (*fn)(void*, size_t),
                    void* pointer,
@@ -51,6 +53,24 @@ void* wrap_reallocarray(uint32_t heap_id,
                         void* pointer,
                         size_t nmemb,
                         size_t size);
+
+void* wrap_mmap64(uint32_t heap_id, void* (*fn)(void*, size_t, int, int, int, off64_t),
+                  void* addr,
+                  size_t length,
+                  int prot,
+                  int flags,
+                  int fd,
+                  off64_t offset);
+
+int wrap_munmap(uint32_t heap_id, int (*fn)(void*, size_t), void* addr, size_t length);
+
+void* wrap_mremap(uint32_t heap_id,
+                  void* (*fn)(void*, size_t, size_t, int, void*),
+                  void* old_address,
+                  size_t old_size,
+                  size_t new_size,
+                  int flags,
+                  void* new_address);
 
 }  // namespace profiling
 }  // namespace perfetto

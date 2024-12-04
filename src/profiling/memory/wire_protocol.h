@@ -113,6 +113,7 @@ struct alignas(8) AllocMetadata {
 struct FreeEntry {
   PERFETTO_CROSS_ABI_ALIGNED(uint64_t) sequence_number;
   PERFETTO_CROSS_ABI_ALIGNED(uint64_t) addr;
+  PERFETTO_CROSS_ABI_ALIGNED(uint64_t) size;
   PERFETTO_CROSS_ABI_ALIGNED(uint32_t) heap_id;
 };
 
@@ -125,7 +126,7 @@ struct HeapName {
 // Make sure the sizes do not change on different architectures.
 static_assert(sizeof(AllocMetadata) == 328,
               "AllocMetadata needs to be the same size across ABIs.");
-static_assert(sizeof(FreeEntry) == 24,
+static_assert(sizeof(FreeEntry) == 32,
               "FreeEntry needs to be the same size across ABIs.");
 static_assert(sizeof(HeapName) == 80,
               "HeapName needs to be the same size across ABIs.");

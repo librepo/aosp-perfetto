@@ -488,7 +488,8 @@ int64_t Client::SendWireMessageWithRetriesIfBlocking(const WireMessage& msg) {
   return -1;
 }
 
-bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address) {
+bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address,
+                        const uint64_t size) {
   if (PERFETTO_UNLIKELY(IsPostFork())) {
     return postfork_return_value_;
   }
@@ -497,6 +498,7 @@ bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address) {
   current_entry.sequence_number =
       1 + sequence_number_[heap_id].fetch_add(1, std::memory_order_acq_rel);
   current_entry.addr = alloc_address;
+  current_entry.size = size;
   current_entry.heap_id = heap_id;
   WireMessage msg = {};
   msg.record_type = RecordType::Free;

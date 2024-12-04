@@ -458,9 +458,8 @@ AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
   return true;
 }
 
-__attribute__((visibility("default"))) void AHeapProfile_reportFree(
-    uint32_t heap_id,
-    uint64_t id) {
+__attribute__((visibility("default"))) void AHeapProfile_reportFreeForSize(
+    uint32_t heap_id, uint64_t id, uint64_t size) {
   const AHeapInfo& heap = GetHeap(heap_id);
   if (!heap.enabled.load(std::memory_order_acquire)) {
     return;
@@ -482,8 +481,14 @@ __attribute__((visibility("default"))) void AHeapProfile_reportFree(
     }
   }
 
-  if (!client->RecordFree(heap_id, id))
+  if (!client->RecordFree(heap_id, id, size))
     ShutdownLazy(client);
+}
+
+__attribute__((visibility("default"))) void AHeapProfile_reportFree(
+    uint32_t heap_id,
+    uint64_t id) {
+  AHeapProfile_reportFreeForSize(heap_id, id, 0);
 }
 
 __attribute__((visibility("default"))) bool AHeapProfile_initSession(
