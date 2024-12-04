@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34aadc54_e9ffb209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3766864
+      },
+      "writtenOn": "2024-12-04T00:32:26Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/external/perfetto/+/3386665/comments/0ac8d531_4c984022",
+      "revId": "7ea4c0830a976ca5dcba81cc6bc53a087276be1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
