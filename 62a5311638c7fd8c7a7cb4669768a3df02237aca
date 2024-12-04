@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5edc5ca_eccddec5",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T13:34:39Z",
+      "side": 1,
+      "message": "This is for consistency with how import of proto traces work. And I think it would be better if we used DynamicUnit if we did want to add units: I think it makes sense to have all of these as one classification, it ties conceptually with what developers would expect.",
+      "parentUuid": "71f25126_691f403b",
+      "range": {
+        "startLine": 304,
+        "startChar": 18,
+        "endLine": 304,
+        "endChar": 47
+      },
+      "revId": "62a5311638c7fd8c7a7cb4669768a3df02237aca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb26572_6b79907b",
         "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "writtenOn": "2024-12-04T11:08:48Z",
       "side": 1,
       "message": "As above. Why is this one classification?",
+      "range": {
+        "startLine": 84,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "62a5311638c7fd8c7a7cb4669768a3df02237aca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889b8737_a992525a",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T13:34:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "6eb26572_6b79907b",
       "range": {
         "startLine": 84,
         "startChar": 16,
