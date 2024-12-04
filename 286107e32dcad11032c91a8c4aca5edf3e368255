@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e604d540_5c4a7749",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-04T19:59:10Z",
+      "side": 1,
+      "message": "\u003e maybe enum type? It is not an unknown unit blueprint.\n\nDo you have an example of what you mean? The only unit we currently have in tracks_common is bytes. \n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/importers/common/tracks_common.h;l\u003d68-69\n\n\nare you suggesting i do `StaticUnitBlueprint(\"enum\")` or something like that?\n\n\u003e Please also make this static constexpr for both performance and consistency.\n\nAck",
+      "parentUuid": "29e20287_68c7a954",
+      "range": {
+        "startLine": 331,
+        "startChar": 32,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f144b10f_8ff58506",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
@@ -271,6 +295,30 @@
       "side": 1,
       "message": "+1 maybe battery_plugged_status or similar",
       "parentUuid": "d3863ed0_d244dbd4",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 45
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e5a81c_36313f36",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-04T19:59:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50e68878_773bffe5",
       "range": {
         "startLine": 356,
         "startChar": 36,
