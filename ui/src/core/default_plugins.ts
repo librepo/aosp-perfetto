@@ -36,6 +36,7 @@ export const defaultPlugins = [
   'dev.perfetto.AndroidStartup',
   'dev.perfetto.AsyncSlices',
   'dev.perfetto.BookmarkletApi',
+  'dev.perfetto.ChromettoTables',
   'dev.perfetto.Counter',
   'dev.perfetto.CpuFreq',
   'dev.perfetto.CpuProfile',
