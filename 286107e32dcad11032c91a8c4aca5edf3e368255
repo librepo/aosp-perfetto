@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7902dd21_eb1c996e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-04T22:50:39Z",
+      "side": 1,
+      "message": "Classification broadly speaking deals with a \"category of tracks\" with dimensions identifying which exact track within that classification it is. A single {classification, dimensions} pair is always unique in a trace.\n\nWhat that means is a bit nebulous and sort of on a case-by-case basis but:\n1) Classifications should be added when you have data coming from a new data source (e.g. let\u0027s say we are now parsing a new proc interface) or it\u0027s coming from an existing data source but the data is quite heterogeneous (e.g. with battery stats, you have various charging counters but also a bunch of other counters about charging state, the plugged status etc - these are loosely all associated with a batery but they are not really talking about the exact same thing\n2) Dimensions should be used when the data is all referencing the same thing but with different arguments. This is obvious when you have upid/utid you need to associate with but it can also just be an enum of a bunch of different counters which are very closely linked together.\n\nI hope that makes more sense, the lines here are definitely not fully defined here as the system is very new but I hope we will work things out more with time.",
+      "parentUuid": "d79ff45a_f575a303",
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0be62959_449b89c9",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
