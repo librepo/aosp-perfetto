@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61199247_cf0c2080",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-12-05T00:21:07Z",
+      "side": 1,
+      "message": "You can have overlaps in startups, so you\u0027ll want to use interval_intersect here because its UB with span_join",
+      "range": {
+        "startLine": 250,
+        "startChar": 41,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbbe6556_04afb310",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "  SPAN_JOIN(android_startups PARTITIONED startup_id, _gc_slice_heap PARTITIONED startup_id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb118a2_69fa3ef0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-12-05T00:21:07Z",
+      "side": 1,
+      "message": "Please expand _n to numerator and _d to denominator?",
+      "range": {
+        "startLine": 259,
+        "startChar": 34,
+        "endLine": 259,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21062d68_7b18af2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  SUM(gc_period * min_heap_mb) AS heap_utilization_numerator,\n  SUM(gc_period * max_heap_mb) AS heap_utilization_denominator\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "  heap_utilization_numerator DOUBLE,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "  heap_utilization_denominator DOUBLE\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "  heap_utilization_numerator,\n  heap_utilization_denominator\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "  SELECT heap_utilization_numerator, heap_utilization_denominator\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "    heap_utilization_numerator / heap_utilization_denominator AS heap_utilization\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
