@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04965fdc_1ec56169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T02:02:13Z",
+      "side": 1,
+      "message": "Addressed comments:\n- moved blueprints to static constexpr\n- change plug_type classification to battery_plug_status",
+      "revId": "b50ab38408b0f5f33fd28c1e7dfd9edc3cbcb35c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

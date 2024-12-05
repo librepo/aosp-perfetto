@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bba84a31_c34e1a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T02:02:13Z",
+      "side": 1,
+      "message": "Thanks this context helps.\n\n\u003e data coming from a new data source \n\nOut of curiosity is there a convention where we may get the same data from multiple different data sources. should be be using the same or different classification in these cases? I can think of a lot of cases where we get identical data from atrace and from bugreports but the source of the data is different.",
+      "parentUuid": "7902dd21_eb1c996e",
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0be62959_449b89c9",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
@@ -385,6 +403,30 @@
       "side": 1,
       "message": "Seems not done?",
       "parentUuid": "56e5a81c_36313f36",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 45
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ea5356_8dd6b0ba",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T02:02:13Z",
+      "side": 1,
+      "message": "Sorry should be done now. Perhaps i\u0027m unclear on code review conventions here. Should i not be marking the comment as \"Acknowledged\" until the comment is fully addressed?",
+      "parentUuid": "7a565c85_04c963b2",
       "range": {
         "startLine": 356,
         "startChar": 36,
