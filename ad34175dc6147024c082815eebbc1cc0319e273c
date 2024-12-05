@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b7ff20_439c0d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T21:20:16Z",
+      "side": 1,
+      "message": "I mentioned in a comment on aosp/3368462 that i would break out the standalone battery stats checkin file parsing into a separate CL. This is meant to be that CL.",
+      "revId": "ad34175dc6147024c082815eebbc1cc0319e273c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
