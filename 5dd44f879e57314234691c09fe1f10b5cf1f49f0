@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5264a0_c4617e68",
+        "filename": "src/trace_processor/importers/etm/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-12-05T16:06:06Z",
+      "side": 0,
+      "message": "why don\u0027t we need this?",
+      "fixSuggestions": [
+        {
+          "fixId": "6b983aeb_0c6cedbc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/etm/types.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5dd44f879e57314234691c09fe1f10b5cf1f49f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
