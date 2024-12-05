@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a71a66a8_0bec54ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand. Can you elaborate?\n\nThe \u0027classification\u0027 field for the \u0027Heap size (KB)\u0027 tracks is \u0027unknown\u0027 in the sample trace I checked.",
+      "parentUuid": "7559bffd_4f39cc86",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "370c73d4_7523a31d",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
         "patchSetId": 3
@@ -102,6 +126,30 @@
           ]
         }
       ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cdcd2f_7ae019ad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Is there any documentation or examples on interval_intersect you could point me to?",
+      "parentUuid": "61199247_cf0c2080",
+      "range": {
+        "startLine": 250,
+        "startChar": 41,
+        "endLine": 250,
+        "endChar": 51
+      },
       "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -197,6 +245,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c8ee79_4bea5496",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb118a2_69fa3ef0",
+      "range": {
+        "startLine": 259,
+        "startChar": 34,
+        "endLine": 259,
+        "endChar": 52
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c9c8a3_66023646",
@@ -210,6 +282,30 @@
       "writtenOn": "2024-12-05T12:08:14Z",
       "side": 1,
       "message": "Please make this table internal. I\u0027m not sure what is the proper way of exposing it right now, so it might be better to do it later, if needed.",
+      "range": {
+        "startLine": 285,
+        "startChar": 22,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75c0cc9_310ec6a4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "The primary goal of this CL is to expose the data in this table for use in go/trace-express-docs.\n\nHow do you feel about me copying the data into android_garbage_collection_tuning_metrics table as well? I was thinking having two separate tables would be useful given two different use cases for the data in each table, but I can put it all in one table if you think that\u0027s better.",
+      "parentUuid": "c8c9c8a3_66023646",
       "range": {
         "startLine": 285,
         "startChar": 22,
@@ -261,6 +357,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb09d2b_c9baa08b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f216608_63405398",
+      "range": {
+        "startLine": 287,
+        "startChar": 24,
+        "endLine": 287,
+        "endChar": 28
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9409309_8f214561",
@@ -284,6 +404,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61eb89e_7f629ba2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Better now?",
+      "parentUuid": "c9409309_8f214561",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52d6684_33eaed2d",
@@ -297,6 +441,30 @@
       "writtenOn": "2024-12-05T12:08:14Z",
       "side": 1,
       "message": "This doesn\u0027t have to be mentioned, as everything in trace_processor is created for the sake of particular trace.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 41
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a2f2b6_a55564fd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52d6684_33eaed2d",
       "range": {
         "startLine": 333,
         "startChar": 0,
@@ -332,6 +500,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7511abe_dcc30b17",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Some of the fields here, like allocation_rate, are not what I would think of as stats about garbage collection. \u0027tuning_metrics\u0027 was my attempt to make that distinction: this is information that would be useful for tuning how the garbage collector runs. I can switch to android_garbage_collection_stats if you think it\u0027s not worth making that distinction.",
+      "parentUuid": "45580e52_cea6cc05",
+      "range": {
+        "startLine": 335,
+        "startChar": 22,
+        "endLine": 335,
+        "endChar": 63
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1524312_f39344e5",
         "filename": "test/trace_processor/diff_tests/metrics/android/android_garbage_collection_tuning.out",
         "patchSetId": 3
@@ -343,6 +535,30 @@
       "writtenOn": "2024-12-05T12:08:14Z",
       "side": 1,
       "message": "please inline and remove this file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37c10be_510ee105",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_garbage_collection_tuning.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1524312_f39344e5",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -366,6 +582,30 @@
       "writtenOn": "2024-12-05T12:08:14Z",
       "side": 1,
       "message": "Please inline and remove this file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2f19c4_213d4487",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_garbage_collection_tuning_unagg.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-05T19:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8f3733_9ba85849",
       "range": {
         "startLine": 1,
         "startChar": 0,
