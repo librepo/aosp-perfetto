@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4664e4_e4a4ecfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T17:50:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64f5c29c_38c0b91a",
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0be62959_449b89c9",
@@ -469,6 +487,30 @@
       "side": 1,
       "message": "So generally we don\u0027t resolve comments on CLs until after a patchset with chose changes has been completed. It\u0027s fine to ack as long as you keep the comment unresolved.",
       "parentUuid": "c5ea5356_8dd6b0ba",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 45
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5135f67_3c3ec152",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T17:50:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e3c4daa_1c356d86",
       "range": {
         "startLine": 356,
         "startChar": 36,
