@@ -1,0 +1,683 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c873b01e_5142e2f5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "Probably just `Number of \"actual_frame_timeline_slice\" slices with the same frame_id, grouped by process. Each slice represents a different layer being drawn in a frame.` ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af5e825e_538bf293",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "-- Number of \"actual_frame_timeline_slice\" slices with the same frame_id, grouped\n-- by process. Each slice represents a different layer being drawn in a frame.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "-- Number of \"expected_frame_timeline_slice\" slices with the same frame_id,\n-- grouped by process. Each slice represents a different layer being drawn in a\n-- frame.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749f71e7_70565862",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "probably frame_id_count_in_actual_timeline ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a09b9abc_8164e09d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "-- `frame_id_count_in_actual_timeline` returns the same slice name for different layer IDs or tracks.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE frame_id_count_in_actual_timeline AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "-- `frame_id_count_in_expected_timeline` returns the same slice name for different tracks.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE frame_id_count_in_expected_timeline AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "-- `frame_id_count_in_expected_timeline` and `frame_id_count_in_actual_timeline` for the\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "FROM frame_id_count_in_actual_timeline act\nJOIN frame_id_count_in_expected_timeline exp USING (frame_id)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "-- `frame_id_count_in_actual_timeline`) and start of the `Choreographer#doFrame`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d816c1b0_9902f1f6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "IIRC you mentioned it might be that the same \"frame_id\" appears in different processes. Shouldn\u0027t we group by either track id or process to handle those cases?\n\nIf the conclusion is that they can\u0027t happen, it\u0027s fine to neglect them.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf376b96_4fc5aa12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "--\n-- Availability: from S (API 31).\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "--\n-- Availability: from S (API 31).\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "--\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "--\n-- Availability: from N (API 24).\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "--\n-- Availability: from N (API 24).\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "-- Availability: from N (API 24).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494554a9_0ee7c9e7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "similar naming to the above suggestion?",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dd53182_fd1c223f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _distinct_actual_timeline_slice AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _distinct_expected_timeline_slice AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "FROM _distinct_actual_timeline_slice act\nJOIN _distinct_expected_timeline_slice exp USING (frame_id)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44909eaf_6de6a82a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "probably `actual_timeline_slice_with_layer` is even better?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42cc9e9f_438a4500",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "WITH actual_timeline_slice_with_layer AS (\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "FROM actual_timeline_slice_with_layer d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d773417_7a57774a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "let\u0027s be consistent and use uppercase everywhere here?",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9012c576_3c52662a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "        cast_int!(name) AS frame_id,\n        count(*) AS act_frame_cnt,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "    \u0027after_28\u0027 AS sdk,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "    act.layer_id AS layer_id,\n    act.layer_name AS layer_name,\n    COALESCE(act.upid, exp.upid) AS upid,\n    process.name AS process_name\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "    \u0027after_28\u0027, \u0027maxsdk28\u0027);\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "    count(*) AS draw_frame_count\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "    MIN(afl.ts) AS ts,\n    MAX(afl.dur) AS dur,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "    act.act_frame_cnt AS actual_frame_timeline_count,\n    exp.count AS expected_frame_timeline_count,\n    df.draw_frame_count AS draw_frame_count,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31aedc3b_426cd4ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "isn\u0027t this being defined in the other file of this cl already? (but without upid aggregation there)",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1117b3f3_5e83e587",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "LEFT JOIN _distinct_expected_timeline_slice_per_process exp USING (frame_id, upid)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "LEFT JOIN _distinct_expected_timeline_slice_per_process exp USING (frame_id, upid)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7328ace_4d9987a2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "let\u0027s keep it \"frames_layers\" at least?",
+      "range": {
+        "startLine": 303,
+        "startChar": 27,
+        "endLine": 303,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4295ac0_d86346e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "    MIN(frames_layers.ts) as ts,\n    MAX(frames_layers.dur) as dur,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "FROM android_frames_layers frames_layers\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1801cd7_810e30db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T23:35:33Z",
+      "side": 1,
+      "message": "I think it would be nicer if you can base this table purely on android_frames_layers, doing the aggrgations needed in the select above directly. adding the act_frame_cnt to the _distinct... table is a bit odd.\n\nAlso because looking at this query it\u0027s not obvious which \"actual_frame_timeline_id\" we\u0027re chosing if there are multiple",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ddecb5e_ea3bf15d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "WITH fallback AS (\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "    SELECT\n        frame_id,\n        COALESCE(act.ts, fallback.ts) AS ts,\n        COALESCE(act.dur, fallback.dur) AS dur,\n        do_frame.id AS do_frame_id,\n        draw_frame.id AS draw_frame_id,\n        draw_frame.render_thread_utid,\n        \"after_28\" AS sdk,\n        act.slice_id AS actual_frame_timeline_id,\n        exp.id AS expected_frame_timeline_id,\n        do_frame.ui_thread_utid AS ui_thread_utid,\n        act.layer_id as layer_id,\n        act.layer_name as layer_name,\n        COALESCE(act.upid, exp.upid) as upid,\n        process.name as process_name\n    FROM android_frames_choreographer_do_frame do_frame\n    JOIN android_frames_draw_frame draw_frame USING (frame_id, upid)\n    JOIN fallback USING (frame_id)\n    JOIN process USING (upid)\n    LEFT JOIN actual_frame_timeline_slice act USING (frame_id, upid)\n    LEFT JOIN expected_frame_timeline_slice exp USING (frame_id, upid)\n    ORDER BY frame_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "    MIN(ts) as ts,\n    MAX(dur) as dur,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "    COUNT(actual_frame_timeline_id) as actual_frame_timeline_count,\n    COUNT(expected_frame_timeline_id) as expected_frame_timeline_count,\n    COUNT(draw_frame_id) as draw_frame_count,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "FROM android_frames_layers\nGROUP BY frame_id, upid, do_frame_id, draw_frame_id, actual_frame_timeline_id, expected_frame_timeline_id, render_thread_utid, ui_thread_utid, upid, process_name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
