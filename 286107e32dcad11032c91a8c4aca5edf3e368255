@@ -336,6 +336,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b89849_312b846a",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-05T18:04:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f144b10f_8ff58506",
+      "range": {
+        "startLine": 328,
+        "startChar": 29,
+        "endLine": 333,
+        "endChar": 61
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3863ed0_d244dbd4",
