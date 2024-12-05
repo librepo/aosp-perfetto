@@ -524,6 +524,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "783ea6c2_2fa7e70c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-05T07:21:38Z",
+      "side": 1,
+      "message": "The types of the columns have disappeared: ts is no longer labelled `TIMESTAMP`, `dur` is no longer labelled `DURATION` and all the ids are now just LONGs instead of being JOINID. Please preserve the types from before.",
+      "parentUuid": "8625ecd2_c67eb49f",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "261b8ddb3c6050450f4ee583f1449a66d1927ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46388166_0a19087d",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 5

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a8f010_7123ceea",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-05T07:21:38Z",
+      "side": 1,
+      "message": "As above on typing.",
+      "range": {
+        "startLine": 251,
+        "startChar": 47,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "revId": "4eacfcd0b24a81fe94cdc47e47c14144c6123b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
