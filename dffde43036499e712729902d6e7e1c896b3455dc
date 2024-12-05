@@ -3,6 +3,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7559bffd_4f39cc86",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "please use relevant classification, not name",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43f798ff_3e72fa4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "WHERE t.name\u003d\u0027relevant\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370c73d4_7523a31d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 30
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61199247_cf0c2080",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
         "patchSetId": 3
@@ -129,6 +193,185 @@
           ]
         }
       ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9c8a3_66023646",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "Please make this table internal. I\u0027m not sure what is the proper way of exposing it right now, so it might be better to do it later, if needed.",
+      "range": {
+        "startLine": 285,
+        "startChar": 22,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f216608_63405398",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "DURATION",
+      "range": {
+        "startLine": 287,
+        "startChar": 24,
+        "endLine": 287,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf5d4c5f_59fb8a5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "  gc_metrics_window_dur DURATION,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9409309_8f214561",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "Can you please elaborate a little bit on the description on the table?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52d6684_33eaed2d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "This doesn\u0027t have to be mentioned, as everything in trace_processor is created for the sake of particular trace.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 41
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45580e52_cea6cc05",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "android_garbage_collection_stats? This naming convention already exists in stdlib",
+      "range": {
+        "startLine": 335,
+        "startChar": 22,
+        "endLine": 335,
+        "endChar": 63
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1524312_f39344e5",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_garbage_collection_tuning.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "please inline and remove this file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8f3733_9ba85849",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_garbage_collection_tuning_unagg.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:08:14Z",
+      "side": 1,
+      "message": "Please inline and remove this file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
       "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
