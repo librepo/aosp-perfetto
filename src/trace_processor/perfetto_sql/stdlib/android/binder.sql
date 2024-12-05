@@ -400,7 +400,9 @@ LEFT JOIN _oom_score server_oom
 -- Breakdown binder transactions per txn.
 -- It returns data about the client and server ends of every binder transaction async.
 CREATE PERFETTO TABLE android_binder_txns(
-  -- name of the binder interface if existing.
+  -- interface of the binder the binder endpoint if existing.
+  interface STRING,
+  -- fully qualified name of the binder endpoint if existing.
   aidl_name STRING,
   -- Timestamp the binder interface name was emitted. Proxy to 'ts' and 'dur' for async txns.
   aidl_ts TIMESTAMP,
@@ -467,6 +469,7 @@ CREATE PERFETTO TABLE android_binder_txns(
 UNION ALL
 SELECT *, 0 AS is_sync FROM _async_binder_metrics_by_txn
 ) SELECT
+  str_split(aidl_name, '::', 2) AS interface,
   all_binder.*,
   _extract_duration_without_suspend(client_ts, client_dur) AS client_monotonic_dur,
   _extract_duration_without_suspend(server_ts, server_dur) AS server_monotonic_dur,
