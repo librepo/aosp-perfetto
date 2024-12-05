@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e65a59_de4a01de",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:20:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5edc5ca_eccddec5",
+      "range": {
+        "startLine": 304,
+        "startChar": 18,
+        "endLine": 304,
+        "endChar": 47
+      },
+      "revId": "62a5311638c7fd8c7a7cb4669768a3df02237aca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb26572_6b79907b",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "Same here.",
       "parentUuid": "6eb26572_6b79907b",
+      "range": {
+        "startLine": 84,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "62a5311638c7fd8c7a7cb4669768a3df02237aca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5335665_e6692590",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-05T12:20:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "889b8737_a992525a",
       "range": {
         "startLine": 84,
         "startChar": 16,
