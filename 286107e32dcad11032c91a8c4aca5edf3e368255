@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f5c29c_38c0b91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-05T07:20:24Z",
+      "side": 1,
+      "message": "So in  general we should try and reuse as much as possible. However, in the case of atrace vs other sources, that\u0027s not really possible at the moment. This is precisely what I was referring to at https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3391361/comment/f144b10f_8ff58506/.",
+      "parentUuid": "bba84a31_c34e1a45",
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0be62959_449b89c9",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
@@ -427,6 +445,30 @@
       "side": 1,
       "message": "Sorry should be done now. Perhaps i\u0027m unclear on code review conventions here. Should i not be marking the comment as \"Acknowledged\" until the comment is fully addressed?",
       "parentUuid": "7a565c85_04c963b2",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 45
+      },
+      "revId": "286107e32dcad11032c91a8c4aca5edf3e368255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3c4daa_1c356d86",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-05T07:20:24Z",
+      "side": 1,
+      "message": "So generally we don\u0027t resolve comments on CLs until after a patchset with chose changes has been completed. It\u0027s fine to ack as long as you keep the comment unresolved.",
+      "parentUuid": "c5ea5356_8dd6b0ba",
       "range": {
         "startLine": 356,
         "startChar": 36,
