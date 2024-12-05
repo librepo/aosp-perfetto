@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819b2737_cb6ebaac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-05T07:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6b85fc_c1420cae",
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b87a712_f2845638",
@@ -69,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "650ac2db_1473bd53",
+        "filename": "protos/perfetto/metrics/android/android_blocking_call_per_frame.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-05T07:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b87a712_f2845638",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2055ce_101d3b8b",
@@ -110,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0f9d15_095dd129",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-05T07:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2055ce_101d3b8b",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32842b8f_c52c32d1",
@@ -123,6 +189,30 @@
       "writtenOn": "2024-12-04T15:43:46Z",
       "side": 1,
       "message": "let\u0027s use integers",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "9188e4497446a83c2611c5cd762608360b5d9821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ac302d_3d59ca30",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-05T07:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32842b8f_c52c32d1",
       "range": {
         "startLine": 22,
         "startChar": 19,
