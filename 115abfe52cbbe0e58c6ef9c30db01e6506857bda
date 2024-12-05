@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ec35e8_eefa1f4c",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T09:38:52Z",
+      "side": 1,
+      "message": "nit: can you indent properly? I think the editor should be able to do it automatically",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a8d619_d3dff54a",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-05T09:38:52Z",
+      "side": 1,
+      "message": "could you link the generated trace in a reply to this comment, just to make sense of the code above a bit more? :)",
+      "range": {
+        "startLine": 340,
+        "startChar": 24,
+        "endLine": 340,
+        "endChar": 55
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
