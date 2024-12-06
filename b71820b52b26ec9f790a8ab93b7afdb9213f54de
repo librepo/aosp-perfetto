@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5be4cc6_62f026da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T17:35:12Z",
+      "side": 1,
+      "message": "Thanks! Overall looks good, just a couple of comments.",
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a9fc8_3dff7020",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T17:35:12Z",
+      "side": 1,
+      "message": "Usually we wrap these things in compiler.h",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784faef8_52219f70",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T17:35:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be #else with above?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
