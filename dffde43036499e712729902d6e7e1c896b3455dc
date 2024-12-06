@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daf9b28_7d87fc49",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:37:09Z",
+      "side": 1,
+      "message": "Yes, sorry. I though we migrated this already.",
+      "parentUuid": "a71a66a8_0bec54ae",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370c73d4_7523a31d",
@@ -79,6 +103,30 @@
       "writtenOn": "2024-12-05T12:08:14Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 30
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3f81c_8973c99f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:37:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "370c73d4_7523a31d",
       "range": {
         "startLine": 243,
         "startChar": 0,
