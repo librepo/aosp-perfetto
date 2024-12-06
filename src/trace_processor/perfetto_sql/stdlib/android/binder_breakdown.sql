@@ -210,3 +210,41 @@ SELECT
   dur,
   _binder_reason(name, state, io_wait, binder_txn_id, binder_reply_id, flat_id) AS reason
 FROM _binder_client_flat_descendants_with_thread_state;
+
+CREATE PERFETTO VIEW _binder_client_breakdown_view
+AS
+SELECT binder_txn_id, binder_reply_id, ts, dur, reason AS client_reason FROM android_binder_client_breakdown;
+
+CREATE PERFETTO VIEW _binder_server_breakdown_view
+AS
+SELECT binder_txn_id, ts, dur, reason AS server_reason FROM android_binder_server_breakdown;
+
+CREATE VIRTUAL TABLE _binder_client_server_breakdown_sp
+USING
+  SPAN_LEFT_JOIN(
+    _binder_client_breakdown_view PARTITIONED binder_txn_id,
+    _binder_server_breakdown_view PARTITIONED binder_txn_id);
+
+-- Combined client and server side binder breakdowns per transaction.
+CREATE PERFETTO TABLE android_binder_client_server_breakdown(
+  -- Client side id of the binder txn.
+  binder_txn_id JOINID(slice.id),
+  -- Server side id of the binder txn.
+  binder_reply_id JOINID(slice.id),
+  -- Timestamp of an exclusive interval during the binder txn with a single latency reason.
+  ts TIMESTAMP,
+  -- Duration of an exclusive interval during the binder txn with a single latency reason.
+  dur DURATION,
+  -- The server side component of this interval's binder latency reason, if any.
+  server_reason STRING,
+  -- The client side component of this interval's binder latency reason.
+  client_reason STRING,
+  -- Combined reason indicating whether latency came from client or server side.
+  reason STRING
+)
+AS
+SELECT
+  *,
+  IIF(server_reason IS NOT NULL, server_reason || ' (server)', client_reason || ' (client)')
+    AS reason
+FROM _binder_client_server_breakdown_sp;
