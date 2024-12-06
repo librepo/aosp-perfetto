@@ -16,23 +16,6 @@
 
 INCLUDE PERFETTO MODULE android.startup.startups;
 
-DROP VIEW IF EXISTS thread_state_extended;
-CREATE PERFETTO VIEW thread_state_extended AS
-SELECT
-  ts,
-  IIF(dur = -1, trace_end(), dur) AS dur,
-  utid,
-  state,
-  io_wait
-FROM thread_state;
-
-DROP TABLE IF EXISTS launch_threads_by_thread_state;
-CREATE VIRTUAL TABLE launch_threads_by_thread_state
-USING SPAN_JOIN(
-  android_startup_threads PARTITIONED utid,
-  thread_state_extended PARTITIONED utid
-);
-
 -- Materialized to avoid repeatedly span joining per each thread state.
 DROP TABLE IF EXISTS launch_thread_state_io_wait_dur_sum;
 CREATE PERFETTO TABLE launch_thread_state_io_wait_dur_sum AS
