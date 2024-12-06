@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42adacb_4bb11ace",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T15:13:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04fabaa7_eb053f1d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2440f0fa_b3efa3c0",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42455226_7a96df71",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T15:13:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2440f0fa_b3efa3c0",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 2
+      },
       "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63257a9_494767ed",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T15:13:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure i understand your suggestion here. the current classifcation for the track is \"unknown\" so i\u0027m not sure how that is possible.\n\n```\n\u003e select type,name,classification from track where name \u003d \u0027WakeLocks\u0027 limit 1\ntype                 name                 classification       \n-------------------- -------------------- -------------------- \n__intrinsic_track    WakeLocks            unknown             \n```\n\n\nalso is \"slice_with_track\" in your example an existing table or view? i\u0027m not familiar with this.",
+      "parentUuid": "f0dbb7d5_b499b541",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
       "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
