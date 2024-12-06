@@ -224,6 +224,30 @@
       },
       "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d4890e_d47ee777",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T15:16:21Z",
+      "side": 1,
+      "message": "Sorry, gerrit added the AI fix on it\u0027s own. And if the classification is unknown this is something to be fixed, but on our side.\nIt\u0027s fine, resolved.",
+      "parentUuid": "a63257a9_494767ed",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
