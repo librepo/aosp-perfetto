@@ -20,19 +20,21 @@
 #include <sys/types.h>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "perfetto/base/flat_set.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/status_or.h"
-#include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
-#include "src/trace_processor/importers/perf/perf_event_attr.h"
-#include "src/trace_processor/tables/profiler_tables_py.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 #include "src/trace_processor/util/build_id.h"
 
 namespace perfetto::trace_processor {
@@ -41,13 +43,19 @@ class TraceProcessorContext;
 
 namespace perf_importer {
 
+class PerfCounter;
+class PerfEventAttr;
+class PerfEventStream;
+struct IdIndexEntry;
+struct Sample;
+
 // Helper to deal with perf_event_attr instances in a perf file.
-class PerfSession : public RefCounted {
+class PerfSession {
  public:
   class Builder {
    public:
     explicit Builder(TraceProcessorContext* context) : context_(context) {}
-    base::StatusOr<RefPtr<PerfSession>> Build();
+    base::StatusOr<std::unique_ptr<PerfSession>> Build();
     Builder& AddAttrAndIds(perf_event_attr attr, std::vector<uint64_t> ids) {
       attr_with_ids_.push_back({attr, std::move(ids)});
       return *this;
@@ -62,19 +70,28 @@ class PerfSession : public RefCounted {
     std::vector<PerfEventAttrWithIds> attr_with_ids_;
   };
 
-  tables::PerfSessionTable::Id perf_session_id() const {
+  ~PerfSession();
+
+  tables::LinuxPerfSessionTable::Id perf_session_id() const {
     return perf_session_id_;
   }
 
-  RefPtr<PerfEventAttr> FindAttrForEventId(uint64_t id) const;
-
-  base::StatusOr<RefPtr<PerfEventAttr>> FindAttrForRecord(
+  base::StatusOr<const PerfEventAttr*> FindAttrForRecord(
       const perf_event_header& header,
       const TraceBlobView& payload) const;
+
+  // Sadly determining the stream from a sample is not straight forward. Samples
+  // might or might not have an id attached. See comment in PerfEventStream.
+  base::StatusOr<PerfEventStream*> GetStreamForSample(const Sample& sample);
+  base::StatusOr<PerfEventStream*> GetStreamForEventId(uint64_t event_id) {
+    return GetOrCreateStreamForEventId(event_id);
+  }
 
   void SetCmdline(const std::vector<std::string>& args);
   void SetEventName(uint64_t event_id, std::string name);
   void SetEventName(uint32_t type, uint64_t config, const std::string& name);
+
+  base::Status SetIdIndex(const std::vector<IdIndexEntry>& index);
 
   void AddBuildId(int32_t pid, std::string filename, BuildId build_id);
   std::optional<BuildId> LookupBuildId(uint32_t pid,
@@ -89,7 +106,7 @@ class PerfSession : public RefCounted {
 
   void SetIsSimpleperf() { is_simpleperf_ = true; }
 
-  bool HasPerfClock() const;
+  base::FlatSet<ClockTracker::ClockId> GetAllClocks() const;
 
  private:
   struct BuildIdMapKey {
@@ -107,31 +124,27 @@ class PerfSession : public RefCounted {
     }
   };
 
-  PerfSession(TraceProcessorContext* context,
-              tables::PerfSessionTable::Id perf_session_id,
-              RefPtr<PerfEventAttr> first_attr,
-              base::FlatHashMap<uint64_t, RefPtr<PerfEventAttr>> attrs_by_id,
-              bool has_single_perf_event_attr)
-      : context_(context),
-        perf_session_id_(perf_session_id),
-        first_attr_(std::move(first_attr)),
-        attrs_by_id_(std::move(attrs_by_id)),
-        has_single_perf_event_attr_(has_single_perf_event_attr) {}
+  explicit PerfSession(TraceProcessorContext* context);
 
   bool ReadEventId(const perf_event_header& header,
                    const TraceBlobView& payload,
                    uint64_t& id) const;
 
-  TraceProcessorContext* const context_;
-  tables::PerfSessionTable::Id perf_session_id_;
-  RefPtr<PerfEventAttr> first_attr_;
-  base::FlatHashMap<uint64_t, RefPtr<PerfEventAttr>> attrs_by_id_;
+  bool SamplesHaveId() const;
 
-  // Multiple ids can map to the same perf_event_attr. This member tells us
-  // whether there was only one perf_event_attr (with potentially different ids
-  // associated). This makes the attr lookup given a record trivial and not
-  // dependant no having any id field in the records.
-  bool has_single_perf_event_attr_;
+  base::StatusOr<PerfEventStream*> GetOrCreateStreamForEventId(
+      uint64_t event_id);
+  base::Status InitUniqueStream(const std::vector<IdIndexEntry>& index);
+
+  TraceProcessorContext* const context_;
+  tables::LinuxPerfSessionTable::Id perf_session_id_;
+  std::vector<std::unique_ptr<PerfEventAttr>> attrs_;
+  base::FlatHashMap<uint64_t, PerfEventAttr*> attrs_by_id_;
+
+  base::FlatHashMap<uint64_t, std::unique_ptr<PerfEventStream>> streams_by_id_;
+
+  // Stream to be used by samples that have no id.
+  std::unique_ptr<PerfEventStream> unique_stream_;
 
   bool is_simpleperf_ = false;
 

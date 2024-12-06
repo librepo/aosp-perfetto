@@ -22,6 +22,7 @@
 #include <ctime>
 #include <optional>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -31,6 +32,7 @@
 #include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -51,7 +53,7 @@ std::optional<size_t> TimeOffsetFromEndOfNonSampleRecord(
   constexpr uint64_t kFlagsFromTimeToEnd =
       PERF_SAMPLE_TIME | PERF_SAMPLE_ID | PERF_SAMPLE_STREAM_ID |
       PERF_SAMPLE_CPU | PERF_SAMPLE_IDENTIFIER;
-  if (!attr.sample_id_all || !(attr.sample_type & PERF_SAMPLE_TIME)) {
+  if (!attr.flags.sample_id_all || !(attr.sample_type & PERF_SAMPLE_TIME)) {
     return std::nullopt;
   }
   return CountSetFlags(attr.sample_type & kFlagsFromTimeToEnd) * kBytesPerField;
@@ -110,7 +112,7 @@ size_t GetSampleIdSize(const perf_event_attr& attr) {
 }
 
 ClockTracker::ClockId ExtractClockId(const perf_event_attr& attr) {
-  if (!attr.use_clockid) {
+  if (!attr.flags.use_clockid) {
     return protos::pbzero::BUILTIN_CLOCK_PERF;
   }
   switch (attr.clockid) {
@@ -132,15 +134,72 @@ ClockTracker::ClockId ExtractClockId(const perf_event_attr& attr) {
       return protos::pbzero::BUILTIN_CLOCK_UNKNOWN;
   }
 }
+
+const char* ToClockIdString(ClockTracker::ClockId clock_id) {
+  switch (clock_id) {
+    case protos::pbzero::BUILTIN_CLOCK_REALTIME:
+      return "REALTIME";
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC:
+      return "MONOTONIC";
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW:
+      return "MONOTONIC_RAW";
+    case protos::pbzero::BUILTIN_CLOCK_REALTIME_COARSE:
+      return "REALTIME_COARSE";
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC_COARSE:
+      return "MONOTONIC_COARSE";
+    case protos::pbzero::BUILTIN_CLOCK_BOOTTIME:
+      return "BOOTTIME";
+    case protos::pbzero::BUILTIN_CLOCK_UNKNOWN:
+      return "UNKNOWN";
+    case protos::pbzero::BUILTIN_CLOCK_PERF:
+      return "PERF";
+    default:
+      // ExtractClockId can only return one of these.
+      PERFETTO_FATAL("Unreachable");
+  }
+}
+
+tables::LinuxPerfEventAttrTable::Id InternAttr(
+    TraceProcessorContext* context,
+    tables::LinuxPerfSessionTable::Id perf_session_id,
+    const perf_event_attr& attr) {
+  tables::LinuxPerfEventAttrTable::Row row;
+  row.perf_session_id = perf_session_id;
+  row.event_type = attr.type;
+  row.config = static_cast<int64_t>(attr.config);
+  if (attr.flags.freq) {
+    row.sample_period = std::nullopt;
+    row.sample_freq = attr.sample_freq;
+  } else {
+    row.sample_period = attr.sample_period;
+    row.sample_freq = std::nullopt;
+  }
+  row.sample_type = static_cast<int64_t>(attr.sample_type);
+  row.read_format = static_cast<int64_t>(attr.read_format);
+  row.flags_bitmask = static_cast<int64_t>(attr.bitset);
+  row.wakeup_events = attr.wakeup_events;
+  row.wakeup_watermark = attr.wakeup_watermark;
+  row.config1 = static_cast<int64_t>(attr.config1);
+  row.config2 = static_cast<int64_t>(attr.config2);
+  row.clockid =
+      context->storage->InternString(ToClockIdString(ExtractClockId(attr)));
+  row.aux_watermark = attr.aux_watermark;
+  row.sample_max_stack = attr.sample_max_stack;
+  row.aux_sample_size = attr.aux_sample_size;
+  return context->storage->mutable_linux_perf_event_attr_table()
+      ->Insert(row)
+      .id;
+}
+
 }  // namespace
 
 PerfEventAttr::PerfEventAttr(TraceProcessorContext* context,
-                             tables::PerfSessionTable::Id perf_session_id,
+                             tables::LinuxPerfSessionTable::Id perf_session_id,
                              perf_event_attr attr)
     : context_(context),
       clock_id_(ExtractClockId(attr)),
-      perf_session_id_(perf_session_id),
       attr_(attr),
+      attr_id_(InternAttr(context, perf_session_id, attr)),
       time_offset_from_start_(TimeOffsetFromStartOfSampleRecord(attr_)),
       time_offset_from_end_(TimeOffsetFromEndOfNonSampleRecord(attr_)),
       id_offset_from_start_(IdOffsetFromStartOfSampleRecord(attr_)),
@@ -149,25 +208,10 @@ PerfEventAttr::PerfEventAttr(TraceProcessorContext* context,
 
 PerfEventAttr::~PerfEventAttr() = default;
 
-PerfCounter& PerfEventAttr::GetOrCreateCounter(uint32_t cpu) {
-  auto it = counters_.find(cpu);
-  if (it == counters_.end()) {
-    it = counters_.emplace(cpu, CreateCounter(cpu)).first;
-  }
-  return it->second;
-}
-
-PerfCounter PerfEventAttr::CreateCounter(uint32_t cpu) const {
-  base::StringView name(event_name_);
-  TrackId track_id = context_->track_tracker->InternTrack(
-      tracks::kPerfCounterBlueprint,
-      tracks::Dimensions(cpu, perf_session_id_.value, name),
-      tracks::DynamicName(context_->storage->InternString(name)),
-      [this](ArgsTracker::BoundInserter& inserter) {
-        inserter.AddArg(context_->storage->InternString("is_timebase"),
-                        Variadic::Boolean(is_timebase()));
-      });
-  return {context_->storage->mutable_counter_table(), track_id, is_timebase()};
+void PerfEventAttr::SetEventName(std::string event_name) {
+  context_->storage->mutable_linux_perf_event_attr_table()
+      ->FindById(attr_id_)
+      ->set_event_name(context_->storage->InternString(event_name));
 }
 
 }  // namespace perfetto::trace_processor::perf_importer

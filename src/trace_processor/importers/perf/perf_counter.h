@@ -18,9 +18,9 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PERF_PERF_COUNTER_H_
 
 #include <cstdint>
+#include <optional>
 
-#include "src/trace_processor/tables/counter_tables_py.h"
-#include "src/trace_processor/tables/track_tables_py.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 
 namespace perfetto::trace_processor::perf_importer {
 
@@ -28,23 +28,19 @@ namespace perfetto::trace_processor::perf_importer {
 // perf files to absolute values needed for the perfetto counter table.
 class PerfCounter {
  public:
-  PerfCounter(tables::CounterTable* counter_table,
-              tables::TrackTable::Id track_id,
-              bool is_timebase)
-      : counter_table_(*counter_table),
-        track_id_(track_id),
-        is_timebase_(is_timebase) {}
+  PerfCounter(tables::LinuxPerfReadGroupTable* counter_table,
+              tables::LinuxPerfEventStreamTable::Id stream_id)
+      : counter_table_(*counter_table), stream_id_(stream_id) {}
 
-  bool is_timebase() const { return is_timebase_; }
-
-  void AddDelta(int64_t ts, double delta);
-  void AddCount(int64_t ts, double count);
+  tables::LinuxPerfReadGroupTable::Id AddDelta(uint64_t delta);
+  tables::LinuxPerfReadGroupTable::Id AddCount(
+      uint64_t count,
+      std::optional<tables::LinuxPerfReadGroupTable::Id> set_id);
 
  private:
-  tables::CounterTable& counter_table_;
-  tables::TrackTable::Id track_id_;
-  const bool is_timebase_;
-  double last_count_{0};
+  tables::LinuxPerfReadGroupTable& counter_table_;
+  tables::LinuxPerfEventStreamTable::Id stream_id_;
+  uint64_t last_count_{0};
 };
 
 }  // namespace perfetto::trace_processor::perf_importer

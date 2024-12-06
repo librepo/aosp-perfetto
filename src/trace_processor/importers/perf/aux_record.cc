@@ -27,6 +27,9 @@
 namespace perfetto::trace_processor::perf_importer {
 // static
 base::Status AuxRecord::Parse(const Record& record) {
+  if (!record.attr) {
+    return base::ErrStatus("No perf_event_attr for AuxRecord");
+  }
   attr = record.attr;
   Reader reader(record.payload.copy());
   if (!reader.Read(offset) || !reader.Read(size) || !reader.Read(flags)) {

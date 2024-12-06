@@ -22,14 +22,10 @@
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <unordered_map>
-#include <utility>
 
-#include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
-#include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
-#include "src/trace_processor/tables/profiler_tables_py.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 
 namespace perfetto::trace_processor {
 
@@ -38,28 +34,30 @@ class TraceProcessorContext;
 namespace perf_importer {
 
 // Wrapper around a `perf_event_attr` object that add some helper methods.
-class PerfEventAttr : public RefCounted {
+class PerfEventAttr {
  public:
   PerfEventAttr(TraceProcessorContext* context,
-                tables::PerfSessionTable::Id perf_session_id_,
+                tables::LinuxPerfSessionTable::Id perf_session_id_,
                 perf_event_attr attr);
   ~PerfEventAttr();
   uint32_t type() const { return attr_.type; }
   uint64_t config() const { return attr_.config; }
   uint64_t sample_type() const { return attr_.sample_type; }
   uint64_t read_format() const { return attr_.read_format; }
-  bool sample_id_all() const { return !!attr_.sample_id_all; }
+  bool sample_id_all() const { return !!attr_.flags.sample_id_all; }
 
   // Returns period if set.
   std::optional<uint64_t> sample_period() const {
     // attr_.freq tells whether attr_.sample_period or attr_.sample_freq is set.
-    return attr_.freq ? std::nullopt : std::make_optional(attr_.sample_period);
+    return attr_.flags.freq ? std::nullopt
+                            : std::make_optional(attr_.sample_period);
   }
 
   // Returns frequency if set.
   std::optional<uint64_t> sample_freq() const {
     // attr_.freq tells whether attr_.sample_period or attr_.sample_freq is set.
-    return attr_.freq ? std::make_optional(attr_.sample_freq) : std::nullopt;
+    return attr_.flags.freq ? std::make_optional(attr_.sample_freq)
+                            : std::nullopt;
   }
 
   // Offset from the end of a record's payload to the time filed (if present).
@@ -89,15 +87,12 @@ class PerfEventAttr : public RefCounted {
     return id_offset_from_end_;
   }
 
-  void set_event_name(std::string event_name) {
-    event_name_ = std::move(event_name);
-  }
+  void SetEventName(std::string event_name);
 
   size_t sample_id_size() const { return sample_id_size_; }
 
-  PerfCounter& GetOrCreateCounter(uint32_t cpu);
-
   ClockTracker::ClockId clock_id() const { return clock_id_; }
+  tables::LinuxPerfEventAttrTable::Id attr_id() const { return attr_id_; }
 
  private:
   bool is_timebase() const {
@@ -106,19 +101,15 @@ class PerfEventAttr : public RefCounted {
     return attr_.sample_period < (1ull << 62);
   }
 
-  PerfCounter CreateCounter(uint32_t cpu) const;
-
   TraceProcessorContext* const context_;
   const ClockTracker::ClockId clock_id_;
-  tables::PerfSessionTable::Id perf_session_id_;
   perf_event_attr attr_;
+  tables::LinuxPerfEventAttrTable::Id attr_id_;
   std::optional<size_t> time_offset_from_start_;
   std::optional<size_t> time_offset_from_end_;
   std::optional<size_t> id_offset_from_start_;
   std::optional<size_t> id_offset_from_end_;
   size_t sample_id_size_;
-  std::unordered_map<uint32_t, PerfCounter> counters_;
-  std::string event_name_;
 };
 
 }  // namespace perf_importer

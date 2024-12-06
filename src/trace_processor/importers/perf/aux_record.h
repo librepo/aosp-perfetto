@@ -21,18 +21,17 @@
 #include <optional>
 
 #include "perfetto/base/status.h"
-#include "perfetto/trace_processor/ref_counted.h"
-#include "src/trace_processor/importers/perf/perf_event_attr.h"
 #include "src/trace_processor/importers/perf/sample_id.h"
 
 namespace perfetto::trace_processor::perf_importer {
 
 struct Record;
+class PerfEventStream;
 struct AuxRecord {
   base::Status Parse(const Record& record);
   uint64_t end() const { return offset + size; }
 
-  RefPtr<PerfEventAttr> attr;
+  const PerfEventAttr* attr;
   uint64_t offset;
   uint64_t size;
   uint64_t flags;

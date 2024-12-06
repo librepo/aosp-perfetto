@@ -19,19 +19,26 @@
 #include <cstdint>
 
 #include "perfetto/base/logging.h"
-#include "src/trace_processor/tables/counter_tables_py.h"
 
 namespace perfetto::trace_processor::perf_importer {
 
-void PerfCounter::AddDelta(int64_t ts, double delta) {
+tables::LinuxPerfReadGroupTable::Id PerfCounter::AddDelta(uint64_t delta) {
   last_count_ += delta;
-  counter_table_.Insert({ts, track_id_, last_count_});
+  return counter_table_
+      .Insert({stream_id_, counter_table_.row_count(),
+               static_cast<int64_t>(last_count_)})
+      .id;
 }
 
-void PerfCounter::AddCount(int64_t ts, double count) {
+tables::LinuxPerfReadGroupTable::Id PerfCounter::AddCount(
+    uint64_t count,
+    std::optional<tables::LinuxPerfReadGroupTable::Id> set_id) {
   PERFETTO_CHECK(count >= last_count_);
   last_count_ = count;
-  counter_table_.Insert({ts, track_id_, last_count_});
+  return counter_table_
+      .Insert({stream_id_, set_id ? set_id->value : counter_table_.row_count(),
+               static_cast<int64_t>(last_count_)})
+      .id;
 }
 
 }  // namespace perfetto::trace_processor::perf_importer

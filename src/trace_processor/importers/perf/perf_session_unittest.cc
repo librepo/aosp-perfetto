@@ -23,6 +23,7 @@
 #include "perfetto/trace_processor/trace_blob.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
+#include "src/trace_processor/importers/perf/perf_event_attr.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "test/gtest_and_gmock.h"
@@ -54,7 +55,7 @@ TEST(PerfSessionTest, OneAttrAndNoIdBuildSucceeds) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = false;
+  attr.flags.sample_id_all = false;
   attr.sample_type = PERF_SAMPLE_CALLCHAIN | PERF_SAMPLE_CPU | PERF_SAMPLE_TIME;
   builder.AddAttrAndIds(attr, {1});
 
@@ -71,7 +72,7 @@ TEST(PerfSessionTest, MultipleAttrsAndNoIdBuildFails) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_CALLCHAIN | PERF_SAMPLE_CPU | PERF_SAMPLE_TIME;
   builder.AddAttrAndIds(attr, {1});
   builder.AddAttrAndIds(attr, {2});
@@ -83,7 +84,7 @@ TEST(PerfSessionTest, MultipleIdsSameAttrAndNoIdCanExtractAttrFromRecord) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_CPU | PERF_SAMPLE_TIME;
   builder.AddAttrAndIds(attr, {1, 2, 3});
 
@@ -109,7 +110,7 @@ TEST(PerfSessionTest, NoCommonSampleIdAllBuildFails) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER;
   builder.AddAttrAndIds(attr, {1});
   builder.AddAttrAndIds(attr, {2});
@@ -117,7 +118,7 @@ TEST(PerfSessionTest, NoCommonSampleIdAllBuildFails) {
   // sample_id_all).
   ASSERT_TRUE(builder.Build().ok());
 
-  attr.sample_id_all = false;
+  attr.flags.sample_id_all = false;
   builder.AddAttrAndIds(attr, {3});
   EXPECT_FALSE(builder.Build().ok());
 }
@@ -127,7 +128,7 @@ TEST(PerfSessionTest, NoCommonOffsetForSampleBuildFails) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
   builder.AddAttrAndIds(attr, {1});
   attr.sample_type |= PERF_SAMPLE_TID;
@@ -140,7 +141,7 @@ TEST(PerfSessionTest, NoCommonOffsetForNonSampleBuildFails) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_ID | PERF_SAMPLE_TID;
   builder.AddAttrAndIds(attr, {1});
   builder.AddAttrAndIds(attr, {2});
@@ -158,7 +159,7 @@ TEST(PerfSessionTest, NoCommonOffsetForNonSampleAndNoSampleIdAllBuildSucceeds) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = false;
+  attr.flags.sample_id_all = false;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER | PERF_SAMPLE_TID;
   builder.AddAttrAndIds(attr, {1});
   attr.sample_type |= PERF_SAMPLE_ID;
@@ -171,7 +172,7 @@ TEST(PerfSessionTest, MultiplesessionBuildSucceeds) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
   builder.AddAttrAndIds(attr, {1});
   builder.AddAttrAndIds(attr, {2});
@@ -183,7 +184,7 @@ TEST(PerfSessionTest, FindAttrInRecordWithId) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
   attr.read_format = 1;
   builder.AddAttrAndIds(attr, {1});
@@ -220,7 +221,7 @@ TEST(PerfSessionTest, FindAttrInRecordWithIdentifier) {
   context.storage.reset(new TraceStorage());
   PerfSession::Builder builder(&context);
   perf_event_attr attr;
-  attr.sample_id_all = true;
+  attr.flags.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER | PERF_SAMPLE_IP;
   attr.read_format = 1;
   builder.AddAttrAndIds(attr, {1});

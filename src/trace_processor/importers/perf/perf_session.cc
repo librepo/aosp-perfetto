@@ -20,11 +20,14 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <limits>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
@@ -34,9 +37,14 @@
 #include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "src/trace_processor/importers/perf/id_index_record.h"
+#include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/perf_event_attr.h"
+#include "src/trace_processor/importers/perf/perf_event_stream.h"
 #include "src/trace_processor/importers/perf/reader.h"
+#include "src/trace_processor/importers/perf/sample.h"
 #include "src/trace_processor/storage/trace_storage.h"  // IWYU pragma: keep
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/build_id.h"
@@ -50,62 +58,64 @@ bool OffsetsMatch(const PerfEventAttr& attr, const PerfEventAttr& other) {
 }
 }  // namespace
 
-base::StatusOr<RefPtr<PerfSession>> PerfSession::Builder::Build() {
+base::StatusOr<std::unique_ptr<PerfSession>> PerfSession::Builder::Build() {
   if (attr_with_ids_.empty()) {
     return base::ErrStatus("No perf_event_attr");
   }
 
-  auto perf_session_id =
-      context_->storage->mutable_perf_session_table()->Insert({}).id;
+  std::unique_ptr<PerfSession> session(new PerfSession(context_));
 
-  RefPtr<PerfEventAttr> first_attr;
-  base::FlatHashMap<uint64_t, RefPtr<PerfEventAttr>> attrs_by_id;
+  std::vector<std::unique_ptr<PerfEventAttr>> attrs;
+  base::FlatHashMap<uint64_t, PerfEventAttr*> attrs_by_id;
   for (const auto& entry : attr_with_ids_) {
-    RefPtr<PerfEventAttr> attr(
-        new PerfEventAttr(context_, perf_session_id, entry.attr));
-    if (!first_attr) {
-      first_attr = attr;
-    }
-    if (first_attr->sample_id_all() != attr->sample_id_all()) {
-      return base::ErrStatus(
-          "perf_event_attr with different sample_id_all values");
-    }
-
-    if (!OffsetsMatch(*first_attr, *attr)) {
-      return base::ErrStatus("perf_event_attr with different id offsets");
-    }
-
+    attrs.push_back(std::make_unique<PerfEventAttr>(
+        context_, session->perf_session_id_, entry.attr));
+    PerfEventAttr* attr = attrs.back().get();
+    PerfEventAttr* first_attr = attrs.front().get();
     for (uint64_t id : entry.ids) {
+      if (!OffsetsMatch(*first_attr, *attr)) {
+        return base::ErrStatus("perf_event_attr with different id offsets");
+      }
+
       if (!attrs_by_id.Insert(id, attr).second) {
         return base::ErrStatus(
             "Same id maps to multiple perf_event_attr: %" PRIu64, id);
       }
     }
   }
-  if (attr_with_ids_.size() > 1 &&
-      (!first_attr->id_offset_from_start().has_value() ||
-       (first_attr->sample_id_all() &&
-        !first_attr->id_offset_from_end().has_value()))) {
+  PerfEventAttr* first_attr = attrs.front().get();
+  if (attrs.size() > 1 && (!first_attr->id_offset_from_start().has_value() ||
+                           (first_attr->sample_id_all() &&
+                            !first_attr->id_offset_from_end().has_value()))) {
     return base::ErrStatus("No id offsets for multiple perf_event_attr");
   }
-  return RefPtr<PerfSession>(
-      new PerfSession(context_, perf_session_id, std::move(first_attr),
-                      std::move(attrs_by_id), attr_with_ids_.size() == 1));
+  session->attrs_ = std::move(attrs);
+  session->attrs_by_id_ = std::move(attrs_by_id);
+  return session;
 }
 
-base::StatusOr<RefPtr<PerfEventAttr>> PerfSession::FindAttrForRecord(
+PerfSession::PerfSession(TraceProcessorContext* context)
+    : context_(context),
+      perf_session_id_(context_->storage->mutable_linux_perf_session_table()
+                           ->Insert({})
+                           .id) {}
+
+PerfSession::~PerfSession() = default;
+
+base::StatusOr<const PerfEventAttr*> PerfSession::FindAttrForRecord(
     const perf_event_header& header,
     const TraceBlobView& payload) const {
   if (header.type >= PERF_RECORD_USER_TYPE_START) {
-    return RefPtr<PerfEventAttr>();
+    return nullptr;
   }
 
-  if (has_single_perf_event_attr_) {
-    return first_attr_;
+  if (attrs_.size() == 1) {
+    return attrs_.front().get();
   }
 
-  if (header.type != PERF_RECORD_SAMPLE && !first_attr_->sample_id_all()) {
-    return first_attr_;
+  if (header.type != PERF_RECORD_SAMPLE &&
+      !attrs_.front().get()->sample_id_all()) {
+    return attrs_.front().get();
   }
 
   uint64_t id;
@@ -114,20 +124,50 @@ base::StatusOr<RefPtr<PerfEventAttr>> PerfSession::FindAttrForRecord(
   }
 
   if (id == 0) {
-    return first_attr_;
+    return attrs_.front().get();
   }
 
-  auto it = FindAttrForEventId(id);
+  auto it = attrs_by_id_.Find(id);
   if (!it) {
     return base::ErrStatus("No perf_event_attr for id %" PRIu64, id);
   }
-  return it;
+  return *it;
+}
+
+base::StatusOr<PerfEventStream*> PerfSession::GetOrCreateStreamForEventId(
+    uint64_t event_id) {
+  auto it = streams_by_id_.Find(event_id);
+  if (!it) {
+    auto attr = attrs_by_id_.Find(event_id);
+    if (!attr) {
+      return base::ErrStatus("No perf_event_attr for id %" PRIu64, event_id);
+    }
+    it = streams_by_id_
+             .Insert(event_id,
+                     PerfEventStream::ForAttrWithId(context_, *attr, event_id))
+             .first;
+  }
+
+  return it->get();
+}
+
+base::StatusOr<PerfEventStream*> PerfSession::GetStreamForSample(
+    const Sample& sample) {
+  if (!sample.id) {
+    PERFETTO_CHECK(unique_stream_);
+    return unique_stream_.get();
+  }
+  return GetOrCreateStreamForEventId(*sample.id);
+}
+
+bool PerfSession::SamplesHaveId() const {
+  return attrs_.front()->id_offset_from_start().has_value();
 }
 
 bool PerfSession::ReadEventId(const perf_event_header& header,
                               const TraceBlobView& payload,
                               uint64_t& id) const {
-  const PerfEventAttr& first = *attrs_by_id_.GetIterator().value();
+  const PerfEventAttr& first = *attrs_.front();
   Reader reader(payload.copy());
 
   if (header.type != PERF_RECORD_SAMPLE) {
@@ -138,16 +178,8 @@ bool PerfSession::ReadEventId(const perf_event_header& header,
     const size_t off = reader.size_left() - *first.id_offset_from_end();
     return reader.Skip(off) && reader.Read(id);
   }
-  PERFETTO_CHECK(first.id_offset_from_start().has_value());
+  PERFETTO_CHECK(SamplesHaveId());
   return reader.Skip(*first.id_offset_from_start()) && reader.Read(id);
-}
-
-RefPtr<PerfEventAttr> PerfSession::FindAttrForEventId(uint64_t id) const {
-  auto* it = attrs_by_id_.Find(id);
-  if (!it) {
-    return {};
-  }
-  return RefPtr<PerfEventAttr>(it->get());
 }
 
 void PerfSession::SetEventName(uint64_t event_id, std::string name) {
@@ -155,15 +187,15 @@ void PerfSession::SetEventName(uint64_t event_id, std::string name) {
   if (!it) {
     return;
   }
-  (*it)->set_event_name(std::move(name));
+  (*it)->SetEventName(std::move(name));
 }
 
 void PerfSession::SetEventName(uint32_t type,
                                uint64_t config,
                                const std::string& name) {
-  for (auto it = attrs_by_id_.GetIterator(); it; ++it) {
-    if (it.value()->type() == type && it.value()->config() == config) {
-      it.value()->set_event_name(name);
+  for (auto& attr : attrs_) {
+    if (attr->type() == type && attr->config() == config) {
+      attr->SetEventName(name);
     }
   }
 }
@@ -187,19 +219,77 @@ std::optional<BuildId> PerfSession::LookupBuildId(
 }
 
 void PerfSession::SetCmdline(const std::vector<std::string>& args) {
-  context_->storage->mutable_perf_session_table()
+  context_->storage->mutable_linux_perf_session_table()
       ->FindById(perf_session_id_)
       ->set_cmdline(context_->storage->InternString(
           base::StringView(base::Join(args, " "))));
 }
 
-bool PerfSession::HasPerfClock() const {
-  for (auto it = attrs_by_id_.GetIterator(); it; ++it) {
-    if (it.value()->clock_id() == protos::pbzero::BUILTIN_CLOCK_PERF) {
-      return true;
+base::FlatSet<ClockTracker::ClockId> PerfSession::GetAllClocks() const {
+  base::FlatSet<ClockTracker::ClockId> res;
+  for (const auto& attr : attrs_) {
+    res.insert(attr->clock_id());
+  }
+  return res;
+}
+
+base::Status PerfSession::SetIdIndex(const std::vector<IdIndexEntry>& index) {
+  if (streams_by_id_.size() != 0) {
+    return base::ErrStatus("Streams already created");
+  }
+
+  if (!SamplesHaveId()) {
+    return InitUniqueStream(index);
+  }
+
+  for (const auto& entry : index) {
+    PerfEventAttr** attr = attrs_by_id_.Find(entry.id);
+    if (!attr) {
+      return base::ErrStatus("No attrs for id in id index: %" PRIu64, entry.id);
+    }
+
+    if (!streams_by_id_
+             .Insert(entry.id,
+                     PerfEventStream::ForIndexEntry(context_, *attr, entry))
+             .second) {
+      return base::ErrStatus("Duplicate id in id index: %" PRIu64, entry.id);
     }
   }
-  return false;
+
+  return base::OkStatus();
+}
+
+base::Status PerfSession::InitUniqueStream(
+    const std::vector<IdIndexEntry>& index) {
+  PERFETTO_CHECK(!unique_stream_);
+
+  if (index.size() != attrs_by_id_.size() || index.empty()) {
+    return base::ErrStatus("Invalid id index");
+  }
+
+  if (index.size() == 1) {
+    unique_stream_ = PerfEventStream::ForIndexEntry(
+        context_, attrs_.front().get(), index.front());
+    return base::OkStatus();
+  }
+
+  std::optional<uint64_t> unique_tid;
+  for (const auto& entry : index) {
+    if (entry.tid == std::numeric_limits<uint64_t>::max()) {
+      return base::ErrStatus("Unique stream can only be per tid");
+    }
+    if (!unique_tid.has_value()) {
+      unique_tid = entry.tid;
+    }
+    if (unique_tid != entry.tid) {
+      return base::ErrStatus("Unique stream can only be per tid");
+    }
+  }
+
+  // We are going to create a stream for all cpus
+  unique_stream_ = PerfEventStream::ForTid(context_, attrs_.front().get(),
+                                           static_cast<uint32_t>(*unique_tid));
+  return base::OkStatus();
 }
 
 }  // namespace perfetto::trace_processor::perf_importer

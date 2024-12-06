@@ -39,6 +39,8 @@
 #include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/perf_event_attr.h"
+#include "src/trace_processor/importers/perf/perf_event_stream.h"
+#include "src/trace_processor/importers/perf/perf_session.h"
 #include "src/trace_processor/importers/perf/perf_tracker.h"
 #include "src/trace_processor/importers/perf/reader.h"
 #include "src/trace_processor/importers/perf/record.h"
@@ -47,7 +49,9 @@
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/jit_tables_py.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
+#include "src/trace_processor/tables/perf_tables_py.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/util/build_id.h"
 #include "src/trace_processor/util/status_macros.h"
@@ -141,7 +145,7 @@ base::Status RecordParser::ParseSample(int64_t ts, Record record) {
   Sample sample;
   RETURN_IF_ERROR(sample.Parse(ts, record));
 
-  if (!sample.period.has_value() && record.attr != nullptr) {
+  if (!sample.period.has_value()) {
     sample.period = record.attr->sample_period();
   }
 
@@ -159,52 +163,88 @@ base::Status RecordParser::InternSample(Sample sample) {
         "Can not parse samples with no PERF_SAMPLE_TIME field");
   }
 
-  if (!sample.pid_tid.has_value()) {
-    return base::ErrStatus(
-        "Can not parse samples with no PERF_SAMPLE_TID field");
-  }
-
   if (sample.cpu_mode ==
       protos::pbzero::perfetto_pbzero_enum_Profiling::MODE_UNKNOWN) {
     context_->storage->IncrementStats(stats::perf_samples_cpu_mode_unknown);
   }
 
-  UniqueTid utid = context_->process_tracker->UpdateThread(sample.pid_tid->tid,
-                                                           sample.pid_tid->pid);
-  const auto upid = *context_->storage->thread_table()
-                         .FindById(tables::ThreadTable::Id(utid))
-                         ->upid();
+  ASSIGN_OR_RETURN(PerfEventStream * stream,
+                   sample.session->GetStreamForSample(sample));
 
-  if (sample.callchain.empty() && sample.ip.has_value()) {
-    sample.callchain.push_back(Sample::Frame{sample.cpu_mode, *sample.ip});
+  tables::LinuxPerfSampleTable::Row row;
+  row.perf_event_stream_id = stream->event_stream_id();
+
+  row.cpu_mode = context_->storage->InternString(
+      ProfilePacketUtils::StringifyCpuMode(sample.cpu_mode));
+  row.raw_id = sample.id;
+
+  if (sample.pid_tid.has_value()) {
+    row.utid = context_->process_tracker->UpdateThread(sample.pid_tid->tid,
+                                                       sample.pid_tid->pid);
   }
-  std::optional<CallsiteId> callsite_id = InternCallchain(
-      upid, sample.callchain, sample.perf_session->needs_pc_adjustment());
+  row.callsite_id = InternCallchain(row.utid, sample);
+  row.ts = sample.trace_ts;
+  row.raw_stream_id = sample.stream_id;
+  row.cpu = sample.cpu;
+  row.period = sample.period;
+  ASSIGN_OR_RETURN(row.perf_read_group_set_id, UpdateCounters(sample, stream));
 
-  context_->storage->mutable_perf_sample_table()->Insert(
-      {sample.trace_ts, utid, sample.cpu,
-       context_->storage->InternString(
-           ProfilePacketUtils::StringifyCpuMode(sample.cpu_mode)),
-       callsite_id, std::nullopt, sample.perf_session->perf_session_id()});
+  context_->storage->mutable_linux_perf_sample_table()->Insert(row);
+  return base::OkStatus();
+}
 
-  return UpdateCounters(sample);
+FrameId RecordParser::InternFrame(UniquePid upid,
+                                  protos::pbzero::Profiling::CpuMode cpu_mode,
+                                  uint64_t ip) {
+  VirtualMemoryMapping* mapping;
+  if (IsInKernel(cpu_mode)) {
+    mapping = mapping_tracker_->FindKernelMappingForAddress(ip);
+  } else {
+    mapping = mapping_tracker_->FindUserMappingForAddress(upid, ip);
+  }
+
+  if (!mapping) {
+    context_->storage->IncrementStats(stats::perf_dummy_mapping_used);
+    // Simpleperf will not create mappings for anonymous executable mappings
+    // which are used by JITted code (e.g. V8 JavaScript).
+    mapping = GetDummyMapping(upid);
+  }
+
+  return mapping->InternFrame(mapping->ToRelativePc(ip), "");
 }
 
 std::optional<CallsiteId> RecordParser::InternCallchain(
-    UniquePid upid,
-    const std::vector<Sample::Frame>& callchain,
-    bool adjust_pc) {
-  if (callchain.empty()) {
+    std::optional<UniqueTid> utid,
+    const Sample& sample) {
+  if (sample.callchain.empty() && !sample.ip.has_value()) {
     return std::nullopt;
   }
 
+  if (!utid.has_value()) {
+    context_->storage->IncrementStats(stats::perf_dropped_callchain_no_tid);
+    return std::nullopt;
+  }
+
+  auto upid = context_->storage->thread_table()
+                  .FindById(tables::ThreadTable::Id(*utid))
+                  ->upid();
+  PERFETTO_CHECK(upid.has_value());
+
   auto& stack_profile_tracker = *context_->stack_profile_tracker;
 
+  if (sample.callchain.empty()) {
+    // sample.ip has a value given the check above.
+    return stack_profile_tracker.InternCallsite(
+        std::nullopt, InternFrame(*upid, sample.cpu_mode, *sample.ip), 0);
+  }
+
+  const bool adjust_pc = sample.session->needs_pc_adjustment();
   std::optional<CallsiteId> parent;
   uint32_t depth = 0;
   // Note callchain is not empty so this is always valid.
-  const auto leaf = --callchain.rend();
-  for (auto it = callchain.rbegin(); it != callchain.rend(); ++it) {
+  const auto leaf = --sample.callchain.rend();
+  for (auto it = sample.callchain.rbegin(); it != sample.callchain.rend();
+       ++it) {
     uint64_t ip = it->ip;
 
     // For non leaf frames the ip stored in the chain is the return address, but
@@ -218,24 +258,8 @@ std::optional<CallsiteId> RecordParser::InternCallchain(
       --ip;
     }
 
-    VirtualMemoryMapping* mapping;
-    if (IsInKernel(it->cpu_mode)) {
-      mapping = mapping_tracker_->FindKernelMappingForAddress(ip);
-    } else {
-      mapping = mapping_tracker_->FindUserMappingForAddress(upid, ip);
-    }
-
-    if (!mapping) {
-      context_->storage->IncrementStats(stats::perf_dummy_mapping_used);
-      // Simpleperf will not create mappings for anonymous executable mappings
-      // which are used by JITted code (e.g. V8 JavaScript).
-      mapping = GetDummyMapping(upid);
-    }
-
-    const FrameId frame_id =
-        mapping->InternFrame(mapping->ToRelativePc(ip), "");
-
-    parent = stack_profile_tracker.InternCallsite(parent, frame_id, depth);
+    parent = stack_profile_tracker.InternCallsite(
+        parent, InternFrame(*upid, it->cpu_mode, ip), depth);
     depth++;
   }
   return parent;
@@ -316,15 +340,11 @@ UniquePid RecordParser::GetUpid(const CommonMmapRecordFields& fields) const {
   return *upid;
 }
 
-base::Status RecordParser::UpdateCounters(const Sample& sample) {
+base::StatusOr<std::optional<uint32_t>> RecordParser::UpdateCounters(
+    const Sample& sample,
+    PerfEventStream* stream) {
   if (!sample.read_groups.empty()) {
     return UpdateCountersInReadGroups(sample);
-  }
-
-  if (!sample.cpu.has_value()) {
-    context_->storage->IncrementStats(
-        stats::perf_counter_skipped_because_no_cpu);
-    return base::OkStatus();
   }
 
   if (!sample.period.has_value() && !sample.attr->sample_period().has_value()) {
@@ -333,29 +353,26 @@ base::Status RecordParser::UpdateCounters(const Sample& sample) {
 
   uint64_t period = sample.period.has_value() ? *sample.period
                                               : *sample.attr->sample_period();
-  sample.attr->GetOrCreateCounter(*sample.cpu)
-      .AddDelta(sample.trace_ts, static_cast<double>(period));
-  return base::OkStatus();
+  return std::make_optional(stream->mutable_counter()->AddDelta(period).value);
 }
 
-base::Status RecordParser::UpdateCountersInReadGroups(const Sample& sample) {
-  if (!sample.cpu.has_value()) {
-    context_->storage->IncrementStats(
-        stats::perf_counter_skipped_because_no_cpu);
-    return base::OkStatus();
-  }
-
+base::StatusOr<std::optional<uint32_t>>
+RecordParser::UpdateCountersInReadGroups(const Sample& sample) {
+  std::optional<tables::LinuxPerfReadGroupTable::Id> set_id;
   for (const auto& entry : sample.read_groups) {
-    RefPtr<PerfEventAttr> attr =
-        sample.perf_session->FindAttrForEventId(*entry.event_id);
-    if (PERFETTO_UNLIKELY(!attr)) {
-      return base::ErrStatus("No perf_event_attr for id %" PRIu64,
+    if (!entry.event_id.has_value()) {
+      return base::ErrStatus("No event_id in read_group%" PRIu64,
                              *entry.event_id);
     }
-    attr->GetOrCreateCounter(*sample.cpu)
-        .AddCount(sample.trace_ts, static_cast<double>(entry.value));
+    ASSIGN_OR_RETURN(PerfEventStream * stream,
+                     sample.session->GetStreamForEventId(*entry.event_id));
+    if (set_id.has_value()) {
+      stream->mutable_counter()->AddCount(entry.value, set_id);
+    } else {
+      set_id = stream->mutable_counter()->AddCount(entry.value, std::nullopt);
+    }
   }
-  return base::OkStatus();
+  return set_id.has_value() ? std::make_optional(set_id->value) : std::nullopt;
 }
 
 DummyMemoryMapping* RecordParser::GetDummyMapping(UniquePid upid) {

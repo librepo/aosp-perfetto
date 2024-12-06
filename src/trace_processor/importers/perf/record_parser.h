@@ -42,6 +42,7 @@ namespace perf_importer {
 
 class PerfDataTracker;
 class Reader;
+class PerfEventStream;
 
 // Parses samples from perf.data files.
 class RecordParser : public PerfRecordParser {
@@ -61,13 +62,17 @@ class RecordParser : public PerfRecordParser {
 
   base::Status InternSample(Sample sample);
 
-  base::Status UpdateCounters(const Sample& sample);
-  base::Status UpdateCountersInReadGroups(const Sample& sample);
+  base::StatusOr<std::optional<uint32_t>> UpdateCounters(
+      const Sample& sample,
+      PerfEventStream* stream);
+  base::StatusOr<std::optional<uint32_t>> UpdateCountersInReadGroups(
+      const Sample& sample);
 
-  std::optional<CallsiteId> InternCallchain(
-      UniquePid upid,
-      const std::vector<Sample::Frame>& callchain,
-      bool adjust_pc);
+  std::optional<CallsiteId> InternCallchain(std::optional<UniqueTid> utid,
+                                            const Sample& sample);
+  FrameId InternFrame(UniquePid upid,
+                      protos::pbzero::Profiling::CpuMode cpu_mode,
+                      uint64_t ip);
 
   UniquePid GetUpid(const CommonMmapRecordFields& fields) const;
 

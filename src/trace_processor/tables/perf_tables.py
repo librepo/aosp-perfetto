@@ -23,8 +23,12 @@ from python.generators.trace_processor_table.public import CppOptional
 from python.generators.trace_processor_table.public import CppString
 from python.generators.trace_processor_table.public import CppTableId
 from python.generators.trace_processor_table.public import CppUint32
+from python.generators.trace_processor_table.public import CppInt32
 from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
+from python.generators.trace_processor_table.public import WrappingSqlView
+
+from .profiler_tables import STACK_PROFILE_CALLSITE_TABLE
 from .profiler_tables import STACK_PROFILE_FRAME_TABLE
 from .profiler_tables import STACK_PROFILE_MAPPING_TABLE
 from .metadata_tables import THREAD_TABLE
@@ -130,7 +134,112 @@ MMAP_RECORD = Table(
         },
     ))
 
+PERF_SESSION_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxPerfSessionTable',
+    sql_name='__intrinsic_linux_perf_session',
+    columns=[
+        C('cmdline', CppOptional(CppString())),
+    ],
+    tabledoc=TableDoc(
+        doc='''Perf sessions.''',
+        group='Callstack profilers',
+        columns={
+            'cmdline': '''Command line used to collect the data.''',
+        }))
+
+PERF_EVENT_ATTR_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxPerfEventAttrTable',
+    sql_name='__intrinsic_linux_perf_event_attr',
+    columns=[
+        C('perf_session_id', CppTableId(PERF_SESSION_TABLE)),
+        C('event_name', CppOptional(CppString())),
+        C('event_type', CppUint32()),
+        C('config', CppInt64()),
+        C('sample_period', CppOptional(CppInt64())),
+        C('sample_freq', CppOptional(CppInt64())),
+        C('sample_type', CppInt64()),
+        C('read_format', CppInt64()),
+        C('flags_bitmask', CppInt64()),
+        C('wakeup_events', CppOptional(CppUint32())),
+        C('wakeup_watermark', CppOptional(CppUint32())),
+        C('config1', CppInt64()),
+        C('config2', CppInt64()),
+        C('clockid', CppString()),
+        C('aux_watermark', CppUint32()),
+        C('sample_max_stack', CppUint32()),
+        C('aux_sample_size', CppUint32())
+    ],
+    tabledoc=TableDoc(
+        doc='''Perf streams. Corresponds to a perf_event_attr''',
+        group='Perf',
+        columns={}))
+
+PERF_EVENT_STREAM_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxPerfEventStreamTable',
+    sql_name='__intrinsic_linux_perf_event_stream',
+    columns=[
+        C('perf_event_attr', CppTableId(PERF_EVENT_ATTR_TABLE)),
+        C('raw_stream_id', CppOptional(CppInt64())),
+        C('cpu', CppOptional(CppUint32())),
+        C('utid', CppOptional(CppUint32())),
+    ],
+    tabledoc=TableDoc(
+        doc='''Perf streams. Corresponds to a perf stream opened via perf_event_open''',
+        group='Perf',
+        columns={}))
+
+PERF_SAMPLE_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxPerfSampleTable',
+    sql_name='__intrinsic_linux_perf_sample',
+    columns=[
+        C('perf_event_stream_id', CppTableId(PERF_EVENT_STREAM_TABLE)),
+        C('cpu_mode', CppString()),
+        C('raw_id', CppOptional(CppInt64())),
+        C('utid', CppOptional(CppUint32())),
+        C('ts', CppInt64(), flags=ColumnFlag.SORTED),
+        C('raw_stream_id', CppOptional(CppInt64())),
+        C('cpu', CppOptional(CppUint32())),
+        C('period', CppOptional(CppInt64())),
+        C('perf_read_group_set_id', CppOptional(CppUint32())),
+        C('callsite_id', CppOptional(CppTableId(STACK_PROFILE_CALLSITE_TABLE))),
+    ],
+    tabledoc=TableDoc(
+        doc='''Samples''',
+        group='Perf',
+        columns={
+            'ts':
+                '''Timestamp of the sample.''',
+            'utid':
+                '''Sampled thread.''',
+            'cpu':
+                '''Core the sampled thread was running on.''',
+            'cpu_mode':
+                '''Execution state (userspace/kernelspace) of the sampled
+                thread.''',
+            'callsite_id':
+                '''If set, unwound callstack of the sampled thread.''',
+            'perf_stream_id':
+                '''Distinguishes samples from different profiling streams.'''
+        }))
+
+PERF_READ_GROUP_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxPerfReadGroupTable',
+    sql_name='__intrinsic_linux_perf_read_group',
+    columns=[
+        C('stream_id', CppTableId(PERF_EVENT_STREAM_TABLE)),
+        C('set_id', CppUint32(), flags=ColumnFlag.SORTED | ColumnFlag.SET_ID),
+        C('value', CppInt64()),
+    ],
+    tabledoc=TableDoc(doc='''Counter values''', group='Perf', columns={}))
+
+# Keep this list sorted.
 ALL_TABLES = [
-    SPE_RECORD_TABLE,
-    MMAP_RECORD,
+    SPE_RECORD_TABLE, PERF_EVENT_ATTR_TABLE, PERF_SESSION_TABLE,
+    PERF_EVENT_STREAM_TABLE, PERF_SAMPLE_TABLE, PERF_READ_GROUP_TABLE,
+    MMAP_RECORD
 ]

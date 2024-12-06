@@ -17,6 +17,7 @@
 #include "src/trace_processor/importers/perf/perf_data_tokenizer.h"
 
 #include <algorithm>
+#include <array>
 #include <cinttypes>
 #include <cstddef>
 #include <cstdint>
@@ -48,6 +49,7 @@
 #include "src/trace_processor/importers/perf/auxtrace_info_record.h"
 #include "src/trace_processor/importers/perf/auxtrace_record.h"
 #include "src/trace_processor/importers/perf/features.h"
+#include "src/trace_processor/importers/perf/id_index_record.h"
 #include "src/trace_processor/importers/perf/itrace_start_record.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/perf_event_attr.h"
@@ -114,6 +116,28 @@ bool ReadTime(const Record& record, std::optional<uint64_t>& time) {
     return true;
   }
   return reader.Skip(*offset) && reader.ReadOptional(time);
+}
+
+ClockTracker::ClockId GetBestClock(
+    const base::FlatSet<ClockTracker::ClockId>& clocks) {
+  if (clocks.empty()) {
+    return protos::pbzero::BUILTIN_CLOCK_PERF;
+  }
+
+  if (clocks.count(protos::pbzero::BUILTIN_CLOCK_BOOTTIME)) {
+    return protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
+  }
+
+  for (const auto clock : clocks) {
+    if (clock == protos::pbzero::BUILTIN_CLOCK_UNKNOWN) {
+      continue;
+    }
+    if (clock != protos::pbzero::BUILTIN_CLOCK_PERF) {
+      return clock;
+    }
+  }
+
+  return *clocks.begin();
 }
 
 }  // namespace
@@ -241,10 +265,8 @@ PerfDataTokenizer::ParseAttrs() {
   }
 
   ASSIGN_OR_RETURN(perf_session_, builder.Build());
-  if (perf_session_->HasPerfClock()) {
-    context_->clock_tracker->SetTraceTimeClock(
-        protos::pbzero::BUILTIN_CLOCK_PERF);
-  }
+  context_->clock_tracker->SetTraceTimeClock(
+      GetBestClock(perf_session_->GetAllClocks()));
   parsing_state_ = ParsingState::kSeekRecords;
   return ParsingResult::kSuccess;
 }
@@ -303,6 +325,9 @@ base::Status PerfDataTokenizer::ProcessRecord(Record record) {
     case PERF_RECORD_ITRACE_START:
       return ProcessItraceStartRecord(std::move(record));
 
+    case PERF_RECORD_ID_INDEX:
+      return ProcessIdIndexRecord(std::move(record));
+
     default:
       MaybePushRecord(std::move(record));
       return base::OkStatus();
@@ -311,7 +336,6 @@ base::Status PerfDataTokenizer::ProcessRecord(Record record) {
 
 base::StatusOr<PerfDataTokenizer::ParsingResult> PerfDataTokenizer::ParseRecord(
     Record& record) {
-  record.session = perf_session_;
   std::optional<TraceBlobView> tbv =
       buffer_.SliceOff(buffer_.start_offset(), sizeof(record.header));
   if (!tbv) {
@@ -331,13 +355,14 @@ base::StatusOr<PerfDataTokenizer::ParsingResult> PerfDataTokenizer::ParseRecord(
 
   record.payload = std::move(*tbv);
 
-  base::StatusOr<RefPtr<PerfEventAttr>> attr =
+  base::StatusOr<const PerfEventAttr*> attr =
       perf_session_->FindAttrForRecord(record.header, record.payload);
   if (!attr.ok()) {
     return base::ErrStatus("Unable to determine perf_event_attr for record. %s",
                            attr.status().c_message());
   }
   record.attr = *attr;
+  record.session = perf_session_.get();
 
   buffer_.PopFrontBytes(record.header.size);
   return ParsingResult::kSuccess;
@@ -440,7 +465,7 @@ base::Status PerfDataTokenizer::ParseFeature(uint8_t feature_id,
       return feature::EventDescription::Parse(
           std::move(data), [&](feature::EventDescription desc) {
             for (auto id : desc.ids) {
-              perf_session_->SetEventName(id, std::move(desc.event_string));
+              perf_session_->SetEventName(id, desc.event_string);
             }
             return base::OkStatus();
           });
@@ -541,6 +566,11 @@ base::Status PerfDataTokenizer::ProcessItraceStartRecord(Record record) {
   aux_manager_.OnItraceStartRecord(std::move(start));
   MaybePushRecord(std::move(record));
   return base::OkStatus();
+}
+
+base::Status PerfDataTokenizer::ProcessIdIndexRecord(Record record) {
+  ASSIGN_OR_RETURN(auto entries, ParsePerfRecordIdIndex(record));
+  return perf_session_->SetIdIndex(entries);
 }
 
 base::Status PerfDataTokenizer::NotifyEndOfFile() {

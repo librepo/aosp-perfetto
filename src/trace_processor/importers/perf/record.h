@@ -19,14 +19,14 @@
 
 #include <optional>
 
-#include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "protos/perfetto/trace/profiling/profile_packet.pbzero.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/perf_event_attr.h"
-#include "src/trace_processor/importers/perf/perf_session.h"
 
 namespace perfetto::trace_processor::perf_importer {
+
+class PerfSession;
 
 // Minimally parsed perf event record. Contains enough information to be able to
 // send the record to the sorting stage.
@@ -70,8 +70,8 @@ struct Record {
                                              : attr->time_offset_from_end();
   }
 
-  RefPtr<PerfSession> session;
-  RefPtr<PerfEventAttr> attr;
+  const PerfEventAttr* attr;
+  PerfSession* session;
   perf_event_header header;
   TraceBlobView payload;
 };

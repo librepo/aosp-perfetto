@@ -1032,6 +1032,11 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_elf_file_table());
   RegisterStaticTable(storage->mutable_file_table());
 
+  RegisterStaticTable(storage->mutable_linux_perf_event_attr_table());
+  RegisterStaticTable(storage->mutable_linux_perf_event_stream_table());
+  RegisterStaticTable(storage->mutable_linux_perf_read_group_table());
+  RegisterStaticTable(storage->mutable_linux_perf_sample_table());
+  RegisterStaticTable(storage->mutable_linux_perf_session_table());
   RegisterStaticTable(storage->mutable_spe_record_table());
   RegisterStaticTable(storage->mutable_mmap_record_table());
 

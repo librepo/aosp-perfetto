@@ -76,6 +76,11 @@ MachineTable::~MachineTable() = default;
 TraceFileTable::~TraceFileTable() = default;
 
 // perf_tables.py
+LinuxPerfEventAttrTable::~LinuxPerfEventAttrTable() = default;
+LinuxPerfEventStreamTable::~LinuxPerfEventStreamTable() = default;
+LinuxPerfReadGroupTable::~LinuxPerfReadGroupTable() = default;
+LinuxPerfSampleTable::~LinuxPerfSampleTable() = default;
+LinuxPerfSessionTable::~LinuxPerfSessionTable() = default;
 MmapRecordTable::~MmapRecordTable() = default;
 SpeRecordTable::~SpeRecordTable() = default;
 

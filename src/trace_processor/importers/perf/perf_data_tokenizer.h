@@ -19,17 +19,13 @@
 
 #include <stdint.h>
 #include <cstdint>
-#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
 
 #include "perfetto/base/flat_set.h"
 #include "perfetto/base/status.h"
-#include "perfetto/ext/base/circular_queue.h"
-#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
-#include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/perf/aux_data_tokenizer.h"
@@ -91,6 +87,7 @@ class PerfDataTokenizer : public ChunkedTraceReader {
   base::Status ProcessRecord(Record record);
   base::Status ProcessAuxRecord(Record record);
   base::Status ProcessAuxtraceInfoRecord(Record record);
+  base::Status ProcessIdIndexRecord(Record record);
   base::Status ProcessTimeConvRecord(Record record);
   base::Status ProcessItraceStartRecord(Record record);
 
@@ -108,7 +105,7 @@ class PerfDataTokenizer : public ChunkedTraceReader {
   // the sections.
   std::vector<std::pair<uint8_t, PerfFile::Section>> feature_sections_;
 
-  RefPtr<PerfSession> perf_session_;
+  std::unique_ptr<PerfSession> perf_session_ = nullptr;
 
   util::TraceBlobViewReader buffer_;
 

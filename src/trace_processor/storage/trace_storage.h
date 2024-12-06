@@ -813,6 +813,38 @@ class TraceStorage {
   const tables::MmapRecordTable& mmap_record_table() const {
     return mmap_record_table_;
   }
+  const tables::LinuxPerfEventAttrTable& linux_perf_event_attr_table() const {
+    return linux_perf_event_attr_table_;
+  }
+  tables::LinuxPerfEventAttrTable* mutable_linux_perf_event_attr_table() {
+    return &linux_perf_event_attr_table_;
+  }
+  const tables::LinuxPerfEventStreamTable& linux_perf_event_stream_table()
+      const {
+    return linux_perf_event_stream_table_;
+  }
+  tables::LinuxPerfEventStreamTable* mutable_linux_perf_event_stream_table() {
+    return &linux_perf_event_stream_table_;
+  }
+  const tables::LinuxPerfSampleTable& linux_perf_sample_table() const {
+    return linux_perf_sample_table_;
+  }
+  tables::LinuxPerfSampleTable* mutable_linux_perf_sample_table() {
+    return &linux_perf_sample_table_;
+  }
+  const tables::LinuxPerfSessionTable& linux_perf_session_table() const {
+    return linux_perf_session_table_;
+  }
+  tables::LinuxPerfSessionTable* mutable_linux_perf_session_table() {
+    return &linux_perf_session_table_;
+  }
+  const tables::LinuxPerfReadGroupTable& linux_perf_read_group_table() const {
+    return linux_perf_read_group_table_;
+  }
+  tables::LinuxPerfReadGroupTable* mutable_linux_perf_read_group_table() {
+    return &linux_perf_read_group_table_;
+  }
+
   const tables::SpeRecordTable& spe_record_table() const {
     return spe_record_table_;
   }
@@ -1172,6 +1204,12 @@ class TraceStorage {
   tables::ElfFileTable elf_file_table_{&string_pool_};
 
   // Perf tables
+  tables::LinuxPerfEventAttrTable linux_perf_event_attr_table_{&string_pool_};
+  tables::LinuxPerfEventStreamTable linux_perf_event_stream_table_{
+      &string_pool_};
+  tables::LinuxPerfReadGroupTable linux_perf_read_group_table_{&string_pool_};
+  tables::LinuxPerfSampleTable linux_perf_sample_table_{&string_pool_};
+  tables::LinuxPerfSessionTable linux_perf_session_table_{&string_pool_};
   tables::MmapRecordTable mmap_record_table_{&string_pool_};
   tables::SpeRecordTable spe_record_table_{&string_pool_};
 

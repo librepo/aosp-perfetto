@@ -25,6 +25,8 @@
 #include "perfetto/base/status.h"
 #include "perfetto/public/compiler.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
+#include "src/trace_processor/importers/perf/perf_event_attr.h"
+#include "src/trace_processor/importers/perf/perf_event_stream.h"
 #include "src/trace_processor/importers/perf/reader.h"
 #include "src/trace_processor/importers/perf/record.h"
 
@@ -163,8 +165,8 @@ base::Status Sample::Parse(int64_t in_trace_ts, const Record& record) {
 
   trace_ts = in_trace_ts;
   cpu_mode = record.GetCpuMode();
-  perf_session = record.session;
   attr = record.attr;
+  session = record.session;
 
   Reader reader(record.payload.copy());
 

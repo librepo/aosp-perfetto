@@ -305,6 +305,7 @@ namespace perfetto::trace_processor::stats {
   F(perf_counter_skipped_because_no_cpu,  kSingle,  kError,    kAnalysis, ""), \
   F(perf_features_skipped,                kIndexed, kInfo,     kAnalysis, ""), \
   F(perf_samples_cpu_mode_unknown,        kSingle,  kError,    kAnalysis, ""), \
+  F(perf_dropped_callchain_no_tid,        kSingle,  kError,    kAnalysis, ""), \
   F(perf_samples_skipped_dataloss,        kSingle,  kDataLoss, kTrace,         \
       "Count of perf samples lost within the profiler (traced_perf), likely "  \
       "due to load shedding. This may impact any traced processes. The trace " \
