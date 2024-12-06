@@ -34,6 +34,24 @@
       ],
       "revId": "5dd44f879e57314234691c09fe1f10b5cf1f49f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89eb8dd1_3fd90ecb",
+        "filename": "src/trace_processor/importers/etm/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-12-06T08:58:41Z",
+      "side": 0,
+      "message": "I moved it to etm_tracker.h where it is used.",
+      "parentUuid": "4e5264a0_c4617e68",
+      "revId": "5dd44f879e57314234691c09fe1f10b5cf1f49f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
