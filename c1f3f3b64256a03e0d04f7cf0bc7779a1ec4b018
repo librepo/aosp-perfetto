@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960fa41e_5c430363",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T13:25:39Z",
+      "side": 1,
+      "message": "android_camera_frames or android_camera_slices? This is the core slices table for camera, without any smart grouping or processing.",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e92d168_16a276e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T13:25:39Z",
+      "side": 1,
+      "message": "cast_int!",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1378d102_5fa7d8a1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T13:25:39Z",
+      "side": 1,
+      "message": "Can we move those to the front? This is the most important information related to this table, especially for the sake of interval_itersect",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
