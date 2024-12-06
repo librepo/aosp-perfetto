@@ -47,6 +47,10 @@
 #include <sys/stat.h>
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <processgroup/processgroup.h>
+#endif
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/task_runner.h"
@@ -5041,20 +5045,20 @@ bool TracingServiceImpl::ProducerEndpointImpl::IsAndroidProcessFrozen() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   if (in_process_ || uid() == base::kInvalidUid || pid() == base::kInvalidPid)
     return false;
-  base::StackString<255> path(
-      "/sys/fs/cgroup/uid_%" PRIu32 "/pid_%" PRIu32 "/cgroup.freeze",
-      static_cast<uint32_t>(uid()), static_cast<uint32_t>(pid()));
-  char frozen = '0';
-  auto fd = base::OpenFile(path.c_str(), O_RDONLY);
-  ssize_t rsize = 0;
-  if (fd) {
-    rsize = base::Read(*fd, &frozen, sizeof(frozen));
-    if (rsize > 0) {
-      return frozen == '1';
+  if (std::string path; CgroupGetAttributePathForTask("FreezerState", pid(), &path)) {
+    char frozen = '0';
+    auto fd = base::OpenFile(path.c_str(), O_RDONLY);
+    ssize_t rsize = 0;
+    if (fd) {
+      rsize = base::Read(*fd, &frozen, sizeof(frozen));
+      if (rsize > 0) {
+        return frozen == '1';
+      }
     }
+    PERFETTO_DLOG("Failed to read %s (fd=%d, rsize=%d)", path.c_str(), !!fd,
+              static_cast<int>(rsize));
   }
-  PERFETTO_DLOG("Failed to read %s (fd=%d, rsize=%d)", path.c_str(), !!fd,
-                static_cast<int>(rsize));
+  PERFETTO_DLOG("Failed to get cgroup path for pid=%d uid=%d", pid(), uid());
 #endif
   return false;
 }

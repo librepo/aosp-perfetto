@@ -58,6 +58,7 @@ source_set("service") {
       "../../android_internal:headers",
       "../../android_internal:lazy_library_loader",
     ]
+    configs += [ "//gn/standalone:android_libprocessgroup" ]
   }
 }
 

@@ -25,7 +25,11 @@ cc_test {
     "perfetto_protos_perfetto_common_cpp_gen_headers",
   ],
   static_libs: [
+    "libbase",
     "libgmock",
+    "libjsoncpp",
+    "libprocessgroup",
+    "libprocessgroup_util",
     "libprotobuf-cpp-lite",
     "libperfetto_client_experimental",
     "perfetto_cts_deps",

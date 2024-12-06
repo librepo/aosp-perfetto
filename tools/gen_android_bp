@@ -184,6 +184,7 @@ shared_library_allowlist = [
     'tracingproxy',
     'utils',
     'statspull',
+    'processgroup',
 ]
 
 # Static libraries which are directly translated to Android system equivalents.

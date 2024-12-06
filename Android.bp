@@ -691,6 +691,7 @@ cc_library_shared {
         android: {
             shared_libs: [
                 "liblog",
+                "libprocessgroup",
                 "libz",
             ],
         },
@@ -919,6 +920,7 @@ cc_library_shared {
         android: {
             shared_libs: [
                 "liblog",
+                "libprocessgroup",
             ],
         },
     },
@@ -1151,6 +1153,13 @@ cc_library_static {
         "//apex_available:platform",
     ],
     min_sdk_version: "30",
+    target: {
+        android: {
+            shared_libs: [
+                "libprocessgroup",
+            ],
+        },
+    },
 }
 
 // GN: //src/perfetto_cmd:perfetto
@@ -1600,6 +1609,9 @@ cc_library_static {
         "test/cts/producer_to_consumer_integrationtest_cts.cc",
         "test/cts/traced_perf_test_cts.cc",
     ],
+    shared_libs: [
+        "libprocessgroup",
+    ],
     static_libs: [
         "libgmock",
         "libgtest",
@@ -1905,6 +1917,9 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_service_service",
         ":perfetto_src_tracing_service_service",
         ":perfetto_test_test_helper",
+    ],
+    shared_libs: [
+        "libprocessgroup",
     ],
     static_libs: [
         "libgmock",
@@ -2605,6 +2620,7 @@ cc_test {
         "libexpat",
         "libicu",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libprotobuf-cpp-lite",
         "libsqlite",
@@ -15879,6 +15895,7 @@ cc_test {
         "libexpat",
         "libicu",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libprotobuf-cpp-full",
         "libprotobuf-cpp-lite",
@@ -16213,6 +16230,9 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_service_service",
         ":perfetto_src_tracing_service_service",
         ":perfetto_test_test_helper",
+    ],
+    shared_libs: [
+        "libprocessgroup",
     ],
     static_libs: [
         "libgmock",
@@ -17517,6 +17537,7 @@ cc_binary {
     shared_libs: [
         "libbase",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libunwindstack",
     ],
