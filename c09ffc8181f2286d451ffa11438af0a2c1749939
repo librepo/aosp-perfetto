@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "321749f2_3a16e4fb",
+        "filename": "include/perfetto/ext/base/string_splitter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T15:16:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86802c79_10513f8e",
+      "range": {
+        "startLine": 77,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "c09ffc8181f2286d451ffa11438af0a2c1749939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c4c4d1_f37a3317",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-06T08:23:58Z",
       "side": 1,
       "message": "NIT",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 73
+      },
+      "revId": "c09ffc8181f2286d451ffa11438af0a2c1749939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd4aa90_182cc00a",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T15:16:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01c4c4d1_f37a3317",
       "range": {
         "startLine": 87,
         "startChar": 0,
