@@ -96,7 +96,7 @@ export class TrackPanel implements Panel {
       trackRenderer?.track.getTrackShellButtons?.(),
       node.removable && renderCloseButton(node),
       // Can't pin groups.. yet!
-      !node.hasChildren && renderPinButton(node),
+      !node.isSummary && renderPinButton(node),
       this.renderAreaSelectionCheckbox(node),
       error && renderCrashButton(error, trackRenderer?.desc.pluginId),
     ];
