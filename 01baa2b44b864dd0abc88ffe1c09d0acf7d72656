@@ -16,6 +16,29 @@
       "message": "2 minor fixes to the diff test:\n- removed trailing whitespace\n- fixed malformed input trace even though it had no impact on test success/failure.",
       "revId": "01baa2b44b864dd0abc88ffe1c09d0acf7d72656",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c0fe3f_a1d61e9c",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:21:07Z",
+      "side": 1,
+      "message": "Can you please use track classification here, not track name?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "01baa2b44b864dd0abc88ffe1c09d0acf7d72656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
