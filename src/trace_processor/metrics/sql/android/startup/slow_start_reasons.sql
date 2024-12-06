@@ -43,25 +43,6 @@ CREATE OR REPLACE PERFETTO FUNCTION get_ns_to_ms(ns LONG)
 RETURNS STRING AS
   SELECT SUBSTRING(CAST(($ns + 0.0) / 1e6 AS STRING), 1, 6);
 
-CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_in_runnable_state(
-  startup_id LONG, num_threads INT)
-RETURNS PROTO AS
-  SELECT AndroidStartupMetric_TraceThreadSectionInfo(
-    'start_timestamp', MIN(ts),
-    'end_timestamp', MAX(ts + dur),
-    'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
-      'start_timestamp', ts, 'end_timestamp', ts + dur,
-      'thread_tid', tid, 'process_pid', pid,
-      'thread_name', thread_name)))
-  FROM (
-    SELECT p.pid, ts, dur, thread.tid, thread_name
-    FROM launch_threads_by_thread_state l, android_startup_processes p
-    JOIN thread USING (utid)
-    WHERE l.startup_id = $startup_id AND (state GLOB "R" OR state GLOB "R+") AND l.is_main_thread
-      AND p.startup_id = $startup_id
-    ORDER BY dur DESC
-    LIMIT $num_threads);
-
 CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_and_state(
   startup_id LONG, state STRING, num_threads INT)
 RETURNS PROTO AS
@@ -493,7 +474,7 @@ RETURNS PROTO AS
               main_thread_time_for_launch_in_runnable_state(launch.startup_id) * 100 / launch.dur,
             'dur', main_thread_time_for_launch_in_runnable_state(launch.startup_id)) as actual_val,
           NULL as trace_slices,
-          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3)
+          android_main_thread_sections_for_startup_in_runnable_state(launch.startup_id, 3)
             as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -668,7 +649,7 @@ RETURNS PROTO AS
             'value',
               main_thread_time_for_launch_in_runnable_state(launch.startup_id)) as actual_val,
           NULL as trace_slices,
-          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3)
+          android_main_thread_sections_for_startup_in_runnable_state(launch.startup_id, 3)
             as trace_threads,
           NULL as extra
         FROM android_startups launch
