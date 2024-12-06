@@ -39,6 +39,30 @@
       },
       "revId": "01baa2b44b864dd0abc88ffe1c09d0acf7d72656",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2b8f99_a66e1d10",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T14:56:32Z",
+      "side": 1,
+      "message": "I can include the classification in the query, but i think validating the track name at least right now is still important as it is referenced currently by existing plugins, and having this name suddenly change would currently break those plugins for these traces.",
+      "parentUuid": "d0c0fe3f_a1d61e9c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "01baa2b44b864dd0abc88ffe1c09d0acf7d72656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
