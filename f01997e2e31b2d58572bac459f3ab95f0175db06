@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fabaa7_eb053f1d",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:26:50Z",
+      "side": 1,
+      "message": "Please separate into two comments, one per function",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5127cfb_51c1c306",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  // Set the current version of the battery stats file being parsed.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\n  // Get the current version of the battery stats file being parsed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2440f0fa_b3efa3c0",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:26:50Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1d06856_457922d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0dbb7d5_b499b541",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-06T08:26:50Z",
+      "side": 1,
+      "message": "Please use classification, not name here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2aa9be60_bd222cc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "          ts, name, dur\n        FROM slice_with_track\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "          track_name \u003d \u0027WakeLocks\u0027\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_dumpstate.py",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "          ts, name\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f01997e2e31b2d58572bac459f3ab95f0175db06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
