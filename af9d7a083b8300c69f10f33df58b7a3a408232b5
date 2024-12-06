@@ -231,6 +231,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11738d56_66b41183",
+        "filename": "src/protovm/abstract_executor.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e84cdd9_a3f19622",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2be4e7_2a6253ff",
@@ -556,6 +580,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcb6d2a2_091c6ff1",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "I am going to split classes into .h/.cc files shortly. While the VM was in embryonic stage I kept most of the code inline just to have fewer files to maintain.",
+      "parentUuid": "4667fdab_7931d85a",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59847ed2_fc883ef1",
         "filename": "src/protovm/interpreter.h",
         "patchSetId": 38
@@ -601,6 +649,30 @@
           ]
         }
       ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d098e58_42265bea",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59847ed2_fc883ef1",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
       "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -659,6 +731,30 @@
       "writtenOn": "2024-11-26T13:35:01Z",
       "side": 1,
       "message": "it\u0027s a little bit odd to see taking an iterator as input. can do the same thing we do in trace processor and instead take a CosntBytes as input here, and do the parsing + iterate within this function?",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1707b43b_18ec8f66",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "If I understand correctly, the received ConstBytes would correspond to either a VmProgram message (containing the `instructions` repeated field) or a VmInstruction message (containing the `nested_instructions` repeated field). And this function would need to know the message type in order to parse the ConstBytes accordingly.\n\nAtm I am passing RepeatedFieldIterator instead, as it conveniently type erases the message type.",
+      "parentUuid": "2fee0e6f_f9f0e0cd",
       "range": {
         "startLine": 44,
         "startChar": 31,
@@ -862,6 +958,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c382b57_4df8a654",
+        "filename": "src/protovm/interpreter.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf46179_f851c535",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952cfa9e_9ebc2901",
@@ -922,6 +1042,30 @@
           ]
         }
       ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0b621c_6ab2d4d8",
+        "filename": "src/protovm/repeated_field_iterator_pair.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Look at how RepeatedFieldIteratorPair is used within Parser/Interpreter to abstract away the actual cursor (Ro or Rw) that is being iterated:\n```\nauto it \u003d executor_.IterateRepeatedField(src, dst, selected_cursor, field_id);\n\n// iterate over either src cursor or dst cursor,\n// but happily ignore which one :)\nfor (; it; ++it) {\n  auto [new_src, new_dst] \u003d *it;\n  ...\n}\n```\n\nRepeatedFieldIteratorPair is not strictly necessary, but it helps to keep Parser\u0027s code cleaner.\n\nI realize the name RepeatedFieldIteratorPair might be confusing though, as it communicates that it internally holds only RepeatedFieldIterator :/ which is not the case",
+      "parentUuid": "4e497a92_98c63d02",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 23
+      },
       "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -1315,6 +1459,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b91489a_3820292f",
+        "filename": "src/protovm/scalar.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "769f71c5_f9679d8e",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c371f0d_c0d712b6",
@@ -1446,6 +1614,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab36de15_0772420c",
+        "filename": "src/protovm/unique_ptr.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Well, not exactly nothing. It runs an assertion supposed to fail at test time. The test-time failure is not really the added value though, as leaks would probably be caught by lsan anyways.\n\nFor me the main reason to have `perfetto::protovm::UniquePtr` is to clarify ownerwship within RwProto, where pointers are passed around between functions and it might become confusing (especially for readers other than me).",
+      "parentUuid": "b6b61b9b_e9877264",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "115a1d91_62789c01",
         "filename": "src/protovm/vm.cc",
         "patchSetId": 38
@@ -1487,6 +1679,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f03c84bc_c6178ce9",
+        "filename": "src/protovm/vm.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Sg. I made the memory limit a Vm\u0027s constructor parameter.",
+      "parentUuid": "115a1d91_62789c01",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 80
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfd0299d_21eb0b32",
         "filename": "src/protovm/vm.h",
         "patchSetId": 38
@@ -1522,6 +1738,30 @@
           ]
         }
       ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c141a02a_e054f09f",
+        "filename": "src/protovm/vm.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd0299d_21eb0b32",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 11
+      },
       "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -1573,6 +1813,30 @@
           ]
         }
       ],
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ffe4a5_7a20a473",
+        "filename": "src/protovm/vm.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-12-06T16:08:40Z",
+      "side": 1,
+      "message": "My idea was to pass ownership of the program\u0027s bytes to Vm. So that the client code doesn\u0027t have to manage both Vm and program\u0027s lifetime. It\u0027s rather a detail though and I can change it if it makes more sense to you.",
+      "parentUuid": "54da160c_17e5b552",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 16
+      },
       "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
