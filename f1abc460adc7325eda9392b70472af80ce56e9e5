@@ -114,6 +114,30 @@
       },
       "revId": "f1abc460adc7325eda9392b70472af80ce56e9e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9a4b33_8fbb71a8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:20:45Z",
+      "side": 1,
+      "message": "`--register-files-dir`: I want to reflect the API name.",
+      "parentUuid": "6ed6228e_ef6cbe8e",
+      "range": {
+        "startLine": 799,
+        "startChar": 66,
+        "endLine": 805,
+        "endChar": 59
+      },
+      "revId": "f1abc460adc7325eda9392b70472af80ce56e9e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
