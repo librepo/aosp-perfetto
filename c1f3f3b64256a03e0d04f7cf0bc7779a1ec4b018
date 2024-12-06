@@ -116,6 +116,30 @@
       },
       "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201f8ac1_6b652643",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-12-06T16:54:16Z",
+      "side": 1,
+      "message": "Done, sorry missed the earlier comment",
+      "parentUuid": "1378d102_5fa7d8a1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
