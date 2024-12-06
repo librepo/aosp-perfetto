@@ -112,6 +112,30 @@
       },
       "revId": "492884a201fec3b014e80b6f833cb5c80c349271",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53447899_9e041d93",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:58:16Z",
+      "side": 1,
+      "message": "GCA is fundamentally Pixel as well no?",
+      "parentUuid": "d1dff289_68fb32c5",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "492884a201fec3b014e80b6f833cb5c80c349271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
