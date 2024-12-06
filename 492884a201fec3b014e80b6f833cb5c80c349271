@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551fb8ab_ceec8b41",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:33:21Z",
+      "side": 1,
+      "message": "Are these android events or Pixel events here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92f8838f_8599dcc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+              "range": {
+                "startLine": 4,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "492884a201fec3b014e80b6f833cb5c80c349271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
