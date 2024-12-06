@@ -37,6 +37,7 @@ cc_test {
   shared_libs: [
     "libandroid",
     "liblog",
+    "libprocessgroup",
   ],
   test_suites: [
     "cts",

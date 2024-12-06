@@ -691,6 +691,7 @@ cc_library_shared {
         android: {
             shared_libs: [
                 "liblog",
+                "libprocessgroup",
                 "libz",
             ],
         },
@@ -919,6 +920,7 @@ cc_library_shared {
         android: {
             shared_libs: [
                 "liblog",
+                "libprocessgroup",
             ],
         },
     },
@@ -1025,6 +1027,7 @@ cc_library_static {
     ],
     shared_libs: [
         "liblog",
+        "libprocessgroup",
     ],
     host_supported: true,
     vendor_available: true,
@@ -1604,6 +1607,8 @@ cc_library_static {
         "libgmock",
         "libgtest",
         "libperfetto_client_experimental",
+        "libprocessgroup",
+        "libprocessgroup_util",
     ],
     whole_static_libs: [
         "perfetto_gtest_logcat_printer",
@@ -1908,6 +1913,8 @@ cc_library_static {
     ],
     static_libs: [
         "libgmock",
+        "libprocessgroup",
+        "libprocessgroup_util",
         "libgtest",
     ],
     whole_static_libs: [
@@ -2605,6 +2612,7 @@ cc_test {
         "libexpat",
         "libicu",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libprotobuf-cpp-lite",
         "libsqlite",
@@ -15868,6 +15876,7 @@ cc_test {
         "libexpat",
         "libicu",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libprotobuf-cpp-full",
         "libprotobuf-cpp-lite",
@@ -16206,6 +16215,8 @@ cc_library_static {
     static_libs: [
         "libgmock",
         "libgtest",
+        "libprocessgroup",
+        "libprocessgroup_util",
     ],
     whole_static_libs: [
         "perfetto_gtest_logcat_printer",
@@ -17506,6 +17517,7 @@ cc_binary {
     shared_libs: [
         "libbase",
         "liblog",
+        "libprocessgroup",
         "libprocinfo",
         "libunwindstack",
     ],
