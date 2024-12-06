@@ -73,6 +73,17 @@ SELECT ts, name, track_id
 FROM slice
 WHERE name IN ('bindApplication', 'activityStart', 'activityResume');
 
+-- Create a table containg the queries to find specific slices or thread states during
+-- a startup.
+CREATE PERFETTO TABLE android_startup_queries(
+  -- Query name
+  query_name STRING,
+  -- Query
+  startup_query STRING
+) AS
+SELECT 'main_thread_for_startup_in_runnable_state' AS query_name,
+  "SELECT ts, dur, thread.tid, thread_name FROM launch_threads_by_thread_state l JOIN thread USING (utid) WHERE l.startup_id = $startup_id AND (state GLOB 'R' OR state GLOB 'R+') AND l.is_main_thread ORDER BY dur DESC" AS startup_query;
+
 CREATE PERFETTO FUNCTION _startup_indicator_slice_count(start_ts TIMESTAMP,
                                                                 end_ts TIMESTAMP,
                                                                 utid JOINID(thread.id),
