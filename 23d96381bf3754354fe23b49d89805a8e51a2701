@@ -678,6 +678,30 @@
       ],
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e132890_0dcd3ca8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:20:08Z",
+      "side": 1,
+      "message": "+1 fully agree on this. This is what I intuitively expect and just makes sense.",
+      "parentUuid": "c1801cd7_810e30db",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
