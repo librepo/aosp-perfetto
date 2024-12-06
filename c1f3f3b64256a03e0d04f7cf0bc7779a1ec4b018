@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96954642_bde989ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-12-06T14:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960fa41e_5c430363",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e92d168_16a276e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-06T13:25:39Z",
       "side": 1,
       "message": "cast_int!",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "c1f3f3b64256a03e0d04f7cf0bc7779a1ec4b018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066c0dbb_decbf767",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/camera.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-12-06T14:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e92d168_16a276e4",
       "range": {
         "startLine": 50,
         "startChar": 2,
