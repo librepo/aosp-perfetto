@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2762d7ea_9cba9f84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-06T06:24:37Z",
+      "side": 1,
+      "message": "2 minor fixes to the diff test:\n- removed trailing whitespace\n- fixed malformed input trace even though it had no impact on test success/failure.",
+      "revId": "01baa2b44b864dd0abc88ffe1c09d0acf7d72656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
