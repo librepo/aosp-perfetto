@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441f3e09_ddf35990",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:30:23Z",
+      "side": 1,
+      "message": "Why are we not just renaming this instead of adding new fields?",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "8d6e878349e02642f8528445da4c94ab8bd89aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d488f2d5_ab439f23",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-06T16:30:23Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 46,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "8d6e878349e02642f8528445da4c94ab8bd89aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
