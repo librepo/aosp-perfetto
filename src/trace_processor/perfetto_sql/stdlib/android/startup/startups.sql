@@ -182,6 +182,29 @@ FROM android_startups startups
 JOIN android_startup_processes USING (startup_id)
 JOIN thread USING (upid);
 
+-- A subset of thread_state properties.
+CREATE PERFETTO VIEW thread_state_extended AS
+SELECT
+  -- Timestamp of thread statei start.
+  ts,
+  -- Thread state duration.
+  IIF(dur = -1, trace_end(), dur) AS dur,
+  -- Thread utid.
+  utid,
+  -- Thread state.
+  state,
+  -- Io wait, true or false.
+  io_wait
+FROM thread_state;
+
+-- Create a table containing the startup thread state info.
+CREATE VIRTUAL TABLE launch_threads_by_thread_state
+USING SPAN_JOIN(
+  android_startup_threads PARTITIONED utid,
+  thread_state_extended PARTITIONED utid
+);
+
+
 ---
 --- Functions
 ---
@@ -273,7 +296,7 @@ RETURNS TABLE(
   slice_dur DURATION,
   -- Name of the thread with slice.
   thread_name STRING,
-  -- Name of the process with slice.
+  -- Name of the process with Gslice.
   process STRING,
   -- Arg set id.
   arg_set_id ARGSETID,
@@ -325,3 +348,29 @@ FROM android_thread_slices_for_all_startups
 WHERE startup_id = $startup_id
   AND slice_name GLOB $slice_name
   AND is_main_thread;
+
+-- Returns thread section info. of startup in runnable state on main thread.
+--
+-- Gets the start and end timestamp of runnable state only on main thread.
+CREATE PERFETTO FUNCTION android_main_thread_sections_for_startup_in_runnable_state(
+  -- startup id.
+  startup_id LONG,
+  -- max number of section results.
+  num_sections LONG)
+-- thread section information.
+RETURNS PROTO AS
+SELECT AndroidStartupMetric_TraceThreadSectionInfo(
+  'start_timestamp', MIN(ts),
+  'end_timestamp', MAX(ts + dur),
+  'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
+    'start_timestamp', ts, 'end_timestamp', ts + dur,
+    'thread_tid', tid, 'process_pid', pid,
+    'thread_name', thread_name)))
+FROM (
+  SELECT p.pid, ts, dur, thread.tid, thread_name
+  FROM launch_threads_by_thread_state l, android_startup_processes p
+  JOIN thread USING (utid)
+  WHERE l.startup_id = $startup_id AND (state GLOB "R" OR state GLOB "R+") AND l.is_main_thread
+    AND p.startup_id = $startup_id
+  ORDER BY dur DESC
+  LIMIT $num_sections);
