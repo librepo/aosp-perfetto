@@ -305,11 +305,17 @@ void SystraceParser::ParseSystracePoint(
       // This affects both userspace and kernel counters.
       UniquePid upid =
           context_->process_tracker->GetOrCreateProcess(point.tgid);
+      UniqueTid utid = get_utid();
       TrackId track_id = context_->track_tracker->InternTrack(
           tracks::kAndroidAtraceCounterBlueprint,
           tracks::Dimensions(upid, point.name));
       context_->event_tracker->PushCounter(
-          ts, static_cast<double>(point.int_value), track_id);
+          ts, static_cast<double>(point.int_value), track_id,
+          [this, utid](ArgsTracker::BoundInserter* inserter) {
+            inserter->AddArg(context_->storage->InternString("utid"),
+                             Variadic::UnsignedInteger(utid),
+                             ArgsTracker::UpdatePolicy::kSkipIfExists);
+          });
     }
   }
 }
