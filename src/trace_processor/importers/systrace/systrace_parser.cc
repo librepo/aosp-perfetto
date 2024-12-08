@@ -248,8 +248,13 @@ void SystraceParser::ParseSystracePoint(
       if (point.phase == 'N') {
         TrackId track_id =
             context_->async_track_set_tracker->Scoped(track_set_id, ts, 0);
-        context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name_id,
+        std::optional<SliceId> slice_id = context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name_id,
                                         0);
+        auto opt_utid = context_->process_tracker->GetThreadOrNull(pid);
+        if (opt_utid) {
+          context_->args_tracker->AddArgsTo(*slice_id).AddArg(context_->storage->InternString("utid"),
+                                                             Variadic::UnsignedInteger(*opt_utid));
+        }
       } else if (point.phase == 'G') {
         TrackId track_id = context_->async_track_set_tracker->Begin(
             track_set_id, point.int_value);
