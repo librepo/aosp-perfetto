@@ -28,6 +28,16 @@
       return status_macro_internal_status;              \
   } while (0)
 
+// Evaluates |expr|, which should return a util::Status. If the status is an
+// ok status, returns the result of the expr from the current function.
+#define RETURN_IF_OK(expr)                              \
+  do {                                                  \
+    auto result = (expr);                               \
+    base::Status status_macro_internal_status = result; \
+    if (status_macro_internal_status.ok())              \
+      return result;                                    \
+  } while (0)
+
 #define PERFETTO_INTERNAL_CONCAT_IMPL(x, y) x##y
 #define PERFETTO_INTERNAL_MACRO_CONCAT(x, y) PERFETTO_INTERNAL_CONCAT_IMPL(x, y)
 
