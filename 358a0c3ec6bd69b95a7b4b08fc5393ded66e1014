@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7114b3f3_a0fe6797",
+        "filename": "ui/src/base/geom.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:37:12Z",
+      "side": 1,
+      "message": "Ah, good point. This was left over from when I was doing something more exotic with these types. Removed.",
+      "parentUuid": "3dc3de90_6ebb0714",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 33
+      },
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e3f72d3_cd4f49dd",
@@ -127,6 +151,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3c2bf2_8f691f6b",
+        "filename": "ui/src/frontend/interactions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:37:12Z",
+      "side": 1,
+      "message": "Changed to ZonedInteractionHandler",
+      "parentUuid": "7e3f72d3_cd4f49dd",
+      "range": {
+        "startLine": 116,
+        "startChar": 13,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff41f9c_9f7c48ca",
@@ -164,6 +212,30 @@
           ]
         }
       ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92a537c_a921e2d1",
+        "filename": "ui/src/frontend/timeline_header.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:37:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff41f9c_9f7c48ca",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 27
+      },
       "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -255,6 +327,30 @@
           ]
         }
       ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435b4723_1d302ac6",
+        "filename": "ui/src/frontend/timeline_interactions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:37:12Z",
+      "side": 1,
+      "message": "They\u0027re common interactions that are used on both the timeline header and the track stacks. They\u0027re extracted here to avoid duplication.\n\nWe can\u0027t attach them directly to the timeline, because they need to integrate with the interaction handlers in the TimelineHeader and TrackStacks (well, the `wheelNavigationInteraction` could go on the timeline, but I don\u0027t think it\u0027s worth creating another interaction handler just for this).",
+      "parentUuid": "28a14443_b3580c91",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
       "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -356,6 +452,30 @@
           ]
         }
       ],
+      "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bf6d5c_909127a0",
+        "filename": "ui/src/frontend/track_stack.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:37:12Z",
+      "side": 1,
+      "message": "Renamed to TrackNodeTree.",
+      "parentUuid": "f5a96489_d07a220f",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 23
+      },
       "revId": "358a0c3ec6bd69b95a7b4b08fc5393ded66e1014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
