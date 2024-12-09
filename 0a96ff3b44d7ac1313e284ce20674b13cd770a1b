@@ -33,6 +33,24 @@
       "message": "I tried opening the trace from 131 and it seems that there are a few issues:\n- (overlapping slices) https://screenshot.googleplex.com/6MUpKu4DVm63sJP\n- (gaps): https://screenshot.googleplex.com/8KQWHQyP6QyeNx6",
       "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2235b1_a2e8880f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-09T17:50:29Z",
+      "side": 1,
+      "message": "Thanks, Alex! Both of these are most likely issues in the underlying data (i.e. will need to be fixed in Chromium\u0027s Perfetto SQL stdlib).\n\nThe gaps would suggest that some intermediate timestamps/durations are missing in chrome_scroll_update_info.\n\nOne possible explanation for the overlaps is that some steps happened in a different order than we had expected. For example, if the expected ordering is A -\u003e B -\u003e C -\u003e D but what actually happened is A -\u003e C -\u003e B -\u003e D, then the slices [A, B] and [C, D] would unexpectedly overlap.\n\nBoth issues definitely need to be fixed but they are unlikely to be caused by this CL (so they shouldn\u0027t prevent a full review / submission).",
+      "parentUuid": "c7aec0fb_fc156812",
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
