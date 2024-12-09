@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4bd99ec_58f55b5b",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T22:10:38Z",
+      "side": 1,
+      "message": "meant to say this gets removed in aosp/3396795",
+      "parentUuid": "5150b774_248f29ec",
+      "range": {
+        "startLine": 223,
+        "startChar": 53,
+        "endLine": 223,
+        "endChar": 63
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "155f542b_ac7f7f3e",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
