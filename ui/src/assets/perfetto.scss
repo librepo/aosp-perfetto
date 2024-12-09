@@ -14,7 +14,6 @@
 
 @import "typefaces";
 @import "common";
-@import "panel_container";
 @import "viewer_page";
 @import "home_page";
 @import "query_page";
@@ -27,6 +26,8 @@
 @import "trace_info_page";
 @import "flags_page";
 @import "hiring_banner";
+@import "virtual_canvas";
+@import "track_node_tree";
 
 // Widgets - keep these sorted (they should NOT have any inter-dependencies)
 @import "widgets/anchor";
