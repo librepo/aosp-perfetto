@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b100a6_1520e082",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 223,
+        "startChar": 53,
+        "endLine": 223,
+        "endChar": 63
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155f542b_ac7f7f3e",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "Please use StackString for this.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353c07be_f19b5499",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "At least DLOG. We usually don\u0027t log.",
+      "range": {
+        "startLine": 382,
+        "startChar": 8,
+        "endLine": 382,
+        "endChar": 21
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274c0ca1_b5e59a3f",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "Maybe add this to both if statements to remove nesting?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 26
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c7c648_d61c81d2",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8a9c66f_6747f6ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    // absolute timestamp of the event.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f0e962_3a75dd9e",
+        "filename": "src/trace_processor/util/status_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-09T12:20:59Z",
+      "side": 1,
+      "message": "We are quite conservative in adding new macros and I don\u0027t think this usecase warrants the addition. I personally don\u0027t like it, I don\u0027t like the code flow now. Usually when nothing suggests the error the code would continue, but here we are flipping this behaviour, which requires a lot more from the engineer to parse the code. \n\nThe flow was already slightly disturbed with `ASSIGN_OR_RETURN`, but this is taking it to the extreme.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
