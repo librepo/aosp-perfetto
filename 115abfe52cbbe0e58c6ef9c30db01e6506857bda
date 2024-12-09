@@ -3,6 +3,172 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a8aa23_faf819c4",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T13:30:06Z",
+      "side": 1,
+      "message": "maybe we can use this for every case?",
+      "range": {
+        "startLine": 124,
+        "startChar": 72,
+        "endLine": 124,
+        "endChar": 93
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efac6b48_ec4fc3c0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T13:30:06Z",
+      "side": 1,
+      "message": "frame_ts",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d37c9730_1950fa04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "    END as frame_ts,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    b.frame_ts,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "WHERE (b.frame_ts + b.dur) \u003c\u003d (a.ts + a.dur);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40336dc_9cf43fc4",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T13:30:06Z",
+      "side": 1,
+      "message": "could you add a small comment about what\u0027s going on here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79f5dca9_9dfe4562",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "-- Filter the frames to include only the frames within the CUJ boundary.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a784c428_655ad2dc",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T13:30:06Z",
+      "side": 1,
+      "message": "nit: add comment here as well. Don\u0027t we have ts_end as already also?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb7a1528_c8f169f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "-- The following condition to accommodate blocking call crossing frame boundary. The blocking\n-- call starts in a frame and ends in a frame. It can either be the same frame or a different\n-- frame.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1ec35e8_eefa1f4c",
         "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.out",
         "patchSetId": 6
