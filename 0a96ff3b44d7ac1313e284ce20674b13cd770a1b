@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd6cfa0_68bd3f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-09T12:59:07Z",
+      "side": 1,
+      "message": "Please take a look.\n\nScreenshot: https://b.corp.google.com/issues/381562641#comment2",
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
