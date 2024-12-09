@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c447852c_51271cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T20:38:07Z",
+      "side": 1,
+      "message": "seemed like a good idea to help minimize the risk that i submit future CLs that fail on the Perfetto CI.\n\nHad this been in place prior to aosp/3393523 This would have caused the errors that caused the CI failures to have been caught locally prior to code review.",
+      "revId": "dc56fb8ac393d6300e01f03213412b3027a3b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
