@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83be709a_6d6b574a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T20:37:06Z",
+      "side": 1,
+      "message": "Updated the CL to fix the CI failures.\n\nThis is the 2nd time this happened, so I put up aosp/3400092 as one option to make these failures less likely to happen in the future.",
+      "revId": "b1834f966c93693650706a3ef43248f97f619bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
