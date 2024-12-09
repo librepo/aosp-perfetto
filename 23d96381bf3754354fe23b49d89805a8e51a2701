@@ -270,6 +270,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eed7e9b3_ea2e0549",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T10:55:43Z",
+      "side": 1,
+      "message": "can you add this in a comment?",
+      "parentUuid": "978b8ff3_3e0637df",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494554a9_0ee7c9e7",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
         "patchSetId": 7
@@ -742,6 +766,30 @@
       "side": 1,
       "message": "I will have to use COUNT(DISTINCT \u003ccolumn_name\u003e) in that case. I remember Lalit had mentioned once that \u0027DISTINCT\u0027 is an expensive operation. Is it fine to use it in this case?",
       "parentUuid": "7e132890_0dcd3ca8",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3449a424_f75acccb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-09T10:55:43Z",
+      "side": 1,
+      "message": "where would you need to use count distinct? Anyway, I think it\u0027s fine: can you try to rebase this table on the layer one? If there are issues we can review them :)",
+      "parentUuid": "52f61956_de6d07e3",
       "range": {
         "startLine": 304,
         "startChar": 0,
