@@ -16,6 +16,23 @@
       "message": "Please take a look.\n\nScreenshot: https://b.corp.google.com/issues/381562641#comment2",
       "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7aec0fb_fc156812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-09T17:46:11Z",
+      "side": 1,
+      "message": "I tried opening the trace from 131 and it seems that there are a few issues:\n- (overlapping slices) https://screenshot.googleplex.com/6MUpKu4DVm63sJP\n- (gaps): https://screenshot.googleplex.com/8KQWHQyP6QyeNx6",
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
