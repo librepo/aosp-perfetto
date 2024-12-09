@@ -14,30 +14,29 @@
 
 import m from 'mithril';
 import {classNames} from '../base/classnames';
-import {currentTargetOffset} from '../base/dom_utils';
 import {Bounds2D, Point2D, Vector2D} from '../base/geom';
 import {Icons} from '../base/semantic_icons';
 import {ButtonBar} from './button';
 import {Chip, ChipBar} from './chip';
 import {Icon} from './icon';
 import {MiddleEllipsis} from './middle_ellipsis';
-import {clamp} from '../base/math_utils';
+import {currentTargetOffset} from '../base/dom_utils';
 
 /**
  * The TrackWidget defines the look and style of a track.
  *
- * ┌──────────────────────────────────────────────────────────────────┐
- * │pf-track (grid)                                                   │
- * │┌─────────────────────────────────────────┐┌─────────────────────┐│
- * ││pf-track-shell                           ││pf-track-content     ││
- * ││┌───────────────────────────────────────┐││                     ││
- * │││pf-track-menubar (sticky)              │││                     ││
- * │││┌───────────────┐┌────────────────────┐│││                     ││
- * ││││pf-track-title ││pf-track-buttons    ││││                     ││
- * │││└───────────────┘└────────────────────┘│││                     ││
- * ││└───────────────────────────────────────┘││                     ││
- * │└─────────────────────────────────────────┘└─────────────────────┘│
- * └──────────────────────────────────────────────────────────────────┘
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │pf-track (grid)                                                          │
+ * │┌─────────┐┌─────────────────────────────────────────┐┌─────────────────┐│
+ * ││::before ||pf-track-shell                           ││pf-track-content ││
+ * ││(Indent) ||┌───────────────────────────────────────┐││                 ││
+ * ││         ||│pf-track-menubar (sticky)              │││                 ││
+ * ││         ||│┌───────────────┐┌────────────────────┐│││                 ││
+ * ││         ||││pf-track-title ││pf-track-buttons    ││││                 ││
+ * ││         ||│└───────────────┘└────────────────────┘│││                 ││
+ * ││         ||└───────────────────────────────────────┘││                 ││
+ * │└─────────┘└─────────────────────────────────────────┘└─────────────────┘│
+ * └─────────────────────────────────────────────────────────────────────────┘
  */
 
 export interface TrackComponentAttrs {
@@ -65,13 +64,6 @@ export interface TrackComponentAttrs {
   // Render this track in error colours.
   readonly error?: boolean;
 
-  // The integer indentation level of this track. If omitted, defaults to 0.
-  readonly indentationLevel?: number;
-
-  // Track titles are sticky. This is the offset in pixels from the top of the
-  // scrolling parent. Defaults to 0.
-  readonly topOffsetPx?: number;
-
   // Issues a scrollTo() on this DOM element at creation time. Default: false.
   readonly revealOnCreate?: boolean;
 
@@ -79,7 +71,7 @@ export interface TrackComponentAttrs {
   readonly onToggleCollapsed?: () => void;
 
   // Style the component differently if it has children.
-  readonly isSummary?: boolean;
+  readonly summary?: boolean;
 
   // HTML id applied to the root element.
   readonly id: string;
@@ -107,23 +99,15 @@ export interface TrackComponentAttrs {
   readonly onMoveAfter?: (nodeId: string) => void;
 }
 
-const TRACK_HEIGHT_MIN_PX = 18;
-const INDENTATION_LEVEL_MAX = 16;
-
 export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
-  view({attrs}: m.CVnode<TrackComponentAttrs>) {
-    const {
-      indentationLevel = 0,
-      collapsible,
-      collapsed,
-      highlight,
-      heightPx,
-      id,
-      isSummary,
-    } = attrs;
+  view(vnode: m.CVnode<TrackComponentAttrs>) {
+    const {attrs} = vnode;
 
-    const trackHeight = Math.max(heightPx, TRACK_HEIGHT_MIN_PX);
+    const {collapsible, collapsed, highlight, id, summary, heightPx, error} =
+      attrs;
+
     const expanded = collapsible && !collapsed;
+    const trackHeight = heightPx;
 
     return m(
       '.pf-track',
@@ -132,13 +116,11 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
         className: classNames(
           expanded && 'pf-expanded',
           highlight && 'pf-highlight',
-          isSummary && 'pf-is-summary',
+          summary && 'pf-summary',
+          error && 'pf-track-content-error',
         ),
         style: {
-          // Note: Sub-pixel track heights can mess with sticky elements.
-          // Round up to the nearest integer number of pixels.
-          '--indent': clamp(indentationLevel, 0, INDENTATION_LEVEL_MAX),
-          'height': `${Math.ceil(trackHeight)}px`,
+          height: `${trackHeight}px`,
         },
       },
       this.renderShell(attrs),
@@ -154,8 +136,8 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
     }
   }
 
-  onupdate(vnode: m.VnodeDOM<TrackComponentAttrs>) {
-    this.decidePopupRequired(vnode.dom);
+  onupdate({dom}: m.VnodeDOM<TrackComponentAttrs>) {
+    this.decidePopupRequired(dom);
   }
 
   // Works out whether to display a title popup on hover, based on whether the
@@ -187,16 +169,16 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
 
     const {
       id,
-      topOffsetPx = 0,
       collapsible,
       collapsed,
       reorderable = false,
       onMoveAfter = () => {},
       onMoveBefore = () => {},
+      buttons,
     } = attrs;
 
     return m(
-      `.pf-track-shell[data-track-node-id=${id}]`,
+      `.pf-track-shell`,
       {
         className: classNames(collapsible && 'pf-clickable'),
         onclick: (e: MouseEvent) => {
@@ -256,12 +238,6 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
       },
       m(
         '.pf-track-menubar',
-        {
-          style: {
-            position: 'sticky',
-            top: `${topOffsetPx}px`,
-          },
-        },
         m(
           'h1.pf-track-title',
           {
@@ -283,7 +259,7 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
             // Block button clicks from hitting the shell's on click event
             onclick: (e: MouseEvent) => e.stopPropagation(),
           },
-          attrs.buttons,
+          buttons,
         ),
       ),
     );
@@ -294,18 +270,12 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
 
   private renderContent(attrs: TrackComponentAttrs): m.Children {
     const {
-      heightPx,
       onTrackContentMouseMove,
       onTrackContentMouseOut,
       onTrackContentClick,
     } = attrs;
-    const trackHeight = Math.max(heightPx, TRACK_HEIGHT_MIN_PX);
 
     return m('.pf-track-content', {
-      style: {
-        height: `${trackHeight}px`,
-      },
-      className: classNames(attrs.error && 'pf-track-content-error'),
       onmousemove: (e: MouseEvent) => {
         onTrackContentMouseMove?.(
           currentTargetOffset(e),

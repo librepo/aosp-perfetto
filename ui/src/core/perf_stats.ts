@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 // The interface that every container (e.g. Track Panels) that exposes granular
-// per-container masurements implements to be perf-stats-aware.
+// per-container measurements implements to be perf-stats-aware.
 export interface PerfStatsContainer {
   setPerfStatsEnabled(enable: boolean): void;
   renderPerfStats(): m.Children;
