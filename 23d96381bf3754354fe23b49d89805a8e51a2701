@@ -702,6 +702,30 @@
       },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f61956_de6d07e3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-09T06:53:13Z",
+      "side": 1,
+      "message": "I will have to use COUNT(DISTINCT \u003ccolumn_name\u003e) in that case. I remember Lalit had mentioned once that \u0027DISTINCT\u0027 is an expensive operation. Is it fine to use it in this case?",
+      "parentUuid": "7e132890_0dcd3ca8",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
