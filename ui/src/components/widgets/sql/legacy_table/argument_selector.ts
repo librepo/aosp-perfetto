@@ -16,10 +16,10 @@ import m from 'mithril';
 import {raf} from '../../../../core/raf_scheduler';
 import {Spinner} from '../../../../widgets/spinner';
 import {
-  TableColumn,
+  LegacyTableColumn,
   tableColumnId,
   TableColumnSet,
-  TableManager,
+  LegacyTableManager,
 } from './column';
 import {TextInput} from '../../../../widgets/text_input';
 import {scheduleFullRedraw} from '../../../../widgets/raf';
@@ -30,10 +30,10 @@ import {uuidv4} from '../../../../base/uuid';
 const MAX_ARGS_TO_DISPLAY = 15;
 
 interface ArgumentSelectorAttrs {
-  tableManager: TableManager;
+  tableManager: LegacyTableManager;
   columnSet: TableColumnSet;
   alreadySelectedColumnIds: Set<string>;
-  onArgumentSelected: (column: TableColumn) => void;
+  onArgumentSelected: (column: LegacyTableColumn) => void;
 }
 
 // This class is responsible for rendering a menu which allows user to select which column out of ColumnSet to add.
@@ -41,7 +41,7 @@ export class ArgumentSelector
   implements m.ClassComponent<ArgumentSelectorAttrs>
 {
   searchText = '';
-  columns?: {key: string; column: TableColumn | TableColumnSet}[];
+  columns?: {key: string; column: LegacyTableColumn | TableColumnSet}[];
 
   constructor({attrs}: m.Vnode<ArgumentSelectorAttrs>) {
     this.load(attrs);
