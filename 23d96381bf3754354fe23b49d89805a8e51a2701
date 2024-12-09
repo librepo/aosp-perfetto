@@ -246,6 +246,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "978b8ff3_3e0637df",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-09T08:18:47Z",
+      "side": 1,
+      "message": "So this is a legacy table which I just moved to a different file. It is because the android_frames_overrun table depends on it. Changing this table logic may require changes in the android_frames_overrun test too, hence I did not change it\u0027s logic.",
+      "parentUuid": "d816c1b0_9902f1f6",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494554a9_0ee7c9e7",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
         "patchSetId": 7
