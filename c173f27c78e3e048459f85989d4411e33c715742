@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91930098_6fb82962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "With this CL I was simply trying to restructure existing code without making any other changes. The main reason being that i didn\u0027t want other small changes to get buried in the large delta that comes with restructuring code, and to minimize the risk small changes don\u0027t get noticed in the review.\n\nRight now i\u0027ve addressed the comments that don\u0027t stray from my original intent with this CLI, but if you\u0027re less concerned with maintaining the original focus of the CL i can go and address your other comments as well. Let me know if you you\u0027d prefer the later.",
+      "revId": "c173f27c78e3e048459f85989d4411e33c715742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

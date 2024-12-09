@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5150b774_248f29ec",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "This was a pre-existing typo so it didn\u0027t seem appropriate to address as part of this CL, since the goal was to restructure existing code without changing anything else.\n\nIf you\u0027d like i can fix this though. Just note this like gets deleted entirely in the upcoming aosp/",
+      "parentUuid": "b7b100a6_1520e082",
+      "range": {
+        "startLine": 223,
+        "startChar": 53,
+        "endLine": 223,
+        "endChar": 63
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "155f542b_ac7f7f3e",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-09T12:20:59Z",
       "side": 1,
       "message": "Please use StackString for this.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bbe1ac_74a9c983",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "This code is pre-existing and my intention with this CL was just to migrate it to a different function. Would this be appropriate to address in a later CL instead?",
+      "parentUuid": "155f542b_ac7f7f3e",
       "range": {
         "startLine": 257,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c7e98cd_3bde794b",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "makes sense, although this this log was also in the previous code. \n\nTo make things easier to review i\u0027m trying to avoid mixing functional changes into this CL and simply use this CL to move existing code into different functions.\n\nIf you don\u0027t want to me keep this code confined to the single purpose of moving code around as opposed to fixing pre-existing issues, let me know and i can update this.",
+      "parentUuid": "353c07be_f19b5499",
+      "range": {
+        "startLine": 382,
+        "startChar": 8,
+        "endLine": 382,
+        "endChar": 21
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "274c0ca1_b5e59a3f",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-09T12:20:59Z",
       "side": 1,
       "message": "Maybe add this to both if statements to remove nesting?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 26
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883ef4c9_1528d626",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "this was originally added here to avoid duplicating code, but i can make that change if you\u0027d prefer.",
+      "parentUuid": "274c0ca1_b5e59a3f",
       "range": {
         "startLine": 411,
         "startChar": 0,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc480dc3_49f872c1",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2c7c648_d61c81d2",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f0e962_3a75dd9e",
@@ -147,6 +267,30 @@
       "writtenOn": "2024-12-09T12:20:59Z",
       "side": 1,
       "message": "We are quite conservative in adding new macros and I don\u0027t think this usecase warrants the addition. I personally don\u0027t like it, I don\u0027t like the code flow now. Usually when nothing suggests the error the code would continue, but here we are flipping this behaviour, which requires a lot more from the engineer to parse the code. \n\nThe flow was already slightly disturbed with `ASSIGN_OR_RETURN`, but this is taking it to the extreme.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7221a29c_215d4189",
+        "filename": "src/trace_processor/util/status_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-09T21:55:31Z",
+      "side": 1,
+      "message": "ok i\u0027ll remove the macro. let me know if you have better suggestions.",
+      "parentUuid": "e9f0e962_3a75dd9e",
       "range": {
         "startLine": 31,
         "startChar": 0,
