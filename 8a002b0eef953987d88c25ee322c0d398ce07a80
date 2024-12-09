@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a9cb77_20ddb5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-09T10:56:40Z",
+      "side": 1,
+      "message": "This is exactly what aosp/3380525 does. I uploaded these two CLs as two differing approaches so we could test and compare them.\n\nI think the other one has won though, so I\u0027ll abandon this CL.",
+      "parentUuid": "b9e241ab_5d68c67d",
+      "revId": "8a002b0eef953987d88c25ee322c0d398ce07a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1820f4f9_96239417",
