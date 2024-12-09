@@ -44,8 +44,7 @@ namespace perfetto::trace_processor {
 namespace {
 
 base::StatusOr<uint64_t> StringToStatusOrUInt64(base::StringView str) {
-  std::optional<uint64_t> possible_result =
-      base::StringToUInt64(str.ToStdString());
+  std::optional<uint64_t> possible_result = base::StringViewToUInt64(str);
   if (!possible_result.has_value()) {
     return base::ErrStatus("Failed to convert string to uint64_t");
   }
@@ -75,8 +74,8 @@ util::Status AndroidBatteryStatsReader::ParseLine(base::StringView line) {
     ASSIGN_OR_RETURN(
         uint64_t index,
         StringToStatusOrUInt64(splitter.Next() ? splitter.cur_token() : ""));
-    const std::optional<int32_t> possible_uid = base::StringToInt32(
-        splitter.Next() ? splitter.cur_token().ToStdString() : "");
+    const std::optional<int32_t> possible_uid =
+        base::StringViewToInt32(splitter.Next() ? splitter.cur_token() : "");
     // the next element is quoted and can contain commas. Instead of
     // implementing general logic to parse quoted CSV elements just grab the
     // rest of the line, which is possible since this element should be the

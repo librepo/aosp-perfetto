@@ -177,7 +177,7 @@ base::StatusOr<std::string> GetStateAndValueFromShortName(
 
   // If the value short name is already a number, just do a direct conversion
   std::optional<uint64_t> possible_int_value =
-      base::StringToUInt64(value_short_name.ToStdString());
+      base::StringViewToUInt64(value_short_name);
   if (possible_int_value.has_value()) {
     *value_out = possible_int_value.value();
     return translation_info.long_name;
@@ -193,8 +193,7 @@ base::StatusOr<std::string> GetStateAndValueFromShortName(
 }
 
 base::StatusOr<uint64_t> StringToStatusOrUInt64(base::StringView str) {
-  std::optional<uint64_t> possible_result =
-      base::StringToUInt64(str.ToStdString());
+  std::optional<uint64_t> possible_result = base::StringViewToUInt64(str);
   if (!possible_result.has_value()) {
     return base::ErrStatus("Failed to convert string to uint64_t");
   }
