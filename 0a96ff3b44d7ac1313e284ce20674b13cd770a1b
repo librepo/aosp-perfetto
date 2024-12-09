@@ -51,6 +51,70 @@
       "parentUuid": "c7aec0fb_fc156812",
       "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f71fd12_a5bd4b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-09T18:05:24Z",
+      "side": 1,
+      "message": "I\u0027m asking this as in general it\u0027s a good idea to do as little as possible of the business logic in the UI / plugin and to do more in stdlib (from the perspective of reusability / testability).\n\nFor this one in particular, these issues feel like something that be covered by tests.",
+      "parentUuid": "bf2235b1_a2e8880f",
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ba7c90_8856c708",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-09T18:05:24Z",
+      "side": 1,
+      "message": "I wonder if it would be a good idea to put this into a stdlib as a table rather than hardcoding them in the UI?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a110814_b920aa60",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-09T18:05:24Z",
+      "side": 1,
+      "message": "I wonder if we could just use `generation_ts` and `presentation_ts` here? In general, it feels that we should know the timestamps here rather having to compute them from scratch.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
