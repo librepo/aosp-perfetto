@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0f2599a_5c4f39eb",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-12-09T19:35:40Z",
+      "side": 1,
+      "message": "I am adding a new field mostly trying to avoid the situation where a textproto with time_class_initialization field fails to parse. Maybe I can add a comment to make it clear that time_class_initialization is obsolete?",
+      "parentUuid": "441f3e09_ddf35990",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "8d6e878349e02642f8528445da4c94ab8bd89aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d488f2d5_ab439f23",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 3
