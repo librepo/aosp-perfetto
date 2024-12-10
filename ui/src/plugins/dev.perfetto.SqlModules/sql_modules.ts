@@ -12,10 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  LegacyTableColumn,
-  LegacyTableColumnSet,
-} from '../../components/widgets/sql/legacy_table/column';
 import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 import {SimpleColumn} from '../../components/widgets/sql/table/table';
 
@@ -68,8 +64,8 @@ export interface SqlTable {
   readonly type: string;
   readonly columns: SqlColumn[];
 
-  // Returns all columns as TableColumns.
-  getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[];
+  // Returns all columns as SimpleColumns.
+  getSimpleColumns(): SimpleColumn[];
 }
 
 // The definition of Perfetto SQL function.

@@ -25,11 +25,7 @@ import {
   SqlTableFunction,
 } from './sql_modules';
 import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
-import {
-  FromSimpleColumn,
-  LegacyTableColumn,
-  LegacyTableColumnSet,
-} from '../../components/widgets/sql/legacy_table/column';
+import {FromSimpleColumn} from '../../components/widgets/sql/legacy_table/column';
 import {
   createDurationColumn,
   createProcessIdColumn,
@@ -141,7 +137,9 @@ export class StdlibModuleImpl implements SqlModule {
     return {
       imports: [this.includeKey],
       name: sqlTable.name,
-      columns: sqlTable.getTableColumns(),
+      columns: sqlTable
+        .getSimpleColumns()
+        .map((col) => new FromSimpleColumn(col)),
     };
   }
 }
@@ -210,10 +208,8 @@ class StdlibDataObjectImpl implements SqlTable {
     this.columns = docs.cols.map((json) => new StdlibColumnImpl(json));
   }
 
-  getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[] {
-    return this.columns.map(
-      (col) => new FromSimpleColumn(col.asSimpleColumn(this.name)),
-    );
+  getSimpleColumns(): SimpleColumn[] {
+    return this.columns.map((col) => col.asSimpleColumn(this.name));
   }
 }
 

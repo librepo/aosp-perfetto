@@ -35,6 +35,7 @@ import {
 import {Trace} from '../../public/trace';
 import SqlModulesPlugin from '../dev.perfetto.SqlModules';
 import {scheduleFullRedraw} from '../../widgets/raf';
+import {FromSimpleColumn} from 'src/components/widgets/sql/legacy_table/column';
 
 export interface ExploreTableState {
   sqlTableViewState?: SqlTableViewState;
@@ -82,7 +83,9 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
             trace,
             {
               name: tableName,
-              columns: sqlTable.getTableColumns(),
+              columns: sqlTable
+                .getSimpleColumns()
+                .map((c) => new FromSimpleColumn(c)),
             },
             {imports: sqlTableViewDescription.imports},
           );
