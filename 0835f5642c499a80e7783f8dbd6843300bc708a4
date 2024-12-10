@@ -118,6 +118,30 @@
       },
       "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08681cb_c47cd4d7",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T16:39:20Z",
+      "side": 1,
+      "message": "\u003e? If we want to keep these routines simple AND get consistent behavior, we could attempt to convert all of the routines here to use std::from_chars() instead of std::strtol, but i think this is a bit risky since changing the behaviour of widely used APIs could introduce subtle bugs.\n\nAgreed I don\u0027t want to do this. Let\u0027s keep things as is. Maybe just add a comment here about why we need to have this extra logic here.",
+      "parentUuid": "5cc8ad69_8d4475d5",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
