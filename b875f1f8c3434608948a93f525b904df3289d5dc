@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cc29f6_fd7b3602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101576
+      },
+      "writtenOn": "2024-12-10T11:23:18Z",
+      "side": 1,
+      "message": "@primiano@google.com: ptal. i doubt i have permission to submit in this repo, so please feel free to check the right boxes to land this if you approve. thank you.",
+      "revId": "b875f1f8c3434608948a93f525b904df3289d5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
