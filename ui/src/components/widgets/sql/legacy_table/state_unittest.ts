@@ -13,26 +13,19 @@
 // limitations under the License.
 
 import {createFakeTraceImpl} from '../../../../core/fake_trace_impl';
-import {tableColumnId} from './column';
+import {FromSimpleColumn, tableColumnId} from './column';
 import {SqlTableState} from './state';
 import {SqlTableDescription} from './table_description';
-import {
-  ArgSetColumnSet,
-  StandardColumn,
-  TimestampColumn,
-} from './well_known_columns';
+import {createStandardColumn, createTimestampColumn} from '../table/table';
 
-const idColumn = new StandardColumn('id');
-const nameColumn = new StandardColumn('name', {title: 'Name'});
-const tsColumn = new TimestampColumn('ts', {
-  title: 'Timestamp',
-  startsHidden: true,
-});
+const idColumn = new FromSimpleColumn(createStandardColumn('id'));
+const nameColumn = new FromSimpleColumn(createStandardColumn('name'));
+const tsColumn = new FromSimpleColumn(createTimestampColumn('ts'));
 
 const table: SqlTableDescription = {
   name: 'table',
   displayName: 'Table',
-  columns: [idColumn, nameColumn, tsColumn, new ArgSetColumnSet('arg_set_id')],
+  columns: [idColumn, nameColumn, tsColumn],
 };
 
 test('sqlTableState: columnManupulation', () => {
