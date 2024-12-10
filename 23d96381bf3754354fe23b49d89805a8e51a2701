@@ -1014,6 +1014,30 @@
       },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1647e8d2_a556202a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T13:30:29Z",
+      "side": 1,
+      "message": "\u003e The only difference in the rows will be the actual_frame_timeline_id.\n\nshouldn\u0027t also the layer id and name be different there?\n\ncould you send the trace generated from that test so we can double check if it\u0027s a realistic scenario?",
+      "parentUuid": "18384a77_dddbc215",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
