@@ -388,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f92172_95805f55",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "I removed this table, moving the relevant metrics to the android_garbage_collection_stats table instead.",
+      "parentUuid": "f75c0cc9_310ec6a4",
+      "range": {
+        "startLine": 285,
+        "startChar": 22,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f216608_63405398",
@@ -584,6 +608,30 @@
       "side": 1,
       "message": "Some of the fields here, like allocation_rate, are not what I would think of as stats about garbage collection. \u0027tuning_metrics\u0027 was my attempt to make that distinction: this is information that would be useful for tuning how the garbage collector runs. I can switch to android_garbage_collection_stats if you think it\u0027s not worth making that distinction.",
       "parentUuid": "45580e52_cea6cc05",
+      "range": {
+        "startLine": 335,
+        "startChar": 22,
+        "endLine": 335,
+        "endChar": 63
+      },
+      "revId": "dffde43036499e712729902d6e7e1c896b3455dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490e685d_5977e5e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "Renamed to android_garbage_collection_stats.",
+      "parentUuid": "e7511abe_dcc30b17",
       "range": {
         "startLine": 335,
         "startChar": 22,

@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d45432d_7ee00ff8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0b912c_5b6dcac8",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cda11e0e_55b4b305",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-12-06T08:37:09Z",
       "side": 1,
       "message": "gc_cpu_time_during_startup?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac5be81_68ab3ecb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "Renamed to \u0027gc_during_android_startup_dur\u0027. It\u0027s duration, not cpu time in this case.",
+      "parentUuid": "cda11e0e_55b4b305",
       "range": {
         "startLine": 293,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a123bff_c3211a04",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "Renamed to total_android_startup_dur.",
+      "parentUuid": "8d0f7909_76b36b28",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 29
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5104ab5d_d5fc06f5",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-12-06T08:37:09Z",
       "side": 1,
       "message": "Would it be possible to make it (like above) something meaningful, rather than \"nominator/denominator\". This is needed to expose the table.",
+      "range": {
+        "startLine": 296,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 47
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c20d08_7d06c8b9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T00:16:45Z",
+      "side": 1,
+      "message": "I switched to heap_live_mbs and heap_total_mbs, which is hopefully more meaningful.",
+      "parentUuid": "5104ab5d_d5fc06f5",
       "range": {
         "startLine": 296,
         "startChar": 5,
