@@ -1,0 +1,938 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807d1e9b_d0c9e1c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "Last pass of nits 😊",
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2df1aa1_703f2a2e",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "nit: let\u0027s add this is only about jank cujs",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "673d5c5a_2c869c19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// Blocking calls per frame inside Android jank CUJs. Shows count and duration for each.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0a8f88_aa42eac2",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s add a comment on why this could be -1",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929e55f1_b370ab73",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "only the part within the frame is considered.",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a6a87ee_9840c09e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "-- second case, only the part within the frame is considered.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af63812_bf7a0cec",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s just add this to _android_critical_blocking_calls table if we need it in different places? or just use ts+dur? I mainly wonder if creating this temporary table here has some performance/memory overhead over just using `ts + dur`",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67026523_b06c8925",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "nit: indent as in the AI generated code",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a393ae8_49bd9c5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    MIN(\n        bc.dur,\n        frame.ts_end - bc.ts,\n        bc.ts_end - frame.ts\n    ) AS dur,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5a2e7f_181b84d9",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "I suspect just using the utid condition is enough, as an utid is present only once among all processes?",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52e44f2c_c2d39152",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "ON bc.utid \u003d frame.ui_thread_utid\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300cecc8_ed6b1cf7",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "very nit: single line (as AI suggestion)\n\nCan we also add a comment line for each of those conditions?  (as AI suggestion)",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bba2e5ee_a8a2faf3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "WHERE (bc.ts \u003e\u003d frame.ts AND bc.ts \u003c\u003d frame.ts_end) -- Blocking call starts within the frame.\nOR (bc.ts_end \u003e\u003d frame.ts AND bc.ts_end \u003c\u003d frame.ts_end); -- Blocking call ends within the frame.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069ab09c_103a5f30",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s not repeat this again and again? I would suggest just adding this to the android_frames_layers, or create a temporary table in used in all the various queries here",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab145e6a_398b586e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "JOIN android_frames_layers frame\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "android_frames_layers frame\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9028ebe2_1d2b406a",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "nit: formatting (as suggested fix)",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6656fa3_4c894d01",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "    MIN(\n        frame.dur,\n        cuj.ts_end - frame.ts,\n        frame.ts_end - cuj.ts\n    ) as dur\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb1f233_e06416f7",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "nit:\n```\nWHERE \n   -- frame withtin cuj vsync boundary\n   frame_id \u003e\u003d begin_vsync AND frame_id \u003c\u003d end_vsync\n   AND (\n      -- frame start within cuj\n      (frame.ts \u003e\u003d cuj.ts AND frame.ts \u003c\u003d cuj.ts_end)\n      OR\n      -- frame end within cuj\n      (frame.ts_end \u003e\u003d cuj.ts AND frame.ts_end \u003c\u003d cuj.ts_end)\n    );\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8fa448ff_4927687a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "WHERE\n   -- frame within cuj vsync boundary\n   frame_id \u003e\u003d begin_vsync AND frame_id \u003c\u003d end_vsync\n   AND (\n      -- frame start within cuj\n      (frame.ts \u003e\u003d cuj.ts AND frame.ts \u003c\u003d cuj.ts_en\n      -- frame end within cuj\n      OR (frame.ts_end \u003e\u003d cuj.ts AND frame.ts_end \u003c\u003d cuj.ts_end)\n   );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a77cca_0ff58abf",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s use a name different than `a` here to make the rest easier to understand?",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d215fb8_d3eac011",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "FROM frames_in_cuj frame_cuj\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "WHERE (b.ts + b.dur) \u003c\u003d (frame_cuj.frame_ts + frame_cuj.dur);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e140edd7_d999adff",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "why are we only checking the end ts here? any entry in b is already capped at frame duration right?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 45
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5944848_2e3613fa",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s write `total_dur_per_frame`, otherwise it\u0027s not clear that this is frame scoped. Same for max_dur.",
+      "range": {
+        "startLine": 170,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18adc512_90519cbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "    SUM(dur) as total_dur_per_frame,\n    MAX(dur) as max_dur_per_frame_ns,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    SUM(total_dur_per_frame)/frame_cnt as mean_dur_per_frame_ns,\n    MAX(max_dur_per_frame_ns) as max_dur_per_frame_ns,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "                        \u0027max_dur_per_frame_ns\u0027, b.max_dur_per_frame_ns,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "                        \u0027mean_dur_per_frame_ns\u0027, CAST(b.mean_dur_per_frame_ns AS INT),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2294ae8a_b9a3b8a1",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "why total_dur doesn\u0027t have `ns` suffix and this does?",
+      "range": {
+        "startLine": 171,
+        "startChar": 24,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da5e5acb_247334cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "    SUM(dur) as total_dur_ns,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    SUM(total_dur_ns)/frame_cnt as mean_dur_ns,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc24b8a_41cb2368",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "nit; no need for braces, and space before/after `/`",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0900b76_0e07090b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "    SUM(cnt) / frame_cnt as mean_cnt,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    SUM(total_dur) / frame_cnt as mean_dur_ns,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec89b0e_f0d3ac68",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s add \"per_frame\" to all of those?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8a98fff_d4efdfc4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    (SUM(cnt)/frame_cnt) as mean_cnt_per_frame,\n    MAX(cnt) as max_cnt_per_frame,\n    SUM(total_dur)/frame_cnt as mean_dur_ns_per_frame,\n    MAX(max_dur_ns) as max_dur_ns_per_frame,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "                        \u0027max_dur_ms\u0027, CAST(max_dur_ns_per_frame / 1e6 AS INT),\n                        \u0027max_dur_ns\u0027, b.max_dur_ns_per_frame,\n                        \u0027mean_dur_ms\u0027, CAST(mean_dur_ns_per_frame / 1e6 AS INT),\n                        \u0027mean_dur_ns\u0027, CAST(b.mean_dur_ns_per_frame AS INT),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e22cfd3_66816281",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "let\u0027s use different names as alias here",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b46a9c83_93b4d75f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "    bc.cuj_name,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "FROM blocking_calls_aggregate_values bc\nJOIN frame_cnt_per_cuj fc\nON bc.cuj_name \u003d fc.cuj_name\nGROUP BY bc.cuj_name, name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca07e36_651275e2",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "you could also use `using (cuj_name)` here",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52080719_5c7b66a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "USING (cuj_name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930c04be_e0e3ea92",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "just to double check: are you sure this wasn\u0027t an int already?",
+      "range": {
+        "startLine": 216,
+        "startChar": 56,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dcca2941_c5d85ba0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "                        \u0027mean_dur_per_frame_ns\u0027, b.mean_dur_ns,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575cd64b_10d9fe1e",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "I wonder if for the mean_cnt_per_frame we should keep it a float, as we might lose a lot of precision using an integer here. Can we try keeping this a float?",
+      "range": {
+        "startLine": 218,
+        "startChar": 48,
+        "endLine": 218,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da9b27aa_62160ef8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "                        \u0027mean_cnt_per_frame\u0027, CAST(b.mean_cnt AS REAL)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba7a257_c1ca04d4",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-10T11:54:58Z",
+      "side": 1,
+      "message": "it seems we\u0027re grouping without any aggregation here: why?",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a1b3c2d_ca4f9c38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "    FROM (SELECT cuj_name, process_metadata FROM android_cujs GROUP BY cuj_name, process_metadata) cuj\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
