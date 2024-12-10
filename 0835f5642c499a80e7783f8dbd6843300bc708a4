@@ -142,6 +142,30 @@
       },
       "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7430f12_9c3b61a6",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T16:57:14Z",
+      "side": 1,
+      "message": "Done. \n\nAdded comments as well as unstacked the CL so it can be landed independently as it has no reason to be part of the battery stats dependency chain.",
+      "parentUuid": "f08681cb_c47cd4d7",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
