@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f8a4da_2d4542d7",
+        "filename": "ui/src/components/widgets/sql/table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:02:13Z",
+      "side": 1,
+      "message": "nit: `createStandardColumn`\n\nAll below as well.",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8a0efc5_2e8af49a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "export function createStandardColumn(name: string): SimpleColumn {\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "export function createTimestampColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "export function createDurationColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "export function createSliceIdColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "export function createThreadIdColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "export function createProcessIdColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "export function createSchedIdColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            },
+            {
+              "path": "ui/src/components/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "export function createThreadStateIdColumn(name: string): SimpleColumn {\n  const col \u003d createStandardColumn(name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1df4c8ab2a48d4de420929092d76a8d5b66467b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450f9906_d061ec50",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:02:13Z",
+      "side": 1,
+      "message": "Can you change the name as well please?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db742929_949da7d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  getLegacyTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1df4c8ab2a48d4de420929092d76a8d5b66467b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
