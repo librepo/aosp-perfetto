@@ -290,6 +290,10 @@ RangeOrBitVector StringStorage::ChainImpl::SearchValidated(
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  // The difference_type of the underlying `data_` vector
+  using DataDiffType =
+      typename std::remove_reference_t<decltype(*data_)>::difference_type;
+
   if (is_sorted_) {
     switch (op) {
       case FilterOp::kEq:
@@ -299,11 +303,12 @@ RangeOrBitVector StringStorage::ChainImpl::SearchValidated(
       case FilterOp::kLt: {
         auto first_non_null = static_cast<uint32_t>(std::distance(
             data_->begin(),
-            std::partition_point(data_->begin() + search_range.start,
-                                 data_->begin() + search_range.end,
-                                 [](StringPool::Id id) {
-                                   return id == StringPool::Id::Null();
-                                 })));
+            std::partition_point(
+                data_->begin() + static_cast<DataDiffType>(search_range.start),
+                data_->begin() + static_cast<DataDiffType>(search_range.end),
+                [](StringPool::Id id) {
+                  return id == StringPool::Id::Null();
+                })));
         return RangeOrBitVector(BinarySearchIntrinsic(
             op, sql_val,
             {std::max(search_range.start, first_non_null), search_range.end}));
@@ -314,11 +319,12 @@ RangeOrBitVector StringStorage::ChainImpl::SearchValidated(
         // operation on non null values.
         auto first_non_null = static_cast<uint32_t>(std::distance(
             data_->begin(),
-            std::partition_point(data_->begin() + search_range.start,
-                                 data_->begin() + search_range.end,
-                                 [](StringPool::Id id) {
-                                   return id == StringPool::Id::Null();
-                                 })));
+            std::partition_point(
+                data_->begin() + static_cast<DataDiffType>(search_range.start),
+                data_->begin() + static_cast<DataDiffType>(search_range.end),
+                [](StringPool::Id id) {
+                  return id == StringPool::Id::Null();
+                })));
         Range ret = BinarySearchIntrinsic(
             FilterOp::kEq, sql_val,
             {std::max(search_range.start, first_non_null), search_range.end});
