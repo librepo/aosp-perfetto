@@ -16,6 +16,24 @@
       "message": "actually let\u0027s clean up here a bit too. We probably don\u0027t need ddrone, hbolaria, jkoshy, mekk, mohitms, nuskos, violettfaid in here anymore.",
       "revId": "b89b35e447f31c57ed47bf69a65a15a1e0b7adda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1c470d_ff2fa9b2",
+        "filename": "protos/third_party/CHROMIUM_OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2024-12-10T17:48:26Z",
+      "side": 1,
+      "message": "Done, FYI +ddrone@google.com +hbolaria@google.com +jkoshy@google.com, +mekk@google.com +mohitms@google.com, +nuskos@google.com, +violettfaid@google.com",
+      "parentUuid": "48f50c3e_65033ea2",
+      "revId": "b89b35e447f31c57ed47bf69a65a15a1e0b7adda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
