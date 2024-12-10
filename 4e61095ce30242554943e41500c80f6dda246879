@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40701425_1b98fe9c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:07:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4bd99ec_58f55b5b",
+      "range": {
+        "startLine": 223,
+        "startChar": 53,
+        "endLine": 223,
+        "endChar": 63
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155f542b_ac7f7f3e",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "This code is pre-existing and my intention with this CL was just to migrate it to a different function. Would this be appropriate to address in a later CL instead?",
       "parentUuid": "155f542b_ac7f7f3e",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a76956_4681aa21",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:07:11Z",
+      "side": 1,
+      "message": "Yes please.",
+      "parentUuid": "f0bbe1ac_74a9c983",
       "range": {
         "startLine": 257,
         "startChar": 0,
@@ -166,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051091a3_c9486259",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:07:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3c7e98cd_3bde794b",
+      "range": {
+        "startLine": 382,
+        "startChar": 8,
+        "endLine": 382,
+        "endChar": 21
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "274c0ca1_b5e59a3f",
@@ -203,6 +275,30 @@
       "side": 1,
       "message": "this was originally added here to avoid duplicating code, but i can make that change if you\u0027d prefer.",
       "parentUuid": "274c0ca1_b5e59a3f",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 26
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0566ccf_9cc3a0e4",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:07:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "883ef4c9_1528d626",
       "range": {
         "startLine": 411,
         "startChar": 0,

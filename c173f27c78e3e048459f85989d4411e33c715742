@@ -16,6 +16,137 @@
       "message": "With this CL I was simply trying to restructure existing code without making any other changes. The main reason being that i didn\u0027t want other small changes to get buried in the large delta that comes with restructuring code, and to minimize the risk small changes don\u0027t get noticed in the review.\n\nRight now i\u0027ve addressed the comments that don\u0027t stray from my original intent with this CLI, but if you\u0027re less concerned with maintaining the original focus of the CL i can go and address your other comments as well. Let me know if you you\u0027d prefer the later.",
       "revId": "c173f27c78e3e048459f85989d4411e33c715742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b35154b_cadfd50c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:07:11Z",
+      "side": 1,
+      "message": "I really don\u0027t like that we are retrurning an error for what is a perfectly legit case. base::ErrStatus is really only for situations where you have an actual error and you want the caller to handle it. Using it just for this feels really wrong.\n\nCan we do base::StatusOr\u003cbool\u003e instead?",
+      "range": {
+        "startLine": 261,
+        "startChar": 51,
+        "endLine": 264,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1a595fb_c4a73275",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "  base::Status status \u003d ProcessBatteryStatsHistoryEvent(item);\n  if (status.ok() || !status.Is(base::ErrStatus::kErrStatus)) {\n    return status;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "  status \u003d ProcessBatteryStatsHistoryState(item);\n  if (status.ok() || !status.Is(base::ErrStatus::kErrStatus)) {\n    return status;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "  status \u003d ProcessBatteryStatsHistoryBatteryCounter(item);\n  if (status.ok() || !status.Is(base::ErrStatus::kErrStatus)) {\n    return status;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "  status \u003d ProcessBatteryStatsHistoryWakeLocks(item);\n  if (status.ok() || !status.Is(base::ErrStatus::kErrStatus)) {\n    return status;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "    return base::OkStatus();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "      return base::ErrStatus(\"Not a valid history state\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "    return base::ErrStatus(\"Not a valid history state\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "    return base::OkStatus();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 425,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "    return base::ErrStatus(\"Not a valid battery counter event\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 437,
+                "startChar": 0,
+                "endLine": 438,
+                "endChar": 0
+              },
+              "replacement": "    return base::OkStatus();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c173f27c78e3e048459f85989d4411e33c715742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
