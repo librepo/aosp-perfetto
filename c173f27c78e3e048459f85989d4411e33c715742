@@ -20,6 +20,247 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545bc542_09ef7c0d",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:08:54Z",
+      "side": 1,
+      "message": "Once you do the below, you can change this to:\n```\nASSIGN_OR_RETURN(bool parsed, ProcessBatteryStatsHistoryEvent(item));\nif (parsed) {\n  return base::OkStatus();\n}\n\n....\n```",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ca44c1d_60abd6d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(bool parsed, ProcessBatteryStatsHistoryEvent(item));\n  if (parsed) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(parsed, ProcessBatteryStatsHistoryState(item));\n  if (parsed) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(parsed, ProcessBatteryStatsHistoryBatteryCounter(item));\n  if (parsed) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(parsed, ProcessBatteryStatsHistoryWakeLocks(item));\n  if (parsed) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cbool\u003e AndroidDumpstateEventParserImpl::ProcessBatteryStatsHistoryEvent(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "    return false;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "  return true;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cbool\u003e AndroidDumpstateEventParserImpl::ProcessBatteryStatsHistoryState(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "      return true;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "    return true;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 331,
+                "startChar": 0,
+                "endLine": 331,
+                "endChar": 0
+              },
+              "replacement": "      return true;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "  return false;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cbool\u003e\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "    return false;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 431,
+                "endChar": 0
+              },
+              "replacement": "  return true;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 433,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cbool\u003e\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 437,
+                "startChar": 0,
+                "endLine": 438,
+                "endChar": 0
+              },
+              "replacement": "    return false;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 446,
+                "startChar": 0,
+                "endLine": 447,
+                "endChar": 0
+              },
+              "replacement": "    return false;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 465,
+                "endChar": 0
+              },
+              "replacement": "  return true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c173f27c78e3e048459f85989d4411e33c715742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b35154b_cadfd50c",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 5
