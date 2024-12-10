@@ -22,18 +22,20 @@ AndroidBatteryStatsHistoryStringTracker::
     ~AndroidBatteryStatsHistoryStringTracker() = default;
 
 base::Status AndroidBatteryStatsHistoryStringTracker::SetStringPoolItem(
-    uint64_t index,
+    int64_t index,
     int32_t uid,
     const std::string& str) {
   const HistoryStringPoolItem item{uid, str};
 
-  if (PERFETTO_LIKELY(index == hsp_items_.size())) {
+  if (PERFETTO_LIKELY(static_cast<uint64_t>(index) == hsp_items_.size())) {
     hsp_items_.push_back(item);
     return base::OkStatus();
-  } else if (index > hsp_items_.size()) {
-    hsp_items_.resize(index + 1, {-1, ""});
+  } else if (index < 0) {
+    return base::ErrStatus("HSP index must be >= 0");
+  } else if (static_cast<uint64_t>(index) > hsp_items_.size()) {
+    hsp_items_.resize(static_cast<uint64_t>(index) + 1, {-1, invalid_string_});
   }
-  hsp_items_[index] = item;
+  hsp_items_[static_cast<uint64_t>(index)] = item;
   return base::OkStatus();
 }
 
