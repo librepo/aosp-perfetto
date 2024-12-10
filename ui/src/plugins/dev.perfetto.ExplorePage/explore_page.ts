@@ -161,13 +161,16 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
     return m(
       '.page.explore-page',
       m(
-        '.chart-container',
-        m(Menu, this.renderSelectableTablesMenuItems(trace, state)),
-      ),
-      m(
-        '.chart-container',
-        Array.from(charts.values()).map((chart) =>
-          this.renderRemovableChart(chart, charts),
+        '.wrapper',
+        m(
+          '.table-side-panel',
+          m(Menu, this.renderSelectableTablesMenuItems(trace, state)),
+        ),
+        m(
+          '.chart-container',
+          Array.from(charts.values()).map((chart) =>
+            this.renderRemovableChart(chart, charts),
+          ),
         ),
       ),
       state.selectedTableName &&
