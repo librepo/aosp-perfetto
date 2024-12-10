@@ -69,7 +69,7 @@ def perfetto_deps():
     _add_repo_if_not_existing(
         new_git_repository,
         name = "perfetto_dep_expat",
-        remote = "https://github.com/libexpat/libexpat",
+        remote = "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
         commit = "fa75b96546c069d17b8f80d91e0f4ef0cde3790d",  # R_2_6_2
         build_file = "//bazel:expat.BUILD",
     )
