@@ -151,6 +151,30 @@
       ],
       "revId": "b1df4c8ab2a48d4de420929092d76a8d5b66467b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ababbe_26cdfb68",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T08:49:48Z",
+      "side": 1,
+      "message": "In the next CL I change it to getSimpleColumns, so I will leave it as it is.",
+      "parentUuid": "450f9906_d061ec50",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "b1df4c8ab2a48d4de420929092d76a8d5b66467b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
