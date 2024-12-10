@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d369736b_e6a0a4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T04:39:33Z",
+      "side": 1,
+      "message": "Looks like the CI is failing due to the new string view utilities not accepting input with a leading \u0027-\u0027 character when converting to unsigned integers.\n\nit appears the old routines accepted them, but didn\u0027t actually include this behavior in unit tests so we now have slightly different behavior with the StringView conversion utils which is causing issues here.\n\nthis will take a little more time to resolve to unblock the CL here.",
+      "revId": "a78b075e49e2c093a3a5a0cab25351ff98b15a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
