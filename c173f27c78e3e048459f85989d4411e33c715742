@@ -388,6 +388,30 @@
       ],
       "revId": "c173f27c78e3e048459f85989d4411e33c715742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a2fe81_e913a0c4",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T04:18:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b35154b_cadfd50c",
+      "range": {
+        "startLine": 261,
+        "startChar": 51,
+        "endLine": 264,
+        "endChar": 3
+      },
+      "revId": "c173f27c78e3e048459f85989d4411e33c715742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
