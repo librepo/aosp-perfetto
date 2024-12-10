@@ -24,12 +24,6 @@ import {
   SqlTable,
   SqlTableFunction,
 } from './sql_modules';
-import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
-import {
-  FromSimpleColumn,
-  LegacyTableColumn,
-  LegacyTableColumnSet,
-} from '../../components/widgets/sql/legacy_table/column';
 import {
   createDurationColumn,
   createProcessIdColumn,
@@ -40,6 +34,7 @@ import {
   createThreadStateIdColumn,
   createTimestampColumn,
   SimpleColumn,
+  SimpleTableDescription,
 } from '../../components/widgets/sql/table/table';
 
 export class SqlModulesImpl implements SqlModules {
@@ -93,7 +88,9 @@ export class StdlibPackageImpl implements SqlPackage {
     );
   }
 
-  getSqlTableDescription(tableName: string): SqlTableDescription | undefined {
+  getSqlTableDescription(
+    tableName: string,
+  ): SimpleTableDescription | undefined {
     for (const module of this.modules) {
       for (const dataObj of module.dataObjects) {
         if (dataObj.name == tableName) {
@@ -133,15 +130,17 @@ export class StdlibModuleImpl implements SqlModule {
     return undefined;
   }
 
-  getSqlTableDescription(tableName: string): SqlTableDescription | undefined {
+  getSqlTableDescription(
+    tableName: string,
+  ): SimpleTableDescription | undefined {
     const sqlTable = this.getTable(tableName);
     if (sqlTable === undefined) {
       return undefined;
     }
     return {
-      imports: [this.includeKey],
+      import: this.includeKey,
       name: sqlTable.name,
-      columns: sqlTable.getTableColumns(),
+      columns: sqlTable.getSimpleColumns(),
     };
   }
 }
@@ -210,10 +209,8 @@ class StdlibDataObjectImpl implements SqlTable {
     this.columns = docs.cols.map((json) => new StdlibColumnImpl(json));
   }
 
-  getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[] {
-    return this.columns.map(
-      (col) => new FromSimpleColumn(col.asSimpleColumn(this.name)),
-    );
+  getSimpleColumns(): SimpleColumn[] {
+    return this.columns.map((col) => col.asSimpleColumn(this.name));
   }
 }
 

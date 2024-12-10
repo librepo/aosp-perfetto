@@ -13,14 +13,12 @@
 // limitations under the License.
 
 import {
-  LegacyTableColumn,
-  LegacyTableColumnSet,
-} from '../../components/widgets/sql/legacy_table/column';
-import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
-import {SimpleColumn} from '../../components/widgets/sql/table/table';
+  SimpleColumn,
+  SimpleTableDescription,
+} from '../../components/widgets/sql/table/table';
 
 // Handles the access to all of the Perfetto SQL modules accessible to Trace
-//  Processor.
+// Processor.
 export interface SqlModules {
   // Returns names of all tables/views between all loaded Perfetto SQL modules.
   listTables(): string[];
@@ -43,7 +41,7 @@ export interface SqlPackage {
   getModuleForTable(tableName: string): SqlModule | undefined;
 
   // Returns sqlTableDescription of the table with provided name.
-  getSqlTableDescription(tableName: string): SqlTableDescription | undefined;
+  getSqlTableDescription(tableName: string): SimpleTableDescription | undefined;
 }
 
 // Handles the access to a specific Perfetto SQL module.
@@ -58,7 +56,7 @@ export interface SqlModule {
   getTable(tableName: string): SqlTable | undefined;
 
   // Returns sqlTableDescription of the table with provided name.
-  getSqlTableDescription(tableName: string): SqlTableDescription | undefined;
+  getSqlTableDescription(tableName: string): SimpleTableDescription | undefined;
 }
 
 // The definition of Perfetto SQL table/view.
@@ -68,8 +66,8 @@ export interface SqlTable {
   readonly type: string;
   readonly columns: SqlColumn[];
 
-  // Returns all columns as TableColumns.
-  getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[];
+  // Returns all columns as SimpleColumns.
+  getSimpleColumns(): SimpleColumn[];
 }
 
 // The definition of Perfetto SQL function.

@@ -12,7 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {LegacyTableColumn, LegacyTableColumnSet} from './column';
+import {SimpleTableDescription} from '../table/table';
+import {
+  FromSimpleColumn,
+  LegacyTableColumn,
+  LegacyTableColumnSet,
+} from './column';
 
 export interface SqlTableDescription {
   readonly imports?: string[];
@@ -20,4 +25,14 @@ export interface SqlTableDescription {
   // In some cases, the name of the table we are querying is different from the name of the table we want to display to the user -- typically because the underlying table is wrapped into a view.
   displayName?: string;
   columns: (LegacyTableColumn | LegacyTableColumnSet)[];
+}
+
+export function fromSimpleTableDescription(
+  simpleDesc: SimpleTableDescription,
+): SqlTableDescription {
+  return {
+    imports: simpleDesc.import ? [simpleDesc.import] : [],
+    name: simpleDesc.name,
+    columns: simpleDesc.columns.map((c) => new FromSimpleColumn(c)),
+  };
 }

@@ -19,24 +19,28 @@ import {Trace} from '../../public/trace';
 import {SqlModules} from './sql_modules';
 import {SQL_MODULES_DOCS_SCHEMA, SqlModulesImpl} from './sql_modules_impl';
 import {extensions} from '../../components/extensions';
+import {fromSimpleTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.SqlModules';
   private sqlModules?: SqlModules;
 
-  async onTraceLoad(ctx: Trace) {
+  async onTraceLoad(trace: Trace) {
     const resp = await fetch(assetSrc('stdlib_docs.json'));
     const json = await resp.json();
     const docs = SQL_MODULES_DOCS_SCHEMA.parse(json);
     const sqlModules = new SqlModulesImpl(docs);
     this.sqlModules = sqlModules;
 
-    ctx.commands.registerCommand({
+    trace.commands.registerCommand({
       id: 'perfetto.OpenSqlModulesTable',
       name: 'Open table...',
       callback: async () => {
         const tables = sqlModules.listTables();
-        const tableName = await ctx.omnibox.prompt('Choose a table...', tables);
+        const tableName = await trace.omnibox.prompt(
+          'Choose a table...',
+          tables,
+        );
         if (tableName === undefined) {
           return;
         }
@@ -46,8 +50,8 @@ export default class implements PerfettoPlugin {
         }
         const sqlTable = module.getSqlTableDescription(tableName);
         sqlTable &&
-          extensions.addLegacySqlTableTab(ctx, {
-            table: sqlTable,
+          extensions.addLegacySqlTableTab(trace, {
+            table: fromSimpleTableDescription(sqlTable),
           });
       },
     });

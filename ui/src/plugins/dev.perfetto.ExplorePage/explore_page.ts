@@ -14,8 +14,8 @@
 
 import m from 'mithril';
 import {PageWithTraceAttrs} from '../../public/page';
-import {SqlTableState as SqlTableViewState} from '../../components/widgets/sql/legacy_table/state';
-import {SqlTable as SqlTableView} from '../../components/widgets/sql/legacy_table/table';
+import {SqlTableState} from '../../components/widgets/sql/legacy_table/state';
+import {SqlTable} from '../../components/widgets/sql/legacy_table/table';
 import {exists} from '../../base/utils';
 import {Menu, MenuItem, MenuItemAttrs} from '../../widgets/menu';
 import {Button} from '../../widgets/button';
@@ -35,9 +35,10 @@ import {
 import {Trace} from '../../public/trace';
 import SqlModulesPlugin from '../dev.perfetto.SqlModules';
 import {scheduleFullRedraw} from '../../widgets/raf';
+import {fromSimpleTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 
 export interface ExploreTableState {
-  sqlTableViewState?: SqlTableViewState;
+  sqlTableViewState?: SqlTableState;
   selectedTableName?: string;
 }
 
@@ -61,9 +62,12 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
       const sqlTable = sqlModules
         .getModuleForTable(tableName)
         ?.getTable(tableName);
-      const sqlTableViewDescription = sqlModules
+      const sqlSimpleTableDescription = sqlModules
         .getModuleForTable(tableName)
         ?.getSqlTableDescription(tableName);
+      const sqlTableDescription =
+        sqlSimpleTableDescription &&
+        fromSimpleTableDescription(sqlSimpleTableDescription);
 
       return m(MenuItem, {
         label: tableName,
@@ -72,19 +76,16 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
             (state.selectedTableName &&
               tableName === state.selectedTableName) ||
             sqlTable === undefined ||
-            sqlTableViewDescription === undefined
+            sqlTableDescription === undefined
           ) {
             return;
           }
 
           state.selectedTableName = sqlTable.name;
-          state.sqlTableViewState = new SqlTableViewState(
+
+          state.sqlTableViewState = new SqlTableState(
             trace,
-            {
-              name: tableName,
-              columns: sqlTable.getTableColumns(),
-            },
-            {imports: sqlTableViewDescription.imports},
+            sqlTableDescription,
           );
         },
       });
@@ -122,7 +123,7 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
         buttons: navigation,
         fillParent: false,
       },
-      m(SqlTableView, {
+      m(SqlTable, {
         state: sqlTableViewState,
         addColumnMenuItems: (column, columnAlias) =>
           m(AddChartMenuItem, {
