@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad93dcd_a653b723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T05:18:39Z",
+      "side": 1,
+      "message": "while the root cause of the CI failure is still not fixed. aosp/3400999 moves the parser to use signed ints instead of unsigned ints, so this CL should no longer be affected.",
+      "revId": "4bfe9bab1f15c96ddec5589ffc3cf52a19eb7366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
