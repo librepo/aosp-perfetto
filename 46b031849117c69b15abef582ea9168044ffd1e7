@@ -50,6 +50,30 @@
       ],
       "revId": "46b031849117c69b15abef582ea9168044ffd1e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4eb6a10_6aeaca5e",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T04:17:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36abce5f_adb0d570",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 74,
+        "endChar": 69
+      },
+      "revId": "46b031849117c69b15abef582ea9168044ffd1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
