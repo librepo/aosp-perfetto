@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f873c62a_6e639eab",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T01:06:06Z",
+      "side": 1,
+      "message": "I could expose a table with (ts, dur, startup_id, gc_id) for every time gc and startup is happening at the same time, then users could join as they want with android_garbage_collection_events or android_startups.\n\nOr I could expose an already joined table, call it \"gc_during_android_startup_events\", with details about the startup and gc for each time a gc and startup coincide.\n\nI\u0027m not sure how useful those would be. For my gc stats, I just need the sum of duration of intersect for now.\n\nWhat do you think?",
+      "parentUuid": "8bb2e646_eec98535",
+      "range": {
+        "startLine": 248,
+        "startChar": 21,
+        "endLine": 248,
+        "endChar": 41
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b0b912c_5b6dcac8",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
         "patchSetId": 5
