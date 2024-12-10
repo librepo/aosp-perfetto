@@ -70,6 +70,30 @@
       },
       "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5bb284_416dedb8",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T16:40:06Z",
+      "side": 1,
+      "message": "If you think it\u0027s simpler to keep things signed, fine to go that way. Whatever makes this easy to read as possible.",
+      "parentUuid": "3d7058fa_c2c0ecb5",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
