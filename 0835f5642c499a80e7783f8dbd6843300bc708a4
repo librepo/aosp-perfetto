@@ -46,6 +46,30 @@
       },
       "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ae659e_cea570a5",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T15:46:10Z",
+      "side": 1,
+      "message": "My goal with this CL was to make sure all of the string conversion functions for Cstring, std::string and StringView should have identical behavior. Do you disagree that is something we should strive to do?\n\nThis behavior is needed to make them behave the same.\n\nWe do have one other option, which is to make all the existing cstr and std::string utils fail if an unsigned conversion is attempted when the input has a leading \u0027-\u0027. This seems more dangerous as these utilities are already widely used, and changing their behavior could cause subtle bugs. \n\nWhat would you suggest here?",
+      "parentUuid": "bd48cd78_b05ae3fc",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
