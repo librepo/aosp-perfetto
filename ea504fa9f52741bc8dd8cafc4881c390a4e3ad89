@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c0bf925_ad5bb30c",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:31:41Z",
+      "side": 1,
+      "message": "Something happened to the wrapping. Please wrap to 80chars.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eeb231_1ca6437f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:31:41Z",
+      "side": 1,
+      "message": "Please materialize it. It\u0027s a small table with high(ish) computation cost.",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89efd6d_bf0e5ef3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:31:41Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 20
+      },
+      "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90c33503_56d9ebb1",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
         "patchSetId": 10
@@ -19,6 +88,29 @@
         "startChar": 4,
         "endLine": 360,
         "endChar": 2
+      },
+      "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4eed306_b3406c60",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:31:41Z",
+      "side": 1,
+      "message": "You want to join on sth. Here you are joining every row with every row.",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 21
       },
       "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

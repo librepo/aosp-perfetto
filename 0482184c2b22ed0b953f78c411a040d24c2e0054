@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9850b62f_c46d90d7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:31:41Z",
+      "side": 1,
+      "message": "\u003e I could expose a table with (ts, dur, startup_id, gc_id) for every time gc and startup is happening\nThis would be great!\n\nI would not add joined table yet. This is a very uncommon library and there is no need to duplicate code so much (as there are not that many startups).",
+      "parentUuid": "f873c62a_6e639eab",
+      "range": {
+        "startLine": 248,
+        "startChar": 21,
+        "endLine": 248,
+        "endChar": 41
+      },
+      "revId": "0482184c2b22ed0b953f78c411a040d24c2e0054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b0b912c_5b6dcac8",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
         "patchSetId": 5
