@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b6a362_5a60f16e",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T15:12:59Z",
+      "side": 1,
+      "message": "args_tracker does not need to be shared. Honestly I plan on deleting it here at some point anyway. You just need global_args_tracker to be shared.",
+      "range": {
+        "startLine": 117,
+        "startChar": 57,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "dfd5fa26ac2f45354f4c864f1036e2566b4967af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
