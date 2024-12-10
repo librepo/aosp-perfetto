@@ -419,6 +419,30 @@
       },
       "revId": "4e61095ce30242554943e41500c80f6dda246879",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb74229_f66e587a",
+        "filename": "src/trace_processor/util/status_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T08:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7221a29c_215d4189",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "4e61095ce30242554943e41500c80f6dda246879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
