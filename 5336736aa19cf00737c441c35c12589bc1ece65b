@@ -22,6 +22,30 @@
       },
       "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b460c7e_cf7d8f0c",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T15:53:02Z",
+      "side": 1,
+      "message": "We can potentially do this for indices. However for the timestamps i think signed is still best for a few reasons:\n- We\u0027re mostly parsing timestamp deltas, not timestamps, and in some rare cases it looks like these deltas will be negative (eg. the crosshatch bug report in test/data has one of these) and this needs to be parsed correctly in order to \n- timestamps are already signed post-sort when provided to the parser, so IMO it makes sense to keep them signed all the way through the pipeline.",
+      "parentUuid": "0cd30dad_6d3dc753",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
