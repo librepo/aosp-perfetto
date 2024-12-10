@@ -22,6 +22,30 @@
       },
       "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd48cd78_b05ae3fc",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T15:11:39Z",
+      "side": 1,
+      "message": "Yeah I\u0027d tend to agree that we should not be putting logic like this in these functions.",
+      "parentUuid": "c94dad71_31134a88",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
