@@ -94,6 +94,30 @@
       },
       "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc8ad69_8d4475d5",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T16:19:42Z",
+      "side": 1,
+      "message": "yes that is all this code is doing, and i don\u0027t see a way to get parity without modifying the functions in this file. lack of parity initially caused failures in aosp/3399754 so there is at least one example where this divergence in behavior caused issues.\n\nI understand the concern about adding extra logic to these routines, and echo some of the concerns myself, but in my mind having consistent API expectations across all of the routines here seemed more important.\n\nIf we want to keep these routines simple AND get consistent behavior, we could attempt to convert all of the routines here to use std::from_chars() instead of std::strtol, but i think this is a bit risky since changing the behaviour of widely used APIs could introduce subtle bugs.\n\nLet me know what you\u0027d prefer.\n\n\n## Additional context:\nFor context there are 3 main differences between strtol which is used by the cstr and std::string apis compared with the std::from_chars() used by the StringView utilities.\n\nFrom cpp ref: https://en.cppreference.com/w/cpp/utility/from_chars\n\n```\nInteger parsers: Expects the pattern identical to the one used by std::strtol in the default (\"C\") locale and the given non-zero numeric base, except that:\n- \"0x\" or \"0X\" prefixes are not recognized if base is 16\n- only the minus sign is recognized (not the plus sign), and only for signed integer types of value\n- leading whitespace is not ignored.\n```\n\nIt does not look like this behavior is configurable, so if we want the behavior to match between our utilities, we\u0027re left to bridge the gap ourselves.\n\n\u003e only the minus sign is recognized (not the plus sign)\n\nWe already have special code to regognize (and ignore) the plus sign instead of erroring.\n\n\u003e only the minus sign is recognized ... and only for signed integer types\n\nThis is the gap this CL attempts to bridge.\n\n\nFor the other two bullet points i think we still have a gap as this behavior was never called out in the oringinal string_utils APIs nor tested for in unit tests.",
+      "parentUuid": "3880a3f1_dc4c7ad0",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0835f5642c499a80e7783f8dbd6843300bc708a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
