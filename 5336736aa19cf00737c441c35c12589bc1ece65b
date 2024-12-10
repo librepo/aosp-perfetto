@@ -46,6 +46,30 @@
       },
       "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7058fa_c2c0ecb5",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-10T16:28:55Z",
+      "side": 1,
+      "message": "Ok so looking at this a bit closer, it looks like it might actually be easier to keep the indices as signed, and encapsulate the checks in the tracker instead.\n\nFor both the reader and parser it seems to simplify logic a bit and require less casting if it can just use signed ints exclusively. In the parser especially we\u0027re going to be extracting an hsp index from several differnt kinds of events, which means we\u0027d need to include this check in every event we parse. If we instead delegate this to the tracker getter functions, it minimizes the number of places we need to do this check.\n\nAlso by placing this logic in the tracker, we have a single location where the check happens, and allows us to ensure we have a standardized value for an invalid UID or invalid string, vs delegating that decision to the caller. \n\nIf you\u0027d still prefer I convert these to unsigned before sending them to the tracker i can do that though.",
+      "parentUuid": "3b460c7e_cf7d8f0c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
