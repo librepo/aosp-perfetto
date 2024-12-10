@@ -18,6 +18,215 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87eb1b5_84459e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "Sorry for the delay. few comments but otherwise looks good.\nNote that ci.perfetto.dev is unhappy thoygh, I think you are missing running `tools/gen_all out/xxx`",
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b5125e_7f1838ec",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "I think you can minimize the use of OS_LINUX_BUT_NOT_QNX by swpaping the order here and doing\n\n```\n#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)\n...\n#elif PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)\n...\n#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n```\n\nas it has the same semantics but looks less weird",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "085c12d1_28aa5000",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/base/thread_utils.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d243f119_2b4fa0e0",
+        "filename": "src/base/event_fd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "similar here, maybe easier if you do\n\n#elif OS_QNX\n#include \u003cunistd.h\u003e\n#elif LIXUX|ANDROID\n...",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb2a7c4f_80670902",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "#elif PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)\n#include \u003cunistd.h\u003e\n#else\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "#elif PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  // Make the pipe non-blocking so that we never block the waking thread (either\n  // the main thread or another one) when scheduling a wake-up.\n  Pipe pipe \u003d Pipe::Create(Pipe::kBothNonBlock);\n  event_handle_ \u003d ScopedPlatformHandle(std::move(pipe.rd).release());\n  write_fd_ \u003d std::move(pipe.wr);\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  ssize_t ret \u003d write(write_fd_.get(), \u0026value, sizeof(uint8_t));\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  // Drain the byte(s) written to the wake-up pipe. We can potentially read\n  // more than one byte if several wake-ups have been scheduled.\n  char buffer[16];\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_EINTR(read(event_handle_.get(), \u0026buffer[0], sizeof(buffer)));\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  event_handle_.reset(eventfd(/*initval\u003d*/0, EFD_CLOEXEC | EFD_NONBLOCK));\n  PERFETTO_CHECK(event_handle_);\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  ssize_t ret \u003d write(event_handle_.get(), \u0026value, sizeof(value));\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  uint64_t value;\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_EINTR(read(event_handle_.get(), \u0026value, sizeof(value)));\n"
+            },
+            {
+              "path": "src/base/event_fd.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06a9fc8_3dff7020",
@@ -36,6 +245,94 @@
         "startChar": 7,
         "endLine": 342,
         "endChar": 32
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c607161_59edf24a",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "can we have an explicit OS_QNX here, rather than relying on this c-lib indirection?",
+      "parentUuid": "a06a9fc8_3dff7020",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a3fc6e_82f45f08",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "this can stay OS_LINUX due to the elsif",
+      "range": {
+        "startLine": 932,
+        "startChar": 25,
+        "endLine": 932,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7ec8acf_25e8acfc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 932,
+                "startChar": 0,
+                "endLine": 933,
+                "endChar": 0
+              },
+              "replacement": "#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c149349_4ff00c9a",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-10T16:03:48Z",
+      "side": 1,
+      "message": "this should probably be included anyways and moved up next to unistd.h",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
       },
       "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
