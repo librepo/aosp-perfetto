@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776c5ee8_2e04f821",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a8aa23_faf819c4",
+      "range": {
+        "startLine": 124,
+        "startChar": 72,
+        "endLine": 124,
+        "endChar": 93
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efac6b48_ec4fc3c0",
@@ -85,6 +109,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3be28cf_b89b8045",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efac6b48_ec4fc3c0",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 13
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40336dc_9cf43fc4",
@@ -122,6 +170,30 @@
           ]
         }
       ],
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d102472b_300cf9f8",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40336dc_9cf43fc4",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 0
+      },
       "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -167,6 +239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06511781_74b2e45c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a784c428_655ad2dc",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ec35e8_eefa1f4c",
@@ -190,6 +286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e788767a_f0197bb8",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ec35e8_eefa1f4c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a8d619_d3dff54a",
@@ -203,6 +323,30 @@
       "writtenOn": "2024-12-05T09:38:52Z",
       "side": 1,
       "message": "could you link the generated trace in a reply to this comment, just to make sense of the code above a bit more? :)",
+      "range": {
+        "startLine": 340,
+        "startChar": 24,
+        "endLine": 340,
+        "endChar": 55
+      },
+      "revId": "115abfe52cbbe0e58c6ef9c30db01e6506857bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b32b61_de56e156",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_blocking_calls_cuj_per_frame_metric.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T07:29:25Z",
+      "side": 1,
+      "message": "Linked it in the bug: b/348129130#comment3",
+      "parentUuid": "47a8d619_d3dff54a",
       "range": {
         "startLine": 340,
         "startChar": 24,
