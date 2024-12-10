@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd30dad_6d3dc753",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-10T10:14:04Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nicer to take care of bad indexes/timestamps here, rather than have the rest of the code care whether it is not \u003c0?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
