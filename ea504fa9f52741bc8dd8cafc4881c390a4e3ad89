@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c33503_56d9ebb1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-10T01:08:19Z",
+      "side": 1,
+      "message": "I need to add test coverage for this case.",
+      "range": {
+        "startLine": 359,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 2
+      },
+      "revId": "ea504fa9f52741bc8dd8cafc4881c390a4e3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
