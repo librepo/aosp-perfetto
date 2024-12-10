@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c377bb_de671665",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "As mentioned in an earlier comment, this is a legacy table, it only groups by frame_id. I have added a comment for the same.",
+      "parentUuid": "c873b01e_5142e2f5",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "749f71e7_70565862",
@@ -149,6 +173,30 @@
           ]
         }
       ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fb6ac7_9157b64e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749f71e7_70565862",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 58
+      },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -292,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebeaf51_738662a8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed7e9b3_ea2e0549",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494554a9_0ee7c9e7",
@@ -353,6 +425,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa7ba70_a947a594",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494554a9_0ee7c9e7",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44909eaf_6de6a82a",
@@ -400,6 +496,30 @@
           ]
         }
       ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c2e3ee_e18f4664",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "No longer needed.",
+      "parentUuid": "44909eaf_6de6a82a",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 20
+      },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -505,6 +625,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797cc042_9d5c1220",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d773417_7a57774a",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31aedc3b_426cd4ba",
@@ -566,6 +710,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75aee606_0166cfc1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "This table does not have any sort of aggregation now. Keeping it different from that legacy table.",
+      "parentUuid": "31aedc3b_426cd4ba",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 13
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7328ace_4d9987a2",
@@ -613,6 +781,30 @@
           ]
         }
       ],
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8ed965_9cb819fd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7328ace_4d9987a2",
+      "range": {
+        "startLine": 303,
+        "startChar": 27,
+        "endLine": 303,
+        "endChar": 30
+      },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -790,6 +982,30 @@
       "side": 1,
       "message": "where would you need to use count distinct? Anyway, I think it\u0027s fine: can you try to rebase this table on the layer one? If there are issues we can review them :)",
       "parentUuid": "52f61956_de6d07e3",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18384a77_dddbc215",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-10T06:54:56Z",
+      "side": 1,
+      "message": "For eg. here there are 2 actual frames and 1 expected frame for frame_id 60:\nhttps://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/test/trace_processor/diff_tests/metrics/graphics/android_jank_cuj.py;drc\u003d00485344d140cab813ebd0d0a240c93482d0ef8b;l\u003d664\n\nSo the ``android_frames_layers`` table will have 2 entries for frame_id 60. The only difference in the rows will be the actual_frame_timeline_id.\nWhen I perform a ``group by (frame_id, upid)``, and do a COUNT(expected_frame_timeline_id), I will get the count as 2, which is incorrect(it should be 1). That is why I am using ``DISTINCT``.",
+      "parentUuid": "3449a424_f75acccb",
       "range": {
         "startLine": 304,
         "startChar": 0,
