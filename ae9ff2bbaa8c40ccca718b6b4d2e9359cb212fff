@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b6b9d5_fed0f49c",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T18:26:22Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 123,
+        "startChar": 32,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4e7d055_40d6882f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/string_utils.h",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "  // std::from_chars() does not recognize the leading \u0027+\u0027 character and only\n"
+            },
+            {
+              "path": "include/perfetto/ext/base/string_utils.h",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  // std::from_chars() does not recognize the leading \u0027-\u0027 character for unsigned\n"
+            },
+            {
+              "path": "include/perfetto/ext/base/string_utils.h",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "  // std::from_chars() does not recognize the leading \u0027-\u0027 character for unsigned\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae9ff2bbaa8c40ccca718b6b4d2e9359cb212fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f90565_9afb684f",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T18:26:22Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 142,
+        "startChar": 32,
+        "endLine": 142,
+        "endChar": 40
+      },
+      "revId": "ae9ff2bbaa8c40ccca718b6b4d2e9359cb212fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
