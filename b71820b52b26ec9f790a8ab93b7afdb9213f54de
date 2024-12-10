@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20eb2682_ffcc3c15",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b5125e_7f1838ec",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d243f119_2b4fa0e0",
@@ -227,6 +251,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9108e72_9c8c7557",
+        "filename": "src/base/event_fd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d243f119_2b4fa0e0",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06a9fc8_3dff7020",
@@ -264,6 +312,30 @@
       "side": 1,
       "message": "can we have an explicit OS_QNX here, rather than relying on this c-lib indirection?",
       "parentUuid": "a06a9fc8_3dff7020",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea47d17_cbbb73f5",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c607161_59edf24a",
       "range": {
         "startLine": 341,
         "startChar": 7,
@@ -315,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64f89d6_2c603990",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a3fc6e_82f45f08",
+      "range": {
+        "startLine": 932,
+        "startChar": 25,
+        "endLine": 932,
+        "endChar": 54
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c149349_4ff00c9a",
@@ -338,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f98e1e7_494a251e",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c149349_4ff00c9a",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "784faef8_52219f70",
@@ -351,6 +471,30 @@
       "writtenOn": "2024-12-06T17:35:12Z",
       "side": 1,
       "message": "Shouldn\u0027t this be #else with above?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "b71820b52b26ec9f790a8ab93b7afdb9213f54de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7459f74_630bdec7",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-10T22:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "784faef8_52219f70",
       "range": {
         "startLine": 150,
         "startChar": 0,
