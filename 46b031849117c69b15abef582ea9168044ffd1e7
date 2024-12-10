@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36abce5f_adb0d570",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:03:39Z",
+      "side": 1,
+      "message": "nit: pure getters and setters should be called `battery_stats_version()` and `set_battery_stats_version(uint32_t)` respectively.",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 74,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "942ecd72_509b83c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "  void set_battery_stats_version(uint32_t ver) { battery_stats_version_ \u003d ver; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t battery_stats_version() { return battery_stats_version_; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "46b031849117c69b15abef582ea9168044ffd1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
