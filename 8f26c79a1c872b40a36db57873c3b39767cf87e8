@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a20602c_4f4cddd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-10T15:16:03Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "8f26c79a1c872b40a36db57873c3b39767cf87e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d753405e_19c67a8f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-10T15:16:03Z",
+      "side": 1,
+      "message": "Note: If you pass no options to ctx.omnibox.prompt(), it\u0027s a free-form text input like window.prompt().",
+      "range": {
+        "startLine": 274,
+        "startChar": 24,
+        "endLine": 274,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28f97aaf_dc36b37f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "          filterValue \u003d await ctx.omnibox.prompt(\n            \u0027List the target pivot values (separate by comma) to present\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f26c79a1c872b40a36db57873c3b39767cf87e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
