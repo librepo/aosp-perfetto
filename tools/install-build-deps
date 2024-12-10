@@ -258,7 +258,10 @@ BUILD_DEPS_HOST = [
         'all'),
 
     # Libexpat for Instruments XML import.
-    # If updating the version, also update bazel/deps.bzl.
+    # If updating the version, also update bazel/deps.bzl,
+    # generate new buildtools/expat/include/expat_config.h header,
+    # and copy the content of the header into the 'expat_config_header_file'
+    # target in bazel/expat.BUILD file.
     Dependency(
         'buildtools/expat/src',
         'https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git',
