@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c948fb72_72f9d1ea",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-10T00:11:21Z",
+      "side": 1,
+      "message": "Personally that\u0027s totally fine. We should not be using textprotos in cases where we expect backwards compatibility: we should be using binary protos. \n\nAny system not adhering to this is asking to be broken.",
+      "parentUuid": "d0f2599a_5c4f39eb",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "8d6e878349e02642f8528445da4c94ab8bd89aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d488f2d5_ab439f23",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 3
