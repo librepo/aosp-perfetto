@@ -2652,6 +2652,11 @@ void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
     auto* muxer = g_prev_instance;
     g_prev_instance = nullptr;
     instance_ = muxer;
+    // Create the thread where muxer, producers and service will live.
+    Platform::CreateTaskRunnerArgs tr_args{
+        /*name_for_debugging=*/"TracingMuxer"};
+    muxer->task_runner_.reset(new NonReentrantTaskRunner(
+        muxer, muxer->platform_->CreateTaskRunner(std::move(tr_args))));
     muxer->task_runner_->PostTask([muxer, args] {
       muxer->Initialize(args);
       muxer->AddBackends(args);
@@ -2748,6 +2753,7 @@ void TracingMuxerImpl::ResetForTesting() {
     }
   }
   muxer->reset_callbacks_.clear();
+  muxer->task_runner_.reset();
 }
 
 // static
