@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635139d6_1a80d966",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "I think this should be ArrayLike (from TS native lib.es5)",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbbc08ce_5e488a48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/array_utils.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  array: ArrayLike\u003cT | false | null | undefined\u003e,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a8a460_ca53cdbb",
+        "filename": "ui/src/base/dom_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "nice :)",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77638187_91753e15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/dom_utils.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {Vector2D} from \u0027./geom/vector2d\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8c22c0_93e1d901",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "It would be really helpful to understand this if the comment say\n\nThis is typically used on canvas, where we want to create draggable handles, or area selectiosn, but there is no fine-grained DOM element we can attach to.",
+      "range": {
+        "startLine": 18,
+        "startChar": 60,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5725386_75e7da79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/zoned_interaction_handler.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": " * using zones to define areas with different configurations. This is typically\n * used on canvas, where we want to create draggable handles, or area selections,\n * but there is no fine-grained DOM elements to attach event listeners to.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e86c9a_4b10f2fc",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "just initialize it to [] to avoid all the undefined along the way below?",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec74acb7_aa3977e0",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "why not just doing this (the body of this) in the ctor?",
+      "range": {
+        "startLine": 154,
+        "startChar": 10,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8175bff3_a9995cf1",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "didn\u0027t you create this function in base/dom_utils or something similar in the other cl?",
+      "range": {
+        "startLine": 172,
+        "startChar": 10,
+        "endLine": 172,
+        "endChar": 27
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6644e3_5e1473e8",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T18:00:37Z",
+      "side": 1,
+      "message": "minor comment, the one thing I don\u0027t fully like here is the fact that we keep building array of objects (and keep building objects around point, vector, etc etc) on every mouse move.\n\nIMHO this would be a bit less heavy if the code was like\n\nonXX(clientX, clientY) {\n\n  for (const zone of this.zones) {\n    if (!this.hitTest(zone, clientX, clientY)) continue;\n    ...\n  }\n}\n\nat the same time, probably not a real perf bottleneck, so not sure it\u0027s worth rewriting this.",
+      "range": {
+        "startLine": 350,
+        "startChar": 10,
+        "endLine": 350,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61ed8527_3d6f6363",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/zoned_interaction_handler.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "import {Point2D, Rect2D, Vector2D} from \u0027./geom\u0027;\n"
+            },
+            {
+              "path": "ui/src/base/zoned_interaction_handler.ts",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  readonly area: Rect2D;\n"
+            },
+            {
+              "path": "ui/src/base/zoned_interaction_handler.ts",
+              "range": {
+                "startLine": 353,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "      if (zone.area.containsPoint(x) \u0026\u0026 (!zone.keyModifier || this.shiftHeld)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
