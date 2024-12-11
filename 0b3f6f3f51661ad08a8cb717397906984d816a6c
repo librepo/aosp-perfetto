@@ -1,6 +1,47 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000cc3c0_4750f0cd",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T19:28:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs a todo (just leave the comment, as it is informative). If it doens\u0027 tuspport it, it doesnt.\n\nI think this is only an issue when doing tests and restarting back to back. It\u0027s even unclear if this does anything on linux at all.",
+      "range": {
+        "startLine": 348,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bcb4f98_833dab13",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3acf8df0_77dfd15e",
@@ -20,6 +61,142 @@
         "endLine": 367,
         "endChar": 46
       },
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc38608_14f4e478",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T19:28:55Z",
+      "side": 1,
+      "message": "No. from the comment, QNX supports REUSEADDR. it just doesn\u0027t support it with vsocks. so this seems ok.",
+      "parentUuid": "3acf8df0_77dfd15e",
+      "range": {
+        "startLine": 362,
+        "startChar": 17,
+        "endLine": 367,
+        "endChar": 46
+      },
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b989abb4_d0f7e147",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T19:28:55Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 941,
+        "startChar": 39,
+        "endLine": 941,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5edd2a33_6e97c9aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 941,
+                "startChar": 0,
+                "endLine": 942,
+                "endChar": 0
+              },
+              "replacement": "  int res \u003d getpeereid(fd, \u0026peer_uid_, nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e056d6c_7443cef0",
+        "filename": "src/base/vm_sockets.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T19:28:55Z",
+      "side": 1,
+      "message": "I think the right way to do this is:\n\n```\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \\\n    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n\n#include \u003csys/socket.h\u003e  (you need this even in QNX)\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)\n#include \u003cvm_sockets.h\u003e\n#elif AF_VSOCK\n.... \nas it is today\n\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5bd7a5c_818cd884",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/vm_sockets.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \u003csys/socket.h\u003e\n\n"
+            },
+            {
+              "path": "src/base/vm_sockets.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/vm_sockets.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)\n"
+            },
+            {
+              "path": "src/base/vm_sockets.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)\n"
+            }
+          ]
+        }
+      ],
       "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
