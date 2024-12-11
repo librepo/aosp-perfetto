@@ -16,7 +16,7 @@ import m from 'mithril';
 import {featureFlags} from '../core/feature_flags';
 import {PageWithTraceImplAttrs} from '../core/page_manager';
 import {TabPanel} from './tab_panel';
-import {OverviewTimeline} from './overview_timeline';
+import {OverviewTimeline} from './overview_timeline_panel';
 import {TimelineHeader} from './timeline_header';
 import {Rect2D} from '../base/geom';
 import {TrackNodeTree} from './track_node_tree';
