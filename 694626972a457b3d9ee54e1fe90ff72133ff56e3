@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f3dc28_75fada05",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2df1aa1_703f2a2e",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d0a8f88_aa42eac2",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-12-10T11:54:58Z",
       "side": 1,
       "message": "let\u0027s add a comment on why this could be -1",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc59aba2_b2018cde",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "I had kept this just in case the vsync values are NULL. Not sure if that can ever happen. Removed the COALESCE method. Re-open the comment if needed.",
+      "parentUuid": "5d0a8f88_aa42eac2",
       "range": {
         "startLine": 41,
         "startChar": 7,
@@ -123,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43737566_0aa03b4c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929e55f1_b370ab73",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 73
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7af63812_bf7a0cec",
@@ -136,6 +208,30 @@
       "writtenOn": "2024-12-10T11:54:58Z",
       "side": 1,
       "message": "let\u0027s just add this to _android_critical_blocking_calls table if we need it in different places? or just use ts+dur? I mainly wonder if creating this temporary table here has some performance/memory overhead over just using `ts + dur`",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f84ce9f_5d7d465d",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af63812_bf7a0cec",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -187,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223b7916_60f2992f",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67026523_b06c8925",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5a2e7f_181b84d9",
@@ -228,6 +348,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956517e4_98c9e92c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5a2e7f_181b84d9",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300cecc8_ed6b1cf7",
@@ -265,6 +409,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54331b17_d5ff5569",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "300cecc8_ed6b1cf7",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 30
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -340,6 +508,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae38be5_a99eb3b0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done. Added a temp table.",
+      "parentUuid": "069ab09c_103a5f30",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9028ebe2_1d2b406a",
@@ -381,6 +573,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac7cab5_18c1437e",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9028ebe2_1d2b406a",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb1f233_e06416f7",
@@ -418,6 +634,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e0edd3_6e69b67b",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb1f233_e06416f7",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 8
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -473,6 +713,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30556db_c635d7a8",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a77cca_0ff58abf",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e140edd7_d999adff",
@@ -486,6 +750,30 @@
       "writtenOn": "2024-12-10T11:54:58Z",
       "side": 1,
       "message": "why are we only checking the end ts here? any entry in b is already capped at frame duration right?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 45
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eadc0e3_8a1a0336",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "removed the condition, as both tables take care of capping boundaries.",
+      "parentUuid": "e140edd7_d999adff",
       "range": {
         "startLine": 160,
         "startChar": 0,
@@ -567,6 +855,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e53a0f2_aa36d3af",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5944848_2e3613fa",
+      "range": {
+        "startLine": 170,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 25
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2294ae8a_b9a3b8a1",
@@ -614,6 +926,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b679cc5_b6ada0af",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2294ae8a_b9a3b8a1",
+      "range": {
+        "startLine": 171,
+        "startChar": 24,
+        "endLine": 171,
+        "endChar": 26
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -669,6 +1005,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8734d3_47ce5e1a",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc24b8a_41cb2368",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec89b0e_f0d3ac68",
@@ -716,6 +1076,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883eeadc_c6017dc5",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec89b0e_f0d3ac68",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 34
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -771,6 +1155,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eced852b_1b1c635a",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e22cfd3_66816281",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 24
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca07e36_651275e2",
@@ -808,6 +1216,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efac35bc_caf18bc7",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca07e36_651275e2",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 26
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -853,6 +1285,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9172e92_b1826bc0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930c04be_e0e3ea92",
+      "range": {
+        "startLine": 216,
+        "startChar": 56,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "575cd64b_10d9fe1e",
@@ -894,6 +1350,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecdc5d8_e84267f7",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575cd64b_10d9fe1e",
+      "range": {
+        "startLine": 218,
+        "startChar": 48,
+        "endLine": 218,
+        "endChar": 56
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba7a257_c1ca04d4",
@@ -931,6 +1411,30 @@
           ]
         }
       ],
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ebcce8_54da15fe",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-11T09:22:22Z",
+      "side": 1,
+      "message": "This is just to have 1 entry per CUJ from the android_cujs table, and then the cuj_name is matched a few lines above in a \u0027WHERE\u0027 condition.",
+      "parentUuid": "1ba7a257_c1ca04d4",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
