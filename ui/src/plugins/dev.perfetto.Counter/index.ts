@@ -122,6 +122,7 @@ export default class implements PerfettoPlugin {
   }
 
   private async addCounterTracks(ctx: Trace) {
+    return;
     const result = await ctx.engine.query(`
       select name, id, unit
       from (
