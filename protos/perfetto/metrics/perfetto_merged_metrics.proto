@@ -3079,7 +3079,7 @@ message AndroidWattsonTaskInfo {
 // Begin of protos/perfetto/metrics/metrics.proto
 
 // Trace processor metadata
-// Next id: 17
+// Next id: 18
 message TraceMetadata {
   reserved 1;
   optional int64 trace_duration_ns = 2;
@@ -3097,6 +3097,12 @@ message TraceMetadata {
   optional int64 suspend_count = 13;
   optional int64 data_loss_count = 14;
   optional int64 error_count = 15;
+
+  message CloneDurationByBuffer {
+    optional int32 buffer = 1;
+    optional int64 duration_ns = 2;
+  }
+  repeated CloneDurationByBuffer clone_duration_by_buffer = 17;
 }
 
 // Stats counters for the trace.
