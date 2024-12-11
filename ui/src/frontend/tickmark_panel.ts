@@ -16,7 +16,6 @@ import m from 'mithril';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
 import {Size2D} from '../base/geom';
-import {Panel} from './panel_container';
 import {TimeScale} from '../base/time_scale';
 import {canvasClip} from '../base/canvas_utils';
 import {SearchOverviewTrack} from './search_overview_track';
@@ -30,10 +29,9 @@ import {getOrCreate} from '../base/utils';
 const trackTraceMap = new WeakMap<TraceImpl, SearchOverviewTrack>();
 
 // This is used to display the summary of search results.
-export class TickmarkPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class TickmarkPanel {
   private searchOverviewTrack: SearchOverviewTrack;
+  readonly height = 5;
 
   constructor(private readonly trace: TraceImpl) {
     this.searchOverviewTrack = getOrCreate(
