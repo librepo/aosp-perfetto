@@ -1437,6 +1437,30 @@
       },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e67067_fa0ef866",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-11T13:32:14Z",
+      "side": 1,
+      "message": "Are you sure you can\u0027t replace this with just `FROM android_cujs cuj`?",
+      "parentUuid": "e8ebcce8_54da15fe",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
