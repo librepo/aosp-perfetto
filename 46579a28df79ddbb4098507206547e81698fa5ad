@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b23ddb9_368494e0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-11T02:21:15Z",
+      "side": 1,
+      "message": "These should be prefixed with _ as they should not be public./",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "46579a28df79ddbb4098507206547e81698fa5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e801cccc_ce006065",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-11T02:21:15Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is a function rather than a table. That\u0027s usually what we prefer.",
+      "range": {
+        "startLine": 355,
+        "startChar": 16,
+        "endLine": 355,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab816a30_8de1c9b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_main_thread_sections_for_startup_in_runnable_state(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 361,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "RETURNS TABLE(\n  -- start timestamp of section.\n  start_timestamp TIMESTAMP,\n  -- end timestamp of section.\n  end_timestamp TIMESTAMP,\n  -- thread tid.\n  thread_tid LONG,\n  -- process pid.\n  process_pid LONG,\n  -- thread name.\n  thread_name STRING\n) AS\nSELECT ts AS start_timestamp, ts + dur AS end_timestamp, tid AS thread_tid, pid AS process_pid, thread_name AS thread_name\n"
+            }
+          ]
+        }
+      ],
+      "revId": "46579a28df79ddbb4098507206547e81698fa5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a901715_397899c0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-11T02:21:15Z",
+      "side": 1,
+      "message": "We don\u0027t do things like this in the standard library. We expose tables and allow folks to query them however they want using standard SQL constructs (e.g. with LIMIT).",
+      "range": {
+        "startLine": 357,
+        "startChar": 18,
+        "endLine": 359,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ac402a6_1d2533f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "-- Returns thread section info of startup in runnable state on main thread.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW android_main_thread_sections_for_startup_in_runnable_state(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": "  startup_id LONG)\nAS\nSELECT\n  AndroidStartupMetric_TraceThreadSectionInfo(\n    \u0027start_timestamp\u0027, MIN(ts),\n    \u0027end_timestamp\u0027, MAX(ts + dur),\n    \u0027thread_section\u0027, RepeatedField(AndroidStartupMetric_TraceThreadSection(\n      \u0027start_timestamp\u0027, ts, \u0027end_timestamp\u0027, ts + dur,\n      \u0027thread_tid\u0027, tid, \u0027process_pid\u0027, pid,\n      \u0027thread_name\u0027, thread_name)))\nFROM launch_threads_by_thread_state l, android_startup_processes p\nJOIN thread USING (utid)\nWHERE l.startup_id \u003d $startup_id AND (state GLOB \"R\" OR state GLOB \"R+\") AND l.is_main_thread\n  AND p.startup_id \u003d $startup_id;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "46579a28df79ddbb4098507206547e81698fa5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcad7d99_def88159",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-11T02:21:15Z",
+      "side": 1,
+      "message": "Use of protos is not allowed in the standard library.",
+      "range": {
+        "startLine": 360,
+        "startChar": 30,
+        "endLine": 369,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d5765bc_00df72fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "46579a28df79ddbb4098507206547e81698fa5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
