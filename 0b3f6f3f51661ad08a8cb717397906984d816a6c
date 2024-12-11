@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf8df0_77dfd15e",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-11T19:18:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be gated behind QNX?",
+      "range": {
+        "startLine": 362,
+        "startChar": 17,
+        "endLine": 367,
+        "endChar": 46
+      },
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
