@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd611c7_27cbe4fe",
+        "filename": "ui/src/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-11T17:35:28Z",
+      "side": 1,
+      "message": "doesn\u0027t this nee da disposable/unregister? or is it handled internally?",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "c06ed71e41a91db7f06e2f23cd6b006300dbbe23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
