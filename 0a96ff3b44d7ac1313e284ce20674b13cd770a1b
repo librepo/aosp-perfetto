@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9290d27_aac736cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-11T13:49:31Z",
+      "side": 1,
+      "message": "Yep, TODO for now sgtm.\n\nLayouts make sense to generate in the plugin (and we do need to add a better helper for that), but it would be good to keep the additional logic in the plugin as lean as possible.",
+      "parentUuid": "3ed64e19_8b603d37",
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ba7c90_8856c708",
         "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
         "patchSetId": 1
@@ -126,6 +144,30 @@
       "side": 1,
       "message": "That makes sense. I suggest we leave this as a TODO until we\u0027ve built the whole plugin. It\u0027s possible that we might need to add another field here during the development of the plugin (e.g. something specific to the details panel). If we move this to the stdlib now, I think that it would make development of the plugin slower.\n\nOne thing that\u0027s worth pointing out though is that, even if we move this into stdlib, it won\u0027t be possible to effectively use the column names in SQL queries. I don\u0027t think it\u0027s possible to do anything like this:\n\n```\nSELECT\n  info[step.ts_column_name] AS ts,\n  info[step.dur_column_name] AS dur\nFROM chrome_scroll_update_info AS info\nJOIN chrome_scroll_update_steps AS step\n```\n\nI doubt macros are this powerful. So the stdlib table would only be for plugin and human consumption.",
       "parentUuid": "a8ba7c90_8856c708",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd88f1bb_c2a42170",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-11T13:49:31Z",
+      "side": 1,
+      "message": "Yeah, I was thinking about reading that table from the plugin first and then using it to generate a query.",
+      "parentUuid": "d13338fc_3b9430b4",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -173,6 +215,30 @@
       "side": 1,
       "message": "There are many edge cases that we\u0027d need to consider. For example, generation_ts is null for flings. presentation_ts is null for coalesced frames. Even if we could come up with some reliable logic today, there\u0027s nothing stopping people from changing Chrome\u0027s scroll code path and breaking that logic. I think that this is a more robust and future-proof approach.",
       "parentUuid": "8a110814_b920aa60",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "0a96ff3b44d7ac1313e284ce20674b13cd770a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ba37b2_12d84e6b",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-11T13:49:31Z",
+      "side": 1,
+      "message": "To me it seems that these (bad support for flings / coalesced) are the bugs that we would want to fix.\n\nIn general, a lot of this analysis relies on encoding our knowledge of the scrolling pipeline and I think we should embrace it, rather than trying to fix in various parts of the pipeline. Changes in the Chrome code are a concern, but I think that we should address that by tests rather than by making the query more complicated.",
+      "parentUuid": "1f8c8a70_6261bebe",
       "range": {
         "startLine": 176,
         "startChar": 0,
