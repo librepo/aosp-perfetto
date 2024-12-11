@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdf20cc4_58e363ad",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-12-11T19:30:27Z",
+      "side": 1,
+      "message": "The issue is only related to `vsock`. The options is available for other socket types.",
+      "parentUuid": "3acf8df0_77dfd15e",
+      "range": {
+        "startLine": 362,
+        "startChar": 17,
+        "endLine": 367,
+        "endChar": 46
+      },
+      "revId": "0b3f6f3f51661ad08a8cb717397906984d816a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b989abb4_d0f7e147",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 1
