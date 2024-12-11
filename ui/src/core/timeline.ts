@@ -15,7 +15,6 @@
 import {assertTrue, assertUnreachable} from '../base/logging';
 import {Time, time, TimeSpan} from '../base/time';
 import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
-import {Area} from '../public/selection';
 import {raf} from './raf_scheduler';
 import {HighPrecisionTime} from '../base/high_precision_time';
 import {DurationPrecision, Timeline, TimestampFormat} from '../public/timeline';
@@ -82,7 +81,7 @@ export class TimelineImpl implements Timeline {
   }
 
   // This is used to calculate the tracks within a Y range for area selection.
-  private _selectedArea?: Area;
+  private _selectedArea?: {start: time; end: time};
 
   constructor(private readonly traceInfo: TraceInfo) {
     this._visibleWindow = HighPrecisionTimeSpan.fromTime(
@@ -126,25 +125,21 @@ export class TimelineImpl implements Timeline {
   }
 
   // Set the highlight box to draw
-  selectArea(
-    start: time,
-    end: time,
-    tracks = this._selectedArea ? this._selectedArea.trackUris : [],
-  ) {
+  setTemporaryArea({start, end}: {start: time; end: time}) {
     assertTrue(
       end >= start,
       `Impossible select area: start [${start}] >= end [${end}]`,
     );
-    this._selectedArea = {start, end, trackUris: tracks};
-    raf.scheduleFullRedraw();
+    this._selectedArea = {start, end};
+    raf.scheduleCanvasRedraw();
   }
 
-  deselectArea() {
+  removeTemporaryArea() {
     this._selectedArea = undefined;
     raf.scheduleCanvasRedraw();
   }
 
-  get selectedArea(): Area | undefined {
+  get temporaryArea(): {start: time; end: time} | undefined {
     return this._selectedArea;
   }
 

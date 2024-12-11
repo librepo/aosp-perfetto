@@ -174,6 +174,15 @@ export function canvasClip(
   ctx.clip();
 }
 
+export function canvasClipRect(
+  ctx: CanvasRenderingContext2D,
+  rect: Point2D & Size2D,
+) {
+  ctx.beginPath();
+  ctx.rect(rect.x, rect.y, rect.width, rect.height);
+  ctx.clip();
+}
+
 /**
  * Save the state of the canvas, returning a disposable which restores the state
  * when disposed.

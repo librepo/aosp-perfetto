@@ -62,7 +62,7 @@ describe('TimeScale', () => {
     expect(ts.durationToPx(1000n)).toEqual(8000);
   });
 
-  it('converts pxDeltaToDurations to HPTime durations', () => {
+  it('converts px to duration', () => {
     let result = ts.pxToDuration(0);
     expect(result).toBeCloseTo(0);
 
@@ -71,5 +71,12 @@ describe('TimeScale', () => {
 
     result = ts.pxToDuration(100);
     expect(result).toBeCloseTo(12.5);
+  });
+
+  it('converts px span to HPTimeSpan', () => {
+    const result = ts.pxSpanToHpTime({left: 200, right: 1000});
+    expect(result.start.integral).toBe(40n);
+    expect(result.start.fractional).toBeCloseTo(0);
+    expect(result.duration).toBeCloseTo(100);
   });
 });
