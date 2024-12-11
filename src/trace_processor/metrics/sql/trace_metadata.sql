@@ -70,5 +70,25 @@ SELECT TraceMetadata(
       SELECT COUNT()
       FROM stats
       WHERE severity = 'error' AND value > 0
+  ),
+  'clone_duration_by_buffer', (
+    WITH clone_started_ns AS (
+      SELECT value
+      FROM stats
+      WHERE name = 'traced_clone_started_timestamp_ns'
+      LIMIT 1
+    )
+    SELECT
+      RepeatedField( TraceMetadata_CloneDurationByBuffer(
+        'buffer',
+        idx,
+        'duration_ns',
+        value - (SELECT value FROM clone_started_ns)
+      ))
+    FROM stats
+    WHERE
+      name = 'traced_buf_clone_done_timestamp_ns'
+      AND (SELECT value FROM clone_started_ns) <> 0
+    ORDER BY idx
   )
 );
