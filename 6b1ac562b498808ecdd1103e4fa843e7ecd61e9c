@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b48d95_f0b91ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-11T00:28:30Z",
+      "side": 1,
+      "message": "I added a few more fields to the metric to help with aggregation across traces.\n\nI changed android_garbage_collection_stats to _android_garbage_collection_stats to keep it internal for now.",
+      "revId": "6b1ac562b498808ecdd1103e4fa843e7ecd61e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
