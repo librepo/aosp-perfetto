@@ -176,6 +176,7 @@ export class PanAndZoomHandler implements Disposable {
             this.onSelection(dragStartX, dragStartY, prevX, x, y, edit);
           }
           prevX = x;
+          raf.scheduleFullRedraw('force');
         },
         (x, y) => {
           prevX = x;
@@ -196,6 +197,7 @@ export class PanAndZoomHandler implements Disposable {
           dragStartX = -1;
           dragStartY = -1;
           this.endSelection(edit);
+          raf.scheduleFullRedraw('force');
         },
       ),
     );
