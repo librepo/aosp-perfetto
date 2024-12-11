@@ -21,7 +21,6 @@ import {
   addDebugSliceTrack,
   addPivotedTracks,
 } from '../../components/tracks/debug_tracks';
-import {STR} from '../../trace_processor/query_result';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.AndroidPerf';
@@ -224,57 +223,57 @@ export default class implements PerfettoPlugin {
 
     ctx.commands.registerCommand({
       id: 'dev.perfetto.AndroidPerf#CounterByFtraceEventArgs',
-      name: 'Add tracks: counter by ftrace event arguments',
+      name: 'Add counter tracks by ftrace event arguments',
       callback: async (event, value, filter, filterValue) => {
         if (event === undefined) {
-          const result = await ctx.engine.query(`
-            SELECT DISTINCT name FROM ftrace_event
+          event = prompt('Enter the name of the targeted ftrace event', '');
+          if (event === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT * FROM ftrace_event WHERE name = '${event}' LIMIT 1
           `);
-          const ftraceEvents: string[] = [];
-          const it = result.iter({name: STR});
-          for (; it.valid(); it.next()) {
-            ftraceEvents.push(it.name);
-          }
-          event = await ctx.omnibox.prompt(
-            'Choose a ftrace event...',
-            ftraceEvents,
-          );
-          if (event === undefined) {
+          if (resp.numRows() === 0) {
+            alert(`Can not find ${event} ftrace event in this trace`);
             return;
           }
         }
         if (value === undefined) {
-          const result = await ctx.engine.query(`
-            SELECT DISTINCT
-              key
-            FROM ftrace_event JOIN args USING(arg_set_id)
-            WHERE name = '${event}'
+          value = prompt('Enter the name of arguments as counter value', '');
+          if (value === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT *
+            FROM ftrace_event
+            JOIN args
+              USING (arg_set_id)
+            WHERE name = '${event}' AND key = '${value}'
+            LIMIT 1
           `);
-          const args: string[] = [];
-          const it = result.iter({key: STR});
-          for (; it.valid(); it.next()) {
-            args.push(it.key);
-          }
-          value = await ctx.omnibox.prompt(
-            'Choose a argument as counter value...',
-            args,
-          );
-          if (value === undefined) {
+          if (resp.numRows() === 0) {
+            alert(`The ${event} ftrace event does not have argument ${value}`);
             return;
           }
-          filter = await ctx.omnibox.prompt(
-            'Choose a argument as pivot key...',
-            args,
-          );
-          if (filter === undefined) {
+        }
+        if (filter === undefined) {
+          filter = prompt('Enter the name of arguments to pivot', '');
+          if (filter === null) return;
+          const resp = await ctx.engine.query(`
+            SELECT *
+            FROM ftrace_event
+            JOIN args
+              USING (arg_set_id)
+            WHERE name = '${event}' AND key = '${filter}'
+            LIMIT 1
+          `);
+          if (resp.numRows() === 0) {
+            alert(`The ${event} ftrace event does not have argument ${filter}`);
             return;
           }
         }
         if (filterValue === undefined) {
-          filterValue = await ctx.omnibox.prompt(
+          filterValue = prompt(
             'List the target pivot values (separate by comma) to present\n' +
               'ex1: 123,456 \n' +
               'ex2: "task_name1","task_name2"\n',
+            '',
           );
           if (filterValue === null) return;
         }
