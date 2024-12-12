@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a6a1a1_fb207777",
+        "filename": "bazel/expat.BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-12T11:02:25Z",
+      "side": 1,
+      "message": "wait why are we checking in the file in the BUILD file?\ncanw e have just this file somewher ein the repo?\n\nplease let\u0027s not duplicate the same file in two places if there isn\u0027t a good reason",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "2780e9c11f8aa38426dd3e21b4761963eb6ef7d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
