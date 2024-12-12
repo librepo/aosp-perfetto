@@ -212,9 +212,7 @@ TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
     StringId source_scope) {
   DimensionsBuilder dims_builder = CreateDimensionsBuilder();
   dims_builder.AppendDimension(scope_id_, Variadic::String(source_scope));
-  if (trace_id_is_process_scoped) {
-    dims_builder.AppendUpid(upid);
-  }
+  dims_builder.AppendUpid(upid);
   dims_builder.AppendDimension(cookie_id_, Variadic::Integer(trace_id));
 
   const StringId name =
