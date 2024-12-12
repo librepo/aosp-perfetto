@@ -629,10 +629,17 @@ class TraceStorage {
     return &heap_graph_reference_table_;
   }
 
+<<<<<<< HEAD
   const tables::CpuTrackTable& cpu_track_table() const {
     return cpu_track_table_;
   }
   tables::CpuTrackTable* mutable_cpu_track_table() { return &cpu_track_table_; }
+=======
+  const tables::GpuTrackTable& gpu_track_table() const {
+    return gpu_track_table_;
+  }
+  tables::GpuTrackTable* mutable_gpu_track_table() { return &gpu_track_table_; }
+>>>>>>> 1ba1184397 (tp: migrate cpu tracks to new tracks system)
 
   const tables::VulkanMemoryAllocationsTable& vulkan_memory_allocations_table()
       const {
@@ -1034,7 +1041,6 @@ class TraceStorage {
   // Metadata for tracks.
   tables::TrackTable track_table_{&string_pool_};
   tables::ThreadStateTable thread_state_table_{&string_pool_};
-  tables::CpuTrackTable cpu_track_table_{&string_pool_, &track_table_};
   tables::ProcessTrackTable process_track_table_{&string_pool_, &track_table_};
   tables::ThreadTrackTable thread_track_table_{&string_pool_, &track_table_};
 
