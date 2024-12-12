@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826f8c19_84a69301",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-12T12:42:24Z",
+      "side": 1,
+      "message": "Very stupid question. Can\u0027t you just do std::string status \u003d evt.ret() \u003d\u003d 1 ? \"handled\" : \"unhandled\"?",
+      "range": {
+        "startLine": 2643,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 80
+      },
+      "revId": "f9d93fafeb873a8cdfec401d1e3f6ccd0bb929bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
