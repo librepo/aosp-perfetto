@@ -78,6 +78,9 @@ export interface InteractionWheelEvent {
 
   // Wheel deltaY directly from the DOM WheelEvent.
   readonly deltaY: number;
+
+  // Whether the ctrl key is held or not.
+  readonly ctrlKey: boolean;
 }
 
 export interface DragConfig {
@@ -268,6 +271,7 @@ export class ZonedInteractionHandler implements Disposable {
       position: mouse,
       deltaX: e.deltaX,
       deltaY: e.deltaY,
+      ctrlKey: e.ctrlKey,
     });
   }
 
