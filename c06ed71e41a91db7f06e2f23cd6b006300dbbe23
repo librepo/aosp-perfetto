@@ -22,6 +22,30 @@
       },
       "revId": "c06ed71e41a91db7f06e2f23cd6b006300dbbe23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e227e3_434ad197",
+        "filename": "ui/src/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:08:55Z",
+      "side": 1,
+      "message": "It\u0027s handled internally. All DOM events are unbound when the virtualCanvas is disposed.",
+      "parentUuid": "4cd611c7_27cbe4fe",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "c06ed71e41a91db7f06e2f23cd6b006300dbbe23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
