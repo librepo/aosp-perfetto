@@ -16,6 +16,97 @@
       "message": "Let\u0027s try again nnow",
       "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8fe8e6_1f513999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T10:26:09Z",
+      "side": 1,
+      "message": "It looks like this CL has become a mix of enabling the flag and fixes. Perhaps we should split them in case we need to roll back?",
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5fe718_675e3a45",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T10:26:09Z",
+      "side": 1,
+      "message": "How come we need to schedule full redraws here? Shouldn\u0027t drag events sometimes only trigger canvas redraws?\n\nMy point is, shouldn\u0027t we let the caller decide whether to do a full or canvas redraw?",
+      "range": {
+        "startLine": 179,
+        "startChar": 10,
+        "endLine": 179,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "174f2c97_ed62d03d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/pan_and_zoom_handler.ts",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "          raf.scheduleCanvasRedraw();\n"
+            },
+            {
+              "path": "ui/src/frontend/pan_and_zoom_handler.ts",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "          raf.scheduleCanvasRedraw();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aff0211_db307421",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T10:26:09Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
