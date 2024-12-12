@@ -1245,16 +1245,7 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       case FtraceEvent::kDevfreqFrequencyFieldNumber: {
         ParseDeviceFrequency(ts, fld_bytes);
         break;
-      }
-      case FtraceEvent::kMaliMaliKCPUCQSSETFieldNumber:
-      case FtraceEvent::kMaliMaliKCPUCQSWAITSTARTFieldNumber:
-      case FtraceEvent::kMaliMaliKCPUCQSWAITENDFieldNumber:
-      case FtraceEvent::kMaliMaliKCPUFENCESIGNALFieldNumber:
-      case FtraceEvent::kMaliMaliKCPUFENCEWAITSTARTFieldNumber:
-      case FtraceEvent::kMaliMaliKCPUFENCEWAITENDFieldNumber: {
-        mali_gpu_event_tracker_.ParseMaliGpuEvent(ts, fld.id(), pid);
-        break;
-      }
+      }ParseTrustyIpcRx
       case FtraceEvent::kMaliMaliCSFINTERRUPTSTARTFieldNumber:
       case FtraceEvent::kMaliMaliCSFINTERRUPTENDFieldNumber: {
         mali_gpu_event_tracker_.ParseMaliGpuIrqEvent(ts, fld.id(), cpu,
