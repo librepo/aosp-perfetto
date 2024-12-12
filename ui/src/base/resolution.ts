@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath} from '../base/bigint_math';
-import {duration} from '../base/time';
-import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
+import {BigintMath} from './bigint_math';
+import {duration} from './time';
+import {HighPrecisionTimeSpan} from './high_precision_time_span';
 
 /**
  * Work out an appropriate "resolution" for a given time span stretched over a
