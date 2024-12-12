@@ -20,7 +20,7 @@ import {
   nativeKeyboardLayoutMap,
   NotSupportedError,
 } from './keyboard_layout_map';
-import {KeyMapping} from './pan_and_zoom_handler';
+import {KeyMapping} from './wasd_navigation_handler';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 import {assertExists} from '../base/logging';
 import {AppImpl} from '../core/app_impl';
