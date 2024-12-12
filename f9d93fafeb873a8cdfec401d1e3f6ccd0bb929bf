@@ -22,6 +22,30 @@
       },
       "revId": "f9d93fafeb873a8cdfec401d1e3f6ccd0bb929bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f1036f_3a048db3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-12T14:01:21Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "826f8c19_84a69301",
+      "range": {
+        "startLine": 2643,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 80
+      },
+      "revId": "f9d93fafeb873a8cdfec401d1e3f6ccd0bb929bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
