@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b16e91_bc293322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-12T10:43:44Z",
+      "side": 1,
+      "message": "very good point. let me split",
+      "parentUuid": "cc8fe8e6_1f513999",
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa5fe718_675e3a45",
@@ -86,6 +104,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ea1c55_1a34d96b",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-12T10:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa5fe718_675e3a45",
+      "range": {
+        "startLine": 179,
+        "startChar": 10,
+        "endLine": 179,
+        "endChar": 42
+      },
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aff0211_db307421",
@@ -99,6 +141,30 @@
       "writtenOn": "2024-12-12T10:26:09Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "8f22b994bd4c559107ecc88d10c77ef70126447d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766830fc_e1364980",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-12T10:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aff0211_db307421",
       "range": {
         "startLine": 200,
         "startChar": 0,
