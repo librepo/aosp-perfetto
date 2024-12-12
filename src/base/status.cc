@@ -24,6 +24,11 @@
 
 namespace perfetto::base {
 
+Status ErrnoStatus(const char* operation) {
+  return ErrStatus("%s failed (errno: %d, %s)", operation, errno,
+                         strerror(errno));
+}
+
 Status ErrStatus(const char* format, ...) {
   std::string buf;
   buf.resize(1024);

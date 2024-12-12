@@ -63,6 +63,7 @@ enum GeneralPurposeBitFlag : uint32_t {
   kLangageEncoding = 1u << 11,
   kUnknown = ~(kEncrypted | k8kSlidingDictionary | kShannonFaro |
                kDataDescriptor | kLangageEncoding),
+  kUft8 = 1u << 11,
 };
 
 // Compression flags.
@@ -145,6 +146,11 @@ base::Status ZipReader::TryParseHeader() {
     // We do this rather than retuning because we could have further
     // Parse() calls (imagine parsing bytes one by one), and we need a way
     // to keep track of the "keep eating input without doing anything".
+    cur_.ignore_bytes_after_fname = std::numeric_limits<size_t>::max();
+    cur_.parse_state = FileParseState::kSkipBytes;
+    return base::OkStatus();
+  }
+  if (cur_.hdr.signature == 0) {
     cur_.ignore_bytes_after_fname = std::numeric_limits<size_t>::max();
     cur_.parse_state = FileParseState::kSkipBytes;
     return base::OkStatus();
@@ -244,6 +250,8 @@ base::Status ZipReader::TryParseCompressedData() {
       cur_.compressed = std::move(compressed);
     }
 
+    cur_.file_offset = reader_.start_offset() - cur_.compressed->size();
+
     std::optional<TraceBlobView> data_descriptor =
         reader_.SliceOff(reader_.start_offset(), kDataDescriptorSize);
     if (!data_descriptor) {
@@ -270,6 +278,7 @@ base::Status ZipReader::TryParseCompressedData() {
       return base::OkStatus();
     }
     cur_.compressed = *std::move(raw_compressed);
+    cur_.file_offset = reader_.start_offset();
     PERFETTO_CHECK(reader_.PopFrontBytes(cur_.hdr.compressed_size));
   }
 
@@ -282,6 +291,7 @@ base::Status ZipReader::TryParseCompressedData() {
   files_.emplace_back();
   files_.back().hdr_ = std::move(cur_.hdr);
   files_.back().compressed_data_ = *std::move(cur_.compressed);
+  files_.back().file_offset_ = cur_.file_offset;
   cur_ = FileParseState();  // Reset the parsing state for the next file.
   return base::OkStatus();
 }  // namespace perfetto::trace_processor::util
