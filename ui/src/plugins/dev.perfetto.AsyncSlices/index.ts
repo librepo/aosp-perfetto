@@ -96,7 +96,7 @@ export default class implements PerfettoPlugin {
         join _slice_track_summary using (id)
         left join _track_event_tracks_ordered a USING (id)
         where
-          t.type in ('__intrinsic_track', 'gpu_track', '__intrinsic_cpu_track')
+          t.type in ('__intrinsic_track', 'gpu_track')
           and (name != '${suspendResumeLatencyTrackName}' or name is null)
           and classification not in (
             'linux_rpm',
