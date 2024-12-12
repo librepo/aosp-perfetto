@@ -26,7 +26,7 @@ source_set("utils") {
     "utils.cc",
     "utils.h",
   ]
-  defines = [ "PERFETTO_SDK_DISABLE_SHLIB_EXPORT" ]
+  defines = [ "PERFETTO_SHLIB_SDK_ENABLE_EXPORT=0" ]
 }
 
 if (enable_perfetto_benchmarks) {
@@ -39,7 +39,7 @@ if (enable_perfetto_benchmarks) {
       "../../../gn:default_deps",
       "../../../include/perfetto/public",
     ]
-    defines = [ "PERFETTO_SDK_DISABLE_SHLIB_EXPORT" ]
+    defines = [ "PERFETTO_SHLIB_SDK_ENABLE_EXPORT=0" ]
     sources = [ "benchmark.cc" ]
   }
 }
@@ -55,7 +55,7 @@ if (enable_perfetto_integration_tests) {
       "../../../include/perfetto/public",
       "protos",
     ]
-    defines = [ "PERFETTO_SDK_DISABLE_SHLIB_EXPORT" ]
+    defines = [ "PERFETTO_SHLIB_SDK_ENABLE_EXPORT=0" ]
     sources = [ "api_integrationtest.cc" ]
   }
 }

@@ -509,14 +509,23 @@ class AmalgamatedProject(object):
         """
     header_file = self._get_nice_path(output_prefix, '%s.h')
     source_file = self._get_nice_path(output_prefix, '%s.cc')
+    public_headers_dir = os.path.join(os.path.dirname(source_file), 'perfetto', 'public')
     self._make_directories(os.path.dirname(header_file))
     self._make_directories(os.path.dirname(source_file))
     with open(header_file, 'w') as f:
       f.write('\n'.join([preamble] + self.header + ['\n']))
     with open(source_file, 'w') as f:
+      disable_export = """// %s: disable export macro
+// This can be overridden when building as a shared library.
+#ifndef PERFETTO_SHLIB_SDK_ENABLE_EXPORT
+#define PERFETTO_SHLIB_SDK_ENABLE_EXPORT 0
+#endif
+""" % tool_name
       include_stmt = '#include "%s"' % os.path.basename(header_file)
-      f.write('\n'.join([preamble] + self.source_defines + [include_stmt] +
+      f.write('\n'.join([preamble] + [disable_export] + self.source_defines + [include_stmt] +
                         self.source + ['\n']))
+
+    shutil.copytree(os.path.join(gn_utils.repo_root(), 'include', 'perfetto', 'public'), public_headers_dir, ignore=shutil.ignore_patterns('*.gn'))
     build_cmd = self.get_build_command(output_prefix, system_buildtools)
     return """Amalgamated project written to %s and %s.
 

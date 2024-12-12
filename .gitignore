@@ -30,6 +30,7 @@
 /venv/*
 depot_tools/
 examples/sdk/build/
+examples/shared_lib/build/
 GPATH
 GRTAGS
 GTAGS

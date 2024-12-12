@@ -282,8 +282,10 @@ if (!build_with_chromium) {
     complete_static_lib = true
     public_deps = [
       "gn:default_deps",
+      "include/perfetto/public:public",
       "src/tracing:client_api",
       "src/tracing:platform_impl",
+      "src/shared_lib:shared_lib",
     ]
     sources = [ "include/perfetto/tracing.h" ]
     assert_no_deps = [ "gn:protobuf_lite" ]
