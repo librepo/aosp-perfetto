@@ -83,9 +83,14 @@ export class PerfettoTestHelper {
   }
 
   locateTrackGroup(name: string): Locator {
-    return this.page
-      .locator('.pf-panel-group')
-      .filter({has: this.page.locator(`h1[ref="${name}"]`)});
+    // There is no such thing as a group any more since nowadays every track can
+    // have children, the closest analogy (and what most people would think of
+    // as a 'group') is a summary track.
+    return this.page.locator(`.pf-track.pf-summary[ref="${name}"]`);
+  }
+
+  clickTrackTitle(track: Locator) {
+    return track.locator('h1').click();
   }
 
   async toggleTrackGroup(locator: Locator) {
@@ -94,9 +99,7 @@ export class PerfettoTestHelper {
   }
 
   locateTrack(name: string, trackGroup?: Locator): Locator {
-    return (trackGroup ?? this.page)
-      .locator('.pf-track')
-      .filter({has: this.page.locator(`h1[ref="${name}"]`)});
+    return (trackGroup ?? this.page).locator(`.pf-track[ref="${name}"]`);
   }
 
   pinTrackUsingShellBtn(track: Locator) {

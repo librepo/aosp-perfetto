@@ -1341,12 +1341,16 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
           ];
           const dummyChips = () => ['foo', 'bar'];
 
-          const renderTrack = () =>
-            m(TrackWidget, {
-              buttons: Boolean(buttons) ? dummyButtons() : undefined,
-              chips: Boolean(chips) ? dummyChips() : undefined,
-              ...rest,
-            });
+          const renderTrack = (children?: m.Children) =>
+            m(
+              TrackWidget,
+              {
+                buttons: Boolean(buttons) ? dummyButtons() : undefined,
+                chips: Boolean(chips) ? dummyChips() : undefined,
+                ...rest,
+              },
+              children,
+            );
 
           return m(
             '',
@@ -1354,7 +1358,14 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
               style: {width: '500px', boxShadow: '0px 0px 1px 1px lightgray'},
             },
             Boolean(multipleTracks)
-              ? [renderTrack(), renderTrack(), renderTrack()]
+              ? [
+                  renderTrack(),
+                  renderTrack([
+                    renderTrack(),
+                    renderTrack([renderTrack(), renderTrack()]),
+                  ]),
+                  renderTrack(),
+                ]
               : renderTrack(),
           );
         },
@@ -1363,10 +1374,9 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
           buttons: true,
           chips: true,
           heightPx: 32,
-          indentationLevel: 3,
           collapsible: true,
           collapsed: true,
-          isSummary: false,
+          summary: false,
           highlight: false,
           error: false,
           multipleTracks: false,

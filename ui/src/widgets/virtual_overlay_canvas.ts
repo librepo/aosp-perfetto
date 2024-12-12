@@ -65,6 +65,9 @@ export interface VirtualOverlayCanvasAttrs {
   // Called when the canvas is resized. This will immediately be followed by a
   // call to onCanvasRedraw().
   onCanvasResized?(size: Size2D): void;
+
+  onCanvasCreate?(c: VirtualOverlayCanvas): void;
+  onCanvasRemove?(): void;
 }
 
 // This mithril component acts as scrolling container for tall and/or wide
@@ -73,7 +76,7 @@ export interface VirtualOverlayCanvasAttrs {
 export class VirtualOverlayCanvas
   implements m.ClassComponent<VirtualOverlayCanvasAttrs>
 {
-  private readonly trash = new DisposableStack();
+  readonly trash = new DisposableStack();
   private ctx?: CanvasRenderingContext2D;
   private virtualCanvas?: VirtualCanvas;
   private attrs?: VirtualOverlayCanvasAttrs;
@@ -141,13 +144,16 @@ export class VirtualOverlayCanvas
     virtualCanvas.setLayoutShiftListener(() => {
       this.redrawCanvas();
     });
+
+    attrs.onCanvasCreate?.(this);
   }
 
-  onremove() {
+  onremove({attrs}: m.CVnodeDOM<VirtualOverlayCanvasAttrs>) {
+    attrs.onCanvasRemove?.();
     this.trash.dispose();
   }
 
-  private redrawCanvas() {
+  redrawCanvas() {
     const ctx = assertExists(this.ctx);
     const virtualCanvas = assertExists(this.virtualCanvas);
 
