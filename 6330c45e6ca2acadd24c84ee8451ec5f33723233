@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaaf3a0e_3ad46bb8",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "Unfortunately ArrayLike doesn\u0027t have convenience functions like `.filter` which I\"m using here.",
+      "parentUuid": "635139d6_1a80d966",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88a8a460_ca53cdbb",
         "filename": "ui/src/base/dom_utils.ts",
         "patchSetId": 4
@@ -124,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6160e420_b336cbd4",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8c22c0_93e1d901",
+      "range": {
+        "startLine": 18,
+        "startChar": 60,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e86c9a_4b10f2fc",
@@ -137,6 +185,30 @@
       "writtenOn": "2024-12-11T18:00:37Z",
       "side": 1,
       "message": "just initialize it to [] to avoid all the undefined along the way below?",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fda916_55ce2248",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e86c9a_4b10f2fc",
       "range": {
         "startLine": 126,
         "startChar": 15,
@@ -170,6 +242,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a99b1f8_c488041f",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec74acb7_aa3977e0",
+      "range": {
+        "startLine": 154,
+        "startChar": 10,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8175bff3_a9995cf1",
@@ -183,6 +279,30 @@
       "writtenOn": "2024-12-11T18:00:37Z",
       "side": 1,
       "message": "didn\u0027t you create this function in base/dom_utils or something similar in the other cl?",
+      "range": {
+        "startLine": 172,
+        "startChar": 10,
+        "endLine": 172,
+        "endChar": 27
+      },
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20712494_2fc1834a",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "I actually call bindEventListener from dom_utils.ts inside this function, this version just adds the disposable directly to the trash so I can just do:\n\n`this.bindEventListener()`, rather than `this.trash.use(bindEventListener(...))`\n\nIt allowed most of the callsites to fit into 80 chars (though somewhere down the line I think this was broken with a renames)\n\nI just renamed it to bindEvent and now everything looks a bit nicer.",
+      "parentUuid": "8175bff3_a9995cf1",
       "range": {
         "startLine": 172,
         "startChar": 10,
@@ -250,6 +370,30 @@
           ]
         }
       ],
+      "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bd6d05_7374ecf1",
+        "filename": "ui/src/base/zoned_interaction_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-12T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6644e3_5e1473e8",
+      "range": {
+        "startLine": 350,
+        "startChar": 10,
+        "endLine": 350,
+        "endChar": 22
+      },
       "revId": "6330c45e6ca2acadd24c84ee8451ec5f33723233",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
