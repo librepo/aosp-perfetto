@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b03f00f_1b70ee48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2024-12-12T16:45:54Z",
+      "side": 1,
+      "message": "The presubmit failure appears to be unrelated to this change.",
+      "revId": "1ddfa40c5dd71f6cb77a12c00baa974be03c54ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
