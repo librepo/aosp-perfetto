@@ -262,6 +262,7 @@ export class OverviewTimelinePanel implements Panel {
 
   onDragEnd() {
     this.dragStrategy = undefined;
+    raf.scheduleFullRedraw('force');
   }
 
   private extractBounds(timeScale: TimeScale): [number, number] {

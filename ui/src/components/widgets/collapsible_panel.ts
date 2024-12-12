@@ -110,8 +110,9 @@ export class CollapsiblePanel
           heightWhenDragStarted = this.height;
           dragStartY = y;
           vnode.attrs.setVisibility(CollapsiblePanelVisibility.VISIBLE);
+          raf.scheduleFullRedraw('force');
         },
-        /* onDragFinished */ () => {},
+        /* onDragFinished */ () => raf.scheduleFullRedraw('force'),
       ),
     );
 
