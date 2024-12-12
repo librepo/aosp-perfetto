@@ -19,6 +19,7 @@
 
 #include <stddef.h>
 #include <cinttypes>
+#include <cstdint>
 
 #include "perfetto/base/build_config.h"
 
@@ -29,18 +30,48 @@
 namespace perfetto {
 namespace profiling {
 
+constexpr auto R_AARCH64_JUMP_SLOT = 1026;
+constexpr auto R_AARCH64_IRELATIVE = 1032;
+
+constexpr auto DT_STRTAB = 5;
+constexpr auto DT_SONAME = 14;
+
+constexpr auto ET_NONE = 0;
+constexpr auto ET_REL = 1;
+constexpr auto ET_EXEC = 2;
+constexpr auto ET_DYN = 3;
+
 constexpr auto PT_LOAD = 1;
 constexpr auto PF_X = 1;
+
+constexpr auto SHT_SYMTAB = 2;
+constexpr auto SHT_STRTAB = 3;
+constexpr auto SHT_RELA = 4;
+constexpr auto SHT_DYNAMIC = 6;
 constexpr auto SHT_NOTE = 7;
+constexpr auto SHT_DYNSYM = 11;
+
+constexpr auto SHF_ALLOC = 0x2;
+constexpr auto SHF_EXECINSTR = 0x4;
+
+constexpr auto STT_FUNC = 2;
+
 constexpr auto NT_GNU_BUILD_ID = 3;
+
+constexpr auto ELFCLASSNONE = 0;
 constexpr auto ELFCLASS32 = 1;
 constexpr auto ELFCLASS64 = 2;
+
 constexpr auto ELFMAG0 = 0x7f;
 constexpr auto ELFMAG1 = 'E';
 constexpr auto ELFMAG2 = 'L';
 constexpr auto ELFMAG3 = 'F';
+
 constexpr auto ELFDATA2LSB = 1;
 constexpr auto EV_CURRENT = 1;
+
+constexpr auto EI_NIDENT = 16;
+
 constexpr auto EI_MAG0 = 0;
 constexpr auto EI_MAG1 = 1;
 constexpr auto EI_MAG2 = 2;
@@ -98,6 +129,38 @@ struct Elf32 {
     uint32_t p_flags;
     uint32_t p_align;
   };
+  struct Sym {
+    Word st_name;
+    Addr st_value;
+    Word st_size;
+    uint8_t st_info;
+    uint8_t st_other;
+    Half st_shndx;
+  };
+  struct Rel {
+    Addr r_offset;
+    Word r_info;
+  };
+  struct Rela {
+    Addr r_offset;
+    Word r_info;
+    Sword r_addend;
+  };
+  static inline auto constexpr RSym(Word r_info) { return r_info >> 8; }
+  static inline auto constexpr RType(Word r_info) {
+    return static_cast<uint8_t>(r_info);
+  }
+  static inline auto constexpr RInfo(Word r_sym, uint8_t type) {
+    return (r_sym << 8) + type;
+  }
+
+  struct Dyn {
+    Sword d_tag;
+    union {
+      Word d_val;
+      Addr d_ptr;
+    } d_un;
+  };
 };
 
 struct Elf64 {
@@ -151,6 +214,37 @@ struct Elf64 {
     uint64_t p_filesz;
     uint64_t p_memsz;
     uint64_t p_align;
+  };
+  struct Sym {
+    Word st_name;
+    uint8_t st_info;
+    uint8_t st_other;
+    Half st_shndx;
+    Addr st_value;
+    Xword st_size;
+  };
+  struct Rel {
+    Addr r_offset;
+    Word r_info;
+  };
+  struct Rela {
+    Addr r_offset;
+    Xword r_info;
+    Sxword r_addend;
+  };
+  static inline Word constexpr RSym(Xword r_info) { return r_info >> 32; }
+  static inline auto constexpr RType(Xword r_info) {
+    return static_cast<uint32_t>(r_info);
+  }
+  static inline auto constexpr RInfo(Xword r_sym, uint32_t type) {
+    return (r_sym << 32) + type;
+  }
+  struct Dyn {
+    Sxword d_tag;
+    union {
+      Xword d_val;
+      Addr d_ptr;
+    } d_un;
   };
 };
 

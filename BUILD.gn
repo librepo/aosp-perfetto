@@ -30,6 +30,8 @@ import("gn/test.gni")
 
 all_targets = [ "protos/perfetto/trace:perfetto_trace_protos" ]
 
+all_targets += [ "src/tools/dummyperf" ]
+
 if (enable_perfetto_platform_services) {
   all_targets += [
     "src/perfetto_cmd:perfetto",

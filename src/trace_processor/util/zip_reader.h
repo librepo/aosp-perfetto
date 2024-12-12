@@ -101,6 +101,14 @@ class ZipFile {
   size_t uncompressed_size() const { return hdr_.uncompressed_size; }
   size_t compressed_size() const { return hdr_.compressed_size; }
 
+  size_t file_offset() const {
+    return file_offset_; 
+  }
+
+  const TraceBlobView& compressed_data() const{
+    return compressed_data_;
+  }
+
  private:
   friend class ZipReader;
 
@@ -128,6 +136,7 @@ class ZipFile {
 
   Header hdr_{};
   TraceBlobView compressed_data_;
+  size_t file_offset_;
   // If adding new fields here, remember to update the move operators.
 };
 
@@ -177,6 +186,7 @@ class ZipReader {
     size_t decompressor_bytes_fed = 0;
     GzipDecompressor decompressor{GzipDecompressor::InputMode::kRawDeflate};
     std::optional<TraceBlobView> compressed;
+    size_t file_offset;
     ZipFile::Header hdr{};
   };
 

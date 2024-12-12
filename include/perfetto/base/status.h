@@ -110,6 +110,7 @@ inline Status OkStatus() {
 }
 
 Status ErrStatus(const char* format, ...) PERFETTO_PRINTF_FORMAT(1, 2);
+Status ErrnoStatus(const char* operation);
 
 }  // namespace base
 }  // namespace perfetto
