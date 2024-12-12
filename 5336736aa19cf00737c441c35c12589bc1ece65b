@@ -94,6 +94,30 @@
       },
       "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e4c68f_bf9755aa",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-12-12T18:12:57Z",
+      "side": 1,
+      "message": "I cleaned up the history string tracker to remove unnecessary conversions so it should be a bit cleaner. \n\nI think it still makes sense to keep the checks there though as it reduces the complexity for the caller, and there are multiple callers",
+      "parentUuid": "cd5bb284_416dedb8",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5336736aa19cf00737c441c35c12589bc1ece65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
