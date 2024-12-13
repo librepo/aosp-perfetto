@@ -108,6 +108,110 @@ RETURNS INT AS
 SELECT COUNT(DISTINCT cpu)
 FROM core_type_per_cpu;
 
+-- Returns the optimization status given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_optimization_status_for_launch(startup_id INT)
+RETURNS PROTO AS
+SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
+  'location', SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
+  'odex_status', STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
+  'compilation_filter', STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
+  'compilation_reason', STR_SPLIT(slice_name, ' reason=', 1),
+  'summary',
+  summary_for_optimization_status(
+    SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
+    STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
+    STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
+    STR_SPLIT(slice_name, ' reason=', 1))
+  ))
+FROM (
+  SELECT *
+  FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
+    $startup_id,
+    'location=* status=* filter=* reason=*'
+  )
+  ORDER BY slice_name
+);
+
+-- Returns the long binder transaction table given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION long_binder_transactions_for_launch(startup_id INT)
+RETURNS TABLE(duration LONG, thread STRING, destination_thread STRING, destination_process STRING,
+  flags STRING, code STRING, data_size LONG) AS
+SELECT 
+    s.slice_dur AS duration,
+    s.thread_name AS thread,
+    EXTRACT_ARG(s.arg_set_id, "destination name") AS destination_thread,
+    s.process AS destination_process,
+    EXTRACT_ARG(s.arg_set_id, "flags") AS flags,
+    EXTRACT_ARG(s.arg_set_id, "code") AS code,
+    EXTRACT_ARG(s.arg_set_id, "data_size") AS data_size
+FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP($startup_id, 2e7) s;
+
+-- Returns the long binder transaction summary  given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_long_binder_transactions_for_launch(startup_id INT)
+RETURNS PROTO AS
+SELECT RepeatedField(
+  AndroidStartupMetric_BinderTransaction(
+    "duration", startup_slice_proto(s.slice_dur),
+    "thread", s.thread_name,
+    "destination_thread", EXTRACT_ARG(s.arg_set_id, "destination name"),
+    "destination_process", s.process,
+    "flags", EXTRACT_ARG(s.arg_set_id, "flags"),
+    "code", EXTRACT_ARG(s.arg_set_id, "code"),
+    "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
+  )
+)
+FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP($startup_id, 2e7) s;
+
+-- Returns verify class table given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION verify_class_for_launch(startup_id INT)
+RETURNS TABLE(name STRING, dur_ns LONG) AS
+SELECT 
+  STR_SPLIT(slice_name, "VerifyClass ", 1) AS name,
+  slice_dur AS dur_ns
+FROM GET_LONG_SLICES_FOR_LAUNCH($startup_id, "VerifyClass *", 5);
+
+-- Returns verify class  given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_verify_class_for_launch(startup_id INT)
+RETURNS PROTO AS
+SELECT RepeatedField(AndroidStartupMetric_VerifyClass(
+  'name', t.name,
+  'dur_ns', t.dur_ns))
+FROM VERIFY_CLASS_FOR_LAUNCH($startup_id) t;
+
+-- Returns dlopen file table for launch
+CREATE OR REPLACE PERFETTO FUNCTION dlopen_file_for_launch(startup_id INT)
+RETURNS TABLE(name STRING) AS
+SELECT STR_SPLIT(slice_name, "dlopen: ", 1) AS name
+FROM android_thread_slices_for_all_startups s
+WHERE startup_id =$startup_id AND slice_name GLOB "dlopen: *.so";
+
+-- Returns dlopen file given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_dlopen_file_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT RepeatedField(t.name)
+FROM DLOPEN_FILE_FOR_LAUNCH($startup_id) t; 
+
+-- Returns activities for launch.
+CREATE OR REPLACE PERFETTO FUNCTION activities_for_launch(startup_id INT)
+RETURNS TABLE(name STRING, method STRING, ts_method_start LONG) AS
+SELECT
+  STR_SPLIT(s.slice_name, ':', 1) AS name,
+  STR_SPLIT(s.slice_name, ':', 0) AS method,
+  s.slice_ts AS ts_method_start
+FROM thread_slices_for_all_launches s
+WHERE
+  s.startup_id = $startup_id
+  AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*');
+
+-- Returns activities for launch.
+CREATE OR REPLACE PERFETTO FUNCTION get_activities_for_launch(startup_id INT)
+RETURNS PROTO AS
+SELECT RepeatedField(AndroidStartupMetric_Activity(
+  'name', t.name,
+  'method', t.method,
+  'ts_method_start', t.ts_method_start))
+FROM ACTIVITIES_FOR_LAUNCH($startup_id) t;
+
 -- Define the view
 DROP VIEW IF EXISTS startup_view;
 CREATE PERFETTO VIEW startup_view AS
@@ -138,31 +242,8 @@ SELECT
       WHERE p.startup_id =launches.startup_id
       LIMIT 1
     ),
-    'activities', (
-      SELECT RepeatedField(AndroidStartupMetric_Activity(
-        'name', (SELECT STR_SPLIT(s.slice_name, ':', 1)),
-        'method', (SELECT STR_SPLIT(s.slice_name, ':', 0)),
-        'ts_method_start', s.slice_ts
-        ))
-      FROM thread_slices_for_all_launches s
-      WHERE
-        s.startup_id =launches.startup_id
-        AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*')
-    ),
-    'long_binder_transactions', (
-      SELECT RepeatedField(
-        AndroidStartupMetric_BinderTransaction(
-          "duration", startup_slice_proto(s.slice_dur),
-          "thread", s.thread_name,
-          "destination_thread", EXTRACT_ARG(s.arg_set_id, "destination name"),
-          "destination_process", s.process,
-          "flags", EXTRACT_ARG(s.arg_set_id, "flags"),
-          "code", EXTRACT_ARG(s.arg_set_id, "code"),
-          "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
-        )
-      )
-      FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP(launches.startup_id, 2e7) s
-    ),
+    'activities', get_activities_for_launch(launches.startup_id),
+    'long_binder_transactions', get_long_binder_transactions_for_launch(launches.startup_id),
     'zygote_new_process', EXISTS(SELECT TRUE FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)),
     'activity_hosting_process_count', (
       SELECT COUNT(1) FROM android_startup_processes p
@@ -318,45 +399,15 @@ SELECT
       )
     )),
     'report_fully_drawn', NULL_IF_EMPTY(report_fully_drawn_for_launch(launches.startup_id)),
-    'optimization_status', (
-      SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
-        'location', SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
-        'odex_status', STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
-        'compilation_filter', STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
-        'compilation_reason', STR_SPLIT(slice_name, ' reason=', 1),
-        'summary',
-        summary_for_optimization_status(
-          SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
-          STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
-          STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
-          STR_SPLIT(slice_name, ' reason=', 1))
-        ))
-      FROM (
-        SELECT *
-        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
-         launches.startup_id,
-          'location=* status=* filter=* reason=*'
-        )
-        ORDER BY slice_name
-      )
-    ),
-    'verify_class', (
-      SELECT RepeatedField(AndroidStartupMetric_VerifyClass(
-        'name', STR_SPLIT(slice_name, "VerifyClass ", 1),
-        'dur_ns', slice_dur))
-      FROM GET_LONG_SLICES_FOR_LAUNCH(launches.startup_id, "VerifyClass *", 5)
-    ),
+    'optimization_status', get_optimization_status_for_launch(launches.startup_id),
+    'verify_class', get_verify_class_for_launch(launches.startup_id),
     'startup_concurrent_to_launch', (
       SELECT RepeatedField(package)
       FROM android_startups l
       WHERE l.startup_id != launches.startup_id
         AND _is_spans_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
     ),
-    'dlopen_file', (
-      SELECT RepeatedField(STR_SPLIT(slice_name, "dlopen: ", 1))
-      FROM android_thread_slices_for_all_startups s
-      WHERE startup_id = launches.startup_id AND slice_name GLOB "dlopen: *.so"
-    ),
+    'dlopen_file', get_dlopen_file_for_launch(launches.startup_id), 
     'system_state', AndroidStartupMetric_SystemState(
       'dex2oat_running',
       dur_of_process_running_concurrent_to_launch(launches.startup_id, '*dex2oat64') > 0,
