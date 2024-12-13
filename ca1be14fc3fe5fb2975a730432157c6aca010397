@@ -16,6 +16,23 @@
       "message": "I\u0027m all for this CL but would like to hear from @primiano first.",
       "revId": "ca1be14fc3fe5fb2975a730432157c6aca010397",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0101cb1b_6cedff5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-13T16:29:16Z",
+      "side": 1,
+      "message": "Looks like most people are annoyed by this, so fine.",
+      "revId": "ca1be14fc3fe5fb2975a730432157c6aca010397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
