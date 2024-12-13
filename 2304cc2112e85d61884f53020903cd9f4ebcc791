@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd9a2dc_749c1d47",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "\"Visible\" is probably not the right name anymore :).\n\nI wonder if there a good semantic separation between the tracks we want to pin and tracks we want to move into a separate workspace?\n\nIt feels that it would be good to capture this distinction here — ideally in the command / variable names, but at least in a comment?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b59f9ab_e83f41e6",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "Update comment?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1893cd1_eb70207c",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "WDYT about \"Create \"Chrome Navigations\" workspace\"?\n\n(I don\u0027t think that we would be able to explain what kind of tracks it would have, so just having the name would be enough?)",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448a9ab6_3aeec12d",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "nit: I think that filters would work well here as well.",
+      "range": {
+        "startLine": 64,
+        "startChar": 35,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552d2973_591ac841",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "If I understand the logic correctly, I think we can simplify this a bit and just do a single pass:\n\n\n```\n\nconst visit: (track: TrackNode) \u003d\u003e TrackNode|undefined \u003d (track: TrackNode) \u003d\u003e {\n  // Visit children and create track nodes for them if necessary.\n  const children \u003d track.children()\n    .map(visit)\n    .filter((t) \u003d\u003e t !\u003d\u003d undefined);\n  // We need to create a new node if we have added any children\n  // or this track itself should be copied. \n  if (children.length \u003d\u003d\u003d 0 \u0026\u0026 !nameMatches(t.title)) {\n     return undefined;\n  } \n  const result \u003d new TrackNode({...node});\n  children.forEach((t) \u003d\u003e result.addChildInOrder(result));\n  return result;\n};\n\n```\n\nAnd then the invocation would be just:\n\n```\nfor (const track of workspace.children()) {\n  const maybeTrack \u003d visit(track);\n  if (maybeTrack !\u003d\u003d undefined) {\n     ws.addChildInOrder(maybeTrack);\n  }\n}\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c670584c_6af054da",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-13T19:02:29Z",
+      "side": 1,
+      "message": "Might be good to have a \"Switch to existing one if it exists and create a new one otherwise\" behaviour (so you can always use the same command to switch to this workspace — and I don\u0027t think that there is value in having two workspaces).",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
