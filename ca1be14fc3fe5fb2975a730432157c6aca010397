@@ -33,6 +33,24 @@
       "message": "Looks like most people are annoyed by this, so fine.",
       "revId": "ca1be14fc3fe5fb2975a730432157c6aca010397",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818427c1_72deb0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-13T16:38:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4702ea9b_ce96f4e8",
+      "revId": "ca1be14fc3fe5fb2975a730432157c6aca010397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
