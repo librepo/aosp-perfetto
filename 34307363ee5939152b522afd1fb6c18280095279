@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb34d33b_c8df2868",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T17:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053a66e8_fa5a732d",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "34307363ee5939152b522afd1fb6c18280095279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd5e93a7_54a59dbe",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-13T14:49:14Z",
       "side": 1,
       "message": "Here and below: do we actually want to keep all of the `console.log` statements? Probably not :).",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "34307363ee5939152b522afd1fb6c18280095279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec48939_b5ab332a",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T17:41:32Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "cd5e93a7_54a59dbe",
       "range": {
         "startLine": 39,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0053619_03ce8923",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T17:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "349cb771_35c10a4f",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "34307363ee5939152b522afd1fb6c18280095279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8224cb8_72b7fc0e",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb4e58c_c24344ba",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T17:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8224cb8_72b7fc0e",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "34307363ee5939152b522afd1fb6c18280095279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddd834b_cad2b30f",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-12-13T14:49:14Z",
       "side": 1,
       "message": "It\u0027s not really recommended to modify the main workspace (as there is no way to \"unhide\" tracks if you need them).\n\nI would recommend creating a new workspace (see `trace.workspaces.createEmptyWorkspace`) and add new tracks there.\n\n(Currently switching between workspaces requires running a command, but Perfetto folks are working on adding a UI switch).",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "34307363ee5939152b522afd1fb6c18280095279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07987b7_47f852aa",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T17:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddd834b_cad2b30f",
       "range": {
         "startLine": 106,
         "startChar": 0,
