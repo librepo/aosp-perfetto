@@ -93,16 +93,20 @@ WHERE mcycles_rank <= 5;
 
 -- Given a launch id, returns the name of the processes consuming the most
 -- mcycles during the launch excluding the process being started.
+CREATE OR REPLACE PERFETTO FUNCTION n_most_active_process_names_table_for_launch(startup_id INT)
+RETURNS TABLE(process_name STRING) AS
+SELECT IFNULL(process.name, "[NULL]") AS process_name
+FROM top_mcyles_process_excluding_started_per_launch
+JOIN process USING (upid)
+WHERE startup_id = $startup_id
+ORDER BY mcycles DESC;
+
+-- Given a launch id, returns the name of the processes consuming the most
+-- mcycles during the launch excluding the process being started.
 CREATE OR REPLACE PERFETTO FUNCTION n_most_active_process_names_for_launch(startup_id INT)
 RETURNS STRING AS
 SELECT RepeatedField(process_name)
-FROM (
-  SELECT IFNULL(process.name, "[NULL]") AS process_name
-  FROM top_mcyles_process_excluding_started_per_launch
-  JOIN process USING (upid)
-  WHERE startup_id = $startup_id
-  ORDER BY mcycles DESC
-);
+FROM N_MOST_ACTIVE_PROCESS_NAMES_TABLE_FOR_LAUNCH($startup_id);
 
 -- Given a launch id, returns the most active process name.
 CREATE OR REPLACE PERFETTO FUNCTION most_active_process_for_launch(startup_id INT)
