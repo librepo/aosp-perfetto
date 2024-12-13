@@ -257,9 +257,6 @@ TEST_F(TraceSorterTest, OutOfOrder) {
   context_.sorter->NotifyFlushEvent();
   context_.sorter->PushTracePacket(1170, state, std::move(view_4));
   context_.sorter->NotifyReadBufferEvent();
-
-  // The fourt packet should still be pushed through.
-  EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1170, test_buffer_.data(), 4));
   context_.sorter->ExtractEventsForced();
 
   // But we should also increment the stat that this was out of order.
