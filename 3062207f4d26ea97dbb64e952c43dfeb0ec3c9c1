@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00562b03_7014d1c9",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-13T14:27:49Z",
+      "side": 1,
+      "message": "add a comment here saying that these two pre-initializations are really just an optimizatio and there is a resize() in DoClone that does the right thing",
+      "range": {
+        "startLine": 4086,
+        "startChar": 0,
+        "endLine": 4086,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c87a640f_6218219d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl.cc",
+              "range": {
+                "startLine": 4086,
+                "startChar": 0,
+                "endLine": 4086,
+                "endChar": 0
+              },
+              "replacement": "  // Pre-initialize the buffers and buffer_cloned_timestamps vectors to avoid\n  // unnecessary reallocations in the loop below.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3062207f4d26ea97dbb64e952c43dfeb0ec3c9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
