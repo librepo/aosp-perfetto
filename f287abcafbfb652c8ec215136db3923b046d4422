@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c68e88f_0541700f",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-13T14:41:26Z",
+      "side": 1,
+      "message": "here and below: you probably just want getOrCreateThread here tbh.",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6929db8d_747155e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "        UniqueTid utid \u003d get_utid();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "            [this, utid](ArgsTracker::BoundInserter* inserter) {\n              inserter-\u003eAddArg(utid_id_, Variadic::UnsignedInteger(utid),\n                               ArgsTracker::UpdatePolicy::kSkipIfExists);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "        UniqueTid utid \u003d get_utid();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "            [this, utid](ArgsTracker::BoundInserter* inserter) {\n              inserter-\u003eAddArg(utid_id_, Variadic::UnsignedInteger(utid),\n                               ArgsTracker::UpdatePolicy::kSkipIfExists);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "        UniqueTid utid \u003d get_utid();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "            [this, utid](ArgsTracker::BoundInserter* inserter) {\n              inserter-\u003eAddArg(end_utid_id_, Variadic::UnsignedInteger(utid),\n                               ArgsTracker::UpdatePolicy::kSkipIfExists);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 334,
+                "startChar": 0,
+                "endLine": 335,
+                "endChar": 0
+              },
+              "replacement": "      UniqueTid utid \u003d get_utid();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 340,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "          [this, utid](ArgsTracker::BoundInserter* inserter) {\n            inserter-\u003eAddArg(utid_id_, Variadic::UnsignedInteger(utid),\n                             ArgsTracker::UpdatePolicy::kSkipIfExists);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f287abcafbfb652c8ec215136db3923b046d4422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
