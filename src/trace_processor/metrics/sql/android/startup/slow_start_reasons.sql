@@ -341,18 +341,21 @@ RETURNS STRING AS
        ORDER BY (launch.ts_end - sched.ts) DESC
        LIMIT 1;
 
-CREATE OR REPLACE PERFETTO FUNCTION get_slow_start_reason_with_details(startup_id LONG)
-RETURNS PROTO AS
-      SELECT RepeatedField(AndroidStartupMetric_SlowStartReason(
-        'reason_id', reason_id,
-        'reason', slow_cause,
-        'severity', severity,
-        'launch_dur', launch_dur,
-        'expected_value', expected_val,
-        'actual_value', actual_val,
-        'trace_slice_sections', trace_slices,
-        'trace_thread_sections', trace_threads,
-        'additional_info', extra))
+-- Returns the slow start reason table for a launch.
+CREATE OR REPLACE PERFETTO FUNCTION slow_start_reason_with_details(startup_id LONG)
+RETURNS TABLE(reason_id INT, reason STRING, severity INT, launch_dur LONG,
+  expected_value PROTO, actual_value PROTO, trace_slice_sections PROTO,
+  trace_thread_sections PROTO, additional_info STRING) AS
+      SELECT
+        reason_id,
+        slow_cause AS reason,
+        severity,
+        launch_dur,
+        expected_val AS expected_value,
+        actual_val AS actual_value,
+        trace_slices AS trace_slice_sections,
+        trace_threads AS trace_thread_sections,
+        extra AS additional_info
       FROM (
         SELECT 'No baseline or cloud profiles' as slow_cause,
           launch.dur as launch_dur,
@@ -870,3 +873,18 @@ RETURNS PROTO AS
           SELECT COUNT(1)
           FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launch.startup_id, 2e7)) > 0
     );
+
+-- Returns the slow start reasons given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_slow_start_reason_with_details(startup_id LONG)
+RETURNS PROTO AS
+      SELECT RepeatedField(AndroidStartupMetric_SlowStartReason(
+        'reason_id', reason_id,
+        'reason', reason,
+        'severity', severity,
+        'launch_dur', launch_dur,
+        'expected_value', expected_value,
+        'actual_value', actual_value,
+        'trace_slice_sections', trace_slice_sections,
+        'trace_thread_sections', trace_thread_sections,
+        'additional_info', additional_info))
+      FROM SLOW_START_REASON_WITH_DETAILS($startup_id);
