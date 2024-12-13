@@ -108,6 +108,14 @@ RETURNS INT AS
 SELECT COUNT(DISTINCT cpu)
 FROM core_type_per_cpu;
 
+-- Returns the long binder transaction summary  given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION long_binder_transactions_summay_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT ARRAY_TO_STRING(
+  ARRAY(
+    SELECT CONCAT(s.process, ': ', startup_slice_proto(s.slice_dur).dur_ms, 'ms')
+    FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP($startup_id, 2e7) s), '\n');
+
 -- Define the view
 DROP VIEW IF EXISTS startup_view;
 CREATE PERFETTO VIEW startup_view AS

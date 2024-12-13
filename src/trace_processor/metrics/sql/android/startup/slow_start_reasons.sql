@@ -870,3 +870,9 @@ RETURNS PROTO AS
           SELECT COUNT(1)
           FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launch.startup_id, 2e7)) > 0
     );
+
+CREATE OR REPLACE PERFETTO FUNCTION slow_start_reason_summary_for_launch(startup_id LONG)
+RETURNS STRING AS
+  SELECT
+    'Startup ' || $startup_id || ' slow startup reasons:' || ARRAY_TO_STRING(
+      ARRAY(SELECT reason FROM get_slow_start_reason_with_details($startup_id)), '\n');
