@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e17762_37c4ca70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962678
+      },
+      "writtenOn": "2024-12-13T01:06:47Z",
+      "side": 1,
+      "message": "I can confirm that cherry picking this cl on a local build allows me to load fuchsia traces without crashing and the the scheduling records look correct.",
+      "revId": "bd3d82e271c92752da7a9c338a2fa32b8d2652ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
