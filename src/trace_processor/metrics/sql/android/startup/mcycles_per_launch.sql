@@ -104,6 +104,12 @@ FROM (
   ORDER BY mcycles DESC
 );
 
+-- Returns the most active non launch process summary given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION most_active_process_names_summary_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT ARRAY_TO_STRING(
+  ARRAY(n_most_active_process_names_for_launch($startup_id)), '\n');
+
 -- Given a launch id, returns the most active process name.
 CREATE OR REPLACE PERFETTO FUNCTION most_active_process_for_launch(startup_id INT)
 RETURNS STRING AS
