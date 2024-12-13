@@ -104,6 +104,18 @@ FROM (
   ORDER BY mcycles DESC
 );
 
+-- Returns the most active non launch process summary given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION most_active_process_names_summary_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT GROUP_CONCAT(process_name, '\n')
+FROM (
+  SELECT IFNULL(process.name, "[NULL]") AS process_name
+  FROM top_mcyles_process_excluding_started_per_launch
+  JOIN process USING (upid)
+  WHERE startup_id = $startup_id
+  ORDER BY mcycles DESC
+);
+
 -- Given a launch id, returns the most active process name.
 CREATE OR REPLACE PERFETTO FUNCTION most_active_process_for_launch(startup_id INT)
 RETURNS STRING AS

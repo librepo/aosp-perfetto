@@ -108,6 +108,67 @@ RETURNS INT AS
 SELECT COUNT(DISTINCT cpu)
 FROM core_type_per_cpu;
 
+-- Returns the long binder transaction summary  given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION long_binder_transactions_summay_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT GROUP_CONCAT(process_dur, '\n')
+FROM (
+    SELECT CONCAT(s.process, ': ', startup_slice_proto(s.slice_dur).dur_ms, 'ms') as process_dur
+    FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP($startup_id, 2e7) s
+);
+
+-- Returns optimization status given a launch id
+CREATE OR REPLACE PERFETTO FUNCTION get_optimization_status_for_launch(startup INT)
+RETURNS PROTO AS
+SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
+  'location', SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
+  'odex_status', STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
+  'compilation_filter', STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
+  'compilation_reason', STR_SPLIT(slice_name, ' reason=', 1),
+  'summary',
+  summary_for_optimization_status(
+    SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
+      STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
+      STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
+      STR_SPLIT(slice_name, ' reason=', 1))
+    ))
+FROM (
+  SELECT *
+  FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
+   $startup_id,
+    'location=* status=* filter=* reason=*'
+  )
+  ORDER BY slice_name
+);
+
+-- Returns verify class  given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_verify_class(startup_id INT)
+RETURNS proto AS
+SELECT RepeatedField(AndroidStartupMetric_VerifyClass(
+  'name', STR_SPLIT(slice_name, "VerifyClass ", 1),
+  'dur_ns', slice_dur))
+FROM GET_LONG_SLICES_FOR_LAUNCH($startup_id, "VerifyClass *", 5);
+
+-- Returns dlopen file given a launch id.
+CREATE OR REPLACE PERFETTO FUNCTION get_dlopen_file_for_launch(startup_id INT)
+RETURNS STRING AS
+SELECT RepeatedField(STR_SPLIT(slice_name, "dlopen: ", 1))
+FROM android_thread_slices_for_all_startups s
+WHERE startup_id =$startup_id AND slice_name GLOB "dlopen: *.so";
+
+-- Returns activities for launch..
+CREATE OR REPLACE PERFETTO FUNCTION get_activities_for_launch(startup_id INT)
+RETURNS PROTO AS
+SELECT RepeatedField(AndroidStartupMetric_Activity(
+  'name', (SELECT STR_SPLIT(s.slice_name, ':', 1)),
+  'method', (SELECT STR_SPLIT(s.slice_name, ':', 0)),
+  'ts_method_start', s.slice_ts
+))
+FROM thread_slices_for_all_launches s
+WHERE
+  s.startup_id = $startup_id
+  AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*');
+
 -- Define the view
 DROP VIEW IF EXISTS startup_view;
 CREATE PERFETTO VIEW startup_view AS
@@ -138,17 +199,7 @@ SELECT
       WHERE p.startup_id =launches.startup_id
       LIMIT 1
     ),
-    'activities', (
-      SELECT RepeatedField(AndroidStartupMetric_Activity(
-        'name', (SELECT STR_SPLIT(s.slice_name, ':', 1)),
-        'method', (SELECT STR_SPLIT(s.slice_name, ':', 0)),
-        'ts_method_start', s.slice_ts
-        ))
-      FROM thread_slices_for_all_launches s
-      WHERE
-        s.startup_id =launches.startup_id
-        AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*')
-    ),
+    'activities', get_activities_for_launch(launches.startup_id),
     'long_binder_transactions', (
       SELECT RepeatedField(
         AndroidStartupMetric_BinderTransaction(
@@ -318,45 +369,15 @@ SELECT
       )
     )),
     'report_fully_drawn', NULL_IF_EMPTY(report_fully_drawn_for_launch(launches.startup_id)),
-    'optimization_status', (
-      SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
-        'location', SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
-        'odex_status', STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
-        'compilation_filter', STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
-        'compilation_reason', STR_SPLIT(slice_name, ' reason=', 1),
-        'summary',
-        summary_for_optimization_status(
-          SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
-          STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
-          STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
-          STR_SPLIT(slice_name, ' reason=', 1))
-        ))
-      FROM (
-        SELECT *
-        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
-         launches.startup_id,
-          'location=* status=* filter=* reason=*'
-        )
-        ORDER BY slice_name
-      )
-    ),
-    'verify_class', (
-      SELECT RepeatedField(AndroidStartupMetric_VerifyClass(
-        'name', STR_SPLIT(slice_name, "VerifyClass ", 1),
-        'dur_ns', slice_dur))
-      FROM GET_LONG_SLICES_FOR_LAUNCH(launches.startup_id, "VerifyClass *", 5)
-    ),
+    'optimization_status', get_optimization_status_for_launch(launches.startup_id),
+    'verify_class', get_verify_class(launches.startup_id),
     'startup_concurrent_to_launch', (
       SELECT RepeatedField(package)
       FROM android_startups l
       WHERE l.startup_id != launches.startup_id
         AND _is_spans_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
     ),
-    'dlopen_file', (
-      SELECT RepeatedField(STR_SPLIT(slice_name, "dlopen: ", 1))
-      FROM android_thread_slices_for_all_startups s
-      WHERE startup_id = launches.startup_id AND slice_name GLOB "dlopen: *.so"
-    ),
+    'dlopen_file', get_dlopen_file_for_launch(launches.startup_id),
     'system_state', AndroidStartupMetric_SystemState(
       'dex2oat_running',
       dur_of_process_running_concurrent_to_launch(launches.startup_id, '*dex2oat64') > 0,
@@ -372,156 +393,6 @@ SELECT
       dur_of_process_running_concurrent_to_launch(launches.startup_id, '*installd'),
       'dex2oat_dur_ns',
       dur_of_process_running_concurrent_to_launch(launches.startup_id, '*dex2oat64')
-    ),
-    -- Remove slow_start_reason implementation once slow_start_reason_detailed
-    -- is added to slow_start dashboards. (b/308460401)
-    'slow_start_reason', (SELECT RepeatedField(slow_cause)
-      FROM (
-        SELECT 'No baseline or cloud profiles' AS slow_cause
-        WHERE missing_baseline_profile_for_launch(launches.startup_id, launches.package)
-
-        UNION ALL
-        SELECT 'Optimized artifacts missing, run from apk'
-        WHERE  run_from_apk_for_launch(launches.startup_id)
-
-        UNION ALL
-        SELECT 'Unlock running during launch'
-        WHERE is_unlock_running_during_launch(launches.startup_id)
-
-        UNION ALL
-        SELECT 'App in debuggable mode'
-        WHERE is_process_debuggable(launches.package)
-
-        UNION ALL
-        SELECT 'GC Activity'
-        WHERE total_gc_time_by_launch(launches.startup_id) > 0
-
-        UNION ALL
-        SELECT 'dex2oat running during launch' AS slow_cause
-        WHERE
-          dur_of_process_running_concurrent_to_launch(launches.startup_id, '*dex2oat64') > 0
-
-        UNION ALL
-        SELECT 'installd running during launch' AS slow_cause
-        WHERE
-          dur_of_process_running_concurrent_to_launch(launches.startup_id, '*installd') > 0
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in Runnable state'
-          AS slow_cause
-        WHERE
-          get_number_of_cpus() > 2 AND
-          main_thread_time_for_launch_in_runnable_state(launches.startup_id) > launches.dur * 0.15
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in interruptible sleep state'
-          AS slow_cause
-        WHERE main_thread_time_for_launch_and_state(launches.startup_id, 'S') > 2900e6
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in Blocking I/O'
-        WHERE main_thread_time_for_launch_state_and_io_wait(launches.startup_id, 'D*', TRUE) > 450e6
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in OpenDexFilesFromOat*'
-          AS slow_cause
-        WHERE android_sum_dur_on_main_thread_for_startup_and_slice(
-          launches.startup_id, 'OpenDexFilesFromOat*') > launches.dur * 0.2
-
-        UNION ALL
-        SELECT 'Time spent in bindApplication'
-          AS slow_cause
-        WHERE android_sum_dur_for_startup_and_slice(launches.startup_id, 'bindApplication') > 1250e6
-
-        UNION ALL
-        SELECT 'Time spent in view inflation'
-          AS slow_cause
-        WHERE android_sum_dur_for_startup_and_slice(launches.startup_id, 'inflate') > 450e6
-
-        UNION ALL
-        SELECT 'Time spent in ResourcesManager#getResources'
-          AS slow_cause
-        WHERE android_sum_dur_for_startup_and_slice(
-          launches.startup_id, 'ResourcesManager#getResources') > 130e6
-
-        UNION ALL
-        SELECT 'Time spent verifying classes'
-          AS slow_cause
-        WHERE
-          android_sum_dur_for_startup_and_slice(launches.startup_id, 'VerifyClass*')
-            > launches.dur * 0.15
-
-        UNION ALL
-        SELECT 'Potential CPU contention with another process' AS slow_cause
-        WHERE
-          get_number_of_cpus() > 2 AND
-          main_thread_time_for_launch_in_runnable_state(launches.startup_id) > 100e6 AND
-          most_active_process_for_launch(launches.startup_id) IS NOT NULL
-
-        UNION ALL
-        SELECT 'JIT Activity'
-          AS slow_cause
-        WHERE thread_time_for_launch_state_and_thread(
-          launches.startup_id,
-          'Running',
-          'Jit thread pool'
-        ) > 100e6
-
-        UNION ALL
-        SELECT 'Main Thread - Lock contention'
-          AS slow_cause
-        WHERE android_sum_dur_on_main_thread_for_startup_and_slice(
-          launches.startup_id,
-          'Lock contention on*'
-        ) > launches.dur * 0.2
-
-        UNION ALL
-        SELECT 'Main Thread - Monitor contention'
-          AS slow_cause
-        WHERE android_sum_dur_on_main_thread_for_startup_and_slice(
-          launches.startup_id,
-          'Lock contention on a monitor*'
-        ) > launches.dur * 0.15
-
-        UNION ALL
-        SELECT 'JIT compiled methods'
-        WHERE (
-          SELECT COUNT(1)
-          FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launches.startup_id, 'JIT compiling*')
-          WHERE thread_name = 'Jit thread pool'
-        ) > 65
-
-        UNION ALL
-        SELECT 'Broadcast dispatched count'
-        WHERE count_slices_concurrent_to_launch(
-          launches.startup_id,
-          'Broadcast dispatched*'
-        ) > 15
-
-        UNION ALL
-        SELECT 'Broadcast received count'
-        WHERE count_slices_concurrent_to_launch(
-          launches.startup_id,
-          'broadcastReceiveReg*'
-        ) > 50
-
-        UNION ALL
-        SELECT 'Startup running concurrent to launch'
-        WHERE EXISTS(
-          SELECT package
-          FROM android_startups l
-          WHERE l.startup_id != launches.startup_id
-            AND _is_spans_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
-        )
-
-        UNION ALL
-        SELECT 'Main Thread - Binder transactions blocked'
-        WHERE (
-          SELECT COUNT(1)
-          FROM binder_transaction_reply_slices_for_launch(launches.startup_id, 2e7)
-        ) > 0
-
-      )
     ),
     'slow_start_reason_with_details', get_slow_start_reason_with_details(launches.startup_id)
   ) AS startup
