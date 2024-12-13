@@ -16,6 +16,77 @@
       "message": "PTAL",
       "revId": "c7c66491b304820860d4ec83c2ddab74aa4dee1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f4244e_c5bc6ad7",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-12-13T11:19:11Z",
+      "side": 1,
+      "message": "How about some tests for some of these new constructors?\n\nThanks!",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7cd2ccf5_1b30566f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "  static Track ThreadScoped(const void* ptr, Track parent \u003d MakeThreadTrack());\n"
+            },
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "                                 Track parent \u003d MakeThreadTrack())\n      : NamedTrack(std::forward\u003cTrackEventName\u003e(name), id, parent) {}\n"
+            },
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "    return CounterTrack(std::forward\u003cTrackEventName\u003e(name), unit_name,\n                        MakeProcessTrack());\n"
+            },
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "    return CounterTrack(std::forward\u003cTrackEventName\u003e(name), unit,\n                        MakeProcessTrack());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c7c66491b304820860d4ec83c2ddab74aa4dee1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
