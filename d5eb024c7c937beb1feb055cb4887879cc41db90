@@ -16,6 +16,24 @@
       "message": "Lalit, any idea what is going on here? Otherwise I would suggest I just copy the elf parsing code into a TP importer. This would also allow you to actually parse ELF files contained in the zip in the future (e.g. for symbolization). WDYT?",
       "revId": "d5eb024c7c937beb1feb055cb4887879cc41db90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e370fab_00f6c9d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-13T13:57:18Z",
+      "side": 1,
+      "message": "There is an ODR violation due to b/376475220. We need to sit down and redo the way our Bazel script works but that\u0027s a bunch of work I don\u0027t want to do right now.\n\nThe problem is the use of BinaryInfo which ends up in both libpprofbuilder library and trace_processor which creates the violation.\n\nI\u0027d suggest making a copy of the relevant code there to avoid the dual paths.",
+      "parentUuid": "f6b95046_8ee01c5c",
+      "revId": "d5eb024c7c937beb1feb055cb4887879cc41db90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
