@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eac5eef_626c1a06",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T20:10:56Z",
+      "side": 1,
+      "message": "I can\u0027t : ( due to how the tools work. There is one point that if I change my opinion on it will be a lot easier, but I feel strongly about - I want to land this as my @chromium.org account, since this is the account I have been using for all my Chromium work (this feels very much related) for more than a decade.\n\nIf we assume the above is ok to do, we run into trouble. If I have my @chromium.org account listed in the OWNERS file, it is not an allowed domain and I get an error trying to upload it. If I change to use @google.com in the OWNERS file, it detects that the creator of the CL and the OWNERS entry aren\u0027t the same and throws an error too. I\u0027m happy to share those offline and work with someone to resolve this if we can.",
+      "parentUuid": "d95e5780_c3ab69eb",
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcd9a2dc_749c1d47",
         "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-13T19:02:29Z",
       "side": 1,
       "message": "\"Visible\" is probably not the right name anymore :).\n\nI wonder if there a good semantic separation between the tracks we want to pin and tracks we want to move into a separate workspace?\n\nIt feels that it would be good to capture this distinction here — ideally in the command / variable names, but at least in a comment?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91133966_0222f001",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T20:10:56Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments to explain the utility of the two sets.",
+      "parentUuid": "bcd9a2dc_749c1d47",
       "range": {
         "startLine": 27,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afb599b_c20a0102",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T20:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b59f9ab_e83f41e6",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1893cd1_eb70207c",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-13T19:02:29Z",
       "side": 1,
       "message": "WDYT about \"Create \"Chrome Navigations\" workspace\"?\n\n(I don\u0027t think that we would be able to explain what kind of tracks it would have, so just having the name would be enough?)",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca703b8_903145f3",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T20:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1893cd1_eb70207c",
       "range": {
         "startLine": 59,
         "startChar": 13,
@@ -146,6 +236,30 @@
       "writtenOn": "2024-12-13T19:02:29Z",
       "side": 1,
       "message": "Might be good to have a \"Switch to existing one if it exists and create a new one otherwise\" behaviour (so you can always use the same command to switch to this workspace — and I don\u0027t think that there is value in having two workspaces).",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28b188d_88941142",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-13T20:10:56Z",
+      "side": 1,
+      "message": "Yeah, that is a very good idea! We can hide the whole creation part. I really like it and have implemented it.",
+      "parentUuid": "c670584c_6af054da",
       "range": {
         "startLine": 83,
         "startChar": 0,
