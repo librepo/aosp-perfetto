@@ -1038,6 +1038,30 @@
       },
       "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f54850_a0ee3e03",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-15T16:39:00Z",
+      "side": 1,
+      "message": "As per offline discussion, added a tracking bug(b/384322064) to match actual timeline slice with correct draw frame using layer name information.",
+      "parentUuid": "1647e8d2_a556202a",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "23d96381bf3754354fe23b49d89805a8e51a2701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
