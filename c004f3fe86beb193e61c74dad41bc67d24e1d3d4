@@ -16,6 +16,97 @@
       "message": "PTAL, thanks",
       "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f0ed19_180489ca",
+        "filename": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-15T01:23:01Z",
+      "side": 1,
+      "message": "Can we add actual commands to copy from main workspace to secondary workspace? Got a request for this and seems useful.",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47d1f2b3_52a5032b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "import {createQuerySliceTrack} from \u0027../../components/tracks/query_slice_track\u0027;\nimport {PerfettoPlugin} from \u0027../../public/plugin\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027com.example.ExampleNestedTracks#CopyTracksToNewWorkspace\u0027,\n      name: \u0027Copy track to new workspace\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "        ws.addChildLast(trackRoot.copy());\n"
+            },
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027com.example.ExampleNestedTracks#DeepCopyTracksToNewWorkspace\u0027,\n      name: \u0027Copy all tracks to new workspace\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "        ws.addChildLast(trackRoot.copy(true));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
