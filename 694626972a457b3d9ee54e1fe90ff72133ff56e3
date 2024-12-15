@@ -1461,6 +1461,30 @@
       },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bda276_c98213f8",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-15T17:14:36Z",
+      "side": 1,
+      "message": "We need grouping here. Because in case of multiple CUJs with the same name, the metric output will have duplicate entries. I tested it with the current diff test.",
+      "parentUuid": "68e67067_fa0ef866",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
