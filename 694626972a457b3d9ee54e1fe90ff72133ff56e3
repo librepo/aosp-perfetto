@@ -1509,6 +1509,30 @@
       },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b787018d_f7cd08d5",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T15:12:53Z",
+      "side": 1,
+      "message": "Instead of aggregation, added DISTINCT cuj_name.",
+      "parentUuid": "f8a47b47_ff522998",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
