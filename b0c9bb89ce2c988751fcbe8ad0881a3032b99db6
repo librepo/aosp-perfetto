@@ -22,6 +22,30 @@
       },
       "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24b726c_2ae75c76",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-16T17:17:45Z",
+      "side": 1,
+      "message": "Sure. I see it has already landed, though, so does that mean it is now unblocked and just need to update to use the .clone() method?",
+      "parentUuid": "ebaa18df_4763c948",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 50
+      },
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
