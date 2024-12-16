@@ -44,6 +44,9 @@ export interface TrackComponentAttrs {
   // The title of this track.
   readonly title: string;
 
+  // Optional subtitle to display underneath the track name.
+  readonly subtitle?: string;
+
   // The full path to this track.
   readonly path?: string;
 
@@ -262,13 +265,14 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
             top: `${topOffsetPx}px`,
           },
         },
+        collapsible &&
+          m(Icon, {icon: collapsed ? Icons.ExpandDown : Icons.ExpandUp}),
         m(
           'h1.pf-track-title',
           {
             ref: attrs.path, // TODO(stevegolton): Replace with aria tags?
           },
-          collapsible &&
-            m(Icon, {icon: collapsed ? Icons.ExpandDown : Icons.ExpandUp}),
+
           m(
             MiddleEllipsis,
             {text: attrs.title},
@@ -285,6 +289,9 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
           },
           attrs.buttons,
         ),
+        attrs.collapsed &&
+          attrs.subtitle &&
+          m('h2.pf-track-subtitle', m(MiddleEllipsis, {text: attrs.subtitle})),
       ),
     );
   }
@@ -301,52 +308,58 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
     } = attrs;
     const trackHeight = Math.max(heightPx, TRACK_HEIGHT_MIN_PX);
 
-    return m('.pf-track-content', {
-      style: {
-        height: `${trackHeight}px`,
-      },
-      className: classNames(attrs.error && 'pf-track-content-error'),
-      onmousemove: (e: MouseEvent) => {
-        onTrackContentMouseMove?.(
-          currentTargetOffset(e),
-          getTargetContainerSize(e),
-        );
-      },
-      onmouseout: () => {
-        onTrackContentMouseOut?.();
-      },
-      onmousedown: (e: MouseEvent) => {
-        this.mouseDownPos = currentTargetOffset(e);
-      },
-      onmouseup: (e: MouseEvent) => {
-        if (!this.mouseDownPos) return;
-        if (
-          this.mouseDownPos.sub(currentTargetOffset(e)).manhattanDistance > 1
-        ) {
-          this.selectionOccurred = true;
-        }
-        this.mouseDownPos = undefined;
-      },
-      onclick: (e: MouseEvent) => {
-        // This click event occurs after any selection mouse up/drag events
-        // so we have to look if the mouse moved during this click to know
-        // if a selection occurred.
-        if (this.selectionOccurred) {
-          this.selectionOccurred = false;
-          return;
-        }
-
-        // Returns true if something was selected, so stop propagation.
-        if (
-          onTrackContentClick?.(
+    return m(
+      '.pf-track-content',
+      {
+        style: {
+          height: `${trackHeight}px`,
+        },
+        className: classNames(attrs.error && 'pf-track-content-error'),
+        onmousemove: (e: MouseEvent) => {
+          onTrackContentMouseMove?.(
             currentTargetOffset(e),
             getTargetContainerSize(e),
-          )
-        ) {
-          e.stopPropagation();
-        }
+          );
+        },
+        onmouseout: () => {
+          onTrackContentMouseOut?.();
+        },
+        onmousedown: (e: MouseEvent) => {
+          this.mouseDownPos = currentTargetOffset(e);
+        },
+        onmouseup: (e: MouseEvent) => {
+          if (!this.mouseDownPos) return;
+          if (
+            this.mouseDownPos.sub(currentTargetOffset(e)).manhattanDistance > 1
+          ) {
+            this.selectionOccurred = true;
+          }
+          this.mouseDownPos = undefined;
+        },
+        onclick: (e: MouseEvent) => {
+          // This click event occurs after any selection mouse up/drag events
+          // so we have to look if the mouse moved during this click to know
+          // if a selection occurred.
+          if (this.selectionOccurred) {
+            this.selectionOccurred = false;
+            return;
+          }
+
+          // Returns true if something was selected, so stop propagation.
+          if (
+            onTrackContentClick?.(
+              currentTargetOffset(e),
+              getTargetContainerSize(e),
+            )
+          ) {
+            e.stopPropagation();
+          }
+        },
       },
-    });
+      !attrs.collapsed &&
+        attrs.subtitle &&
+        m('h2', m(MiddleEllipsis, {text: attrs.subtitle})),
+    );
   }
 }
 
