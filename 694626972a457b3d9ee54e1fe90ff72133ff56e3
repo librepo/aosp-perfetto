@@ -1485,6 +1485,30 @@
       },
       "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a47b47_ff522998",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-16T11:33:58Z",
+      "side": 1,
+      "message": "\u003e Because in case of multiple CUJs with the same name, the metric output will have duplicate entries\n\naren\u0027t we aggregating by cuj name? (e.g. max_dur_per_frame_ms will have the max duration per frame across all CUJs with a given name?)",
+      "parentUuid": "d3bda276_c98213f8",
+      "range": {
+        "startLine": 227,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "694626972a457b3d9ee54e1fe90ff72133ff56e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
