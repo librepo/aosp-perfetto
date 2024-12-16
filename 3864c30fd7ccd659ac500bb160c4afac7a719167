@@ -151,6 +151,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00df3ebe_fa8269f9",
+        "filename": "ui/src/widgets/split_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T23:08:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "858ceff6_288f5131",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c32ae3f_8c06be11",
