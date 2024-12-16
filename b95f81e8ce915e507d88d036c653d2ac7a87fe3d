@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa47ab3_83e78452",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-16T08:17:16Z",
+      "side": 1,
+      "message": "NIT: grammar",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "b95f81e8ce915e507d88d036c653d2ac7a87fe3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d4f747_1ff770d5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-16T08:17:16Z",
+      "side": 1,
+      "message": "JOINID(track.id)?",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 7
+      },
+      "revId": "b95f81e8ce915e507d88d036c653d2ac7a87fe3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4555f7_d1a03168",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-16T08:17:16Z",
+      "side": 1,
+      "message": "JOINID(track.id)",
+      "range": {
+        "startLine": 413,
+        "startChar": 12,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "b95f81e8ce915e507d88d036c653d2ac7a87fe3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
