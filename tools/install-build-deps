@@ -165,8 +165,8 @@ BUILD_DEPS_TOOLCHAIN_HOST = [
     # tools/clang/scripts/update.py.
     Dependency(
         'buildtools/linux64/clang.tgz',
-        'https://commondatastorage.googleapis.com/chromium-browser-clang/Linux_x64/clang-llvmorg-19-init-2941-ga0b3dbaf-22.tgz',
-        '6741cc1083f935795330b6e04617ac891a7b5d2b5647b664c5b0fccc354adb43',
+        'https://commondatastorage.googleapis.com/chromium-browser-clang/Linux_x64/clang-llvmorg-20-init-14752-gd1cf86fe-1.tar.xz',
+        '2708c9dabfc98172ec1a8d02ee9660435f555b77a8426f0a90f4a071a1a4cece',
         'linux', 'x64'),
     Dependency(
         'buildtools/win/clang.tgz',
