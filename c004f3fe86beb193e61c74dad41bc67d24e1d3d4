@@ -157,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecde76cd_cce1cb6c",
+        "filename": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T11:26:05Z",
+      "side": 1,
+      "message": "Ack. This code still belongs in another CL though.",
+      "parentUuid": "3629f287_e885c22c",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e06a2ceb_9bf57005",
@@ -170,6 +194,30 @@
       "writtenOn": "2024-12-16T10:50:46Z",
       "side": 1,
       "message": "I think that the name `deep` is a bit misleading here: in general, for a non-deep/shallow copy I would expect the new object to still have the same references to other objects.\n\nIn this case, however, we do not include references to children — which makes sense from the behavioural point, but is misleading as it differs from the regular \"shallow\" copy semantics in JS.\n\nWDYT about an explicit `includeChildren` param name here?",
+      "range": {
+        "startLine": 472,
+        "startChar": 12,
+        "endLine": 472,
+        "endChar": 16
+      },
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7ad912_b31fb67f",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T11:26:05Z",
+      "side": 1,
+      "message": "Note: I\u0027ve just copied the DOM API for this: https://developer.mozilla.org/en-US/docs/Web/API/Node/cloneNode which behaves in the same way.\n\nBut I tend to agree that `includeChildren` is a better name than `deep`. I\u0027ll change it in anohter CL.",
+      "parentUuid": "e06a2ceb_9bf57005",
       "range": {
         "startLine": 472,
         "startChar": 12,
