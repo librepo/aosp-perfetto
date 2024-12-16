@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5deaf5d_31707435",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:31:10Z",
+      "side": 1,
+      "message": "I meant removing the count column. The table is still kept for the frame_id field.",
+      "parentUuid": "c223972f_69ce99cc",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b484b15_5e825423",
