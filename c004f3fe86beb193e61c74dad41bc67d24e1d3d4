@@ -107,6 +107,30 @@
       ],
       "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fba3038_5d8b4541",
+        "filename": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T10:04:26Z",
+      "side": 1,
+      "message": "Sure, though how would we:\n\n- Choose tracks to move\n- Select a workspace to move to (or name it if creating a new one)\n\nI can imagine bikeshedding around these so I\u0027ll leave it for another CL",
+      "parentUuid": "23f0ed19_180489ca",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
