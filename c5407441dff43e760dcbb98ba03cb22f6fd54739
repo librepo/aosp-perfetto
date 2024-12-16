@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c223972f_69ce99cc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "No, it will always be 1. Removing this table.",
+      "parentUuid": "9e16394b_07a2289b",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b484b15_5e825423",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-12-16T11:30:16Z",
       "side": 1,
       "message": "why from long to int?",
+      "range": {
+        "startLine": 130,
+        "startChar": 13,
+        "endLine": 130,
+        "endChar": 16
+      },
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31009f3f_09ff66f8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0b484b15_5e825423",
       "range": {
         "startLine": 130,
         "startChar": 13,
@@ -112,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e91949_00d16888",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6502fb01_4022fe82",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fce47d72_8033f44b",
@@ -149,6 +221,30 @@
           ]
         }
       ],
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27705a96_840011e1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "This is how it was written in the earlier android_frames table. Not sure why, but seems unlikely that it would happen. Will remove COALESCE for now. @mayzner@google.com re-open this comment if you think there can be a case where upid in one table can be null.",
+      "parentUuid": "fce47d72_8033f44b",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 32
+      },
       "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -200,6 +296,30 @@
           ]
         }
       ],
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eb4da0_96bd810f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "457578fb_cbfd5917",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 16
+      },
       "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -261,6 +381,30 @@
           ]
         }
       ],
+      "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff9f821_e446aa13",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-16T13:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0344c63_1ba0e97c",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 39
+      },
       "revId": "c5407441dff43e760dcbb98ba03cb22f6fd54739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
