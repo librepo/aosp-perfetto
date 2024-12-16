@@ -3,6 +3,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bff0ba6_9336d700",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T17:44:08Z",
+      "side": 1,
+      "message": "We usually use CAPS_SNAKE_CASE for const names defined outside of methods, but camelCase is also fine.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe401eb_aa59834b",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T17:44:08Z",
+      "side": 1,
+      "message": "Command names are usually formed of `${pluginId}#${name}` (You just need a # in the middle)",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bee482e_7f6e0f4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027org.chromium.ChromeNavigation#PinNavigationTracks\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027org.chromium.ChromeNavigation#CreateWorkspaceWithTracks\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebaa18df_4763c948",
         "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
         "patchSetId": 7
