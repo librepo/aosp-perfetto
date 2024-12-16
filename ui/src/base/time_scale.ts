@@ -59,6 +59,13 @@ export class TimeScale {
     return new HighPrecisionTimeSpan(start, duration);
   }
 
+  hpSpanToPx(span: HighPrecisionTimeSpan): HorizontalBounds {
+    return {
+      left: this.hpTimeToPx(span.start),
+      right: this.hpTimeToPx(span.end),
+    };
+  }
+
   durationToPx(dur: duration): number {
     return Number(dur) / this.timePerPx;
   }
