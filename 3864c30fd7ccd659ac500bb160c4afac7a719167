@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1997ffa3_be8ccfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T16:57:15Z",
+      "side": 1,
+      "message": "I do worry that the widgets are a *little* too specific for the widgets folder but maybe it\u0027s fine!",
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f79dcb_f84c4c7b",
+        "filename": "ui/src/widgets/split_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T16:57:15Z",
+      "side": 1,
+      "message": "HorizontalSplitPanel? Because in the explore page we might want a vertical split 😊",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "006cf550_624113b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "/**\n * The visibility state of the split panel drawer.\n */\n"
+            },
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "  /** The drawer is visible and can be resized. */\n"
+            },
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\n  /** The drawer is fullscreen and cannot be resized. */\n"
+            },
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\n  /** The drawer is collapsed and cannot be resized. */\n"
+            },
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Attributes for the SplitPanel component.\n */\n"
+            },
+            {
+              "path": "ui/src/widgets/split_panel.ts",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Toggles the visibility of the split panel drawer.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c32ae3f_8c06be11",
+        "filename": "ui/src/widgets/tabbed_split_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T16:57:15Z",
+      "side": 1,
+      "message": "HorizontalTabbedSplitPanel?",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04810732_bf5c5689",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/tabbed_split_panel.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "import {SplitPanel, SplitPanelDrawerVisibility} from \u0027./split_panel\u0027;\n"
+            },
+            {
+              "path": "ui/src/widgets/tabbed_split_panel.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  // Whether we have a close button or not on the tab handle. If this is true,\n  // the tab will be closed when the close button is clicked or when the tab\n  // handle is middle clicked.\n"
+            },
+            {
+              "path": "ui/src/widgets/tabbed_split_panel.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  // Called when the active tab is changed. This will be called when the user\n  // clicks on a tab or when the user middle clicks on the tab handle.\n"
+            },
+            {
+              "path": "ui/src/widgets/tabbed_split_panel.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": " * handle, and the active tab\u0027s content is shown in the drawer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
