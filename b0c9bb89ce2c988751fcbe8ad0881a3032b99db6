@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47511e67_3a974d81",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-16T17:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bff0ba6_9336d700",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe401eb_aa59834b",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8476e66e_cfe0cfec",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-16T17:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe401eb_aa59834b",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 41
+      },
       "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -136,6 +184,30 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "a24b726c_2ae75c76",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 50
+      },
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ceb5e65_8e5ab223",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-16T17:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168ef6f0_eab06d04",
       "range": {
         "startLine": 108,
         "startChar": 25,

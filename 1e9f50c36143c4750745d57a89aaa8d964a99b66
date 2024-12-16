@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9701b8_8d87e17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-16T17:57:13Z",
+      "side": 1,
+      "message": "Fixes applied.",
+      "revId": "1e9f50c36143c4750745d57a89aaa8d964a99b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
