@@ -46,6 +46,30 @@
       },
       "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168ef6f0_eab06d04",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T17:33:27Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "a24b726c_2ae75c76",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 50
+      },
+      "revId": "b0c9bb89ce2c988751fcbe8ad0881a3032b99db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
