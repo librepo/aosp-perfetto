@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6923e0_b9bc1093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T17:16:01Z",
+      "side": 1,
+      "message": "Perhaps. Lydia is already using the SplitPanel on the explore page and I can imagine various pages taking advantage of the tabbed version as well.\n\nI wish there were a nicer way to create a separate tab panel widget which isn\u0027t associated with a split panel, but because of the way we merge the panel and tab controls on the same handle I\u0027m not sure there\u0027s a particularly elegant way to do this (without changing the UX).",
+      "parentUuid": "1997ffa3_be8ccfeb",
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f79dcb_f84c4c7b",
@@ -111,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "858ceff6_288f5131",
+        "filename": "ui/src/widgets/split_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T17:16:01Z",
+      "side": 1,
+      "message": "I think we should probably just add an orientation attribute to this one widget if we wanted to make it vertical? Seems like a lot of code would be shared.",
+      "parentUuid": "04f79dcb_f84c4c7b",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c32ae3f_8c06be11",
         "filename": "ui/src/widgets/tabbed_split_panel.ts",
         "patchSetId": 4
@@ -176,6 +218,30 @@
           ]
         }
       ],
+      "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0998922c_df475da7",
+        "filename": "ui/src/widgets/tabbed_split_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-16T17:16:01Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "6c32ae3f_8c06be11",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 29
+      },
       "revId": "3864c30fd7ccd659ac500bb160c4afac7a719167",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
