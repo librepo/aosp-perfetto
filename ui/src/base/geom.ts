@@ -121,13 +121,32 @@ export interface Size2D {
 /**
  * Class representing a 2D rectangle, implementing bounds and size interfaces.
  */
-export class Rect2D implements Bounds2D, Size2D {
+export class Rect2D implements Bounds2D, Size2D, Point2D {
   readonly left: number;
   readonly top: number;
   readonly right: number;
   readonly bottom: number;
   readonly width: number;
   readonly height: number;
+  readonly x: number;
+  readonly y: number;
+
+  /**
+   * Creates a new rect from two points, automatically ordering them to avoid
+   * negative rect dimensions.
+   *
+   * E.g. Rect2D.fromPoints({x: 10, y: 20}, {x: 20, y: 25})
+   *
+   * @returns A new Rect2D object.
+   */
+  static fromPoints(a: Point2D, b: Point2D) {
+    return new Rect2D({
+      top: Math.min(a.y, b.y),
+      left: Math.min(a.x, b.x),
+      right: Math.max(a.x, b.x),
+      bottom: Math.max(a.y, b.y),
+    });
+  }
 
   /**
    * Creates a new rect given a point and size.
@@ -154,6 +173,8 @@ export class Rect2D implements Bounds2D, Size2D {
     this.bottom = bottom;
     this.width = right - left;
     this.height = bottom - top;
+    this.x = left;
+    this.y = top;
   }
 
   /**

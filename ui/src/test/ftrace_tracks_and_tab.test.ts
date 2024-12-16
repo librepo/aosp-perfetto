@@ -27,7 +27,8 @@ test.beforeAll(async ({browser}, _testInfo) => {
 });
 
 test('ftrace tracks', async () => {
-  await page.click('h1[ref="Ftrace Events"]');
+  const ftraceGroupTrack = pth.locateTrackGroup('Ftrace Events');
+  await pth.clickTrackTitle(ftraceGroupTrack);
   await pth.waitForIdleAndScreenshot('ftrace_events.png');
 });
 

@@ -73,7 +73,7 @@ test('mark', async () => {
 test('track expand and collapse', async () => {
   const trackGroup = pth.locateTrackGroup('traced_probes 1054');
   await trackGroup.scrollIntoViewIfNeeded();
-  await trackGroup.click();
+  await pth.clickTrackTitle(trackGroup);
   await pth.waitForIdleAndScreenshot('traced_probes_expanded.png');
 
   // Click 5 times in rapid succession.
