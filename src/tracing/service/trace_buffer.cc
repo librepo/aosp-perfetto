@@ -105,7 +105,8 @@ void TraceBuffer::CopyChunkUntrusted(
   // up in a fragmented state where size_to_end() < sizeof(ChunkRecord).
   const size_t record_size =
       base::AlignUp<sizeof(ChunkRecord)>(size + sizeof(ChunkRecord));
-  TRACE_BUFFER_DLOG("CopyChunk @ %" PRIdPTR ", size=%zu", wptr_ - begin(), record_size);
+  TRACE_BUFFER_DLOG("CopyChunk @ %" PRIdPTR ", size=%zu", wptr_ - begin(),
+                    record_size);
   if (PERFETTO_UNLIKELY(record_size > max_chunk_size_)) {
     stats_.set_abi_violations(stats_.abi_violations() + 1);
     PERFETTO_DCHECK(suppress_client_dchecks_for_testing_);
@@ -199,8 +200,8 @@ void TraceBuffer::CopyChunkUntrusted(
     }
 
     uint8_t* wptr = reinterpret_cast<uint8_t*>(prev);
-    TRACE_BUFFER_DLOG("  overriding chunk @ %" PRIdPTR ", size=%zu", wptr - begin(),
-                      record_size);
+    TRACE_BUFFER_DLOG("  overriding chunk @ %" PRIdPTR ", size=%zu",
+                      wptr - begin(), record_size);
 
     // Update chunk meta data stored in the index, as it may have changed.
     record_meta->num_fragments = num_fragments;
@@ -208,8 +209,9 @@ void TraceBuffer::CopyChunkUntrusted(
     record_meta->set_complete(chunk_complete);
 
     // Override the ChunkRecord contents at the original |wptr|.
-    TRACE_BUFFER_DLOG("  copying @ [%" PRIdPTR " - %" PRIdPTR "] %zu", wptr - begin(),
-                      uintptr_t(wptr - begin()) + record_size, record_size);
+    TRACE_BUFFER_DLOG("  copying @ [%" PRIdPTR " - %" PRIdPTR "] %zu",
+                      wptr - begin(), uintptr_t(wptr - begin()) + record_size,
+                      record_size);
     WriteChunkRecord(wptr, record, src, size);
     TRACE_BUFFER_DLOG("Chunk raw: %s",
                       base::HexDump(wptr, record_size).c_str());
@@ -268,8 +270,9 @@ void TraceBuffer::CopyChunkUntrusted(
       index_.emplace(key, ChunkMeta(chunk_off, num_fragments, chunk_complete,
                                     chunk_flags, client_identity_trusted));
   PERFETTO_DCHECK(it_and_inserted.second);
-  TRACE_BUFFER_DLOG("  copying @ [%" PRIdPTR " - %" PRIdPTR "] %zu", wptr_ - begin(),
-                    uintptr_t(wptr_ - begin()) + record_size, record_size);
+  TRACE_BUFFER_DLOG("  copying @ [%" PRIdPTR " - %" PRIdPTR "] %zu",
+                    wptr_ - begin(), uintptr_t(wptr_ - begin()) + record_size,
+                    record_size);
   WriteChunkRecord(wptr_, record, src, size);
   TRACE_BUFFER_DLOG("Chunk raw: %s", base::HexDump(wptr_, record_size).c_str());
   wptr_ += record_size;
@@ -357,11 +360,12 @@ ssize_t TraceBuffer::DeleteNextChunksFor(size_t bytes_to_clear) {
         index_delete.push_back(it);
         will_remove = true;
       }
-      TRACE_BUFFER_DLOG(
-          "  del index {%" PRIu32 ",%" PRIu32 ",%u} @ [%" PRIdPTR " - %" PRIdPTR "] %d",
-          key.producer_id, key.writer_id, key.chunk_id,
-          next_chunk_ptr - begin(), next_chunk_ptr - begin() + next_chunk.size,
-          will_remove);
+      TRACE_BUFFER_DLOG("  del index {%" PRIu32 ",%" PRIu32 ",%u} @ [%" PRIdPTR
+                        " - %" PRIdPTR "] %d",
+                        key.producer_id, key.writer_id, key.chunk_id,
+                        next_chunk_ptr - begin(),
+                        next_chunk_ptr - begin() + next_chunk.size,
+                        will_remove);
       PERFETTO_DCHECK(will_remove);
     } else {
       padding_bytes_cleared += next_chunk.size;
@@ -392,8 +396,8 @@ void TraceBuffer::AddPaddingRecord(size_t size) {
   PERFETTO_DCHECK(size >= sizeof(ChunkRecord) && size <= ChunkRecord::kMaxSize);
   ChunkRecord record(size);
   record.is_padding = 1;
-  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%" PRIdPTR " - %" PRIdPTR "] %zu", wptr_ - begin(),
-                    uintptr_t(wptr_ - begin()) + size, size);
+  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%" PRIdPTR " - %" PRIdPTR "] %zu",
+                    wptr_ - begin(), uintptr_t(wptr_ - begin()) + size, size);
   WriteChunkRecord(wptr_, record, nullptr, size - sizeof(ChunkRecord));
   stats_.set_padding_bytes_written(stats_.padding_bytes_written() + size);
   // |wptr_| is deliberately not advanced when writing a padding record.
@@ -419,24 +423,23 @@ bool TraceBuffer::TryPatchChunkContents(ProducerID producer_id,
 
   ChunkRecord* chunk_record = GetChunkRecordAt(begin() + chunk_meta.record_off);
   PERFETTO_DCHECK(ChunkMeta::Key(*chunk_record) == key);
-  uint8_t* chunk_begin = reinterpret_cast<uint8_t*>(chunk_record);
-  PERFETTO_DCHECK(chunk_begin >= begin());
-  uint8_t* chunk_end = chunk_begin + chunk_record->size;
-  PERFETTO_DCHECK(chunk_end <= end());
+  uintptr_t chunk_begin = reinterpret_cast<uintptr_t>(chunk_record);
+  PERFETTO_DCHECK(chunk_begin >= reinterpret_cast<uintptr_t>(begin()));
+  uintptr_t chunk_end = chunk_begin + chunk_record->size;
+  PERFETTO_DCHECK(chunk_end <= reinterpret_cast<uintptr_t>(end()));
 
   static_assert(Patch::kSize == SharedMemoryABI::kPacketHeaderSize,
                 "Patch::kSize out of sync with SharedMemoryABI");
 
   for (size_t i = 0; i < patches_size; i++) {
-    uint8_t* ptr =
+    uintptr_t ptr =
         chunk_begin + sizeof(ChunkRecord) + patches[i].offset_untrusted;
     TRACE_BUFFER_DLOG("PatchChunk {%" PRIu32 ",%" PRIu32
-                      ",%u} size=%zu @ %zu with {%02x %02x %02x %02x} cur "
-                      "{%02x %02x %02x %02x}",
+                      ",%u} size=%zu @ %zu with {%02x %02x %02x %02x}",
                       producer_id, writer_id, chunk_id, chunk_end - chunk_begin,
                       patches[i].offset_untrusted, patches[i].data[0],
                       patches[i].data[1], patches[i].data[2],
-                      patches[i].data[3], ptr[0], ptr[1], ptr[2], ptr[3]);
+                      patches[i].data[3]);
     if (ptr < chunk_begin + sizeof(ChunkRecord) ||
         ptr > chunk_end - Patch::kSize) {
       // Either the IPC was so slow and in the meantime the writer managed to
@@ -445,7 +448,7 @@ bool TraceBuffer::TryPatchChunkContents(ProducerID producer_id,
       return false;
     }
 
-    memcpy(ptr, &patches[i].data[0], Patch::kSize);
+    memcpy(reinterpret_cast<char*>(ptr), &patches[i].data[0], Patch::kSize);
   }
   TRACE_BUFFER_DLOG("Chunk raw (after patch): %s",
                     base::HexDump(chunk_begin, chunk_record->size).c_str());
