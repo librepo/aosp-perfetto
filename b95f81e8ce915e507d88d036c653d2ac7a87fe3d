@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda3c7a6_60dc563a",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T13:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa47ab3_83e78452",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "b95f81e8ce915e507d88d036c653d2ac7a87fe3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d4f747_1ff770d5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-16T08:17:16Z",
       "side": 1,
       "message": "JOINID(track.id)?",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 7
+      },
+      "revId": "b95f81e8ce915e507d88d036c653d2ac7a87fe3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6a4ca3_6e341375",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-16T13:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d4f747_1ff770d5",
       "range": {
         "startLine": 406,
         "startChar": 5,
