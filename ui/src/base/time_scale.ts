@@ -52,6 +52,13 @@ export class TimeScale {
     return this.timeSpan.start.addNumber(timeOffset);
   }
 
+  // Converts a horizontal px span to an HP time span object.
+  pxSpanToHpTimeSpan(span: HorizontalBounds): HighPrecisionTimeSpan {
+    const start = this.pxToHpTime(span.left);
+    const duration = this.pxToDuration(span.right - span.left);
+    return new HighPrecisionTimeSpan(start, duration);
+  }
+
   durationToPx(dur: duration): number {
     return Number(dur) / this.timePerPx;
   }
