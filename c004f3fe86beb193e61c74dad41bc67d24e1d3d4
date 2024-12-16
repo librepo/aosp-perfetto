@@ -131,6 +131,53 @@
       },
       "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3629f287_e885c22c",
+        "filename": "ui/src/plugins/com.example.ExampleNestedTracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-16T10:50:46Z",
+      "side": 1,
+      "message": "I think we already have picker for tracks (used by \"pin tracks by name\") and for the workspace (used by \"switch to workspace\") — to me it seems natural to combine them.",
+      "parentUuid": "4fba3038_5d8b4541",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06a2ceb_9bf57005",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-16T10:50:46Z",
+      "side": 1,
+      "message": "I think that the name `deep` is a bit misleading here: in general, for a non-deep/shallow copy I would expect the new object to still have the same references to other objects.\n\nIn this case, however, we do not include references to children — which makes sense from the behavioural point, but is misleading as it differs from the regular \"shallow\" copy semantics in JS.\n\nWDYT about an explicit `includeChildren` param name here?",
+      "range": {
+        "startLine": 472,
+        "startChar": 12,
+        "endLine": 472,
+        "endChar": 16
+      },
+      "revId": "c004f3fe86beb193e61c74dad41bc67d24e1d3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
