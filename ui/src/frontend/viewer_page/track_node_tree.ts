@@ -29,12 +29,16 @@ import {classNames} from '../../base/classnames';
 import {DisposableStack} from '../../base/disposable_stack';
 import {findRef, toHTMLElement} from '../../base/dom_utils';
 import {Rect2D, Size2D, VerticalBounds} from '../../base/geom';
+import {HighPrecisionTime} from '../../base/high_precision_time';
 import {HighPrecisionTimeSpan} from '../../base/high_precision_time_span';
 import {assertExists} from '../../base/logging';
 import {Time} from '../../base/time';
 import {TimeScale} from '../../base/time_scale';
 import {RequiredField} from '../../base/utils';
-import {ZonedInteractionHandler} from '../../base/zoned_interaction_handler';
+import {
+  DragEvent,
+  ZonedInteractionHandler,
+} from '../../base/zoned_interaction_handler';
 import {PerfStats, runningStatStr} from '../../core/perf_stats';
 import {raf} from '../../core/raf_scheduler';
 import {TraceImpl} from '../../core/trace_impl';
@@ -49,13 +53,13 @@ import {
 } from '../css_constants';
 import {renderFlows} from './flow_events_renderer';
 import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
-import {calculateResolution} from './resolution';
 import {
   shiftDragPanInteraction,
   wheelNavigationInteraction,
 } from './timeline_interactions';
 import {TrackPanel} from './track_panel';
 import {drawVerticalLineAtTime} from './vertical_line_helper';
+import {calculateResolution} from './resolution';
 
 export interface TrackNodeTreeAttrs {
   // Access to the trace, for accessing the track registry.
@@ -89,10 +93,7 @@ const TRACK_CONTAINER_REF = 'track-container';
 export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
   private readonly trace: TraceImpl;
   private readonly trash = new DisposableStack();
-
-  private currentSelectionRect?: Rect2D;
   private interactions?: ZonedInteractionHandler;
-
   private perfStatsEnabled = false;
   private trackPerfStats = new WeakMap<TrackNode, PerfStats>();
   private perfStats = {
@@ -100,6 +101,9 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
     tracksOnCanvas: 0,
     renderStats: new PerfStats(10),
   };
+
+  private areaDrag?: AreaSelection;
+  private handleDrag?: HandleDrag;
 
   constructor({attrs}: m.Vnode<TrackNodeTreeAttrs>) {
     this.trace = attrs.trace;
@@ -259,7 +263,7 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
     this.drawHoveredCursorVertical(ctx, timescale, size);
     this.drawWakeupVertical(ctx, timescale, size);
     this.drawNoteVerticals(ctx, timescale, size);
-    this.drawTemporarySelectionRect(ctx);
+    this.drawAreaSelection(ctx, timescale, size);
     this.updateInteractions(timelineRect, timescale, size, renderedTracks);
 
     const renderTime = performance.now() - start;
@@ -340,6 +344,18 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
         }),
         cursor: 'col-resize',
         drag: {
+          cursorWhileDragging: 'col-resize',
+          onDrag: (e) => {
+            if (!this.handleDrag) {
+              this.handleDrag = new HandleDrag(
+                new HighPrecisionTime(areaSelection.end),
+              );
+            }
+            this.handleDrag?.update(e, timescale);
+            trace.timeline.selectedSpan = this.handleDrag
+              .timeSpan()
+              .toTimeSpan();
+          },
           onDragEnd: (e) => {
             const newStartTime = timescale
               .pxToHpTime(e.dragCurrent.x)
@@ -349,6 +365,8 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
               end: Time.max(newStartTime, areaSelection.end),
               start: Time.min(newStartTime, areaSelection.end),
             });
+            trace.timeline.selectedSpan = undefined;
+            this.handleDrag = undefined;
           },
         },
       },
@@ -362,6 +380,18 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
         }),
         cursor: 'col-resize',
         drag: {
+          cursorWhileDragging: 'col-resize',
+          onDrag: (e) => {
+            if (!this.handleDrag) {
+              this.handleDrag = new HandleDrag(
+                new HighPrecisionTime(areaSelection.start),
+              );
+            }
+            this.handleDrag?.update(e, timescale);
+            trace.timeline.selectedSpan = this.handleDrag
+              .timeSpan()
+              .toTimeSpan();
+          },
           onDragEnd: (e) => {
             const newEndTime = timescale
               .pxToHpTime(e.dragCurrent.x)
@@ -371,6 +401,8 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
               end: Time.max(newEndTime, areaSelection.start),
               start: Time.min(newEndTime, areaSelection.start),
             });
+            trace.timeline.selectedSpan = undefined;
+            this.handleDrag = undefined;
           },
         },
       },
@@ -386,29 +418,42 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
           minDistance: 1,
           cursorWhileDragging: 'crosshair',
           onDrag: (e) => {
-            const dragRect = Rect2D.fromPoints(e.dragStart, e.dragCurrent);
-            const timeSpan = timescale
-              .pxSpanToHpTimeSpan(dragRect)
-              .toTimeSpan();
-            trace.timeline.selectedSpan = timeSpan;
-            this.currentSelectionRect = dragRect;
+            if (!this.areaDrag) {
+              this.areaDrag = new AreaSelection(
+                timescale.pxToHpTime(e.dragStart.x),
+                e.dragStart.y,
+              );
+            }
+            this.areaDrag?.update(e, timescale);
+            trace.timeline.selectedSpan = this.areaDrag.timeSpan().toTimeSpan();
           },
           onDragEnd: (e) => {
-            const dragRect = Rect2D.fromPoints(e.dragStart, e.dragCurrent);
-            const timeSpan = timescale
-              .pxSpanToHpTimeSpan(dragRect)
-              .toTimeSpan();
+            if (!this.areaDrag) {
+              this.areaDrag = new AreaSelection(
+                timescale.pxToHpTime(e.dragStart.x),
+                e.dragStart.y,
+              );
+            }
+            this.areaDrag?.update(e, timescale);
+
             // Find the list of tracks that intersect this selection
-            const trackUris = findTracksInRect(renderedTracks, dragRect, true)
+            const trackUris = findTracksInRect(
+              renderedTracks,
+              this.areaDrag.verticalSpan(),
+              true,
+            )
               .map((t) => t.uri)
               .filter((uri) => uri !== undefined);
+
+            const timeSpan = this.areaDrag.timeSpan().toTimeSpan();
             trace.selection.selectArea({
               start: timeSpan.start,
               end: timeSpan.end,
               trackUris,
             });
+
             trace.timeline.selectedSpan = undefined;
-            this.currentSelectionRect = undefined;
+            this.areaDrag = undefined;
           },
         },
       },
@@ -549,12 +594,56 @@ export class TrackNodeTree implements m.ClassComponent<TrackNodeTreeAttrs> {
     ctx.fillText(statStr, size.width - statW, size.height - 10);
   }
 
-  private drawTemporarySelectionRect(ctx: CanvasRenderingContext2D) {
-    if (this.currentSelectionRect) {
+  private drawAreaSelection(
+    ctx: CanvasRenderingContext2D,
+    timescale: TimeScale,
+    size: Size2D,
+  ) {
+    if (this.areaDrag) {
       ctx.strokeStyle = SELECTION_STROKE_COLOR;
       ctx.lineWidth = 1;
-      const rect = this.currentSelectionRect;
+      const rect = this.areaDrag.rect(timescale);
       ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
+    }
+
+    if (this.handleDrag) {
+      const rect = this.handleDrag.hBounds(timescale);
+
+      ctx.strokeStyle = SELECTION_STROKE_COLOR;
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+      ctx.moveTo(rect.left, 0);
+      ctx.lineTo(rect.left, size.height);
+      ctx.stroke();
+      ctx.closePath();
+
+      ctx.beginPath();
+      ctx.moveTo(rect.right, 0);
+      ctx.lineTo(rect.right, size.height);
+      ctx.stroke();
+      ctx.closePath();
+    }
+
+    const selection = this.trace.selection.selection;
+    if (selection.kind === 'area') {
+      const startPx = timescale.timeToPx(selection.start);
+      const endPx = timescale.timeToPx(selection.end);
+
+      ctx.strokeStyle = '#8398e6';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(startPx, 0);
+      ctx.lineTo(startPx, size.height);
+      ctx.stroke();
+      ctx.closePath();
+
+      ctx.beginPath();
+      ctx.moveTo(endPx, 0);
+      ctx.lineTo(endPx, size.height);
+      ctx.stroke();
+      ctx.closePath();
     }
   }
 
@@ -695,4 +784,67 @@ function findTracksInRect(
     }
   }
   return tracks;
+}
+
+class AreaSelection {
+  currentTime!: HighPrecisionTime;
+  currentY!: number;
+
+  constructor(
+    readonly startTime: HighPrecisionTime,
+    readonly startY: number,
+  ) {}
+
+  update(e: DragEvent, timescale: TimeScale) {
+    this.currentTime = timescale.pxToHpTime(e.dragCurrent.x);
+    this.currentY = e.dragCurrent.y;
+  }
+
+  timeSpan() {
+    return HighPrecisionTimeSpan.fromHpTimes(this.startTime, this.currentTime);
+  }
+
+  verticalSpan(): VerticalBounds {
+    return Rect2D.fromPoints(
+      {
+        x: 0,
+        y: this.startY,
+      },
+      {
+        x: 0,
+        y: this.currentY,
+      },
+    );
+  }
+
+  rect(timescale: TimeScale) {
+    const horizontal = timescale.hpSpanToPx(this.timeSpan());
+    return new Rect2D({
+      ...this.verticalSpan(),
+      ...horizontal,
+    });
+  }
+}
+
+class HandleDrag {
+  currentTime!: HighPrecisionTime;
+
+  constructor(readonly startTime: HighPrecisionTime) {}
+
+  update(e: DragEvent, timescale: TimeScale) {
+    this.currentTime = timescale.pxToHpTime(e.dragCurrent.x);
+  }
+
+  timeSpan() {
+    return HighPrecisionTimeSpan.fromHpTimes(this.startTime, this.currentTime);
+  }
+
+  hBounds(timescale: TimeScale) {
+    const horizontal = timescale.hpSpanToPx(this.timeSpan());
+    return new Rect2D({
+      ...horizontal,
+      top: 0,
+      bottom: 0,
+    });
+  }
 }
