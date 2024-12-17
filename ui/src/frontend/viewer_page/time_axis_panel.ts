@@ -28,17 +28,15 @@ import {
   MIN_PX_PER_STEP,
   TickType,
 } from './gridline_helper';
-import {Panel} from './panel_container';
 
-export class TimeAxisPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class TimeAxisPanel {
   readonly id = 'time-axis-panel';
+  readonly height = 22;
 
   constructor(private readonly trace: Trace) {}
 
   render(): m.Children {
-    return m('.time-axis-panel');
+    return m('', {style: {height: `${this.height}px`}});
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D) {
