@@ -16,6 +16,29 @@
       "message": "Everything except the OWNERS is resolved. I am happy to tackle it separately if that is ok with you all.\n\nDoes it look good to go?",
       "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac38fe2_49cbc064",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-17T23:10:53Z",
+      "side": 1,
+      "message": "We are not super-consistent here, but the same naming scheme applies here: NAVIGATION_WORKSPACE_NAME?",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
