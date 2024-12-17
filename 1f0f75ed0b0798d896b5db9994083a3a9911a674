@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffb519c_0f40610e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "So there is imho too much complexity in lazy_kernel_symbolizer\nThe way the logic should work is imho\n\n1. Try to read the ANDROID_FILE_... env var. if that exists and if the file is valid, do the locking (without timeout) and use that\n2. If not fall back on the existing code\n\nthe code paths are getting too intricate in that file, imho for little reason. I\u0027d make everything more linear",
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c9abcb_033fca4d",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "rather than this, can we just always try the env var unconditioanlly, and fall bakc on opening ourselves if it fails?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcc56dd_65301861",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "this is very aggressive. I\u0027d honestly not have any timeout and let the watchdgog deal with it. otherwise we introduce yet another source of unpredictability to our codebase.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a14ce247_aff38a1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "const uint32_t kAndroidSharedKallsymsLockTimeoutMs \u003d 1000;\n"
+            },
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t retry_ms \u003d 10;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d861faf9_a2862cd4",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "maybe GetKallsymsFdPassedByAndroidInit() is a bit of a more descriptive name. Inhertied doesn\u0027t explain by who",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34a8c070_bea0b26f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "base::ScopedFile GetKallsymsFdPassedByInit() {\n"
+            },
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "size_t ParseKallsymsFdPassedByInit(KernelSymbolMap* symbol_map) {\n  base::ScopedFile fd \u003d GetKallsymsFdPassedByInit();\n"
+            },
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "  size_t num_syms \u003d ParseKallsymsFdPassedByInit(symbol_map_.get());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bf6534_3b2f236d",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "I think this should fall backon opening as it is today",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "681a21fa_f224db5d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/kallsyms/lazy_kernel_symbolizer.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_LOG(\"Did not find kallsyms fd env variable\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfeed48_b1670dd6",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-17T12:10:04Z",
+      "side": 1,
+      "message": "think this can be avoided if you change the symbolizer to take an \"int fd\" input, rather than taking a ScopedFile.\nThere is no need to take the scopedfile, it goes against the way the init thing works.",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
