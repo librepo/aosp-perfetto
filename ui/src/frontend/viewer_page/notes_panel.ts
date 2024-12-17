@@ -25,7 +25,6 @@ import {Note, SpanNote} from '../../public/note';
 import {Button, ButtonBar} from '../../widgets/button';
 import {TRACK_SHELL_WIDTH} from '../css_constants';
 import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
-import {Panel} from './panel_container';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -48,13 +47,12 @@ function getStartTimestamp(note: Note | SpanNote) {
   }
 }
 
-export class NotesPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = false;
+export class NotesPanel {
   private readonly trace: TraceImpl;
   private timescale?: TimeScale; // The timescale from the last render()
   private hoveredX: null | number = null;
   private mouseDragging = false;
+  readonly height = 20;
 
   constructor(trace: TraceImpl) {
     this.trace = trace;
@@ -66,8 +64,9 @@ export class NotesPanel implements Panel {
     );
 
     return m(
-      '.notes-panel',
+      '',
       {
+        style: {height: `${this.height}px`},
         onmousedown: () => {
           // If the user clicks & drags, very likely they just want to measure
           // the time horizontally, not set a flag. This debouncing is done to
