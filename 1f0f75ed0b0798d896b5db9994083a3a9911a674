@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3e97e2e_8690c45e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "Is the code not linear if we start from `GetOrCreateKernelSymbolMap`? The ifdef on env var code can be removed, but I\u0027d argue that it lets the reader see that this entire operation will never succeed on non-system-image builds.\n\nI agree that the conditional fallthrough (`if (!kUseAndroidProperty)`) is complicated at a glance, but we know that the fallback cannot succeed on release builds, so it\u0027ll just waste time polling file contents.\n\nI think that if we ran all code on all platforms, we\u0027d need many comments explaining what can/cannot work in any situation, which wouldn\u0027t be an improvement over ifdefs.",
+      "parentUuid": "dffb519c_0f40610e",
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10c9abcb_033fca4d",
         "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-17T12:10:04Z",
       "side": 1,
       "message": "rather than this, can we just always try the env var unconditioanlly, and fall bakc on opening ourselves if it fails?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946cc15b_499cbd38",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "To clarify, kUseAndroidProperty isn\u0027t new, I\u0027ve just moved it out of ScopedKptrUnrestrict. I\u0027ll answer the rest of the comment in the patch-level message you sent.",
+      "parentUuid": "10c9abcb_033fca4d",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -88,6 +130,30 @@
           ]
         }
       ],
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ab73ca_462bc609",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "I am against making it unbounded (including watchdog timeout) since that\u0027ll cause /more/ unpredictability (e.g. surprisingly long wait by a daemon -\u003e possible impact on ipc with traced -\u003e further surprises).\n\nThat said, I agree that we can wait more since the daemons turn on data recording before calling into kallsyms, and even on success we are expected to wait O(100ms). Bumped timeout to 2s.",
+      "parentUuid": "2dcc56dd_65301861",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 50
+      },
       "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -153,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82542bd_acab634e",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d861faf9_a2862cd4",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13bf6534_3b2f236d",
@@ -194,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2055b3_00aab7ab",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "It does, in the fallthrough of GetOrCreateKernelSymbolMap, wouldn\u0027t make sense to do the fallback here since this is before we do any kind of kptr unrestricting.",
+      "parentUuid": "13bf6534_3b2f236d",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfeed48_b1670dd6",
@@ -207,6 +321,30 @@
       "writtenOn": "2024-12-17T12:10:04Z",
       "side": 1,
       "message": "think this can be avoided if you change the symbolizer to take an \"int fd\" input, rather than taking a ScopedFile.\nThere is no need to take the scopedfile, it goes against the way the init thing works.",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659056b0_86965507",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-17T16:42:55Z",
+      "side": 1,
+      "message": "Done. Returning a raw fd number to indicate that it\u0027s not owned makes sense.",
+      "parentUuid": "2cfeed48_b1670dd6",
       "range": {
         "startLine": 68,
         "startChar": 57,
