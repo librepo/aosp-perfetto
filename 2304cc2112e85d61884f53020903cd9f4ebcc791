@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07bbf9d_31f44f95",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-17T15:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91133966_0222f001",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b59f9ab_e83f41e6",
@@ -200,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f07f4b_08b53acb",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-17T15:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448a9ab6_3aeec12d",
+      "range": {
+        "startLine": 64,
+        "startChar": 35,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "552d2973_591ac841",
@@ -247,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026ca801_2aa160ef",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-17T15:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d8cff7_ab4397e9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c670584c_6af054da",
@@ -284,6 +356,30 @@
       "side": 1,
       "message": "Yeah, that is a very good idea! We can hide the whole creation part. I really like it and have implemented it.",
       "parentUuid": "c670584c_6af054da",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a7a0eb_d4ba3251",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-17T15:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d28b188d_88941142",
       "range": {
         "startLine": 83,
         "startChar": 0,
