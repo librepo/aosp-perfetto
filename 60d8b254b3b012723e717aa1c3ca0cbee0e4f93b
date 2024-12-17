@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dbc4d9_475b76d8",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:36:11Z",
+      "side": 1,
+      "message": "Why don\u0027t you just change the argument to not define self (I don\u0027t know how to call it: doing like \n```\nGetColumns(\n      {self.table_name}*,\n      const macros_internal::MacroTable* parent)\n```\nIs this because self might have been used in col_init?",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "60d8b254b3b012723e717aa1c3ca0cbee0e4f93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
