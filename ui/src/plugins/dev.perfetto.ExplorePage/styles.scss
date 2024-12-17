@@ -13,8 +13,6 @@
 // limitations under the License.
 .explore-page {
   position: relative;
-  display: flex;
-  flex-direction: column;
   overflow: auto;
 
   .chart-card {
@@ -34,11 +32,33 @@
     }
   }
 
-  .chart-container {
-    flex: 1;
+  .vertical-split-container {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+  }
+
+  .left-pane {
     position: relative;
     display: flex;
-    flex-flow: column nowrap;
+    flex-direction: row;
     overflow: auto;
+    width: 0;
+    min-width: 50%;
+
+    .resize-handler {
+      display: block;
+      height: 100%;
+      width: 5px;
+      background-color: darkgrey;
+      z-index: 2;
+      position: absolute;
+      right: 0;
+      cursor: col-resize;
+    }
+  }
+
+  .right-pane {
+    flex: 1;
   }
 }

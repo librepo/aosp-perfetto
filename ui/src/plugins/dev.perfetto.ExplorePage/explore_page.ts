@@ -34,12 +34,18 @@ import {
 } from '../../widgets/split_panel';
 import {Trace} from '../../public/trace';
 import SqlModulesPlugin from '../dev.perfetto.SqlModules';
+import {SimpleResizeObserver} from '../../base/resize_observer';
 import {scheduleFullRedraw} from '../../widgets/raf';
+import {VerticalSplitContainer} from './vertical_split_container';
 
 export interface ExploreTableState {
   sqlTableViewState?: SqlTableViewState;
   selectedTableName?: string;
 }
+
+const state = {
+  widthPx: '300px',
+};
 
 interface ExplorePageAttrs extends PageWithTraceAttrs {
   readonly state: ExploreTableState;
@@ -48,6 +54,22 @@ interface ExplorePageAttrs extends PageWithTraceAttrs {
 
 export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
   private visibility = SplitPanelDrawerVisibility.VISIBLE;
+  private resize?: Disposable;
+
+  // For attaching the vertical split container resize observer
+  oncreate({dom}: m.VnodeDOM<ExplorePageAttrs>) {
+    this.resize = new SimpleResizeObserver(dom, () => {
+      state.widthPx = (dom as HTMLElement).style.width;
+      (dom as HTMLElement).style.width = state.widthPx;
+    });
+  }
+
+  onremove(): void {
+    if (this.resize) {
+      this.resize[Symbol.dispose]();
+      this.resize = undefined;
+    }
+  }
 
   // Show menu with standard library tables
   private renderSelectableTablesMenuItems(
@@ -169,16 +191,13 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
           },
           drawerContent: this.renderSqlTable(state, charts),
         },
-        m(
-          '.chart-container',
-          m(Menu, this.renderSelectableTablesMenuItems(trace, state)),
-        ),
-        m(
-          '.chart-container',
-          Array.from(charts.values()).map((chart) =>
-            this.renderRemovableChart(chart, charts),
+        m(VerticalSplitContainer, {
+          // TODO: Can replace the leftPane Menu with QueryBuilder
+          leftPane: m(Menu, this.renderSelectableTablesMenuItems(trace, state)),
+          rightPane: Array.from(attrs.charts.values()).map((chart) =>
+            this.renderRemovableChart(chart, attrs.charts),
           ),
-        ),
+        }),
       ),
     );
   }
