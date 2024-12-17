@@ -22,6 +22,30 @@
       },
       "revId": "60d8b254b3b012723e717aa1c3ca0cbee0e4f93b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58ba5a1_ab74cd59",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-17T21:23:06Z",
+      "side": 1,
+      "message": "Yes that\u0027s why.",
+      "parentUuid": "a2dbc4d9_475b76d8",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "60d8b254b3b012723e717aa1c3ca0cbee0e4f93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
