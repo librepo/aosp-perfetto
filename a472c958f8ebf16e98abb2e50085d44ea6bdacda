@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5a6052_eb006482",
+        "filename": "src/tracing/service/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1143093
+      },
+      "writtenOn": "2024-12-17T15:01:22Z",
+      "side": 1,
+      "message": "Is payload_size guaranteed to be \u003e\u003d Patch::kSize?\n\n(If so, check there be a (D)CHECK for that?)",
+      "revId": "a472c958f8ebf16e98abb2e50085d44ea6bdacda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
