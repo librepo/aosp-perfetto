@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77a2da4_6cb6c381",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_bugreport.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please list columns",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f70b1e_da76d8ea",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/chrome_metadata.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ac2196_cb9c05a2",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please list columns",
+      "range": {
+        "startLine": 716,
+        "startChar": 15,
+        "endLine": 716,
+        "endChar": 16
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dba7e24_1c68189e",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/heap_graph_interleaved_object.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 82
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4ff838_72780873",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/heap_graph_interleaved_reference.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 52
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f311b503_6d145e58",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/heap_graph_object.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e102915e_afa75b37",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/heap_graph_reference.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 49
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbbf94a_32743a1d",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/heap_graph_two_locations.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "please inline file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a91d13_6094f447",
+        "filename": "test/trace_processor/diff_tests/tables/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-17T08:31:26Z",
+      "side": 1,
+      "message": "Please list columns",
+      "range": {
+        "startLine": 402,
+        "startChar": 22,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "0c7e5074486a8597feb6c61f6ceb9c6e63ac51cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
