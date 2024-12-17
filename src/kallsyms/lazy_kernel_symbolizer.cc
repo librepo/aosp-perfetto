@@ -18,12 +18,14 @@
 
 #include <string>
 
+#include <sys/file.h>
 #include <unistd.h>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/compiler.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/kallsyms/kernel_symbol_map.h"
 
@@ -32,35 +34,103 @@
 #endif
 
 namespace perfetto {
-
 namespace {
 
 const char kKallsymsPath[] = "/proc/kallsyms";
 const char kPtrRestrictPath[] = "/proc/sys/kernel/kptr_restrict";
 const char kLowerPtrRestrictAndroidProp[] = "security.lower_kptr_restrict";
 
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) && \
+    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_USERDEBUG_BUILD)
+// in-tree + debuggable android builds, not standalone
+const bool kUseAndroidProperty = true;
+#else
+const bool kUseAndroidProperty = false;
+#endif
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+const uint32_t kAndroidSharedKallsymsLockTimeoutMs = 2000;
+
+int GetKallsymsFdPassedByAndroidInit() {
+  const char* fd_str = getenv("ANDROID_FILE__proc_kallsyms");
+  if (!fd_str) {
+    PERFETTO_ELOG("Did not find kallsyms fd env variable");
+    return -1;
+  }
+  std::optional<int32_t> inherited_fd = base::CStringToInt32(fd_str);
+  if (!inherited_fd.has_value()) {
+    PERFETTO_ELOG("Malformed env variable value");
+    return -1;
+  }
+  return *inherited_fd;
+}
+
+size_t ParseInheritedAndroidKallsyms(KernelSymbolMap* symbol_map) {
+  int fd = GetKallsymsFdPassedByAndroidInit();
+  if (fd < 0)
+    return 0;
+
+  // We've inherited a special fd for kallsyms from init, but we might be
+  // sharing the underlying open file description with a concurrent process.
+  // Even if we use pread() for reading at absolute offsets, the underlying
+  // kernel seqfile is stateful and remembers where the last read stopped. In
+  // the worst case, two concurrent readers will cause a quadratic slowdown
+  // since the kernel reconstructs the seqfile from the beginning whenever two
+  // reads are not consequent.
+  // The chosen approach is to use provisional file locks to coordinate access.
+  // However we cannot use the special fd for locking, since the locks are based
+  // on the underlying open file description (in other words, both sharers will
+  // think they own the same lock). Therefore we open /proc/kallsyms again
+  // purely for locking purposes.
+  base::ScopedFile fd_for_lock = base::OpenFile(kKallsymsPath, O_RDONLY);
+  if (!fd_for_lock) {
+    PERFETTO_PLOG("Failed to open kallsyms for locking.");
+    return 0;
+  }
+
+  // Wait for the lock for a limited amount of time.
+  bool locked = false;
+  uint32_t retry_ms = 10;
+  uint32_t delay_attempts = kAndroidSharedKallsymsLockTimeoutMs / retry_ms;
+  for (size_t i = 0; i < delay_attempts; i++) {
+    if (flock(*fd_for_lock, LOCK_EX | LOCK_NB) == 0) {
+      locked = true;
+      break;
+    } else if (errno != EWOULDBLOCK) {
+      PERFETTO_PLOG("Unexpected error on flock(/proc/kallsyms).");
+      break;
+    }
+    usleep(retry_ms * 1000);
+  }
+
+  if (!locked) {
+    PERFETTO_LOG("Failed to lock for inherited kallsyms fd.");
+    return 0;
+  }
+
+  // Lock goes away when |fd_for_lock| gets closed at end of scope.
+  return symbol_map->Parse(fd);
+}
+#endif
+
 // This class takes care of temporarily lowering kptr_restrict and putting it
 // back to the original value if necessary. It solves the following problem:
-// When reading /proc/kallsyms on Linux/Android, the symbol addresses can be
-// masked out (i.e. they are all 00000000) through the kptr_restrict file.
-// On Android kptr_restrict defaults to 2. On Linux, it depends on the
-// distribution. On Android we cannot simply write() kptr_restrict ourselves.
-// Doing so requires the union of:
-// - filesystem ACLs: kptr_restrict is rw-r--r--// and owned by root.
-// - Selinux rules: kptr_restrict is labelled as proc_security and restricted.
-// - CAP_SYS_ADMIN: when writing to kptr_restrict, the kernel enforces that the
-//                  caller has the SYS_ADMIN capability at write() time.
-// The latter would be problematic, we don't want traced_probes to have that,
-// CAP_SYS_ADMIN is too broad.
-// Instead, we opt for the following model: traced_probes sets an Android
-// property introduced in S (security.lower_kptr_restrict); init (which
-// satisfies all the requirements above) in turn sets kptr_restrict.
-// On Linux and standalone builds, instead, we don't have many options. Either:
-// - The system administrator takes care of lowering kptr_restrict before
-//   tracing.
-// - The system administrator runs traced_probes as root / CAP_SYS_ADMIN and we
-//   temporarily lower and restore kptr_restrict ourselves.
-// This class deals with all these cases.
+// When reading /proc/kallsyms, the symbol addresses can be masked out (i.e.
+// they are all 00000000) through the kptr_restrict file. On Android
+// kptr_restrict defaults to 2. On Linux, it depends on the distribution.
+// Changing kptr_restrict has side-effects across the system and is a privileged
+// operation.
+//
+// On Android we cannot simply write() kptr_restrict ourselves. Instead, on
+// *release* builds, we inherit an fd with pinned visibility from init. The
+// fallback on *debuggable* builds is to ask init to temporarily lower
+// kptr_restrict via a sysprop introduced in S (security.lower_kptr_restrict).
+//
+// On Linux and standalone builds, we rely on either:
+// - the sysctls (kptr_restrict, perf_event_paranoid) or this process'
+//   capabilitied to be sufficient for addresses to be visible.
+// - this process to be running as root / CAP_SYS_ADMIN, in which case this
+//   class will attempt to temporarily override kptr_restrict ourselves.
 class ScopedKptrUnrestrict {
  public:
   ScopedKptrUnrestrict();   // Lowers kptr_restrict if necessary.
@@ -69,17 +139,9 @@ class ScopedKptrUnrestrict {
  private:
   static void WriteKptrRestrict(const std::string&);
 
-  static const bool kUseAndroidProperty;
   std::string initial_value_;
   bool restore_on_dtor_ = true;
 };
-
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-// This is true only on Android in-tree builds (not on standalone).
-const bool ScopedKptrUnrestrict::kUseAndroidProperty = true;
-#else
-const bool ScopedKptrUnrestrict::kUseAndroidProperty = false;
-#endif
 
 ScopedKptrUnrestrict::ScopedKptrUnrestrict() {
   if (LazyKernelSymbolizer::CanReadKernelSymbolAddresses()) {
@@ -154,12 +216,30 @@ KernelSymbolMap* LazyKernelSymbolizer::GetOrCreateKernelSymbolMap() {
   if (symbol_map_)
     return symbol_map_.get();
 
-  symbol_map_.reset(new KernelSymbolMap());
+  symbol_map_ = std::make_unique<KernelSymbolMap>();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  size_t num_syms = ParseInheritedAndroidKallsyms(symbol_map_.get());
+  if (num_syms) {
+    return symbol_map_.get();
+  }
+  // Reaching here means we've timed out on locking the inherited kallsyms due
+  // to a concurrent use (or some other error). On release builds, we give up
+  // and keep the symbol_map_ valid but with zero symbols. We rely on the
+  // calling code to eventually invoke Destroy() to fully reinitialise this
+  // symboliser.
+  if (!kUseAndroidProperty) {
+    return symbol_map_.get();
+  }
+  // On debuggable builds, we can fallthrough and try the previous approach.
+  PERFETTO_LOG("Falling back to ScopedKptrUnrestrict.");
+#endif
 
   // If kptr_restrict is set, try temporarily lifting it (it works only if
   // traced_probes is run as a privileged user).
   ScopedKptrUnrestrict kptr_unrestrict;
-  symbol_map_->Parse(kKallsymsPath);
+  auto fd = base::OpenFile(kKallsymsPath, O_RDONLY);
+  symbol_map_->Parse(*fd);
   return symbol_map_.get();
 }
 
