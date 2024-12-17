@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487378bd_23d6e76c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-17T18:38:43Z",
+      "side": 1,
+      "message": "Did we not agree we would not make any changes to the startup metric until we have metrics v2? Why are we doing this now?",
+      "revId": "5f52adffe371110c071adf74d564f931c3da8e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
