@@ -17,36 +17,45 @@ import {classNames} from '../base/classnames';
 import {DisposableStack} from '../base/disposable_stack';
 import {currentTargetOffset} from '../base/dom_utils';
 import {Bounds2D, Point2D, Vector2D} from '../base/geom';
-import {clamp} from '../base/math_utils';
+import {hasChildren} from '../base/mithril_utils';
 import {Icons} from '../base/semantic_icons';
 import {ButtonBar} from './button';
 import {Chip, ChipBar} from './chip';
 import {Icon} from './icon';
 import {MiddleEllipsis} from './middle_ellipsis';
+import {assertExists} from '../base/logging';
+import {HTMLAttrs} from './common';
+import {clamp} from '../base/math_utils';
 
 /**
  * The TrackWidget defines the look and style of a track.
  *
- * ┌──────────────────────────────────────────────────────────────────┐
- * │pf-track (grid)                                                   │
- * │┌─────────────────────────────────────────┐┌─────────────────────┐│
- * ││pf-track-shell                           ││pf-track-content     ││
- * ││┌───────────────────────────────────────┐││                     ││
- * │││pf-track-menubar (sticky)              │││                     ││
- * │││┌───────────────┐┌────────────────────┐│││                     ││
- * ││││pf-track-title ││pf-track-buttons    ││││                     ││
- * │││└───────────────┘└────────────────────┘│││                     ││
- * ││└───────────────────────────────────────┘││                     ││
- * │└─────────────────────────────────────────┘└─────────────────────┘│
- * └──────────────────────────────────────────────────────────────────┘
+ * ┌───────────────────────────────────────────────────────────────────────────┐
+ * │ pf-track                                                                  │
+ * |┌─────────────────────────────────────────────────────────────────────────┐|
+ * || pf-track__header                                                        ||
+ * │|┌─────────┐┌─────────────────────────────────────────┐┌─────────────────┐│|
+ * │|│::before ||pf-track__shell                          ││pf-track__content││|
+ * │|│(Indent) ||┌───────────────────────────────────────┐││                 ││|
+ * │|│         ||│pf-track__menubar (sticky)             │││                 ││|
+ * │|│         ||│┌───────────────┐┌────────────────────┐│││                 ││|
+ * │|│         ||││pf-track__title││pf-track__buttons   ││││                 ││|
+ * │|│         ||│└───────────────┘└────────────────────┘│││                 ││|
+ * │|│         ||└───────────────────────────────────────┘││                 ││|
+ * │|└─────────┘└─────────────────────────────────────────┘└─────────────────┘│|
+ * |└─────────────────────────────────────────────────────────────────────────┘|
+ * |┌─────────────────────────────────────────────────────────────────────────┐|
+ * || pf-track__children (if children supplied)                               ||
+ * |└─────────────────────────────────────────────────────────────────────────┘|
+ * └───────────────────────────────────────────────────────────────────────────┘
  */
 
-export interface TrackComponentAttrs {
+export interface TrackWidgetAttrs extends HTMLAttrs {
   // The title of this track.
   readonly title: string;
 
-  // The full path to this track.
-  readonly path?: string;
+  // Optional subtitle to display underneath the track name.
+  readonly subtitle?: string;
 
   // Show dropdown arrow and make clickable. Defaults to false.
   readonly collapsible?: boolean;
@@ -66,24 +75,11 @@ export interface TrackComponentAttrs {
   // Render this track in error colours.
   readonly error?: boolean;
 
-  // The integer indentation level of this track. If omitted, defaults to 0.
-  readonly indentationLevel?: number;
-
-  // Track titles are sticky. This is the offset in pixels from the top of the
-  // scrolling parent. Defaults to 0.
-  readonly topOffsetPx?: number;
-
   // Issues a scrollTo() on this DOM element at creation time. Default: false.
   readonly revealOnCreate?: boolean;
 
-  // Called when arrow clicked.
-  readonly onToggleCollapsed?: () => void;
-
   // Style the component differently if it has children.
-  readonly isSummary?: boolean;
-
-  // HTML id applied to the root element.
-  readonly id: string;
+  readonly summary?: boolean;
 
   // Whether to highlight the track or not.
   readonly highlight?: boolean;
@@ -91,84 +87,94 @@ export interface TrackComponentAttrs {
   // Whether the shell should be draggable and emit drag/drop events.
   readonly reorderable?: boolean;
 
-  // Mouse events.
-  readonly onTrackContentMouseMove?: (
-    pos: Point2D,
-    contentSize: Bounds2D,
-  ) => void;
-  readonly onTrackContentMouseOut?: () => void;
-  readonly onTrackContentClick?: (
-    pos: Point2D,
-    contentSize: Bounds2D,
-  ) => boolean;
+  // Amount to indent.
+  readonly depth?: number;
+
+  // Sticky top
+  readonly stickyTop?: number;
+
+  // Called when the track is expanded or collapsed (when the node is clicked).
+  onToggleCollapsed?(): void;
+
+  // Mouse events within the track content element.
+  onTrackContentMouseMove?(pos: Point2D, contentSize: Bounds2D): void;
+  onTrackContentMouseOut?(): void;
+  onTrackContentClick?(pos: Point2D, contentSize: Bounds2D): boolean;
 
   // If reorderable, these functions will be called when track shells are
   // dragged and dropped.
-  readonly onMoveBefore?: (nodeId: string) => void;
-  readonly onMoveAfter?: (nodeId: string) => void;
+  onMoveBefore?(nodeId: string): void;
+  onMoveAfter?(nodeId: string): void;
 }
 
-const TRACK_HEIGHT_MIN_PX = 18;
-const INDENTATION_LEVEL_MAX = 16;
-export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
+export class TrackWidget implements m.ClassComponent<TrackWidgetAttrs> {
   private readonly trash = new DisposableStack();
+  private mouseDownPos?: Vector2D;
+  private selectionOccurred = false;
 
-  view({attrs}: m.CVnode<TrackComponentAttrs>) {
+  view(vnode: m.CVnode<TrackWidgetAttrs>) {
+    const {attrs} = vnode;
+
     const {
-      indentationLevel = 0,
       collapsible,
       collapsed,
-      highlight,
-      heightPx,
       id,
-      isSummary,
+      summary,
+      heightPx,
+      ref,
+      depth = 0,
+      stickyTop = 0,
     } = attrs;
 
-    const trackHeight = Math.max(heightPx, TRACK_HEIGHT_MIN_PX);
     const expanded = collapsible && !collapsed;
+    const trackHeight = heightPx;
 
     return m(
       '.pf-track',
       {
         id,
-        className: classNames(
-          expanded && 'pf-expanded',
-          highlight && 'pf-highlight',
-          isSummary && 'pf-is-summary',
-        ),
         style: {
-          // Note: Sub-pixel track heights can mess with sticky elements.
-          // Round up to the nearest integer number of pixels.
-          '--indent': clamp(indentationLevel, 0, INDENTATION_LEVEL_MAX),
-          'height': `${Math.ceil(trackHeight)}px`,
+          '--height': trackHeight,
+          '--depth': clamp(depth, 0, 16),
+          '--sticky-top': Math.max(0, stickyTop),
         },
+        ref,
       },
-      this.renderShell(attrs),
-      this.renderContent(attrs),
+      m(
+        '.pf-track__header',
+        {
+          className: classNames(
+            summary && 'pf-track__header--summary',
+            expanded && 'pf-track__header--expanded',
+            summary && expanded && 'pf-track__header--expanded--summary',
+          ),
+        },
+        this.renderShell(attrs),
+        this.renderContent(attrs),
+      ),
+      hasChildren(vnode) && m('.pf-track__children', vnode.children),
     );
   }
 
-  oncreate(vnode: m.VnodeDOM<TrackComponentAttrs>) {
-    if (vnode.attrs.revealOnCreate) {
-      vnode.dom.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  oncreate({dom, attrs}: m.VnodeDOM<TrackWidgetAttrs>) {
+    if (attrs.revealOnCreate) {
+      dom.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     }
 
-    const popupTitleElement = vnode.dom.querySelector('.pf-track-title-popup')!;
-    const truncatedTitleElement = vnode.dom.querySelector(
-      '.pf-middle-ellipsis',
-    )!;
+    const popup = assertExists(dom.querySelector('.pf-track__title-popup'));
+    const title = assertExists(dom.querySelector('.pf-track__title'));
 
     const resizeObserver = new ResizeObserver(() => {
       // Work out whether to display a title popup on hover, based on whether
-      // the current title is ellipsized.
-      if (popupTitleElement.clientWidth > truncatedTitleElement.clientWidth) {
-        popupTitleElement.classList.add('pf-visible');
+      // the title is ellipsized.
+      if (popup.clientWidth > title.clientWidth) {
+        popup.classList.add('pf-track__title-popup--visible');
       } else {
-        popupTitleElement.classList.remove('pf-visible');
+        popup.classList.remove('pf-track__title-popup--visible');
       }
     });
-    resizeObserver.observe(truncatedTitleElement);
-    resizeObserver.observe(popupTitleElement);
+    resizeObserver.observe(title);
+    resizeObserver.observe(popup);
     this.trash.defer(() => resizeObserver.disconnect());
   }
 
@@ -176,41 +182,32 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
     this.trash.dispose();
   }
 
-  private renderShell(attrs: TrackComponentAttrs): m.Children {
-    const chips =
-      attrs.chips &&
-      m(
-        ChipBar,
-        attrs.chips.map((chip) =>
-          m(Chip, {label: chip, compact: true, rounded: true}),
-        ),
-      );
-
+  private renderShell(attrs: TrackWidgetAttrs): m.Children {
     const {
       id,
-      topOffsetPx = 0,
+      chips,
       collapsible,
       collapsed,
       reorderable = false,
       onMoveAfter = () => {},
       onMoveBefore = () => {},
+      buttons,
+      highlight,
     } = attrs;
 
     return m(
-      `.pf-track-shell[data-track-node-id=${id}]`,
+      `.pf-track__shell`,
       {
-        className: classNames(collapsible && 'pf-clickable'),
-        onclick: (e: MouseEvent) => {
-          // Block all clicks on the shell from propagating through to the
-          // canvas
-          e.stopPropagation();
-          if (collapsible) {
-            attrs.onToggleCollapsed?.();
-          }
+        className: classNames(
+          collapsible && 'pf-track__shell--clickable',
+          highlight && 'pf-track__shell--highlight',
+        ),
+        onclick: () => {
+          collapsible && attrs.onToggleCollapsed?.();
         },
         draggable: reorderable,
         ondragstart: (e: DragEvent) => {
-          e.dataTransfer?.setData('text/plain', id);
+          id && e.dataTransfer?.setData('text/plain', id);
         },
         ondragover: (e: DragEvent) => {
           if (!reorderable) {
@@ -219,11 +216,11 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
           const target = e.currentTarget as HTMLElement;
           const threshold = target.offsetHeight / 2;
           if (e.offsetY > threshold) {
-            target.classList.remove('pf-drag-before');
-            target.classList.add('pf-drag-after');
+            target.classList.remove('pf-track__shell--drag-before');
+            target.classList.add('pf-track__shell--drag-after');
           } else {
-            target.classList.remove('pf-drag-after');
-            target.classList.add('pf-drag-before');
+            target.classList.remove('pf-track__shell--drag-after');
+            target.classList.add('pf-track__shell--drag-before');
           }
         },
         ondragleave: (e: DragEvent) => {
@@ -233,8 +230,8 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
           const target = e.currentTarget as HTMLElement;
           const related = e.relatedTarget as HTMLElement | null;
           if (related && !target.contains(related)) {
-            target.classList.remove('pf-drag-after');
-            target.classList.remove('pf-drag-before');
+            target.classList.remove('pf-track__shell--drag-after');
+            target.classList.remove('pf-track__shell--drag-before');
           }
         },
         ondrop: (e: DragEvent) => {
@@ -251,104 +248,111 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
               onMoveBefore(id);
             }
           }
-          target.classList.remove('pf-drag-after');
-          target.classList.remove('pf-drag-before');
+          target.classList.remove('pf-track__shell--drag-after');
+          target.classList.remove('pf-track__shell--drag-before');
         },
       },
       m(
-        '.pf-track-menubar',
-        {
-          style: {
-            position: 'sticky',
-            top: `${topOffsetPx}px`,
-          },
-        },
+        '.pf-track__menubar',
+        collapsible &&
+          m(Icon, {
+            className: 'pf-track__collapse-button',
+            icon: collapsed ? Icons.ExpandDown : Icons.ExpandUp,
+          }),
         m(
-          'h1.pf-track-title',
+          MiddleEllipsis,
           {
-            ref: attrs.path, // TODO(stevegolton): Replace with aria tags?
+            className: 'pf-track__title',
+            text: attrs.title,
           },
-          collapsible &&
-            m(Icon, {icon: collapsed ? Icons.ExpandDown : Icons.ExpandUp}),
-          m(
-            MiddleEllipsis,
-            {text: attrs.title},
-            m('.pf-track-title-popup', attrs.title),
-          ),
-          chips,
+          m('.pf-track__title-popup', attrs.title),
         ),
+        chips &&
+          m(
+            ChipBar,
+            {className: 'pf-track__chips'},
+            chips.map((chip) =>
+              m(Chip, {label: chip, compact: true, rounded: true}),
+            ),
+          ),
         m(
           ButtonBar,
           {
-            className: 'pf-track-buttons',
+            className: 'pf-track__buttons',
             // Block button clicks from hitting the shell's on click event
             onclick: (e: MouseEvent) => e.stopPropagation(),
           },
-          attrs.buttons,
+          buttons,
         ),
+        attrs.subtitle &&
+          !showSubtitleInContent(attrs) &&
+          m('.pf-track__subtitle', m(MiddleEllipsis, {text: attrs.subtitle})),
       ),
     );
   }
 
-  private mouseDownPos?: Vector2D;
-  private selectionOccurred = false;
-
-  private renderContent(attrs: TrackComponentAttrs): m.Children {
+  private renderContent(attrs: TrackWidgetAttrs): m.Children {
     const {
-      heightPx,
       onTrackContentMouseMove,
       onTrackContentMouseOut,
       onTrackContentClick,
+      error,
     } = attrs;
-    const trackHeight = Math.max(heightPx, TRACK_HEIGHT_MIN_PX);
 
-    return m('.pf-track-content', {
-      style: {
-        height: `${trackHeight}px`,
-      },
-      className: classNames(attrs.error && 'pf-track-content-error'),
-      onmousemove: (e: MouseEvent) => {
-        onTrackContentMouseMove?.(
-          currentTargetOffset(e),
-          getTargetContainerSize(e),
-        );
-      },
-      onmouseout: () => {
-        onTrackContentMouseOut?.();
-      },
-      onmousedown: (e: MouseEvent) => {
-        this.mouseDownPos = currentTargetOffset(e);
-      },
-      onmouseup: (e: MouseEvent) => {
-        if (!this.mouseDownPos) return;
-        if (
-          this.mouseDownPos.sub(currentTargetOffset(e)).manhattanDistance > 1
-        ) {
-          this.selectionOccurred = true;
-        }
-        this.mouseDownPos = undefined;
-      },
-      onclick: (e: MouseEvent) => {
-        // This click event occurs after any selection mouse up/drag events
-        // so we have to look if the mouse moved during this click to know
-        // if a selection occurred.
-        if (this.selectionOccurred) {
-          this.selectionOccurred = false;
-          return;
-        }
-
-        // Returns true if something was selected, so stop propagation.
-        if (
-          onTrackContentClick?.(
+    return m(
+      '.pf-track__canvas',
+      {
+        className: classNames(error && 'pf-track__canvas--error'),
+        onmousemove: (e: MouseEvent) => {
+          onTrackContentMouseMove?.(
             currentTargetOffset(e),
             getTargetContainerSize(e),
-          )
-        ) {
-          e.stopPropagation();
-        }
+          );
+        },
+        onmouseout: () => {
+          onTrackContentMouseOut?.();
+        },
+        onmousedown: (e: MouseEvent) => {
+          this.mouseDownPos = currentTargetOffset(e);
+        },
+        onmouseup: (e: MouseEvent) => {
+          if (!this.mouseDownPos) return;
+          if (
+            this.mouseDownPos.sub(currentTargetOffset(e)).manhattanDistance > 1
+          ) {
+            this.selectionOccurred = true;
+          }
+          this.mouseDownPos = undefined;
+        },
+        onclick: (e: MouseEvent) => {
+          // This click event occurs after any selection mouse up/drag events
+          // so we have to look if the mouse moved during this click to know
+          // if a selection occurred.
+          if (this.selectionOccurred) {
+            this.selectionOccurred = false;
+            return;
+          }
+
+          // Returns true if something was selected, so stop propagation.
+          if (
+            onTrackContentClick?.(
+              currentTargetOffset(e),
+              getTargetContainerSize(e),
+            )
+          ) {
+            e.stopPropagation();
+          }
+        },
       },
-    });
+      attrs.subtitle &&
+        showSubtitleInContent(attrs) &&
+        m(MiddleEllipsis, {text: attrs.subtitle}),
+    );
   }
+}
+
+function showSubtitleInContent(attrs: TrackWidgetAttrs) {
+  return attrs.summary && !attrs.collapsed;
 }
 
 function getTargetContainerSize(event: MouseEvent): Bounds2D {
