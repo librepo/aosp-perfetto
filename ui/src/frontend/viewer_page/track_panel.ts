@@ -13,9 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {canvasClip, canvasSave} from '../../base/canvas_utils';
 import {classNames} from '../../base/classnames';
-import {Bounds2D, Size2D, VerticalBounds} from '../../base/geom';
+import {Bounds2D} from '../../base/geom';
 import {Icons} from '../../base/semantic_icons';
 import {TimeScale} from '../../base/time_scale';
 import {RequiredField} from '../../base/utils';
@@ -23,16 +22,13 @@ import {featureFlags} from '../../core/feature_flags';
 import {raf} from '../../core/raf_scheduler';
 import {TraceImpl} from '../../core/trace_impl';
 import {TrackRenderer} from '../../core/track_manager';
-import {TrackDescriptor, TrackRenderContext} from '../../public/track';
+import {TrackDescriptor} from '../../public/track';
 import {TrackNode} from '../../public/workspace';
 import {Button} from '../../widgets/button';
 import {Intent} from '../../widgets/common';
 import {Popup, PopupPosition} from '../../widgets/popup';
 import {TrackWidget} from '../../widgets/track_widget';
 import {Tree, TreeNode} from '../../widgets/tree';
-import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from '../css_constants';
-import {Panel} from './panel_container';
-import {calculateResolution} from './resolution';
 
 const SHOW_TRACK_DETAILS_BUTTON = featureFlags.register({
   id: 'showTrackDetailsButton',
@@ -41,52 +37,26 @@ const SHOW_TRACK_DETAILS_BUTTON = featureFlags.register({
   defaultValue: false,
 });
 
-// Default height of a track element that has no track, or is collapsed.
-// Note: This is designed to roughly match the height of a cpu slice track.
-export const DEFAULT_TRACK_HEIGHT_PX = 30;
-
-interface TrackPanelAttrs {
+export interface TrackPanelAttrs {
   readonly trace: TraceImpl;
   readonly node: TrackNode;
-  readonly indentationLevel: number;
   readonly trackRenderer?: TrackRenderer;
   readonly revealOnCreate?: boolean;
-  readonly topOffsetPx: number;
   readonly reorderable?: boolean;
+  readonly heightPx: number;
+  readonly depth: number;
+  readonly stickyTop: number;
 }
 
-export class TrackPanel implements Panel {
-  readonly kind = 'panel';
-  readonly selectable = true;
-  readonly trackNode?: TrackNode;
-
-  private readonly attrs: TrackPanelAttrs;
-
-  constructor(attrs: TrackPanelAttrs) {
-    this.attrs = attrs;
-    this.trackNode = attrs.node;
-  }
-
-  get heightPx(): number {
-    const {trackRenderer, node} = this.attrs;
-
-    // If the node is a summary track and is expanded, shrink it to save
-    // vertical real estate).
-    if (node.isSummary && node.expanded) return DEFAULT_TRACK_HEIGHT_PX;
-
-    // Otherwise return the height of the track, if we have one.
-    return trackRenderer?.track.getHeight() ?? DEFAULT_TRACK_HEIGHT_PX;
-  }
-
-  render(): m.Children {
+export class TrackPanel implements m.ClassComponent<TrackPanelAttrs> {
+  view({attrs, children}: m.CVnode<TrackPanelAttrs>) {
     const {
       node,
-      indentationLevel,
       trackRenderer,
       revealOnCreate,
-      topOffsetPx,
       reorderable = false,
-    } = this.attrs;
+      heightPx,
+    } = attrs;
 
     const error = trackRenderer?.getError();
 
@@ -98,139 +68,96 @@ export class TrackPanel implements Panel {
       // We don't want summary tracks to be pinned as they rarely have
       // useful information.
       !node.isSummary && renderPinButton(node),
-      this.renderAreaSelectionCheckbox(node),
+      this.renderAreaSelectionCheckbox(attrs.trace, node),
       error && renderCrashButton(error, trackRenderer?.desc.pluginId),
     ];
 
     let scrollIntoView = false;
-    const tracks = this.attrs.trace.tracks;
+    const tracks = attrs.trace.tracks;
     if (tracks.scrollToTrackNodeId === node.id) {
       tracks.scrollToTrackNodeId = undefined;
       scrollIntoView = true;
     }
 
-    return m(TrackWidget, {
-      id: node.id,
-      title: node.title,
-      subtitle: trackRenderer?.desc.subtitle,
-      path: node.fullPath.join('/'),
-      heightPx: this.heightPx,
-      error: Boolean(trackRenderer?.getError()),
-      chips: trackRenderer?.desc.chips,
-      indentationLevel,
-      topOffsetPx,
-      buttons,
-      revealOnCreate: revealOnCreate || scrollIntoView,
-      collapsible: node.hasChildren,
-      collapsed: node.collapsed,
-      highlight: this.isHighlighted(node),
-      isSummary: node.isSummary,
-      reorderable,
-      onToggleCollapsed: () => {
-        node.hasChildren && node.toggleCollapsed();
-      },
-      onTrackContentMouseMove: (pos, bounds) => {
-        const timescale = this.getTimescaleForBounds(bounds);
-        trackRenderer?.track.onMouseMove?.({
-          ...pos,
-          timescale,
-        });
-        raf.scheduleCanvasRedraw();
-      },
-      onTrackContentMouseOut: () => {
-        trackRenderer?.track.onMouseOut?.();
-        raf.scheduleCanvasRedraw();
-      },
-      onTrackContentClick: (pos, bounds) => {
-        const timescale = this.getTimescaleForBounds(bounds);
-        raf.scheduleCanvasRedraw();
-        return (
-          trackRenderer?.track.onMouseClick?.({
+    return m(
+      TrackWidget,
+      {
+        id: node.id,
+        title: node.title,
+        subtitle: trackRenderer?.desc.subtitle,
+        ref: node.fullPath.join('/'),
+        heightPx,
+        error: Boolean(trackRenderer?.getError()),
+        chips: trackRenderer?.desc.chips,
+        buttons,
+        revealOnCreate: revealOnCreate || scrollIntoView,
+        collapsible: node.hasChildren,
+        collapsed: node.collapsed,
+        highlight: this.isHighlighted(attrs.trace, node),
+        summary: node.isSummary,
+        reorderable,
+        depth: attrs.depth,
+        stickyTop: attrs.stickyTop,
+        onToggleCollapsed: () => {
+          node.hasChildren && node.toggleCollapsed();
+        },
+        onTrackContentMouseMove: (pos, bounds) => {
+          const timescale = this.getTimescaleForBounds(attrs.trace, bounds);
+          trackRenderer?.track.onMouseMove?.({
             ...pos,
             timescale,
-          }) ?? false
-        );
+          });
+          raf.scheduleCanvasRedraw();
+        },
+        onTrackContentMouseOut: () => {
+          trackRenderer?.track.onMouseOut?.();
+          raf.scheduleCanvasRedraw();
+        },
+        onTrackContentClick: (pos, bounds) => {
+          const timescale = this.getTimescaleForBounds(attrs.trace, bounds);
+          raf.scheduleCanvasRedraw();
+          return (
+            trackRenderer?.track.onMouseClick?.({
+              ...pos,
+              timescale,
+            }) ?? false
+          );
+        },
+        onupdate: () => {
+          trackRenderer?.track.onFullRedraw?.();
+        },
+        onMoveBefore: (nodeId: string) => {
+          const targetNode = node.workspace?.getTrackById(nodeId);
+          if (targetNode !== undefined) {
+            // Insert the target node before this one
+            targetNode.parent?.addChildBefore(targetNode, node);
+          }
+        },
+        onMoveAfter: (nodeId: string) => {
+          const targetNode = node.workspace?.getTrackById(nodeId);
+          if (targetNode !== undefined) {
+            // Insert the target node after this one
+            targetNode.parent?.addChildAfter(targetNode, node);
+          }
+        },
       },
-      onupdate: () => {
-        trackRenderer?.track.onFullRedraw?.();
-      },
-      onMoveBefore: (nodeId: string) => {
-        const targetNode = node.workspace?.getTrackById(nodeId);
-        if (targetNode !== undefined) {
-          // Insert the target node before this one
-          targetNode.parent?.addChildBefore(targetNode, node);
-        }
-      },
-      onMoveAfter: (nodeId: string) => {
-        const targetNode = node.workspace?.getTrackById(nodeId);
-        if (targetNode !== undefined) {
-          // Insert the target node after this one
-          targetNode.parent?.addChildAfter(targetNode, node);
-        }
-      },
-    });
+      children,
+    );
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D) {
-    const {trackRenderer: tr, node} = this.attrs;
-
-    // Don't render if expanded and isSummary
-    if (node.isSummary && node.expanded) {
-      return;
-    }
-
-    const trackSize = {
-      width: size.width - TRACK_SHELL_WIDTH,
-      height: size.height,
-    };
-
-    using _ = canvasSave(ctx);
-    ctx.translate(TRACK_SHELL_WIDTH, 0);
-    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
-
-    const visibleWindow = this.attrs.trace.timeline.visibleWindow;
-    const timescale = new TimeScale(visibleWindow, {
-      left: 0,
-      right: trackSize.width,
-    });
-
-    if (tr) {
-      if (!tr.getError()) {
-        const trackRenderCtx: TrackRenderContext = {
-          trackUri: tr.desc.uri,
-          visibleWindow,
-          size: trackSize,
-          resolution: calculateResolution(visibleWindow, trackSize.width),
-          ctx,
-          timescale,
-        };
-        tr.render(trackRenderCtx);
-      }
-    }
-
-    this.highlightIfTrackInAreaSelection(ctx, timescale, node, trackSize);
-  }
-
-  getSliceVerticalBounds(depth: number): VerticalBounds | undefined {
-    if (this.attrs.trackRenderer === undefined) {
-      return undefined;
-    }
-    return this.attrs.trackRenderer.track.getSliceVerticalBounds?.(depth);
-  }
-
-  private getTimescaleForBounds(bounds: Bounds2D) {
-    const timeWindow = this.attrs.trace.timeline.visibleWindow;
+  private getTimescaleForBounds(trace: TraceImpl, bounds: Bounds2D) {
+    const timeWindow = trace.timeline.visibleWindow;
     return new TimeScale(timeWindow, {
       left: 0,
       right: bounds.right - bounds.left,
     });
   }
 
-  private isHighlighted(node: TrackNode) {
+  private isHighlighted(trace: TraceImpl, node: TrackNode) {
     // The track should be highlighted if the current search result matches this
     // track or one of its children.
-    const searchIndex = this.attrs.trace.search.resultIndex;
-    const searchResults = this.attrs.trace.search.searchResults;
+    const searchIndex = trace.search.resultIndex;
+    const searchResults = trace.search.searchResults;
 
     if (searchIndex !== -1 && searchResults !== undefined) {
       const uri = searchResults.trackUris[searchIndex];
@@ -243,7 +170,7 @@ export class TrackPanel implements Panel {
       }
     }
 
-    const curSelection = this.attrs.trace.selection;
+    const curSelection = trace.selection;
     if (
       curSelection.selection.kind === 'track' &&
       curSelection.selection.trackUri === node.uri
@@ -254,46 +181,11 @@ export class TrackPanel implements Panel {
     return false;
   }
 
-  private highlightIfTrackInAreaSelection(
-    ctx: CanvasRenderingContext2D,
-    timescale: TimeScale,
+  private renderAreaSelectionCheckbox(
+    trace: TraceImpl,
     node: TrackNode,
-    size: Size2D,
-  ) {
-    const selection = this.attrs.trace.selection.selection;
-    if (selection.kind !== 'area') {
-      return;
-    }
-
-    const tracksWithUris = node.flatTracks.filter(
-      (t) => t.uri !== undefined,
-    ) as ReadonlyArray<RequiredField<TrackNode, 'uri'>>;
-
-    let selected = false;
-    if (node.isSummary) {
-      selected = tracksWithUris.some((track) =>
-        selection.trackUris.includes(track.uri),
-      );
-    } else {
-      if (node.uri) {
-        selected = selection.trackUris.includes(node.uri);
-      }
-    }
-
-    if (selected) {
-      const selectedAreaDuration = selection.end - selection.start;
-      ctx.fillStyle = SELECTION_FILL_COLOR;
-      ctx.fillRect(
-        timescale.timeToPx(selection.start),
-        0,
-        timescale.durationToPx(selectedAreaDuration),
-        size.height,
-      );
-    }
-  }
-
-  private renderAreaSelectionCheckbox(node: TrackNode): m.Children {
-    const selectionManager = this.attrs.trace.selection;
+  ): m.Children {
+    const selectionManager = trace.selection;
     const selection = selectionManager.selection;
     if (selection.kind === 'area') {
       if (node.isSummary) {
