@@ -33,6 +33,24 @@
       "message": "I arrived late, but strong +1. I feel i wanted to do this myself for so long.",
       "revId": "b8708b8d344573818a89305f2abc35cb9b14072f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0171dd1e_2d0cf846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-17T09:01:01Z",
+      "side": 1,
+      "message": "Agreed, it seems almost a third of the files in frontend are specific to the viewer page, and a lot of the rest can be moved to components, widgets, or plugins.",
+      "parentUuid": "befbb2ec_be962f9d",
+      "revId": "b8708b8d344573818a89305f2abc35cb9b14072f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
