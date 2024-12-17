@@ -212,12 +212,12 @@ class TrackTracker {
     base::ignore_result(dimensions_schema);
   }
 
-  base::FlatHashMap<uint64_t, TrackId, base::AlreadyHashed<uint64_t>>
-      tracks_new_;
+  base::FlatHashMap<uint64_t, TrackId, base::AlreadyHashed<uint64_t>> tracks_;
 
   const StringId source_key_;
   const StringId trace_id_key_;
   const StringId trace_id_is_process_scoped_key_;
+  const StringId upid_;
   const StringId source_scope_key_;
   const StringId chrome_source_;
 
