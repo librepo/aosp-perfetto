@@ -111,6 +111,30 @@
       },
       "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d502c5f_2175a14c",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-18T17:41:30Z",
+      "side": 1,
+      "message": "D\u0027oh! I was looking at a different version I had locally ... pardon my mistake. Fixed.",
+      "parentUuid": "f53a4684_baf06b0f",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
