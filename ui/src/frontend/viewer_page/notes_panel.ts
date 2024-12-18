@@ -26,6 +26,9 @@ import {Button, ButtonBar} from '../../widgets/button';
 import {TRACK_SHELL_WIDTH} from '../css_constants';
 import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
 import {Panel} from './panel_container';
+import {Select} from '../../widgets/select';
+import {Icons} from '../../base/semantic_icons';
+import {MenuItem, PopupMenu2} from '../../widgets/menu';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -64,6 +67,8 @@ export class NotesPanel implements Panel {
     const allCollapsed = this.trace.workspace.flatTracks.every(
       (n) => n.collapsed,
     );
+
+    const workspaces = this.trace.workspaces;
 
     return m(
       '.notes-panel',
@@ -114,7 +119,6 @@ export class NotesPanel implements Panel {
           },
           title: allCollapsed ? 'Expand all' : 'Collapse all',
           icon: allCollapsed ? 'unfold_more' : 'unfold_less',
-          compact: true,
         }),
         m(Button, {
           onclick: (e: Event) => {
@@ -126,8 +130,73 @@ export class NotesPanel implements Panel {
           },
           title: 'Clear all pinned tracks',
           icon: 'clear_all',
-          compact: true,
         }),
+        m(
+          Select,
+          {
+            className: 'pf-toolbar__workspace-selector',
+            onchange: async (e) => {
+              const value = (e.target as HTMLSelectElement).value;
+              if (value === 'new-workspace') {
+                const workspaceName = await this.trace.omnibox.prompt(
+                  'Name the workspace...',
+                );
+                if (workspaceName) {
+                  const ws = workspaces.createEmptyWorkspace(workspaceName);
+                  workspaces.switchWorkspace(ws);
+                }
+              } else {
+                const ws = workspaces.all.find(({id}) => id === value);
+                ws && this.trace?.workspaces.switchWorkspace(ws);
+              }
+            },
+          },
+          workspaces.all
+            .map((ws) => {
+              return m('option', {
+                value: `${ws.id}`,
+                label: ws.title,
+                selected: ws === this.trace?.workspace,
+              });
+            })
+            .concat([
+              m('option', {
+                value: 'new-workspace',
+                label: 'New workspace...',
+              }),
+            ]),
+        ),
+        m(
+          PopupMenu2,
+          {
+            trigger: m(Button, {icon: 'more_vert'}),
+          },
+          m(MenuItem, {
+            icon: Icons.Delete,
+            label: 'Delete',
+            disabled:
+              workspaces.currentWorkspace === workspaces.defaultWorkspace,
+            onclick: () => {
+              workspaces.removeWorkspace(workspaces.currentWorkspace);
+              raf.scheduleFullRedraw();
+            },
+          }),
+          m(MenuItem, {
+            icon: 'edit',
+            label: 'Rename',
+            disabled:
+              workspaces.currentWorkspace === workspaces.defaultWorkspace,
+            onclick: async () => {
+              const newName = await this.trace.omnibox.prompt(
+                'Enter a new name...',
+              );
+              if (newName) {
+                workspaces.currentWorkspace.title = newName;
+              }
+              raf.scheduleFullRedraw();
+            },
+          }),
+        ),
         // TODO(stevegolton): Re-introduce this when we fix track filtering
         // m(TextInput, {
         //   placeholder: 'Filter tracks...',
