@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfa75aa_890f40a6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/device.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-18T08:12:48Z",
+      "side": 1,
+      "message": "Maybe we are at the stage in which we can make all of those separate tables (table per device) and then union them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "9c2f0fd83f99f39ecc672208ef7854489869f199",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
