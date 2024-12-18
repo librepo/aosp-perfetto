@@ -16,6 +16,24 @@
       "message": "Is payload_size guaranteed to be \u003e\u003d Patch::kSize?\n\n(If so, check there be a (D)CHECK for that?)",
       "revId": "a472c958f8ebf16e98abb2e50085d44ea6bdacda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ed681c_bdde94bc",
+        "filename": "src/tracing/service/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-18T20:58:01Z",
+      "side": 1,
+      "message": "Argh. See, that\u0027s why I like pointer arithmetic, I find it easier to think about because you go \"is the pointer within the region I want to target?\" rather than trying to be clever at math. I\u0027m an engineer not a mathematician.\nAnyhow, sent aosp/3421886.\nThanks a lot",
+      "parentUuid": "7a5a6052_eb006482",
+      "revId": "a472c958f8ebf16e98abb2e50085d44ea6bdacda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
