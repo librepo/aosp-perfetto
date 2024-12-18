@@ -59,7 +59,7 @@ constexpr auto kProcessCounterTrackBlueprint = tracks::CounterBlueprint(
     tracks::DynamicNameBlueprint());
 
 constexpr auto kGlobalCounterTrackBlueprint = tracks::CounterBlueprint(
-    "global_track_event",
+    "global_counter_track_event",
     tracks::DynamicUnitBlueprint(),
     tracks::DimensionBlueprints(tracks::LongDimensionBlueprint("track_uuid")),
     tracks::DynamicNameBlueprint());
