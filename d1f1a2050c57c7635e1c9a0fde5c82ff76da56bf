@@ -34,6 +34,24 @@
       "parentUuid": "5ef3d2b2_4ddaac32",
       "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b06facc_b2afd49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-18T15:57:14Z",
+      "side": 1,
+      "message": "IIUC, content in the SplitPanel has a different meaning right? The drawer content is considered supplemental to the main content. In this container, both the left and right panes would tecnically have the same level of importance since neither is fully collapsible.",
+      "parentUuid": "3116c198_91e53c2d",
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
