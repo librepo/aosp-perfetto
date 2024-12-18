@@ -22,6 +22,30 @@
       },
       "revId": "9c2f0fd83f99f39ecc672208ef7854489869f199",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bb52b5_17fdd663",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/device.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-18T18:16:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "abfa75aa_890f40a6",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "9c2f0fd83f99f39ecc672208ef7854489869f199",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
