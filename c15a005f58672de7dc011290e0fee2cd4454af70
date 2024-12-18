@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4e4cef_55e876e5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-18T11:31:55Z",
+      "side": 1,
+      "message": "I will undo all changes to this file once https://crrev.com/c/6097542 is submitted and rolled into Perfetto.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "c15a005f58672de7dc011290e0fee2cd4454af70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
