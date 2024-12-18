@@ -87,6 +87,30 @@
       },
       "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53a4684_baf06b0f",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:52:31Z",
+      "side": 1,
+      "message": "This should be CAPS_SNAKE_CASE too.\n\nWe use the google TS style guide: See go/tsjs-style#naming-rules-by-identifier-type go/tsjs-style#identifiers-constants for relevant sections.",
+      "parentUuid": "e80e55a3_1faed178",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
