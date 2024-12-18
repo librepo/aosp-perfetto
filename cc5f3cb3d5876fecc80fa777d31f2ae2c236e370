@@ -1,0 +1,450 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2a9cf7_77ee9946",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "Please use the CPU dimension from tracks_common.h",
+      "range": {
+        "startLine": 3961,
+        "startChar": 54,
+        "endLine": 3961,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "25cbcecc_356d9d69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3961,
+                "startChar": 0,
+                "endLine": 3962,
+                "endChar": 0
+              },
+              "replacement": "                                    tracks::DimensionBlueprints(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17df332e_85b069f7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "Please use FnName and add the CPU to the name. Also this should be formatted CPU Hotplug \u003ccpu numnber\u003e for consistency with everything else.",
+      "range": {
+        "startLine": 3962,
+        "startChar": 65,
+        "endLine": 3962,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "953e7c51_6afadbb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3962,
+                "startChar": 0,
+                "endLine": 3963,
+                "endChar": 0
+              },
+              "replacement": "                                    tracks::FnNameBlueprint([](uint32_t cpu) {\n                                      return base::StackString\u003c255\u003e(\n                                          \"CPU Hotplug %u\", cpu);\n                                    }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51facd5b_4e6ee55d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "This is irrelevant, it\u0027s the CPU the ftrace event was logged on. I don\u0027t think you want to do anything with this.",
+      "range": {
+        "startLine": 3967,
+        "startChar": 0,
+        "endLine": 3967,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c35f023_1d17ed5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3967,
+                "startChar": 0,
+                "endLine": 3968,
+                "endChar": 0
+              },
+              "replacement": "                                   uint32_t pid,\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4002,
+                "startChar": 0,
+                "endLine": 4003,
+                "endChar": 0
+              },
+              "replacement": "        inserter-\u003eAddArg(cpu_id_, Variadic::UnsignedInteger(pid));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56222b6_ffd31721",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "just blob",
+      "range": {
+        "startLine": 3974,
+        "startChar": 66,
+        "endLine": 3975,
+        "endChar": 74
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d493088_74bc7f25",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "just blob",
+      "range": {
+        "startLine": 3983,
+        "startChar": 10,
+        "endLine": 3983,
+        "endChar": 30
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af49b96d_ffdd0f6b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3998,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "Please remove track compression, as discussed almost certainly this is unnecessary.",
+      "range": {
+        "startLine": 3996,
+        "startChar": 0,
+        "endLine": 3998,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ad265f8_463bcd33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3653,
+                "startChar": 0,
+                "endLine": 3659,
+                "endChar": 0
+              },
+              "replacement": "constexpr auto kFuncgraphBlueprint \u003d\n    tracks::SliceBlueprint(\"cpu_funcgraph\",\n                           tracks::DimensionBlueprints(),\n                           tracks::StaticNameBlueprint(\"funcgraph\"));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3681,
+                "startChar": 0,
+                "endLine": 3683,
+                "endChar": 0
+              },
+              "replacement": "    track \u003d context_-\u003etrack_tracker-\u003eInternTrack(kFuncgraphBlueprint);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3703,
+                "startChar": 0,
+                "endLine": 3705,
+                "endChar": 0
+              },
+              "replacement": "    track \u003d context_-\u003etrack_tracker-\u003eInternTrack(kFuncgraphBlueprint);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3960,
+                "startChar": 0,
+                "endLine": 3963,
+                "endChar": 0
+              },
+              "replacement": "    tracks::SliceBlueprint(\"cpu_hotplug\",\n                           tracks::DimensionBlueprints(),\n                           tracks::StaticNameBlueprint(\"Hotplug CPU\"));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3997,
+                "startChar": 0,
+                "endLine": 3999,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003etrack_tracker-\u003eInternTrack(\n      kCpuHpBlueprint, tracks::Dimensions(cookie));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4016,
+                "startChar": 0,
+                "endLine": 4018,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003etrack_tracker-\u003eInternTrack(\n      kCpuHpBlueprint, tracks::Dimensions(cookie));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf147ac_f7b5b59f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4002,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "Remove as this is irrelevant as above",
+      "range": {
+        "startLine": 4002,
+        "startChar": 0,
+        "endLine": 4002,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "836df8a5_b4e2b8ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4002,
+                "startChar": 0,
+                "endLine": 4003,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517a1af2_b5cbc1ab",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "This is automatically addded to the track dimensisons so it\u0027s just wasting memory adding this here.",
+      "range": {
+        "startLine": 4003,
+        "startChar": 0,
+        "endLine": 4003,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3634cd3b_2e4cbc85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3969,
+                "startChar": 0,
+                "endLine": 3970,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3976,
+                "startChar": 0,
+                "endLine": 3977,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3984,
+                "startChar": 0,
+                "endLine": 3985,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4003,
+                "startChar": 0,
+                "endLine": 4004,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f458ca_620d3c27",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "You don\u0027t need to recompute the name, it\u0027s implicitly the one going to be ended (i.e. we will end the most recent one).",
+      "range": {
+        "startLine": 4012,
+        "startChar": 0,
+        "endLine": 4015,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73a146f5_0817feec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4013,
+                "startChar": 0,
+                "endLine": 4015,
+                "endChar": 0
+              },
+              "replacement": "  int64_t cookie \u003d cpuhp_exit_slice_cookies_.back();\n  cpuhp_exit_slice_cookies_.pop_back();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f5c2fc_16283ebf",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T00:32:14Z",
+      "side": 1,
+      "message": "Please just inline this.",
+      "range": {
+        "startLine": 4019,
+        "startChar": 1,
+        "endLine": 4023,
+        "endChar": 1
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
