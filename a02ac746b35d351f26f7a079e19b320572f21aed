@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8038abbd_67053ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-18T19:23:50Z",
+      "side": 1,
+      "message": "Lalit: can you PTAL to ui/src/trace_processor/proto_ring_buffer.ts\nSteve: can you PTAL to the rest?",
+      "revId": "a02ac746b35d351f26f7a079e19b320572f21aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
