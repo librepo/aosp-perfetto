@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "929e3f53_9c9b49fa",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:52:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "81291dd7_137ba47e",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d898b4_0cef5750",
@@ -267,6 +291,30 @@
       "side": 1,
       "message": "Sure but below you can just do sum(cast_double!(cnt))\n\nAlso please prefer the cast macros to using CAST directly.",
       "parentUuid": "bf46815b_f8e97a5d",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f313435d_ad2fb22c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:52:01Z",
+      "side": 1,
+      "message": "doesn\u0027t `cast_double!(sum(cnt)) / frame_cnt` work, so we cast only once?",
+      "parentUuid": "2d3ce7d7_db2ea1fb",
       "range": {
         "startLine": 149,
         "startChar": 0,
