@@ -251,6 +251,30 @@
       },
       "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3ce7d7_db2ea1fb",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T13:36:37Z",
+      "side": 1,
+      "message": "Sure but below you can just do sum(cast_double!(cnt))\n\nAlso please prefer the cast macros to using CAST directly.",
+      "parentUuid": "bf46815b_f8e97a5d",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
