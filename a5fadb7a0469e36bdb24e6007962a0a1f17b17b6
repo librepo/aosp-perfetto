@@ -16,6 +16,24 @@
       "message": "Ehh, not sure about it. Type is such an overloaded word, that maybe everywhere except track itself, we should call it track_type?\n\nIn here it looks like blueprint type",
       "revId": "a5fadb7a0469e36bdb24e6007962a0a1f17b17b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de059f_994d03d8",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T12:25:39Z",
+      "side": 1,
+      "message": "But we are getting the type from a blueprint? I don\u0027t think we need to disambiguate a field on the class?",
+      "parentUuid": "601f587d_a2e73294",
+      "revId": "a5fadb7a0469e36bdb24e6007962a0a1f17b17b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
