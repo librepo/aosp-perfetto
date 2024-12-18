@@ -74,12 +74,19 @@
 
   .notes-panel {
     height: 20px;
+
     .pf-toolbar {
       width: var(--track-shell-width);
       padding-inline: 3px;
+      border-right: 2px solid transparent;
+      align-items: baseline;
 
       > .pf-text-input {
         flex: auto;
+      }
+
+      &__workspace-selector {
+        flex: 1;
       }
     }
   }
