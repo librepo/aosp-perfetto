@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601f587d_a2e73294",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-18T08:04:59Z",
+      "side": 1,
+      "message": "Ehh, not sure about it. Type is such an overloaded word, that maybe everywhere except track itself, we should call it track_type?\n\nIn here it looks like blueprint type",
+      "revId": "a5fadb7a0469e36bdb24e6007962a0a1f17b17b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
