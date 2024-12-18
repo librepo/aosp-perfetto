@@ -57,6 +57,30 @@
       ],
       "revId": "a02ac746b35d351f26f7a079e19b320572f21aed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14051af4_8df386e3",
+        "filename": "ui/src/base/resizable_array_buffer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-18T20:14:35Z",
+      "side": 1,
+      "message": "Fair. also added a test.",
+      "parentUuid": "14f64b7d_b078201e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a02ac746b35d351f26f7a079e19b320572f21aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
