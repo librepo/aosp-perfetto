@@ -50,7 +50,7 @@ export default class implements PerfettoPlugin {
         __max_layout_depth(t.track_count, t.track_ids) as maxDepth
       from _process_track_summary_by_upid_and_parent_id_and_name t
       join process using(upid)
-      where t.name = "Expected Timeline"
+      where t.type = 'android_expected_frame_timeline'
     `);
 
     const it = result.iter({
@@ -110,7 +110,7 @@ export default class implements PerfettoPlugin {
         __max_layout_depth(t.track_count, t.track_ids) as maxDepth
       from _process_track_summary_by_upid_and_parent_id_and_name t
       join process using(upid)
-      where t.name = "Actual Timeline"
+      where t.type = 'android_actual_frame_timeline'
     `);
 
     const it = result.iter({

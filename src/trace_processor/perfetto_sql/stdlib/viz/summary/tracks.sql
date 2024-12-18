@@ -118,6 +118,7 @@ CREATE PERFETTO TABLE _process_track_summary_by_upid_and_parent_id_and_name AS
 SELECT
   id,
   parent_id,
+  type,
   upid,
   name,
   GROUP_CONCAT(id) AS track_ids,
