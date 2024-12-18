@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f557244_2f76b1e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-18T19:55:55Z",
+      "side": 1,
+      "message": "Not sure how to split this. My suggesiton is that\nLalit review this (aosp/3421803)\nSteve reviews aosp/3421804\non the basis that this has more to do with tracing protocol and protos, which Lalit might be more familiar with, and Steve more with everything else.\nBut i\u0027m not opposed if Steve wants to look at both or any other combination",
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
