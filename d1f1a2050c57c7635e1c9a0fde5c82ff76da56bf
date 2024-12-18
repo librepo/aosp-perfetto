@@ -52,6 +52,116 @@
       "parentUuid": "3116c198_91e53c2d",
       "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0890c7_23bdc392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:17:37Z",
+      "side": 1,
+      "message": "Oohh sorry, you\u0027re splitting the drawer into left and right halves. OK it makes more sense to leave it as a separate thing.",
+      "parentUuid": "3116c198_91e53c2d",
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33adab97_fe6d1eba",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:17:37Z",
+      "side": 1,
+      "message": "OK I\u0027m a bit lost on this one. Why are you assingning style.width back to itself? And what are you using the global state for?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed47d72_3c7ded6d",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:17:37Z",
+      "side": 1,
+      "message": "I know wer\u0027re not super consistent with this, but you could add a `pf-` prefix to this - it avoids colliding with other classes when perfetto is embedded.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b18404_6401b219",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:17:37Z",
+      "side": 1,
+      "message": ".left-pane is quite a generic class name and it might get collide if someone else defines a left-pane class elsewhere. I think it might be worthwhile renaming this to something something like `.pf-vertical-split-contianer__left-pane` (I know it\u0027s a mouthful) following BEM conventions (https://getbem.com).\n\nSame should apply to `resize-handler` and `right-pane`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5fb1d5_fdad1fb9",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T16:17:37Z",
+      "side": 1,
+      "message": "Why are these properties needed?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
