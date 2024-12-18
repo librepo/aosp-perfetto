@@ -16,6 +16,24 @@
       "message": "@stevegolton@google.com should we make it similar to your implementation of horizontal split?",
       "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3116c198_91e53c2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-18T11:01:02Z",
+      "side": 1,
+      "message": "Ideally yes, it would be cool if SplitPanel had an orientation option that could either be horizontal or vertical, but I\u0027m not married to this idea and is a fair bit of work.",
+      "parentUuid": "5ef3d2b2_4ddaac32",
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
