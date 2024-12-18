@@ -72,9 +72,10 @@ export class ArrayBufferBuilder {
 
   // Return an `ArrayBuffer` that is the concatenation of all the tokens.
   toArrayBuffer(): ArrayBuffer {
+    const tokens = this.tokens.splice(0); // Erase the tokens.
     // Calculate the size of the buffer we need.
     let byteLength = 0;
-    for (const token of this.tokens) {
+    for (const token of tokens) {
       byteLength += tokenLength(token);
     }
     // Allocate the buffer.
@@ -83,7 +84,7 @@ export class ArrayBufferBuilder {
     const typedArray = new Uint8Array(buffer);
     // Fill the buffer with the tokens.
     let byteOffset = 0;
-    for (const token of this.tokens) {
+    for (const token of tokens) {
       insertToken(dataView, typedArray, byteOffset, token);
       byteOffset += tokenLength(token);
     }

@@ -39,7 +39,7 @@ export interface PageManager {
  * always accessible, even before a trace is loaded.
  */
 export interface PageAttrs {
-  subpage?: string;
+  subpage: string;
   trace?: Trace;
 }
 
