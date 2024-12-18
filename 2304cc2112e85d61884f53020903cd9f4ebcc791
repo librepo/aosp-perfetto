@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c984379_1c151e56",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1101431
+      },
+      "writtenOn": "2024-12-18T18:06:07Z",
+      "side": 1,
+      "message": "Proceeding as is.",
+      "parentUuid": "3eac5eef_626c1a06",
+      "revId": "2304cc2112e85d61884f53020903cd9f4ebcc791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd9a2dc_749c1d47",
