@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0caf35a_4788ad1f",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:13:47Z",
+      "side": 1,
+      "message": "nit: consider just adding it to the frames_layers table, as done for other tables",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d898b4_0cef5750",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:13:47Z",
+      "side": 1,
+      "message": "nit; formatting (I would add a tab before the \"OR\", and keep each OR branch in a single line if it fits, as done below)",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f21f88c1_6ce5ebd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "WHERE\n    (bc.ts \u003e\u003d frame.ts AND bc.ts \u003c\u003d frame.ts_end) -- Blocking call starts within the frame.\n    OR (bc.ts_end \u003e\u003d frame.ts AND bc.ts_end \u003c\u003d frame.ts_end); -- Blocking call ends within the frame.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6994b934_f81bcbf0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:13:47Z",
+      "side": 1,
+      "message": "nit: in previous line, to keep cnosistency",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4ca4c85_ec7f0974",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "FROM _android_frames_layers_with_end_ts frame\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e0a764_7feb1012",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-12-18T13:13:47Z",
+      "side": 1,
+      "message": "let\u0027s keep it an int here and convert to float only below in the aggregation?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "018cc950_8bc97303",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    COUNT(*) AS cnt,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "    CAST(SUM(cnt) AS FLOAT) / frame_cnt AS mean_cnt_per_frame,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
