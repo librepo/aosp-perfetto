@@ -63,6 +63,30 @@
       },
       "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80e55a3_1faed178",
+        "filename": "ui/src/plugins/org.chromium.ChromeNavigation/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-18T11:27:30Z",
+      "side": 1,
+      "message": "Hm, this one is in a global namespace as well?",
+      "parentUuid": "1382faed_79fe24f2",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "dd8dccadd848ef85e43fa9e960726809d9e3ec3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
