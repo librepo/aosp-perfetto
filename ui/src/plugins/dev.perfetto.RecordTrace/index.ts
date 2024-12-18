@@ -29,7 +29,7 @@ export default class implements PerfettoPlugin {
       id: 'recordingv2',
       name: 'Recording V2',
       description: 'Record using V2 interface',
-      defaultValue: false,
+      defaultValue: true,
     });
     this.useRecordingV2 = RECORDING_V2_FLAG.get();
     if (this.useRecordingV2) return;
