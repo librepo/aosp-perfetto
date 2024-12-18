@@ -323,6 +323,30 @@
       },
       "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58b7e61_8899ba09",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-12-18T13:57:16Z",
+      "side": 1,
+      "message": "``cast_double!(sum(cnt)) / frame_cnt`` is better. Done.",
+      "parentUuid": "f313435d_ad2fb22c",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "a108066eac6ae5359eccf41e2565731671336fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
