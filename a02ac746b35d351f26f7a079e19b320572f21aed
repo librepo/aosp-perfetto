@@ -16,6 +16,47 @@
       "message": "Lalit: can you PTAL to ui/src/trace_processor/proto_ring_buffer.ts\nSteve: can you PTAL to the rest?",
       "revId": "a02ac746b35d351f26f7a079e19b320572f21aed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f64b7d_b078201e",
+        "filename": "ui/src/base/resizable_array_buffer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-18T19:37:56Z",
+      "side": 1,
+      "message": "I think this class neeeds some comments simlilar to the other classes.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6485491_5d2075ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/resizable_array_buffer.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "/**\n * ResizableArrayBuffer is a resizable array buffer that can be used to store\n * data in memory. It can be used to store data that is not known in advance,\n * such as images or videos.\n *\n * The ResizableArrayBuffer is not thread-safe. It is not safe to access the\n * buffer from multiple threads at the same time.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a02ac746b35d351f26f7a079e19b320572f21aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
