@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9569bf04_dc716d9a",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/trigger_metadata_test.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T16:43:19Z",
+      "side": 1,
+      "message": "Please inline this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa6e110a_5dd9f764",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/trigger_metadata_test.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "SELECT str_value\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7013288464fc34695b88400863f8d156e47bdd4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
