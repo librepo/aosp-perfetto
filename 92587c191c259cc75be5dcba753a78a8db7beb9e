@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4653c9_32802ad9",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:24:13Z",
+      "side": 1,
+      "message": "@stevegolton@google.com is using BEM convention now. Should we also have that here?\n\nAlso should we move this to the plugin now that we support SCSS there?",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308ec6be_c5e8bc1f",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/stack_sampling.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:24:13Z",
+      "side": 1,
+      "message": "In practice I think it\u0027s better to keep this as MONOTONIC actually for most realistic purposes",
+      "range": {
+        "startLine": 62,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9394042_22b9b68f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/stack_sampling.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "          timestampClock: protos.PerfEvents.PerfClock.PERF_CLOCK_MONOTONIC,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
