@@ -39,6 +39,29 @@
       },
       "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e7b72a_bc652ea5",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T17:08:10Z",
+      "side": 1,
+      "message": "Please don\u0027t do this. I plan on removing table inheritance from trace processor completely. It causes too much complexity in a bunch of internal places and with the advent of the stdlib, it\u0027s not worth maintaining anymore.\n\nIf you want your data visualized in the UI, just write a new plugin for visualizing instruments tracks in the same vein as the perf plugin [1]. As a bonus, you leave yourself the ability to do whatever custom stuff you want in the future in the UI for instruments speciifc things.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/plugins/dev.perfetto.PerfSamplesProfile/index.ts",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
