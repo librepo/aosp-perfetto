@@ -64,6 +64,30 @@
       },
       "revId": "1bc9f05c678a891572ddd6a353c7e608f20839bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f9b5b2_5400f699",
+        "filename": "src/trace_processor/importers/proto/metadata_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2024-12-19T16:15:36Z",
+      "side": 1,
+      "message": "Discussed offline, there is no grantee that clone snapshot packet will only appear in trace with trace trigger packet, so added on a override mechanisim.",
+      "parentUuid": "042c56ab_a8c8ced8",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "1bc9f05c678a891572ddd6a353c7e608f20839bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
