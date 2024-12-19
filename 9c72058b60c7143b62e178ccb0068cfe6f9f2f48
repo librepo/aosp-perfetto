@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c719745_8358fc1b",
+        "filename": "ui/src/frontend/viewer_page/overview_timeline.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "Correct.\n\nIn aosp/3416820, the file should really be called overview_timeline.ts (and overview_timeline_panel.ts should have been removed), but I kept the name as overview_timeline_panel.ts to make the diff simpler.\n\nI\u0027ll rename back to overview_timeline.ts in a future CL, as \u0027panel\u0027 isn\u0027t a concept we have any more.",
+      "parentUuid": "a9dd0b6f_97780793",
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd561f3c_00bc588d",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-12-19T13:15:09Z",
       "side": 1,
       "message": "ehm, trackView ?\nI can tell you were undecided on the name for a while :D",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2d1256_39beaef0",
+        "filename": "ui/src/frontend/viewer_page/track_tree_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "Oops, good spot!",
+      "parentUuid": "bd561f3c_00bc588d",
       "range": {
         "startLine": 106,
         "startChar": 12,
@@ -116,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26616014_1a20b0f1",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f5c4cb_172112a5",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "360468e9_e281fb48",
@@ -153,6 +219,30 @@
           ]
         }
       ],
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bad3c7_b331a840",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360468e9_e281fb48",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 38
+      },
       "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -223,6 +313,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a149b409_db124b69",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "A few comments:\n\n1. The reason we are doing this is to work out whether this track contains the currently selected track so that we can highlight the entire path up to the selected track.\n2. This only happens when searching. We have scalability issues even when not searching.\n3. It makes negligible difference anyway in testing.\n4. We can now just change this to findTrackByURI(uri) which is O(1).",
+      "parentUuid": "83cab10e_42c6aa52",
+      "range": {
+        "startLine": 358,
+        "startChar": 8,
+        "endLine": 358,
+        "endChar": 35
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c35284af_e9e74153",
         "filename": "ui/src/frontend/viewer_page/track_view.ts",
         "patchSetId": 13
@@ -267,6 +381,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b51de25_571d54e6",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "We want to find out whether one of the following is true:\n- All of our child tracks with URIs are selected\n- None of our child tracks with URIs are selected\n- Some of our child tracks with URIs are selected\n\nWe want to ignore tracks without URIs entirely as they cannot be selected. This filter just gets rid of them right off that bat so we have a clean list of tracks to work with.\n\nThe type assertion is to convince typescript that if we filter a list with `filter((t) \u003d\u003e t.uri !\u003d\u003d undefined)`, it will in fact return a list of tracks where uri has to be defined, which unfortunately it\u0027s not clever enough to work out on its own.",
+      "parentUuid": "74b19aa5_e39e1e1a",
+      "range": {
+        "startLine": 449,
+        "startChar": 6,
+        "endLine": 449,
+        "endChar": 33
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36035e30_2a4bd38d",
@@ -280,6 +418,30 @@
       "writtenOn": "2024-12-19T13:15:09Z",
       "side": 1,
       "message": "i got lost in this code, can you explain what\u0027s the reasoning behind?",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 5
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01af9c06_aa8b38c4",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T14:39:36Z",
+      "side": 1,
+      "message": "Summary tracks are supposed to represent their children, so if their children have an area selection on them, they show that area selection on themselves too.\n\nSo this bit of code is saying:\n\n```\nIf we\u0027re a summary track:\n  Highlight the area selection if any of my children are selected\nElse:\n  Highlight the area selection if we are selected\n```\n  \nThe idea is that summary tracks should not be able to be selected themselves. If the mouse is dragged over a summary track, their children are selected instead.\n\nI\u0027ve added a comment to this end.",
+      "parentUuid": "36035e30_2a4bd38d",
       "range": {
         "startLine": 453,
         "startChar": 0,
