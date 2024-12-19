@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa5e5a3_248a7ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-19T10:48:41Z",
+      "side": 1,
+      "message": "@altimin@google.com Please review this patch even though it\u0027s marked as \"DO NOT SUBMIT\". It will be ready for submission once https://crrev.com/c/6097542 rolls into Perfetto (so I can revert the chrome_scrolls.sql change).",
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
