@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef633488_44b9ef1b",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T17:25:37Z",
+      "side": 1,
+      "message": "TBH, I\u0027m not entirely sure whether there is a lot of value in having this function given that you can do stuff like `value ?? \u0027NULL\u0027` in your code.",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cda3bf7_b8b63022",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T17:25:37Z",
+      "side": 1,
+      "message": "Can they actually be NULL? We are controlling them, so using STR should be safe?",
+      "range": {
+        "startLine": 217,
+        "startChar": 19,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89252168_ddbcd18c",
         "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
         "patchSetId": 3
