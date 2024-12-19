@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14815137_4393b3d4",
+        "filename": "ui/src/base/async_lazy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:49:07Z",
+      "side": 1,
+      "message": "You are right \"spiritually\", in fact in my first edition I passes the factory in the ctor.\nHowever, this lead to code that is harder to read in the point there this is used.\nBecause I end up in a state where the factory code is in the parent class ctor, so at the point where you use this, you don\u0027t see what happens.\n\nI felt is nicer to read if the factory is passed inline in getOrCreate, because without this class, that is the place where I would have done this dance myself.\n\nAfter all the method is called \"getOrCreate\", it shoudl be enough of a hint that the factory is not invoked all the times.",
+      "parentUuid": "f502d36b_d19f2e22",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "9a3f46e055eaf8f3ed4ad2db1b9c585db450a5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5059bd29_7a96036a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-19T08:57:37Z",
       "side": 1,
       "message": "Why is this needed out of curiousity? Isn\u0027t the tagged union (using OK as the tag) enough for TS?",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9a3f46e055eaf8f3ed4ad2db1b9c585db450a5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbfa6e7_07c068cb",
+        "filename": "ui/src/base/result.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:49:07Z",
+      "side": 1,
+      "message": "because in various places I feel it\u0027s just nicer to be able to do something like\n\nmaybeResult.value?.doSomething(). (note the ? after value)\n\nrather than\n\nmaybeResult.ok \u0026\u0026 maybeResult.value.doSomething()\n\nthey are the same, just the first is syntactically shorter.\n\nEssentially having \"value:undefined\" here allows the compiler to infer value as T|undefined, which in most cases is really what we care about.",
+      "parentUuid": "5059bd29_7a96036a",
       "range": {
         "startLine": 20,
         "startChar": 9,
