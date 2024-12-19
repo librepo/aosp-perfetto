@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "21cc74e33512fd7dbfc952af06eddf103af01519",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b53a73_5b36117a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:28:02Z",
+      "side": 1,
+      "message": "So was looking at the result and I\u0027m not sure if this is the right place to live or it should be in the whitespace *above* this section (http://screen/4vQFVHpJwYNsPAt) but could be persuaded either way.\n\nWe can also land this and iterate later.",
+      "revId": "21cc74e33512fd7dbfc952af06eddf103af01519",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c6a307_9fae7885",
+        "filename": "ui/src/frontend/viewer_page/notes_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:28:02Z",
+      "side": 1,
+      "message": "This panel now has a *very* questionable name 😊",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "21cc74e33512fd7dbfc952af06eddf103af01519",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
