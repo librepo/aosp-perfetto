@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f502d36b_d19f2e22",
+        "filename": "ui/src/base/async_lazy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T08:57:37Z",
+      "side": 1,
+      "message": "Might it be a little surprising that this factory is ignored if there is already a result or the factory is ongoing?\n\nI was thinking the factory should be only defined once and passed to the constructor + invoked lazily when getValue() is called.\n\nSomething like:\n\n```\nconst alazy \u003d new AsyncLazy(async () \u003d\u003e ...);\n// ...\nawait alazy.getValue();\nawait alazy.getValue();\nawait alazy.getValue();\n```\n\nI might be missing some context from your usage of it on the record page however, so I\u0027ll feel free to ignore if this is not feasible.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "9a3f46e055eaf8f3ed4ad2db1b9c585db450a5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5059bd29_7a96036a",
+        "filename": "ui/src/base/result.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T08:57:37Z",
+      "side": 1,
+      "message": "Why is this needed out of curiousity? Isn\u0027t the tagged union (using OK as the tag) enough for TS?",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9a3f46e055eaf8f3ed4ad2db1b9c585db450a5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
