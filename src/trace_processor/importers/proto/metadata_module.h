@@ -52,6 +52,7 @@ class MetadataModule : public ProtoImporterModule {
   void ParseTraceUuid(ConstBytes);
 
   TraceProcessorContext* context_;
+  int64_t first_trace_trigger_packet_ts_ = std::numeric_limits<int64_t>::max();
 
   const StringId producer_name_key_id_;
   const StringId trusted_producer_uid_key_id_;
