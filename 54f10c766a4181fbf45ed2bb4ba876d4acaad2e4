@@ -16,6 +16,47 @@
       "message": "Reworked the patch per offline discussion. \n* Now doing blocking flock with the worst-case fallback of the watchdog restarting the process. \n* Since lock timeout is no longer a concern, removed sysprop fallback for userdebug (sideloaded builds aren\u0027t allowed to use the sysprop by sepolicy, and system image builds will use the inherited fd like release builds).",
       "revId": "54f10c766a4181fbf45ed2bb4ba876d4acaad2e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0761ae3b_b3cc72a1",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T18:28:42Z",
+      "side": 1,
+      "message": "discussed offline.\n1. write it as  if (!retain_ksyms_on_stop_ || (symbolizer_.is_valid() \u0026\u0026\n       symbolizer_.GetOrCreateKernelSymbolMap()-\u003enum_syms() \u003d\u003d 0))\n2. Add a comment saying we do this to try again next time rather than keeping around a broken map",
+      "range": {
+        "startLine": 550,
+        "startChar": 5,
+        "endLine": 552,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5fc3d1f3_4c451da9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_controller.cc",
+              "range": {
+                "startLine": 550,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": "  if (!retain_ksyms_on_stop_ ||\n      (symbolizer_.is_valid() \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "54f10c766a4181fbf45ed2bb4ba876d4acaad2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
