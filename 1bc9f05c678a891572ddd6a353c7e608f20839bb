@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77f8901_924ea3c9",
+        "filename": "src/trace_processor/importers/proto/metadata_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T15:39:08Z",
+      "side": 1,
+      "message": "I\u0027d instead do:\n```\nstd::optional\u003cMetadataId\u003e trigger_id_\n```\nand just set this instead of storing the timestamp.",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6d696df_977c5bf3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/metadata_module.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cMetadataId\u003e trigger_id_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bc9f05c678a891572ddd6a353c7e608f20839bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
