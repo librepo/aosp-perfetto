@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b5bee9_af77972b",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "so let\u0027s do this. I can\u0027t touch too much this scss because it\u0027s shared with the v1 plugin.\nonce I remove the v1 (hopefully soon) I should just rewrite record.scss, because it\u0027w full of layers of cruft, and switch to BEM at that point.\nnow I dont want to touch it too much (and one extra class won\u0027t make a huge diff imho)",
+      "parentUuid": "8b070aba_adc6bf32",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bfaabb_55e6c63b",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-12-19T10:49:04Z",
       "side": 1,
       "message": "Remove commented code (and below)",
+      "range": {
+        "startLine": 1375,
+        "startChar": 0,
+        "endLine": 1415,
+        "endChar": 4
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002d4c1f_8be3ac32",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bfaabb_55e6c63b",
       "range": {
         "startLine": 1375,
         "startChar": 0,
@@ -112,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38de1d71_2b97c512",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/config/config_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "they can but frankly i never bought too much the \"readonly\" on private fields.\nIt just adds noise, increases the chance to wrap lines (which makes them harder to read).\nI fully get readonly when it comes to interfaces and members exposed publicly. but for private bits... too much noise for no benefit imho.",
+      "parentUuid": "336ffdf6_3f72fb27",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 67
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc8cbf1_1aea8ff8",
@@ -125,6 +197,30 @@
       "writtenOn": "2024-12-19T10:49:04Z",
       "side": 1,
       "message": "Could some of these just be consts? In other words is there a reason these need to be defined as functions?\n\nEdit:\nI can see now that other pages take arguments so functions make sense for those.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be46c08_a08db9bc",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/advanced.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "there are two reasons here:\n1) [minor] A few requires an argument as you found out, so consistency\n2) [major] the probes: part requires having funcitons, because I need statements to bind stuff. If I write this as\n\nconst ADVANCED \u003d {\n  kind: ...\n  probes: [probe1(), probe2()]\n }\n \n then I will end up running code at startup as this is in global scope. and I don\u0027t like running any code in global scope. this would be okay if it was a POJO with just strings and ints. but the probes adds non-triviality, hence the function",
+      "parentUuid": "bfc8cbf1_1aea8ff8",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -158,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9344df_669cb3b2",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/buffer_config_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "I knew you would have liked that. Look what you have done to me: https://imgur.com/a/qghPQTy",
+      "parentUuid": "e750dfd2_b55ffe2e",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651c6a95_ad4fc30a",
@@ -171,6 +291,30 @@
       "writtenOn": "2024-12-19T10:49:04Z",
       "side": 1,
       "message": "Ah OK I see how you\u0027re running these now, you need the name of the currently running preflight before it\u0027s complete... My comment on your previous CL about AsyncGenerator might make things more difficult to implement. I\u0027ll leave it up to you.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4f8658_262b5dcc",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/preflight_check_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "Not really. fix was easy. I like AsyncGen. I don\u0027t really carea bout pringing the name before it\u0027s complete.",
+      "parentUuid": "651c6a95_ad4fc30a",
       "range": {
         "startLine": 40,
         "startChar": 24,
@@ -232,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a62ab7a_19fdaa52",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/probe_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "oh yeah. I actually used className elsewhere, but this bit was copy-pasted form V1. updated.",
+      "parentUuid": "c3871592_2a5fed84",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d8ca185_60885fdc",
@@ -269,6 +437,30 @@
           ]
         }
       ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c036a0_6e60ddf2",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "I actually ended up not needing this. removed.\n(but also the whole record.scss needs to be rewritten)",
+      "parentUuid": "4d8ca185_60885fdc",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 22
+      },
       "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -334,6 +526,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e4eac8_603abf84",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "actually this .active should disappear altogether, because in V2 I only render the current page. In v1 instead by default .record-section is visibility:hidden adn only .active is visible.\n\nI donj\u0027t want to touch this as I would have to touch also record v1.\nI prefer to just redo the css once v1 is gone.",
+      "parentUuid": "74abb53c_401a4e7a",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "308ec6be_c5e8bc1f",
@@ -375,6 +591,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c992ceff_55640217",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/stack_sampling.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308ec6be_c5e8bc1f",
+      "range": {
+        "startLine": 62,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc624753_ce07c920",
@@ -388,6 +628,30 @@
       "writtenOn": "2024-12-19T10:49:04Z",
       "side": 1,
       "message": "Could this just be returned directly from the render() function of the parent class?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b533862_bb92d092",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/textarea.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "I honestly cannot remember why I did it this way. but I cannot find a reason to just make it return there as you say.\nI think initially I was trying to use some local state and the compoentn was a way to keep them in scope. can\u0027t rememer",
+      "parentUuid": "fc624753_ce07c920",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -445,6 +709,30 @@
           ]
         }
       ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126db9cb_94bd871d",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/toggle.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T19:12:04Z",
+      "side": 1,
+      "message": "re: checkbox, not this is a Toggle widget under the hoods. \nI actually want to look into reusing the toggle widget itself, but reached the point where there were too many things piled up and left the same DOM of v1.\nlet\u0027s do this in another cl\nI also feel some elments should use widgets for a matter of style consistency.",
+      "parentUuid": "0112c18d_1c261f27",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 8
+      },
       "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
