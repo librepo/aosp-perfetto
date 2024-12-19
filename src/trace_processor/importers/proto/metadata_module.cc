@@ -69,6 +69,7 @@ MetadataModule::MetadataModule(TraceProcessorContext* context)
   RegisterForField(TracePacket::kUiStateFieldNumber, context);
   RegisterForField(TracePacket::kTriggerFieldNumber, context);
   RegisterForField(TracePacket::kChromeTriggerFieldNumber, context);
+  RegisterForField(TracePacket::kCloneSnapshotTriggerFieldNumber, context);
   RegisterForField(TracePacket::kTraceUuidFieldNumber, context);
 }
 
@@ -122,6 +123,9 @@ void MetadataModule::ParseTracePacketData(
   if (field_id == TracePacket::kChromeTriggerFieldNumber) {
     ParseChromeTrigger(ts, decoder.chrome_trigger());
   }
+  if (field_id == TracePacket::kCloneSnapshotTriggerFieldNumber) {
+    ParseTrigger(ts, decoder.clone_snapshot_trigger());
+  }
 }
 
 void MetadataModule::ParseTrigger(int64_t ts, ConstBytes blob) {
@@ -145,6 +149,12 @@ void MetadataModule::ParseTrigger(int64_t ts, ConstBytes blob) {
                              Variadic::Integer(trigger.trusted_producer_uid()));
         }
       });
+
+  if (ts < first_trace_trigger_packet_ts_) {
+    first_trace_trigger_packet_ts_ = ts;
+    context_->metadata_tracker->SetMetadata(metadata::trace_trigger,
+                                            Variadic::String(name_id));
+  }
 }
 
 void MetadataModule::ParseChromeTrigger(int64_t ts, ConstBytes blob) {
