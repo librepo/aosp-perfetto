@@ -983,6 +983,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_heap_profile_allocation_table());
   RegisterStaticTable(storage->mutable_cpu_profile_stack_sample_table());
   RegisterStaticTable(storage->mutable_perf_session_table());
+  RegisterStaticTable(storage->mutable_native_sample_table());
   RegisterStaticTable(storage->mutable_perf_sample_table());
   RegisterStaticTable(storage->mutable_instruments_sample_table());
   RegisterStaticTable(storage->mutable_stack_profile_callsite_table());

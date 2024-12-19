@@ -307,8 +307,8 @@ void ProfileModule::ParsePerfSample(
     unwind_error_id = storage->InternString(
         ProfilePacketUtils::StringifyStackUnwindError(unwind_error));
   }
-  tables::PerfSampleTable::Row sample_row(ts, utid, sample.cpu(), cpu_mode_id,
-                                          cs_id, unwind_error_id,
+  tables::PerfSampleTable::Row sample_row(ts, utid, cs_id, sample.cpu(),
+                                          cpu_mode_id, unwind_error_id,
                                           sampling_stream.perf_session_id);
   context_->storage->mutable_perf_sample_table()->Insert(sample_row);
 }
