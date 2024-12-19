@@ -16,6 +16,98 @@
       "message": "@altimin@google.com Please review this patch even though it\u0027s marked as \"DO NOT SUBMIT\". It will be ready for submission once https://crrev.com/c/6097542 rolls into Perfetto (so I can revert the chrome_scrolls.sql change).",
       "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b29178_abacfd3e",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T15:00:04Z",
+      "side": 1,
+      "message": "Here and below: the idiomatic TypeScript / JavaScript way to do an optional is `undefined` (`string | undefined`). NULLS are returned from SQL, so usually we have something like `value ?? undefined` in the place where we are handling the result.",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89252168_ddbcd18c",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T15:00:04Z",
+      "side": 1,
+      "message": "Imports are cheap: it might be simpler to just explicitly run `INCLUDE PERFETTO MODULE ...` in this query explicitly.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf95b17_2a13de4e",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T15:00:04Z",
+      "side": 1,
+      "message": "Does it need to be a set? I wonder if we could return the list instead.",
+      "range": {
+        "startLine": 250,
+        "startChar": 66,
+        "endLine": 250,
+        "endChar": 69
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2042119_e776efa9",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-19T15:00:04Z",
+      "side": 1,
+      "message": "It feels like a case where we should use `map` here instead of adding objects manually:\n\n`return query_result.map((row) \u003d\u003e row.name);`.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 0
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
