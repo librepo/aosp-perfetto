@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d6a59f_8e0662d3",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/adb_platform_checks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T22:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61daf5cd_0adf27bf",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b7dbd9_cdf06e8a",
@@ -190,6 +214,30 @@
           ]
         }
       ],
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6253905c_9483e498",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/adb_platform_checks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T22:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b7dbd9_cdf06e8a",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 15
+      },
       "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
