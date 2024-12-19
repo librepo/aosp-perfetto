@@ -57,6 +57,30 @@
       ],
       "revId": "54f10c766a4181fbf45ed2bb4ba876d4acaad2e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1466ef_99d7efa9",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-19T18:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0761ae3b_b3cc72a1",
+      "range": {
+        "startLine": 550,
+        "startChar": 5,
+        "endLine": 552,
+        "endChar": 68
+      },
+      "revId": "54f10c766a4181fbf45ed2bb4ba876d4acaad2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
