@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20435658_8845ca29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T14:31:03Z",
+      "side": 1,
+      "message": "thanks :)",
+      "parentUuid": "587824fe_2293adaa",
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2566016a_a228ed85",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-12-19T09:40:54Z",
       "side": 1,
       "message": "Do we want to depend on vega here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05523558_56c38bba",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/adb_msg.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T14:31:03Z",
+      "side": 1,
+      "message": "well spotted.No. simply autoimport fail.",
+      "parentUuid": "2566016a_a228ed85",
       "range": {
         "startLine": 15,
         "startChar": 24,
@@ -193,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61c81c9_4e0dd01a",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/websocket/adb_websocket_target_provider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T14:31:03Z",
+      "side": 1,
+      "message": "unfortunately doesn\u0027t work, I tried. It has something to do with the fact that supportedPlatforms is an array of literals, that can be only be \u0027ANDROID\u0027,\u0027CHROME\u0027 etc\n\nso technically that type, regardless of the ReadOnly part (Which is irrelevant here)\nis a. (\u0027ANDROID\u0027 | \u0027CHROME\u0027|...)[], which is a stricted type than string[]\n\nthe \"as const\" here act as a narrowing operator. if I don\u0027t have it, [\u0027ANDROID\u0027] is inferred as a string[] (because of its mutability).\n\nEven if I remove the ReadOnlyArray in the interface, and make it a PlatformId[], still doesn\u0027t work without the as const, as that gives the guarantee that \"this cannot posisbly become something else\".\n\nThe ReadonlyArray is a bit of a lie. that just elides the extra methods from the array class that allow mutation, but does change the inferred type.\n\n\n(i\u0027ll be honest part of this is a bit of a mystery to me... but I\u0027m happy to live with that \"as const\")",
+      "parentUuid": "48eb9dc0_5f746428",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a84381d_0e0b78cc",
@@ -230,6 +296,30 @@
           ]
         }
       ],
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6603a0_9d2e9d89",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T14:31:03Z",
+      "side": 1,
+      "message": "actually honestly that was just for my own debugging. removed now.",
+      "parentUuid": "5a84381d_0e0b78cc",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 55,
+        "endChar": 62
+      },
       "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
