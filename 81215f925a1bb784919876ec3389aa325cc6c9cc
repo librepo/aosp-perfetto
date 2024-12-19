@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e485e77_9983e4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-12-19T17:05:07Z",
+      "side": 1,
+      "message": "Lalit, could you take a high level look at this WIP? In particular the parent table logic.",
+      "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb881167_ea46e62e",
+        "filename": "src/trace_processor/importers/instruments/row_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-12-19T17:05:07Z",
+      "side": 1,
+      "message": "I\u0027m going to revert this, I just wanted it temporarily for testing UI flamecharts",
+      "range": {
+        "startLine": 113,
+        "startChar": 21,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
