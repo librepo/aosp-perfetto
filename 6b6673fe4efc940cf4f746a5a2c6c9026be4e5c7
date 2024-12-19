@@ -22,6 +22,30 @@
       },
       "revId": "6b6673fe4efc940cf4f746a5a2c6c9026be4e5c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26077ad_eac5e6e4",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-19T18:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e86b691_e837a6d7",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "6b6673fe4efc940cf4f746a5a2c6c9026be4e5c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

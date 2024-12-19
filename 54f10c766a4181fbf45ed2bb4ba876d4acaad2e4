@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7e96e5_3cb68226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-12-19T18:00:34Z",
+      "side": 1,
+      "message": "Reworked the patch per offline discussion. \n* Now doing blocking flock with the worst-case fallback of the watchdog restarting the process. \n* Since lock timeout is no longer a concern, removed sysprop fallback for userdebug (sideloaded builds aren\u0027t allowed to use the sysprop by sepolicy, and system image builds will use the inherited fd like release builds).",
+      "revId": "54f10c766a4181fbf45ed2bb4ba876d4acaad2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
