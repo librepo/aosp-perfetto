@@ -81,14 +81,14 @@ export class TrackView {
     this.trace = trace;
     this.node = node;
 
-    const heightPx = this.getTrackHeight();
-    this.height = heightPx;
-    this.verticalBounds = {top, bottom: top + heightPx};
-
     if (node.uri) {
       this.descriptor = trace.tracks.getTrack(node.uri);
       this.renderer = this.trace.tracks.getTrackRenderer(node.uri);
     }
+
+    const heightPx = this.getTrackHeight();
+    this.height = heightPx;
+    this.verticalBounds = {top, bottom: top + heightPx};
   }
 
   renderDOM(attrs: TrackViewAttrs, children: m.Children) {
