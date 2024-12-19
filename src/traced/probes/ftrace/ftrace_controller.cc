@@ -547,7 +547,9 @@ void FtraceController::StopIfNeeded(FtraceInstanceState* instance) {
   if (!data_sources_.empty())
     return;
 
-  if (!retain_ksyms_on_stop_) {
+  if (symbolizer_.is_valid() &&
+      (!retain_ksyms_on_stop_ ||
+       symbolizer_.GetOrCreateKernelSymbolMap()->num_syms() == 0)) {
     symbolizer_.Destroy();
   }
   retain_ksyms_on_stop_ = false;
