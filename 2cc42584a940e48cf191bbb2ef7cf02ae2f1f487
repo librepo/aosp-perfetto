@@ -16,6 +16,105 @@
       "message": "Not sure how to split this. My suggesiton is that\nLalit review this (aosp/3421803)\nSteve reviews aosp/3421804\non the basis that this has more to do with tracing protocol and protos, which Lalit might be more familiar with, and Steve more with everything else.\nBut i\u0027m not opposed if Steve wants to look at both or any other combination",
       "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587824fe_2293adaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:20:39Z",
+      "side": 1,
+      "message": "Obviously a lot of code and you\u0027ve spent a lot of time on it so I don\u0027t want to question too much the structure. I\u0027ve left some comments on some small things I\u0027ve noticed but otherwise LGTM.",
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eb9dc0_5f746428",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/websocket/adb_websocket_target_provider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:20:39Z",
+      "side": 1,
+      "message": "nit: just type this as ReadonlyArray\u003cstring\u003e instea of the much more confusing as const.",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20a96a8b_eae05518",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/websocket/adb_websocket_target_provider.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  readonly supportedPlatforms: ReadonlyArray\u003cstring\u003e \u003d [\u0027ANDROID\u0027];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a84381d_0e0b78cc",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-19T00:20:39Z",
+      "side": 1,
+      "message": "A comment on why we are doing this would be appreciated",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "900aca75_9c72f8ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/index.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "      // Expose the RecordingManager on the window object so that it can be\n      // accessed by the legacy RecordTrace plugin. This is a temporary\n      // workaround until the legacy plugin is removed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2cc42584a940e48cf191bbb2ef7cf02ae2f1f487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
