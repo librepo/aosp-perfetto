@@ -16,6 +16,278 @@
       "message": "PTAL, thanks!",
       "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7be783_c5e7361e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "+2 with minor comments.\nit looks great, but there are some parts that would definitely benefit of some more comments",
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dd0b6f_97780793",
+        "filename": "ui/src/frontend/viewer_page/overview_timeline.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "isn\u0027t this file deleted in aosp/3416820 ?",
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd561f3c_00bc588d",
+        "filename": "ui/src/frontend/viewer_page/track_tree_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "ehm, trackView ?\nI can tell you were undecided on the name for a while :D",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f5c4cb_172112a5",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "1. I like TrackView ;)\n2. Can you add a comment explaining what this does vs the others? For Track* would help a lot",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a62aa1ee_d5ad6b9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "/**\n * This class is responsible for rendering a single track node, including its\n * content and any nested tracks. It also handles track interaction events such as\n * dragging, panning and scrolling.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360468e9_e281fb48",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "small nit: be consistent. below you do \"this.node \u003d node\", but here you do use the shortand assignment.\n\nIMHO the explicit version is a bit more readable (like you did for node). I always find a bit confusing this form because I am scrolling up to figure out what\u0027s in the state of the class, and I keep missing that I have to look also in the constructor list.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e96497e_84adc7ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "    this.node \u003d node; // Short-hand assignment\n    this.trackDescriptor \u003d node.uri ? trace.tracks.getTrack(node.uri) : undefined; // Short-hand assignment\n    this.renderer \u003d this.getTrackRenderer(); // Short-hand assignment\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620b31cd_8c960d24",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "unrelated with your cl, this reminds me that at some point i need to un-columnarize the SearchResults struct. it doesn\u0027t gfive any gain and makes code like this just awakward. but has nothign to do with your cl.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3de819c1_b2e43a44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "import {calculateResolution} from \u0027./resolution_utils\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cab10e_42c6aa52",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "so, if I\u0027m reading the code rigth:\n- On every frame\n- For each track\n- We will recursively flatten tracks through flatTracksOrdered, which calls collectFlatTracks\n- Then scan them linearly\n- To then find the track with the given uri\n- Just to tell if the current track is highlighted\n\nso this is roughly O(N)*O(N)+O(N) -\u003e O(N^2)\n\n then no wonder you want to do virtual scroll :D\n \n Let\u0027d discuss this in another CL though",
+      "range": {
+        "startLine": 358,
+        "startChar": 8,
+        "endLine": 358,
+        "endChar": 35
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35284af_e9e74153",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "really feels you need a node.findTrackByUri()",
+      "range": {
+        "startLine": 448,
+        "startChar": 27,
+        "endLine": 448,
+        "endChar": 54
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b19aa5_e39e1e1a",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "what does this do? why do you do this filtering?",
+      "range": {
+        "startLine": 449,
+        "startChar": 6,
+        "endLine": 449,
+        "endChar": 33
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36035e30_2a4bd38d",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T13:15:09Z",
+      "side": 1,
+      "message": "i got lost in this code, can you explain what\u0027s the reasoning behind?",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 5
+      },
+      "revId": "9c72058b60c7143b62e178ccb0068cfe6f9f2f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
