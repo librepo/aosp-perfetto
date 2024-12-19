@@ -106,6 +106,8 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
   bool should_abort = false;
 
   switch (buffer_exhausted_policy) {
+    case BufferExhaustedPolicy::kConfigurable:
+      // This shouldn't happen. Treat kConfigurable as kDrop.
     case BufferExhaustedPolicy::kDrop:
       break;
     case BufferExhaustedPolicy::kStall:
@@ -904,6 +906,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
         buffer_exhausted_policy == BufferExhaustedPolicy::kDrop;
     all_writers_have_drop_policy_ &= uses_drop_policy;
     PERFETTO_DCHECK(fully_bound_ || uses_drop_policy);
+    // XXX This is a problem if the policy is configurable XXX
     PERFETTO_CHECK(fully_bound_ || all_writers_have_drop_policy_);
     PERFETTO_CHECK(was_always_bound_ || uses_drop_policy);
   }  // scoped_lock
