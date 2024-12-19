@@ -26,6 +26,316 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b070aba_adc6bf32",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "We should definitely move it to the plugin. I started using BEM as it neatly solves my CSS problems. YMMV.",
+      "parentUuid": "5d4653c9_32802ad9",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bfaabb_55e6c63b",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Remove commented code (and below)",
+      "range": {
+        "startLine": 1375,
+        "startChar": 0,
+        "endLine": 1415,
+        "endChar": 4
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336ffdf6_3f72fb27",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/config/config_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Could these be readonly?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afa13d0c_de5d40e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/config/config_manager.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  private readonly _traceConfig \u003d new TraceConfigBuilder();\n  private readonly enabledProbes \u003d new Map\u003cstring, boolean\u003e();\n  private readonly indirectlyEnabledProbes \u003d new Map\u003cstring, Set\u003cstring\u003e\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc8cbf1_1aea8ff8",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/advanced.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Could some of these just be consts? In other words is there a reason these need to be defined as functions?\n\nEdit:\nI can see now that other pages take arguments so functions make sense for those.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e750dfd2_b55ffe2e",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/buffer_config_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "BTW I\u0027m a big fan of this use of functions \u0026 closures to create objects 😊",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651c6a95_ad4fc30a",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/preflight_check_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Ah OK I see how you\u0027re running these now, you need the name of the currently running preflight before it\u0027s complete... My comment on your previous CL about AsyncGenerator might make things more difficult to implement. I\u0027ll leave it up to you.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3871592_2a5fed84",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/probe_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "I\u0027d usually use classNames for this.\n\n```\nclassName: classNames(\n  enabled \u0026\u0026 \u0027enabled\u0027,\n  compact \u0026\u0026 \u0027compact\u0027,\n),\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d6602b0_11e26509",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/probe_renderer.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {classNames} from \u0027mithril/classes\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/probe_renderer.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "      `.probe`,\n      {\n        className: classNames(enabled \u0026\u0026 \u0027enabled\u0027, compact \u0026\u0026 \u0027compact\u0027),\n      },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8ca185_60885fdc",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "`v2` is quite a generic class name - it might collide with something else. How about `record-page-v2`?\n\nAlso I would prefer `pf-record-page-v2`, but I\u0027m not sure e ever discussed the pros and cons of standardizing on the `pf-` prefix.",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "778e5178_3e2423a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "      \u0027.record-page-v2\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74abb53c_401a4e7a",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Again, \u0027active\u0027 is a very generic class name and might collide with something else. Take a look at BEM, I\u0027ve found it to be quite useful. https://getbem.com",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "17e343f9_40c98ebb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "        \u0027.record-section.record-section-active\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "        \u0027.record-section.record-section-active\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/record_page.ts",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "      this.subpage \u003d\u003d\u003d rc.id \u0026\u0026 \u0027record-section-active\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "308ec6be_c5e8bc1f",
         "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/stack_sampling.ts",
         "patchSetId": 1
@@ -57,6 +367,80 @@
                 "endChar": 0
               },
               "replacement": "          timestampClock: protos.PerfEvents.PerfClock.PERF_CLOCK_MONOTONIC,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc624753_ce07c920",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/textarea.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Could this just be returned directly from the render() function of the parent class?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0112c18d_1c261f27",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/toggle.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-19T10:49:04Z",
+      "side": 1,
+      "message": "Could this not be returned directly from the render() function of the parent class. Also could we use the Checkbox widget here?",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d82691c_7736d883",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/toggle.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    return m(\n      `.toggle${this._enabled ? \u0027.enabled\u0027 : \u0027\u0027}${this.attrs.cssClass ?? \u0027\u0027}`,\n      m(\n        \u0027label\u0027,\n        m(`input[type\u003dcheckbox]`, {\n          checked: this._enabled,\n          oninput: (e: InputEvent) \u003d\u003e {\n            this.setEnabled((e.target as HTMLInputElement).checked);\n            this.attrs.onChange?.(this._enabled);\n          },\n        }),\n        m(\u0027span\u0027, this.attrs.title),\n      ),\n      m(\u0027.descr\u0027, this.attrs.descr),\n    );\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/widgets/toggle.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": ""
             }
           ]
         }
