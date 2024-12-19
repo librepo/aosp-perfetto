@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e86b691_e837a6d7",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T17:10:18Z",
+      "side": 1,
+      "message": "size_t ParseInheritedAndroidKallsyms(KernelSymbolMap* symbol_map) {\n  static const char kEnvName[] \u003d \"ANDROID_FILE__proc_kallsyms\";\n  const char* fd_str \u003d getenv(kEnvName);\n  auto inherited_fd \u003d base::CStringToInt32(fd_str ? fd_str : \"\");\n  if (!inherited_fd.has_value()) {\n    PERFETTO_ELOG(\"Failed to parse %s (%s)\", kEnvName, fd_str ? fd_str : \"N/A\");\n    return 0\n  }\n  ...",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "6b6673fe4efc940cf4f746a5a2c6c9026be4e5c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

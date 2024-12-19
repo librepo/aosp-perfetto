@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "676c3943_d1721f7f",
+        "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-19T17:10:18Z",
+      "side": 1,
+      "message": "discussed offline. disagree.\nYou are just scared to find out if this whole locking thing actually works or not.\nWe have two options here:\n1. It works (I think so), so don\u0027t need any timeout\n2. It doesn\u0027t, in which case we have to do something different\n\nwhat I don\u0027t want to happen is 1B: \"it doesn\u0027t work, but I pretend it does by making the error silent and producing traces that will be half broken.\" because then somebody complains and one of your colleagues will spend a week to chase this and figure out it\u0027s all about this timeout. without even mentioning CTS and VMs and cuttlefish",
+      "parentUuid": "69ab73ca_462bc609",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "1f0f75ed0b0798d896b5db9994083a3a9911a674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d861faf9_a2862cd4",
         "filename": "src/kallsyms/lazy_kernel_symbolizer.cc",
         "patchSetId": 4
