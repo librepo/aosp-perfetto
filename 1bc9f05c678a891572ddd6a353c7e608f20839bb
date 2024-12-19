@@ -40,6 +40,30 @@
       ],
       "revId": "1bc9f05c678a891572ddd6a353c7e608f20839bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042c56ab_a8c8ced8",
+        "filename": "src/trace_processor/importers/proto/metadata_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2024-12-19T15:47:11Z",
+      "side": 1,
+      "message": "Discussed offline, Since this happens after sorting, no need to store the timestamp, using boolean instead.",
+      "parentUuid": "e77f8901_924ea3c9",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "1bc9f05c678a891572ddd6a353c7e608f20839bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
