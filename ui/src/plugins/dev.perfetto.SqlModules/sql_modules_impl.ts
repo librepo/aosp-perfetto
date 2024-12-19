@@ -114,9 +114,7 @@ export class StdlibModuleImpl implements SqlModule {
 
   constructor(docs: DocsModuleSchemaType) {
     this.includeKey = docs.module_name;
-    this.dataObjects = docs.data_objects.map(
-      (json) => new StdlibDataObjectImpl(json),
-    );
+    this.dataObjects = docs.data_objects.map((json) => new SqlTableImpl(json));
     this.functions = docs.functions.map((json) => new StdlibFunctionImpl(json));
     this.tableFunctions = docs.table_functions.map(
       (json) => new StdlibTableFunctionImpl(json),
@@ -197,7 +195,7 @@ class StdlibFunctionImpl implements SqlFunction {
   }
 }
 
-class StdlibDataObjectImpl implements SqlTable {
+class SqlTableImpl implements SqlTable {
   name: string;
   description: string;
   type: string;
@@ -208,6 +206,26 @@ class StdlibDataObjectImpl implements SqlTable {
     this.description = docs.desc;
     this.type = docs.type;
     this.columns = docs.cols.map((json) => new StdlibColumnImpl(json));
+  }
+
+  getIdColumns(): SqlColumn[] {
+    return this.columns.filter((c) => c.type.startsWith('ID'));
+  }
+
+  getJoinIdColumns(): SqlColumn[] {
+    return this.columns.filter((c) => c.type.startsWith('JOINID'));
+  }
+
+  getIdTables(): {table: string; column: string}[] {
+    const idCols = this.getIdColumns();
+    const idColsWithTable = idCols.filter((c) => c.type !== 'ID');
+    return idColsWithTable.map((c) => ComplexTypeToTableAndColumn(c.type));
+  }
+
+  getJoinIdTables(): {table: string; column: string}[] {
+    const idCols = this.getIdColumns();
+    const idColsWithTable = idCols.filter((c) => c.type !== 'JOINID');
+    return idColsWithTable.map((c) => ComplexTypeToTableAndColumn(c.type));
   }
 
   getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[] {
@@ -348,3 +366,14 @@ type DocsPackageSchemaType = z.infer<typeof PACKAGE_SCHEMA>;
 
 export const SQL_MODULES_DOCS_SCHEMA = z.array(PACKAGE_SCHEMA);
 export type SqlModulesDocsSchema = z.infer<typeof SQL_MODULES_DOCS_SCHEMA>;
+
+function ComplexTypeToTableAndColumn(t: string): {
+  table: string;
+  column: string;
+} {
+  const match = t.match(/^ID\((.*)\.(.*)\)$/);
+  if (!match) {
+    throw new Error(`Invalid type format: ${t}`);
+  }
+  return {table: match[1], column: match[2]};
+}

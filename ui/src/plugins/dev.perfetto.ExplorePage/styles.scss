@@ -41,4 +41,18 @@
     flex-flow: column nowrap;
     overflow: auto;
   }
+
+  &__rowish {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+
+    & > * {
+      width: 50%;
+    }
+  }
+
+  &__columnar {
+    position: relative;
+  }
 }

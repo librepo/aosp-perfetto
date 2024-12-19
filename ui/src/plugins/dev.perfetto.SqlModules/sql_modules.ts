@@ -70,6 +70,12 @@ export interface SqlTable {
 
   // Returns all columns as TableColumns.
   getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[];
+
+  getIdColumns(): SqlColumn[];
+  getJoinIdColumns(): SqlColumn[];
+
+  getIdTables(): {table: string; column: string}[];
+  getJoinIdTables(): {table: string; column: string}[];
 }
 
 // The definition of Perfetto SQL function.
