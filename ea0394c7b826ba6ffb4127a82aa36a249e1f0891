@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6858b933_b161b49f",
+        "filename": "src/trace_processor/importers/proto/args_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-20T11:55:15Z",
+      "side": 1,
+      "message": "Can you please add a comment explaining why we are using uint64_t here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "ea0394c7b826ba6ffb4127a82aa36a249e1f0891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
