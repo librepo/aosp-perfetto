@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b60185_0fe0b358",
+        "filename": "ui/src/components/query_table/query_result_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-20T16:07:48Z",
+      "side": 1,
+      "message": "this can go. \n1. today this is already a no-op if you follow what trace.scheduleFullRedraw() does (without force)\n2. the Engine already scheudules a redraw when receiving results. so there is no inherent reason why something that awaits for some sql result should need a redraw (unless they do something else on top of engine, but usually it\u0027s not the case)",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1717656f_7eda70f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_table/query_result_tab.ts",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "86c6b4fd9eb524fd4c8d4ce78e7aff2c6416a2d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22705548_bb56878c",
+        "filename": "ui/src/components/tracks/sql_table_slice_track_details_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-20T16:07:48Z",
+      "side": 1,
+      "message": "ditto, this can go as well",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9f5f48b_5fac16ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/tracks/sql_table_slice_track_details_tab.ts",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "    // this.trace.raf.scheduleFullRedraw();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86c6b4fd9eb524fd4c8d4ce78e7aff2c6416a2d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1675fe_c3694cf0",
+        "filename": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-20T16:07:48Z",
+      "side": 1,
+      "message": "why is this optional? is thre any case when we can\u0027t pass the raf?",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2eb228fc_1c8335f5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  readonly raf: Raf;\n"
+            },
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    this.attrs.raf.addCanvasRedrawCallback(() \u003d\u003e this.redrawCanvas());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86c6b4fd9eb524fd4c8d4ce78e7aff2c6416a2d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db344164_9e4240b7",
+        "filename": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-12-20T16:07:48Z",
+      "side": 1,
+      "message": "don\u0027t need the if, jsut this.attrs.raf?....",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c079a680_d796e7ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    this.attrs.raf?.addCanvasRedrawCallback(() \u003d\u003e this.redrawCanvas());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86c6b4fd9eb524fd4c8d4ce78e7aff2c6416a2d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
