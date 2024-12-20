@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a8efbc6e8c5a3d934250aba5427a03fabf7b2fb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83592b8d_6ed565c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-20T20:17:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a correct fix. This will create multiple thread time counter tracks per thread in the trace processor tables. Things will appear like they work but it will cause problems in the future when someone asks \"how do I query this information\".\n\nIMO the correct fix is to make this counter absolute.",
+      "revId": "a8efbc6e8c5a3d934250aba5427a03fabf7b2fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
