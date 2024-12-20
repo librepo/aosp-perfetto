@@ -33,6 +33,24 @@
       "message": "I suppose this is makes the process more consistent (because now on mac and windows we also include GetCurrentProcessId), but I\u0027m not sure I fully understand how it fixes the problem you\u0027re facing.",
       "revId": "1e7633eb8271449051555e5b8f6488c6e0189dd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc18c9a_52b1232e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-12-20T17:55:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure how collisions are so common (perhaps zigote?)\nThis is an example. Obviously the processes don\u0027t match, start_timestamp_ns is different but it was set here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_name_recorder.cc;l\u003d135;drc\u003da7096322ab1e5c9e70ae7b773faed492ed8461cb;bpv\u003d1;bpt\u003d1\nwhich is different from what\u0027s used in Uuidv4().\n\n```\n  track_descriptor {\n    uuid: 2736552239600067501\n    process {\n      pid: 86944\n      process_name: \"Renderer\"\n      start_timestamp_ns: 103863590443000\n    }\n    chrome_process {\n      process_type: PROCESS_RENDERER\n      crash_trace_id: 9259915773538846076\n    }\n  }\n\n\n  track_descriptor {\n    uuid: 2736552239600067501\n    process {\n      pid: 65812\n      process_name: \"Renderer\"\n      start_timestamp_ns: 101402226433000\n    }\n    chrome_process {\n      process_type: PROCESS_RENDERER\n      crash_trace_id: 4913016362786926622\n    }\n  }\n```",
+      "parentUuid": "f9f5a0a4_95d8e05d",
+      "revId": "1e7633eb8271449051555e5b8f6488c6e0189dd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
