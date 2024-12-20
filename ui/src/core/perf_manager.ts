@@ -15,6 +15,7 @@
 import m from 'mithril';
 import {raf} from './raf_scheduler';
 import {PerfStats, PerfStatsContainer, runningStatStr} from './perf_stats';
+import {MithrilEvent} from '../base/mithril_utils';
 
 export class PerfManager {
   private _enabled = false;
@@ -95,7 +96,12 @@ class PerfStatsUi implements m.ClassComponent<PerfStatsUiAttrs> {
       m('div', [
         m(
           'button',
-          {onclick: () => raf.scheduleCanvasRedraw()},
+          {
+            onclick: (e: MithrilEvent) => {
+              e.redraw = false;
+              raf.scheduleCanvasRedraw();
+            },
+          },
           'Do Canvas Redraw',
         ),
         '   |   ',

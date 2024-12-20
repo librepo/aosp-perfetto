@@ -221,7 +221,7 @@ export class SqlTableSliceTrackDetailsPanel implements TrackEventDetailsPanel {
       sqlValueToNumber(this.data.args['track_id']),
     );
 
-    this.trace.scheduleFullRedraw();
+    this.trace.raf.scheduleFullRedraw();
   }
 
   render() {
