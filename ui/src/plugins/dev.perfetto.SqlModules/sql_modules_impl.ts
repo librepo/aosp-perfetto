@@ -24,6 +24,7 @@ import {
   SqlTable,
   SqlTableFunction,
   SqlType,
+  TableAndColumn,
 } from './sql_modules';
 import {SqlTableDescription} from '../../components/widgets/sql/legacy_table/table_description';
 import {
@@ -115,9 +116,7 @@ export class StdlibModuleImpl implements SqlModule {
 
   constructor(docs: DocsModuleSchemaType) {
     this.includeKey = docs.module_name;
-    this.dataObjects = docs.data_objects.map(
-      (json) => new StdlibDataObjectImpl(json),
-    );
+    this.dataObjects = docs.data_objects.map((json) => new SqlTableImpl(json));
     this.functions = docs.functions.map((json) => new StdlibFunctionImpl(json));
     this.tableFunctions = docs.table_functions.map(
       (json) => new StdlibTableFunctionImpl(json),
@@ -198,7 +197,7 @@ class StdlibFunctionImpl implements SqlFunction {
   }
 }
 
-class StdlibDataObjectImpl implements SqlTable {
+class SqlTableImpl implements SqlTable {
   name: string;
   description: string;
   type: string;
@@ -209,6 +208,38 @@ class StdlibDataObjectImpl implements SqlTable {
     this.description = docs.desc;
     this.type = docs.type;
     this.columns = docs.cols.map((json) => new StdlibColumnImpl(json));
+  }
+
+  getIdColumns(): SqlColumn[] {
+    return this.columns.filter((c) => c.type.shortName === 'id');
+  }
+
+  getJoinIdColumns(): SqlColumn[] {
+    return this.columns.filter((c) => c.type.shortName === 'joinid');
+  }
+
+  getIdTables(): TableAndColumn[] {
+    const idCols = this.getIdColumns();
+    const blabla: {table: string; column: string}[] = [];
+    for (const c of idCols) {
+      if (c.type.tableAndColumn === undefined) {
+        continue;
+      }
+      blabla.push(c.type.tableAndColumn);
+    }
+    return blabla;
+  }
+
+  getJoinIdTables(): TableAndColumn[] {
+    const idCols = this.getJoinIdColumns();
+    const blabla: {table: string; column: string}[] = [];
+    for (const c of idCols) {
+      if (c.type.tableAndColumn === undefined) {
+        continue;
+      }
+      blabla.push(c.type.tableAndColumn);
+    }
+    return blabla;
   }
 
   getTableColumns(): (LegacyTableColumn | LegacyTableColumnSet)[] {
@@ -225,10 +256,12 @@ class StdlibColumnImpl implements SqlColumn {
 
   constructor(docs: DocsArgOrColSchemaType) {
     this.type = {
-      name: docs.type,
-      shortName: docs.name.split('(')[0],
-      table: docs.table ? docs.table : undefined,
-      column: docs.column ? docs.column : undefined,
+      name: docs.type.toLowerCase(),
+      shortName: docs.type.split('(')[0].toLowerCase(),
+      tableAndColumn:
+        docs.table && docs.column
+          ? {table: docs.table.toLowerCase(), column: docs.column.toLowerCase()}
+          : undefined,
     };
     this.description = docs.desc;
     this.name = docs.name;
@@ -262,10 +295,10 @@ class StdlibColumnImpl implements SqlColumn {
     }
 
     if (this.type.shortName === 'JOINID') {
-      if (this.type.table === undefined) {
+      if (this.type.tableAndColumn === undefined) {
         return createStandardColumn(this.name);
       }
-      switch (this.type.table.toLowerCase()) {
+      switch (this.type.tableAndColumn.table.toLowerCase()) {
         case 'slice':
           return createSliceIdColumn(this.name);
         case 'thread':

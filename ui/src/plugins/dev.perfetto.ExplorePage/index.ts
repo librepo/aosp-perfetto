@@ -15,29 +15,21 @@
 import m from 'mithril';
 import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
-import {ExplorePage, ExploreTableState} from './explore_page';
-import {Chart} from '../../components/widgets/charts/chart';
+import {ExplorePageV2} from './explore_page_v2';
 import SqlModulesPlugin from '../dev.perfetto.SqlModules';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.ExplorePage';
   static readonly dependencies = [SqlModulesPlugin];
 
-  // The following allows us to have persistent
-  // state/charts for the lifecycle of a single
-  // trace.
-  private readonly state: ExploreTableState = {};
-  private charts: Set<Chart> = new Set();
-
   async onTraceLoad(trace: Trace): Promise<void> {
     trace.pages.registerPage({
       route: '/explore',
       page: {
         view: ({attrs}) =>
-          m(ExplorePage, {
+          m(ExplorePageV2, {
             ...attrs,
-            state: this.state,
-            charts: this.charts,
+            plugin: attrs.trace.plugins.getPlugin(SqlModulesPlugin),
           }),
       },
     });
