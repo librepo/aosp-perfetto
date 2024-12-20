@@ -161,7 +161,7 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
       this.trace.engine,
       asSliceSqlId(this.id),
     );
-    this.trace.scheduleFullRedraw();
+    this.trace.raf.scheduleFullRedraw();
   }
 
   async loadJankSlice() {
