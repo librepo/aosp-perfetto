@@ -239,10 +239,10 @@ int CounterMipmapOperator::Column(sqlite3_vtab_cursor* cursor,
   const auto& res = c->counters[c->index];
   switch (N) {
     case ColumnIndex::kMinValue:
-      sqlite::result::Double(ctx, static_cast<double>(res.min_max_counter.min));
+      sqlite::result::Double(ctx, res.min_max_counter.min);
       return SQLITE_OK;
     case ColumnIndex::kMaxValue:
-      sqlite::result::Double(ctx, static_cast<double>(res.min_max_counter.max));
+      sqlite::result::Double(ctx, res.min_max_counter.max);
       return SQLITE_OK;
     case ColumnIndex::kLastTs:
       sqlite::result::Long(ctx, res.last_ts);
@@ -250,7 +250,7 @@ int CounterMipmapOperator::Column(sqlite3_vtab_cursor* cursor,
     case ColumnIndex::kLastValue:
       PERFETTO_DCHECK(
           std::equal_to<>()(res.last_counter.min, res.last_counter.max));
-      sqlite::result::Double(ctx, static_cast<double>(res.last_counter.min));
+      sqlite::result::Double(ctx, res.last_counter.min);
       return SQLITE_OK;
     default:
       return sqlite::utils::SetError(t, "Bad column");
