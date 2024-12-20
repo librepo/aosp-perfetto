@@ -86,6 +86,30 @@
       },
       "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bae8a5f_bf053bb0",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-20T12:49:59Z",
+      "side": 1,
+      "message": "I mean you can do it there but I think at some point we will want to split them. Even if you don\u0027t want to do something special on the instruments side, we *will* want to do something special on the perf side and at that point we\u0027ll want to do our own thing.\n\nHonestly duplicating code here is not a bad thing. It\u0027s not that much code and it leaves us with so much more flexibility. I\u0027ve definitely learned it\u0027s better for this sort of thing to keep things separate at the start in Perfetto because it leads to a better user experience as people tailor the exploration experience to the data better.",
+      "parentUuid": "c7f583fa_f50e844d",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
