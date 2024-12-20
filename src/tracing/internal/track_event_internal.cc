@@ -403,7 +403,8 @@ void TrackEventInternal::ResetIncrementalState(
   auto default_track = ThreadTrack::Current();
   auto ts_unit_multiplier = tls_state.timestamp_unit_multiplier;
   auto thread_time_counter_track =
-      CounterTrack("thread_time", default_track)
+      CounterTrack("thread_time", reinterpret_cast<uintptr_t>(incr_state),
+                   default_track)
           .set_is_incremental(true)
           .set_unit_multiplier(static_cast<int64_t>(ts_unit_multiplier))
           .set_type(protos::gen::CounterDescriptor::COUNTER_THREAD_TIME_NS);
