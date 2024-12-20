@@ -174,7 +174,6 @@ struct TrackEventIncrementalState {
   // counter track. The key (uint64_t) is the uuid of counter track.
   // The value is used for delta encoding of counter values.
   std::unordered_map<uint64_t, int64_t> last_counter_value_per_track;
-  int64_t last_thread_time_ns = 0;
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
