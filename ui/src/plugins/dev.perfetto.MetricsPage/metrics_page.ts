@@ -138,10 +138,10 @@ class MetricsController {
           }
         })
         .finally(() => {
-          this.trace.scheduleFullRedraw();
+          this.trace.raf.scheduleFullRedraw();
         });
     }
-    this.trace.scheduleFullRedraw();
+    this.trace.raf.scheduleFullRedraw();
   }
 }
 
