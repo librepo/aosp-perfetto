@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf88e35_c255cd70",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-20T14:04:04Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "18b5bee9_af77972b",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bfaabb_55e6c63b",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "I knew you would have liked that. Look what you have done to me: https://imgur.com/a/qghPQTy",
       "parentUuid": "e750dfd2_b55ffe2e",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "92587c191c259cc75be5dcba753a78a8db7beb9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69dd1d7_d5c9d365",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/pages/buffer_config_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-20T14:04:04Z",
+      "side": 1,
+      "message": "😂👍",
+      "parentUuid": "fd9344df_669cb3b2",
       "range": {
         "startLine": 27,
         "startChar": 16,
