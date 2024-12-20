@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebc917c_6a83b14d",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-20T13:54:44Z",
+      "side": 1,
+      "message": "(marking as resolved)",
+      "parentUuid": "ca2eaee8_c967b3bb",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef633488_44b9ef1b",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "Hm, it\u0027s not obvious to me what the benefits of this are — I currently can\u0027t really see a use-case for supporting `ts` or `step_name` columns being NULL, and having to deal with NULLs makes code more unwieldy and difficult to reason about.",
       "parentUuid": "efb40bbb_18594d76",
+      "range": {
+        "startLine": 217,
+        "startChar": 19,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f50882_8d2d47b0",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-20T13:54:44Z",
+      "side": 1,
+      "message": "Done for `step_name`. I kept the nullability for `ts_column_name` because I still need to handle the case where `ts_column_name` is not a valid column name. Alternatively, we could skip rows where `ts_column_name` is an invalid column name. If you would prefer the latter, please let me know and I\u0027ll fix this in a follow-up CL.",
+      "parentUuid": "3d609e72_476addce",
       "range": {
         "startLine": 217,
         "startChar": 19,
@@ -338,6 +386,30 @@
       "side": 1,
       "message": "It would be probably be easier to just add a helper which takes the query result and returns an array from it (which then can be mapped / filtered as usual).",
       "parentUuid": "48715423_bf640252",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 0
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04660d99_319ef52e",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-20T13:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8c390d5_7d3d0364",
       "range": {
         "startLine": 257,
         "startChar": 0,

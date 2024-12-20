@@ -39,6 +39,30 @@
       },
       "revId": "d909d1702460d02d05874271a066d0bd9898bd90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bd2d6b_b6b70a1d",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2024-12-20T13:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b273e9f_bdf5b279",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "d909d1702460d02d05874271a066d0bd9898bd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
