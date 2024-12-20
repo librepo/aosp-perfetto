@@ -404,7 +404,6 @@ void TrackEventInternal::ResetIncrementalState(
   auto ts_unit_multiplier = tls_state.timestamp_unit_multiplier;
   auto thread_time_counter_track =
       CounterTrack("thread_time", default_track)
-          .set_is_incremental(true)
           .set_unit_multiplier(static_cast<int64_t>(ts_unit_multiplier))
           .set_type(protos::gen::CounterDescriptor::COUNTER_THREAD_TIME_NS);
   {
@@ -560,11 +559,8 @@ EventContext TrackEventInternal::WriteEvent(
 
   if (tls_state.enable_thread_time_sampling && on_current_thread_track) {
     int64_t thread_time_ns = base::GetThreadCPUTimeNs().count();
-    auto thread_time_delta_ns =
-        thread_time_ns - incr_state->last_thread_time_ns;
-    incr_state->last_thread_time_ns = thread_time_ns;
     track_event->add_extra_counter_values(
-        thread_time_delta_ns /
+        thread_time_ns /
         static_cast<int64_t>(tls_state.timestamp_unit_multiplier));
   }
 
