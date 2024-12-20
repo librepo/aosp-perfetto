@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3a82d7_5041c542",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-20T14:54:33Z",
+      "side": 1,
+      "message": "Please add a comment on why you are using doubles not floats",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "ca00efbaadc96735334f0e1b72e066e2bf61be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
