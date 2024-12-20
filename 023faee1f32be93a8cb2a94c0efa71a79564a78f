@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d609e72_476addce",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-20T12:59:31Z",
+      "side": 1,
+      "message": "Hm, it\u0027s not obvious to me what the benefits of this are — I currently can\u0027t really see a use-case for supporting `ts` or `step_name` columns being NULL, and having to deal with NULLs makes code more unwieldy and difficult to reason about.",
+      "parentUuid": "efb40bbb_18594d76",
+      "range": {
+        "startLine": 217,
+        "startChar": 19,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89252168_ddbcd18c",
         "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
         "patchSetId": 3
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "I haven\u0027t found any existing QueryResult.map function so I defined one as a helper function. Please let me know if there\u0027s an existing one I can reuse instead.",
       "parentUuid": "c2042119_e776efa9",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 0
+      },
+      "revId": "023faee1f32be93a8cb2a94c0efa71a79564a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c390d5_7d3d0364",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-12-20T12:59:31Z",
+      "side": 1,
+      "message": "It would be probably be easier to just add a helper which takes the query result and returns an array from it (which then can be mapped / filtered as usual).",
+      "parentUuid": "48715423_bf640252",
       "range": {
         "startLine": 257,
         "startChar": 0,
