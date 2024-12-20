@@ -574,6 +574,13 @@ class TraceStorage {
     return &perf_session_table_;
   }
 
+  const tables::NativeSampleTable& native_sample_table() const {
+    return native_sample_table_;
+  }
+  tables::NativeSampleTable* mutable_native_sample_table() {
+    return &native_sample_table_;
+  }
+
   const tables::PerfSampleTable& perf_sample_table() const {
     return perf_sample_table_;
   }
@@ -1079,8 +1086,11 @@ class TraceStorage {
   tables::CpuProfileStackSampleTable cpu_profile_stack_sample_table_{
       &string_pool_};
   tables::PerfSessionTable perf_session_table_{&string_pool_};
-  tables::PerfSampleTable perf_sample_table_{&string_pool_};
-  tables::InstrumentsSampleTable instruments_sample_table_{&string_pool_};
+  tables::NativeSampleTable native_sample_table_{&string_pool_};
+  tables::PerfSampleTable perf_sample_table_{&string_pool_,
+                                             &native_sample_table_};
+  tables::InstrumentsSampleTable instruments_sample_table_{
+      &string_pool_, &native_sample_table_};
   tables::PackageListTable package_list_table_{&string_pool_};
   tables::AndroidGameInterventionListTable
       android_game_intervention_list_table_{&string_pool_};

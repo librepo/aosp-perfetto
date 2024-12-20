@@ -283,7 +283,7 @@ BuildFlamegraphTableHeapSizeAndCount(
 
 static std::unique_ptr<tables::ExperimentalFlamegraphTable>
 BuildFlamegraphTableCallstackSizeAndCount(
-    const tables::PerfSampleTable& table,
+    const tables::NativeSampleTable& table,
     std::unique_ptr<tables::ExperimentalFlamegraphTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
     std::vector<Constraint> constraints,
@@ -388,7 +388,7 @@ BuildNativeCallStackSamplingFlamegraph(
   // can have only counter values), are in timestamp bounds and correspond to
   // the requested utids.
   std::vector<Constraint> cs{
-      storage->perf_sample_table().callsite_id().is_not_null()};
+      storage->native_sample_table().callsite_id().is_not_null()};
   for (const auto& tc : time_constraints) {
     if (tc.op != FilterOp::kGt && tc.op != FilterOp::kLt &&
         tc.op != FilterOp::kGe && tc.op != FilterOp::kLe) {
@@ -422,7 +422,7 @@ BuildNativeCallStackSamplingFlamegraph(
                                         default_timestamp,
                                         storage->InternString("perf"));
   return BuildFlamegraphTableCallstackSizeAndCount(
-      storage->perf_sample_table(), std::move(table_and_callsites.tbl),
+      storage->native_sample_table(), std::move(table_and_callsites.tbl),
       table_and_callsites.callsite_to_merged_callsite, std::move(cs), utids);
 }
 

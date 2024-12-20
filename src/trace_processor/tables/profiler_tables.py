@@ -245,34 +245,49 @@ PERF_SESSION_TABLE = Table(
             'cmdline': '''Command line used to collect the data.''',
         }))
 
-PERF_SAMPLE_TABLE = Table(
+NATIVE_SAMPLE_TABLE = Table(
     python_module=__file__,
-    class_name='PerfSampleTable',
-    sql_name='perf_sample',
+    class_name='NativeSampleTable',
+    sql_name='native_sample',
     columns=[
         C('ts', CppInt64(), flags=ColumnFlag.SORTED),
         C('utid', CppUint32()),
-        C('cpu', CppOptional(CppUint32())),
-        C('cpu_mode', CppString()),
         C('callsite_id', CppOptional(CppTableId(STACK_PROFILE_CALLSITE_TABLE))),
-        C('unwind_error', CppOptional(CppString())),
-        C('perf_session_id', CppTableId(PERF_SESSION_TABLE)),
+        C('cpu', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
-        doc='''Samples from the traced_perf profiler.''',
+        doc='''
+          Base class for samples from native profiling.
+        ''',
         group='Callstack profilers',
         columns={
             'ts':
                 '''Timestamp of the sample.''',
             'utid':
                 '''Sampled thread.''',
+            'callsite_id':
+                '''If set, unwound callstack of the sampled thread.''',
             'cpu':
-                '''Core the sampled thread was running on.''',
+                '''If set, core the sampled thread was running on.''',
+        }))
+
+PERF_SAMPLE_TABLE = Table(
+    python_module=__file__,
+    class_name='PerfSampleTable',
+    sql_name='perf_sample',
+    columns=[
+        C('cpu_mode', CppString()),
+        C('unwind_error', CppOptional(CppString())),
+        C('perf_session_id', CppTableId(PERF_SESSION_TABLE)),
+    ],
+    parent=NATIVE_SAMPLE_TABLE,
+    tabledoc=TableDoc(
+        doc='''Samples from the traced_perf profiler.''',
+        group='Callstack profilers',
+        columns={
             'cpu_mode':
                 '''Execution state (userspace/kernelspace) of the sampled
                 thread.''',
-            'callsite_id':
-                '''If set, unwound callstack of the sampled thread.''',
             'unwind_error':
                 '''If set, indicates that the unwinding for this sample
                 encountered an error. Such samples still reference the
@@ -287,27 +302,14 @@ INSTRUMENTS_SAMPLE_TABLE = Table(
     python_module=__file__,
     class_name='InstrumentsSampleTable',
     sql_name='instruments_sample',
-    columns=[
-        C('ts', CppInt64(), flags=ColumnFlag.SORTED),
-        C('utid', CppUint32()),
-        C('cpu', CppOptional(CppUint32())),
-        C('callsite_id', CppOptional(CppTableId(STACK_PROFILE_CALLSITE_TABLE))),
-    ],
+    columns=[],
+    parent=NATIVE_SAMPLE_TABLE,
     tabledoc=TableDoc(
         doc='''
           Samples from MacOS Instruments.
         ''',
         group='Callstack profilers',
-        columns={
-            'ts':
-                '''Timestamp of the sample.''',
-            'utid':
-                '''Sampled thread.''',
-            'cpu':
-                '''Core the sampled thread was running on.''',
-            'callsite_id':
-                '''If set, unwound callstack of the sampled thread.''',
-        }))
+        columns={}))
 
 SYMBOL_TABLE = Table(
     python_module=__file__,
@@ -641,8 +643,9 @@ ALL_TABLES = [
     HEAP_GRAPH_CLASS_TABLE,
     HEAP_GRAPH_OBJECT_TABLE,
     HEAP_GRAPH_REFERENCE_TABLE,
-    INSTRUMENTS_SAMPLE_TABLE,
     HEAP_PROFILE_ALLOCATION_TABLE,
+    INSTRUMENTS_SAMPLE_TABLE,
+    NATIVE_SAMPLE_TABLE,
     PACKAGE_LIST_TABLE,
     PERF_SAMPLE_TABLE,
     PERF_SESSION_TABLE,
