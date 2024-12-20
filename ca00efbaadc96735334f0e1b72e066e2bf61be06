@@ -22,6 +22,30 @@
       },
       "revId": "ca00efbaadc96735334f0e1b72e066e2bf61be06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d30f6a9_538a3ba1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-20T14:55:49Z",
+      "side": 1,
+      "message": "? doubles are the *obvious* choice: they are what all counters in trace processor are stored as.\n\nIf anything, we should have had a comment there already explaining why we were using floats.",
+      "parentUuid": "1f3a82d7_5041c542",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "ca00efbaadc96735334f0e1b72e066e2bf61be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
