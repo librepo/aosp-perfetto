@@ -54,6 +54,7 @@ export default class implements PerfettoPlugin {
         title: name,
         tags: {
           kind: CPU_SLICE_TRACK_KIND,
+          aggregationType: CPU_SLICE_TRACK_KIND,
           cpu,
         },
         track: new CpuSliceTrack(ctx, uri, cpu, threads),
