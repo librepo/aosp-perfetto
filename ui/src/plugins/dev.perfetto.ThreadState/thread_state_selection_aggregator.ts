@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {translateState} from '../../components/sql_utils/thread_state';
 import {ColumnDef, Sorting, ThreadStateExtra} from '../../public/aggregation';
-import {AreaSelection} from '../../public/selection';
+import {AreaSelection, AreaSelectionAggregator} from '../../public/selection';
+import {Dataset} from '../../trace_processor/dataset';
 import {Engine} from '../../trace_processor/engine';
 import {
   LONG,
@@ -22,10 +24,6 @@ import {
   STR,
   STR_NULL,
 } from '../../trace_processor/query_result';
-import {AreaSelectionAggregator} from '../../public/selection';
-import {Dataset, UnionDataset} from '../../trace_processor/dataset';
-import {translateState} from '../../components/sql_utils/thread_state';
-import {TrackDescriptor} from '../../public/track';
 
 export class ThreadStateSelectionAggregator implements AreaSelectionAggregator {
   readonly id = 'thread_state_aggregation';
@@ -173,25 +171,5 @@ export class ThreadStateSelectionAggregator implements AreaSelectionAggregator {
 
   getDefaultSorting(): Sorting {
     return {column: 'total_dur', direction: 'DESC'};
-  }
-
-  // Creates an optimized dataset containing the thread state events within a
-  // given list of tracks, or returns undefined if no compatible tracks are
-  // present in the list.
-  private getDatasetFromTracks(tracks: ReadonlyArray<TrackDescriptor>) {
-    const desiredSchema = {
-      dur: LONG,
-      io_wait: NUM_NULL,
-      state: STR,
-      utid: NUM,
-    };
-    const validDatasets = tracks
-      .map((track) => track.track.getDataset?.())
-      .filter((ds) => ds !== undefined)
-      .filter((ds) => ds.implements(desiredSchema));
-    if (validDatasets.length === 0) {
-      return undefined;
-    }
-    return new UnionDataset(validDatasets).optimize();
   }
 }
