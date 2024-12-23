@@ -184,9 +184,15 @@ std::optional<TrackId> TrackEventTracker::GetDescriptorTrackImpl(
 
   auto row_ref = *context_->storage->mutable_track_table()->FindById(track_id);
   if (!row_ref.source_arg_set_id().has_value()) {
-    auto inserter = context_->args_tracker->AddArgsTo(track_id);
-    AddTrackArgs(uuid, packet_sequence_id, reservation, *resolved_track,
-                 inserter);
+    bool is_shared_thread_track =
+        resolved_track->is_root_in_scope() &&
+        resolved_track->scope() == ResolvedDescriptorTrack::Scope::kThread &&
+        !reservation.use_separate_track;
+    if (!is_shared_thread_track) {
+      auto inserter = context_->args_tracker->AddArgsTo(track_id);
+      AddTrackArgs(uuid, packet_sequence_id, reservation, *resolved_track,
+                   inserter);
+    }
   }
   if (parent_id) {
     row_ref.set_parent_id(*parent_id);
