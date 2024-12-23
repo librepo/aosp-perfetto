@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609098c6_553c8539",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4001,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T21:14:15Z",
+      "side": 1,
+      "message": "Please use base::StackString instead of string concat.",
+      "range": {
+        "startLine": 4001,
+        "startChar": 38,
+        "endLine": 4001,
+        "endChar": 75
+      },
+      "revId": "dc8e012bee36a4780e3d6e5ebc358d2b6f81317d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063e25ed_b611f6c0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T21:14:15Z",
+      "side": 1,
+      "message": "Actually thinking more after looking at the next CL, can we please rename this to something which indicates that this is the CPU helping with the hotplug? Maybe action_cpu or similar.",
+      "range": {
+        "startLine": 4007,
+        "startChar": 43,
+        "endLine": 4007,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b284a8e_6a08c6c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4005,
+                "startChar": 0,
+                "endLine": 4006,
+                "endChar": 0
+              },
+              "replacement": "      ts, track_id, hotplug_acting_cpu_id_, slice_name_id,\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 4007,
+                "startChar": 0,
+                "endLine": 4008,
+                "endChar": 0
+              },
+              "replacement": "        inserter-\u003eAddArg(hotplug_acting_cpu_id_, Variadic::UnsignedInteger(cpu));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc8e012bee36a4780e3d6e5ebc358d2b6f81317d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
