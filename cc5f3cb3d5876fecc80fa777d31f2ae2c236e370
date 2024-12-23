@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3550f9c8_e962c300",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2a9cf7_77ee9946",
+      "range": {
+        "startLine": 3961,
+        "startChar": 54,
+        "endLine": 3961,
+        "endChar": 55
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17df332e_85b069f7",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6482319a_6ad36037",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17df332e_85b069f7",
+      "range": {
+        "startLine": 3962,
+        "startChar": 65,
+        "endLine": 3962,
+        "endChar": 76
+      },
       "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -136,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a902a3c4_332fd754",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Provided more details in chat; we need this to determine when a different CPU starts helping the CPU being hotplugged.",
+      "parentUuid": "51facd5b_4e6ee55d",
+      "range": {
+        "startLine": 3967,
+        "startChar": 0,
+        "endLine": 3967,
+        "endChar": 48
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e56222b6_ffd31721",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 4
@@ -147,6 +219,30 @@
       "writtenOn": "2024-12-18T00:32:14Z",
       "side": 1,
       "message": "just blob",
+      "range": {
+        "startLine": 3974,
+        "startChar": 66,
+        "endLine": 3975,
+        "endChar": 74
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf2f2e2_2a07d6c4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e56222b6_ffd31721",
       "range": {
         "startLine": 3974,
         "startChar": 66,
@@ -170,6 +266,30 @@
       "writtenOn": "2024-12-18T00:32:14Z",
       "side": 1,
       "message": "just blob",
+      "range": {
+        "startLine": 3983,
+        "startChar": 10,
+        "endLine": 3983,
+        "endChar": 30
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1dd226_9fe8dd3c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d493088_74bc7f25",
       "range": {
         "startLine": 3983,
         "startChar": 10,
@@ -271,6 +391,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689fdff1_7ed6bd22",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3998,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af49b96d_ffdd0f6b",
+      "range": {
+        "startLine": 3996,
+        "startChar": 0,
+        "endLine": 3998,
+        "endChar": 53
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bf147ac_f7b5b59f",
@@ -308,6 +452,30 @@
           ]
         }
       ],
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2898c6f4_fd650d13",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4002,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "2bf147ac_f7b5b59f",
+      "range": {
+        "startLine": 4002,
+        "startChar": 0,
+        "endLine": 4002,
+        "endChar": 66
+      },
       "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -383,6 +551,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6a9f66_9a21a4b3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517a1af2_b5cbc1ab",
+      "range": {
+        "startLine": 4003,
+        "startChar": 0,
+        "endLine": 4003,
+        "endChar": 75
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f458ca_620d3c27",
@@ -424,6 +616,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e67379_ff5a3bb8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f458ca_620d3c27",
+      "range": {
+        "startLine": 4012,
+        "startChar": 0,
+        "endLine": 4015,
+        "endChar": 0
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f5c2fc_16283ebf",
@@ -437,6 +653,30 @@
       "writtenOn": "2024-12-18T00:32:14Z",
       "side": 1,
       "message": "Please just inline this.",
+      "range": {
+        "startLine": 4019,
+        "startChar": 1,
+        "endLine": 4023,
+        "endChar": 1
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d8d09d_febe797e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T17:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f5c2fc_16283ebf",
       "range": {
         "startLine": 4019,
         "startChar": 1,
