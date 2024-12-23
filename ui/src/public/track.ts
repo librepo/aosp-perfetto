@@ -215,6 +215,17 @@ interface WellKnownTrackTags {
   // in a more generic way - i.e. EventSet.
   kind: string;
 
+  // This is a kind separate to that of `kind` above, which is used purely so
+  // that aggregations filter which tracks their selection will apply to. This
+  // can be thought of as a class name, and aggregations are configured to
+  // select tracks to apply to using this class name. The reason this is
+  // separate from `kind` above is that kind is used for other things such as
+  // flows and for generally representing what kind of information is on this
+  // track to various subsystems, whereas this is only used by aggregations.
+  // there are times where we want to use generic aggregations but give it a
+  // special kind for other reasons, so these values must be mutually exclusive.
+  aggregationKind: string;
+
   // Optional: list of track IDs represented by this trace.
   // This list is used for participation in track indexing by track ID.
   // This index is used by various subsystems to find links between tracks based
