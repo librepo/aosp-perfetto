@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f4b408_52472e16",
+        "filename": "ui/src/public/track.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T17:16:06Z",
+      "side": 1,
+      "message": "I\u0027m not really fully sold on this unless as you say above, kind will be deprecated. Is that still the plan?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 0
+      },
+      "revId": "1908fdbecc738f0ed55f7b7a7c2cd1b357759025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
