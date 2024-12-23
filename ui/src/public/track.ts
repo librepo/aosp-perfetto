@@ -215,6 +215,8 @@ interface WellKnownTrackTags {
   // in a more generic way - i.e. EventSet.
   kind: string;
 
+  aggregationType: string;
+
   // Optional: list of track IDs represented by this trace.
   // This list is used for participation in track indexing by track ID.
   // This index is used by various subsystems to find links between tracks based

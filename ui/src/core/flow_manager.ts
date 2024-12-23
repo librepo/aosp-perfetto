@@ -17,10 +17,7 @@ import {featureFlags} from './feature_flags';
 import {FlowDirection, Flow} from './flow_types';
 import {asSliceSqlId} from '../components/sql_utils/core_types';
 import {LONG, NUM, STR_NULL} from '../trace_processor/query_result';
-import {
-  ACTUAL_FRAMES_SLICE_TRACK_KIND,
-  SLICE_TRACK_KIND,
-} from '../public/track_kinds';
+import {SLICE_TRACK_KIND} from '../public/track_kinds';
 import {TrackDescriptor, TrackManager} from '../public/track';
 import {AreaSelection, Selection, SelectionManager} from '../public/selection';
 import {Engine} from '../trace_processor/engine';
@@ -373,10 +370,7 @@ export class FlowManager {
 
     for (const trackInfo of area.tracks) {
       const kind = trackInfo?.tags?.kind;
-      if (
-        kind === SLICE_TRACK_KIND ||
-        kind === ACTUAL_FRAMES_SLICE_TRACK_KIND
-      ) {
+      if (kind === SLICE_TRACK_KIND) {
         if (trackInfo?.tags?.trackIds) {
           for (const trackId of trackInfo.tags.trackIds) {
             trackIds.push(trackId);
