@@ -206,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd921904_93041329",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T17:32:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a902a3c4_332fd754",
+      "range": {
+        "startLine": 3967,
+        "startChar": 0,
+        "endLine": 3967,
+        "endChar": 48
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56222b6_ffd31721",
@@ -470,6 +494,30 @@
       "side": 1,
       "message": "Ditto",
       "parentUuid": "2bf147ac_f7b5b59f",
+      "range": {
+        "startLine": 4002,
+        "startChar": 0,
+        "endLine": 4002,
+        "endChar": 66
+      },
+      "revId": "cc5f3cb3d5876fecc80fa777d31f2ae2c236e370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e6e7df_095558f3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4002,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T17:32:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2898c6f4_fd650d13",
       "range": {
         "startLine": 4002,
         "startChar": 0,
