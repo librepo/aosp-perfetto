@@ -91,17 +91,17 @@ constexpr auto DimensionBlueprints(DimensionBlueprint... dimensions) {
 
 // Adds a unit32_t dimension with the given name.
 constexpr auto UintDimensionBlueprint(const char name[]) {
-  return DimensionBlueprintT<uint32_t>{{name}};
+  return DimensionBlueprintT<uint32_t>{{name, std::string_view(name) == "cpu"}};
 }
 
 // Adds a string dimension with the given name.
 constexpr auto StringDimensionBlueprint(const char name[]) {
-  return DimensionBlueprintT<base::StringView>{{name}};
+  return DimensionBlueprintT<base::StringView>{{name, false}};
 }
 
 // Adds a int64_t dimension with the given name.
 constexpr auto LongDimensionBlueprint(const char name[]) {
-  return DimensionBlueprintT<int64_t>{{name}};
+  return DimensionBlueprintT<int64_t>{{name, false}};
 }
 
 // Indicates the name should be automatically determined by trace processor.
