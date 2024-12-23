@@ -60,6 +60,30 @@
       ],
       "revId": "641905d01dc5df315d10410780f58437a583b279",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e30c014_00537cc6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-12-23T18:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd32defb_970f14ff",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "641905d01dc5df315d10410780f58437a583b279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
