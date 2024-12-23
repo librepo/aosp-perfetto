@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd32defb_970f14ff",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T17:34:26Z",
+      "side": 1,
+      "message": "You can make all of this a lot simpler through good use of extract_arg",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbca0ae5_6a295ac4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "WITH is_different_cpu AS (\n  -- Set flag for when hotplug CPU processing is being done on separate CPU\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    extract_arg(s.arg_set_id, \u0027cpu\u0027) AS hp_cpu,\n    extract_arg(s.arg_set_id, \u0027cpu\u0027) !\u003d extract_arg(s.arg_set_id, \u0027cpuhp\u0027) AS is_different_cpu\n  FROM slice s\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "641905d01dc5df315d10410780f58437a583b279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
