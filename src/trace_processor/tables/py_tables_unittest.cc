@@ -15,6 +15,7 @@
  */
 
 #include <cstdint>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -79,7 +80,7 @@ TEST_F(PyTablesUnittest, InsertEvent) {
 TEST_F(PyTablesUnittest, InsertEventSpecifyCols) {
   TestEventTable::Row row;
   row.ts = 100;
-  row.arg_set_id = 0;
+  row.arg_set_id = std::nullopt;
   event_.Insert(row);
 
   ASSERT_EQ(event_[0].ts(), 100);
