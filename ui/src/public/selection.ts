@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {time, duration, TimeSpan} from '../base/time';
+import {Dataset, DatasetSchema} from '../trace_processor/dataset';
 import {Engine} from '../trace_processor/engine';
 import {ColumnDef, Sorting, ThreadStateExtra} from './aggregation';
 import {TrackDescriptor} from './track';
@@ -74,12 +75,33 @@ export interface SelectionManager {
   registerSqlSelectionResolver(resolver: SqlSelectionResolver): void;
 }
 
+// Specificity = [aggregationType ? 1 : 0, Object.keys(schema).length];
+// Aggregations with defined aggregationType will be shown before those without,
+// and length of schema will be used to break ties.
+
 export interface AreaSelectionAggregator {
   readonly id: string;
-  createAggregateView(engine: Engine, area: AreaSelection): Promise<boolean>;
+
+  // If these are defined, we assume that we are going to use a dataset to
+  // aggregate.
+
+  // If defined, only tracks with this aggregation type will be aggregated. This
+  // is also used to determine the specificity.
+  readonly aggregationType?: string;
+
+  // If defined, we filter out datasets that don't match this schema. This is
+  // also used to determine the specificity.
+  readonly schema?: DatasetSchema;
+
+  createAggregateView(
+    engine: Engine,
+    area: AreaSelection,
+    dataset?: Dataset,
+  ): Promise<boolean>;
   getExtra(
     engine: Engine,
     area: AreaSelection,
+    dataset?: Dataset,
   ): Promise<ThreadStateExtra | void>;
   getTabName(): string;
   getDefaultSorting(): Sorting;

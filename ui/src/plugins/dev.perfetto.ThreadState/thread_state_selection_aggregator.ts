@@ -23,15 +23,25 @@ import {
   STR_NULL,
 } from '../../trace_processor/query_result';
 import {AreaSelectionAggregator} from '../../public/selection';
-import {UnionDataset} from '../../trace_processor/dataset';
+import {Dataset, UnionDataset} from '../../trace_processor/dataset';
 import {translateState} from '../../components/sql_utils/thread_state';
 import {TrackDescriptor} from '../../public/track';
 
 export class ThreadStateSelectionAggregator implements AreaSelectionAggregator {
   readonly id = 'thread_state_aggregation';
 
-  async createAggregateView(engine: Engine, area: AreaSelection) {
-    const dataset = this.getDatasetFromTracks(area.tracks);
+  readonly schema = {
+    dur: LONG,
+    io_wait: NUM_NULL,
+    state: STR,
+    utid: NUM,
+  } as const;
+
+  async createAggregateView(
+    engine: Engine,
+    area: AreaSelection,
+    dataset?: Dataset,
+  ) {
     if (dataset === undefined) return false;
 
     await engine.query(`
@@ -60,8 +70,8 @@ export class ThreadStateSelectionAggregator implements AreaSelectionAggregator {
   async getExtra(
     engine: Engine,
     area: AreaSelection,
+    dataset?: Dataset,
   ): Promise<ThreadStateExtra | void> {
-    const dataset = this.getDatasetFromTracks(area.tracks);
     if (dataset === undefined) return;
 
     const query = `

@@ -16,6 +16,8 @@ import {AsyncLimiter} from '../base/async_limiter';
 import {isString} from '../base/object_utils';
 import {AggregateData, Column, ColumnDef, Sorting} from '../public/aggregation';
 import {AreaSelection, AreaSelectionAggregator} from '../public/selection';
+import {TrackDescriptor} from '../public/track';
+import {UnionDataset} from '../trace_processor/dataset';
 import {Engine} from '../trace_processor/engine';
 import {NUM} from '../trace_processor/query_result';
 import {raf} from './raf_scheduler';
@@ -100,11 +102,45 @@ export class SelectionAggregationManager {
     return this._aggregatedData.get(aggregatorId);
   }
 
+  private findRelevantDatasets(
+    aggr: AreaSelectionAggregator,
+    tracks: ReadonlyArray<TrackDescriptor>,
+  ) {
+    const datasets = tracks
+      .filter((td) => {
+        return (
+          aggr.aggregationType === undefined ||
+          aggr.aggregationType === td.tags?.aggregationType
+        );
+      })
+      .map((td) => td.track.getDataset?.())
+      .filter((dataset) => dataset !== undefined)
+      .filter((dataset) => {
+        return aggr.schema === undefined || dataset.implements(aggr.schema);
+      });
+
+    if (datasets.length === 0) {
+      return undefined;
+    }
+
+    return new UnionDataset(datasets).optimize();
+  }
+
   private async runAggregator(
     aggr: AreaSelectionAggregator,
     area: AreaSelection,
   ): Promise<AggregateData | undefined> {
-    const viewExists = await aggr.createAggregateView(this.engine, area);
+    if (aggr.aggregationType !== undefined) {
+    }
+
+    const dataset = this.findRelevantDatasets(aggr, area.tracks);
+
+    const viewExists = await aggr.createAggregateView(
+      this.engine,
+      area,
+      dataset,
+    );
+
     if (!viewExists) {
       return undefined;
     }
@@ -126,7 +162,7 @@ export class SelectionAggregationManager {
     const columnSums = await Promise.all(
       defs.map((def) => this.getSum(aggr.id, def)),
     );
-    const extraData = await aggr.getExtra(this.engine, area);
+    const extraData = await aggr.getExtra(this.engine, area, dataset);
     const extra = extraData ? extraData : undefined;
     const data: AggregateData = {
       tabName: aggr.getTabName(),
