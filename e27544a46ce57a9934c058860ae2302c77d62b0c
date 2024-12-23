@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caa75fc_5fcb57f7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T21:15:32Z",
+      "side": 1,
+      "message": "Please change to action_cpu after pevious change.",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7283e407_209f6f00",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "      !\u003d EXTRACT_ARG(s.arg_set_id, \u0027action_cpu\u0027) AS is_different_cpu\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e27544a46ce57a9934c058860ae2302c77d62b0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf0df26_1d2f71d3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T21:15:32Z",
+      "side": 1,
+      "message": "This is a noop so I\u0027d just exclude this TBH.",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3861a5bb_52a850c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  WHERE t.type \u003d \u0027cpu_hotplug\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e27544a46ce57a9934c058860ae2302c77d62b0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf5626d_3b8fba6f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-12-23T21:15:32Z",
+      "side": 1,
+      "message": "@mayzner@google.com: this seems like this can be replaced with the gap filling macro. Is that ready?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a11ba71_e69721b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e27544a46ce57a9934c058860ae2302c77d62b0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
