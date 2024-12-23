@@ -23,8 +23,8 @@ echo "skipping build + test runs"
 exit 0
 fi
 
-bazel build //:all --verbose_failures
-bazel build //python:all --verbose_failures
+tools/bazel build //:all --verbose_failures
+tools/bazel build //python:all --verbose_failures
 
 # Smoke test that processes run without crashing.
 ./bazel-bin/traced &
