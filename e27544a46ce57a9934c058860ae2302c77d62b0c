@@ -170,6 +170,30 @@
       ],
       "revId": "e27544a46ce57a9934c058860ae2302c77d62b0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f108606f_e62521b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_hotplug.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-12-24T12:17:30Z",
+      "side": 1,
+      "message": "I didn\u0027t start working on it. Can you please add TODO(mayzner) here to replace it with use interval gaps filling macro?",
+      "parentUuid": "ddf5626d_3b8fba6f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "e27544a46ce57a9934c058860ae2302c77d62b0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
