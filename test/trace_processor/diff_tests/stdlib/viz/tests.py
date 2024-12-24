@@ -271,10 +271,10 @@ class Viz(TestSuite):
     return DiffTestBlueprint(
         trace=self.chronological_trace,
         query="""
-        INCLUDE PERFETTO MODULE viz.summary.tracks;
-        SELECT id, order_id
-        FROM _track_event_tracks_ordered
-        ORDER BY id;
+        INCLUDE PERFETTO MODULE viz.summary.track_event;
+        SELECT cast_int!(track_ids) as id, order_id
+        FROM _track_event_tracks_ordered_groups
+        ORDER BY track_ids;
         """,
         out=Csv("""
         "id","order_id"
@@ -305,9 +305,9 @@ class Viz(TestSuite):
     return DiffTestBlueprint(
         trace=self.explicit_trace,
         query="""
-        INCLUDE PERFETTO MODULE viz.summary.tracks;
-        SELECT id, order_id
-        FROM _track_event_tracks_ordered
+        INCLUDE PERFETTO MODULE viz.summary.track_event;
+        SELECT cast_int!(track_ids) as id, order_id
+        FROM _track_event_tracks_ordered_groups
         ORDER BY id;
         """,
         out=Csv("""
@@ -341,9 +341,9 @@ class Viz(TestSuite):
     return DiffTestBlueprint(
         trace=self.lexicographic_trace,
         query="""
-        INCLUDE PERFETTO MODULE viz.summary.tracks;
-        SELECT id, order_id
-        FROM _track_event_tracks_ordered
+        INCLUDE PERFETTO MODULE viz.summary.track_event;
+        SELECT cast_int!(track_ids) as id, order_id
+        FROM _track_event_tracks_ordered_groups
         ORDER BY id;
         """,
         out=Csv("""
@@ -385,10 +385,9 @@ class Viz(TestSuite):
     return DiffTestBlueprint(
         trace=self.all_ordering_trace,
         query="""
-        INCLUDE PERFETTO MODULE viz.summary.tracks;
-        SELECT id, parent_id, order_id
-        FROM _track_event_tracks_ordered
-        JOIN track USING (id)
+        INCLUDE PERFETTO MODULE viz.summary.track_event;
+        SELECT cast_int!(track_ids) as id, parent_id, order_id
+        FROM _track_event_tracks_ordered_groups
         ORDER BY parent_id, id
         """,
         out=Csv("""
@@ -438,9 +437,9 @@ class Viz(TestSuite):
     return DiffTestBlueprint(
         trace=Path('track_event_tracks_ordering.textproto'),
         query="""
-        INCLUDE PERFETTO MODULE viz.summary.tracks;
-        SELECT id, order_id
-        FROM _track_event_tracks_ordered
+        INCLUDE PERFETTO MODULE viz.summary.track_event;
+        SELECT cast_int!(track_ids) as id, order_id
+        FROM _track_event_tracks_ordered_groups
         ORDER BY id;
         """,
         out=Csv("""
