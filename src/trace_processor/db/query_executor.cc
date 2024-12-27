@@ -78,7 +78,7 @@ void QueryExecutor::ApplyConstraint(const Constraint& c,
   // If the number of elements in the rowmap is small or the number of
   // elements is less than 1/10th of the range, use indexed filtering.
   // TODO(b/283763282): use Overlay estimations.
-  bool disallows_index_search = rm->IsRange();
+  bool disallows_index_search = rm->IsRange() && rm_last < range_size * 100;
   bool prefers_index_search =
       rm->IsIndexVector() || rm_size < 1024 || rm_size * 10 < range_size;
 
