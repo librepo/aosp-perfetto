@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5f3792_dde114ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-30T18:57:06Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "4e0890c7_23bdc392",
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33adab97_fe6d1eba",
@@ -85,6 +103,30 @@
       "writtenOn": "2024-12-18T16:17:37Z",
       "side": 1,
       "message": "OK I\u0027m a bit lost on this one. Why are you assingning style.width back to itself? And what are you using the global state for?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fc5730_32e51ceb",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-30T18:57:06Z",
+      "side": 1,
+      "message": "Ah, I was trying to steal what was done on the query page for here to make the right pane width upadte according to the total container width - left pane resize. But that\u0027s not necessary at all and I\u0027ve made updates to the `VerticalSplitContainer` directly.",
+      "parentUuid": "33adab97_fe6d1eba",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -118,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f49ddbb_b1bbe11b",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-30T18:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed47d72_3c7ded6d",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b18404_6401b219",
@@ -141,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f452fa75_7c91a4a0",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-30T18:57:06Z",
+      "side": 1,
+      "message": "Updated -- this is neat!",
+      "parentUuid": "27b18404_6401b219",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5fb1d5_fdad1fb9",
@@ -154,6 +244,30 @@
       "writtenOn": "2024-12-18T16:17:37Z",
       "side": 1,
       "message": "Why are these properties needed?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "d1f1a2050c57c7635e1c9a0fde5c82ff76da56bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f4592c_89e023d9",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/styles.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-12-30T18:57:06Z",
+      "side": 1,
+      "message": "I added comments to this section but basically it\u0027s to have the `resize-handle` always be on top of the content and in a fixed position at the right side of the left pane.",
+      "parentUuid": "3d5fb1d5_fdad1fb9",
       "range": {
         "startLine": 54,
         "startChar": 6,
