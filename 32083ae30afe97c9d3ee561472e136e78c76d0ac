@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4596c3fb_64ea51c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-31T11:25:42Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "32083ae30afe97c9d3ee561472e136e78c76d0ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f87bc6_fc736d5b",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/vertical_split_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-12-31T11:25:42Z",
+      "side": 1,
+      "message": "Nit: could be readonly",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "193e363b_a155ae00",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/vertical_split_container.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  private readonly leftPaneClassName \u003d \u0027.pf-vertical-split-container__left-pane\u0027;\n  private readonly leftPaneResizeHandle \u003d this.leftPaneClassName + \u0027__resize-handle\u0027;\n  private readonly rightPaneClassName \u003d \u0027.pf-vertical-split-container__right-pane\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/vertical_split_container.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  private readonly trash \u003d new DisposableStack();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32083ae30afe97c9d3ee561472e136e78c76d0ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
