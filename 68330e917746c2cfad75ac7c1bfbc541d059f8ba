@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bef368_e839ab6a",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-02T15:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8536c66e_3d8e9898",
+      "range": {
+        "startLine": 162,
+        "startChar": 17,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d271e7e_75702fbb",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04db317_82efd379",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/slice_tracks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-02T15:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d271e7e_75702fbb",
+      "range": {
+        "startLine": 1,
+        "startChar": 31,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381e49d8_5bfa8e06",
@@ -95,6 +143,24 @@
       "writtenOn": "2025-01-02T12:03:42Z",
       "side": 1,
       "message": "Missing copyright header",
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac763b_2d34663b",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-02T15:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381e49d8_5bfa8e06",
       "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
