@@ -110,6 +110,30 @@
       },
       "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a3d5e4_6d96f978",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-02T16:10:57Z",
+      "side": 1,
+      "message": "Makes sense, thanks. I\u0027ll consider the plugin as future work in that case, reverting the table changes, and I\u0027ll leave this CL as underlying data improvements.",
+      "parentUuid": "1bae8a5f_bf053bb0",
+      "range": {
+        "startLine": 246,
+        "startChar": 11,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "81215f925a1bb784919876ec3389aa325cc6c9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
