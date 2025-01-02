@@ -807,7 +807,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     perfetto::test::TracingMuxerImplInternalsForTest::
         ClearDataSourceTlsStateOnReset<CustomDataSource>();
     perfetto::test::TracingMuxerImplInternalsForTest::
-        ClearDataSourceTlsStateOnReset<perfetto::TrackEvent>();
+        ClearDataSourceTlsStateOnReset<
+            perfetto::internal::TrackEventDataSource>();
     perfetto::Tracing::ResetForTesting();
   }
 
