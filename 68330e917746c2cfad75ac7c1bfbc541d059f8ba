@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c42003_6865a641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-02T12:03:42Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8536c66e_3d8e9898",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-02T12:03:42Z",
+      "side": 1,
+      "message": "I think we can probably drop the scope tag now. It was only used by track decider IIRC.",
+      "range": {
+        "startLine": 162,
+        "startChar": 17,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d271e7e_75702fbb",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/slice_tracks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-02T12:03:42Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 31,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f31d39a_2c118a42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/slice_tracks.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2023 The Android Open Source Project\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381e49d8_5bfa8e06",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-02T12:03:42Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "68330e917746c2cfad75ac7c1bfbc541d059f8ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
