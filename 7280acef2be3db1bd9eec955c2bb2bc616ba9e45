@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b9036e_27438fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-02T11:33:11Z",
+      "side": 1,
+      "message": "QQ, what\u0027s the use case for this builtin type? How should it be used?",
+      "revId": "7280acef2be3db1bd9eec955c2bb2bc616ba9e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
