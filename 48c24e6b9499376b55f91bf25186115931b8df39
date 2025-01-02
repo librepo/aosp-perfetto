@@ -16,6 +16,105 @@
       "message": "PTAL",
       "revId": "48c24e6b9499376b55f91bf25186115931b8df39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703c4833_6b82ec59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-02T11:26:04Z",
+      "side": 1,
+      "message": "Thanks a lot for the fix!",
+      "revId": "48c24e6b9499376b55f91bf25186115931b8df39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f590389d_9aa7a88b",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-02T11:26:04Z",
+      "side": 1,
+      "message": "Nit: std::optional\u003cTrackRegistry::TrackInfo\u003e",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76eb3ead_7ace898b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/internal/track_event_internal.h",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "      std::optional\u003cTrackRegistry::TrackInfo\u003e track_info \u003d\n          TrackRegistry::Get()-\u003eFindTrackInfo(uuid);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48c24e6b9499376b55f91bf25186115931b8df39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843b533a_872eda9b",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-02T11:26:04Z",
+      "side": 1,
+      "message": "Nit: we can drop the \u0026, this is just an iterator",
+      "range": {
+        "startLine": 489,
+        "startChar": 16,
+        "endLine": 489,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75bdffc0_a0bea015",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 489,
+                "startChar": 0,
+                "endLine": 490,
+                "endChar": 0
+              },
+              "replacement": "      const auto it \u003d tracks_.find(uuid);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48c24e6b9499376b55f91bf25186115931b8df39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
