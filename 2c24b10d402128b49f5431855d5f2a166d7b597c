@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc55cc0_985422da",
+        "filename": "ui/src/plugins/dev.perfetto.Frames/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:05:42Z",
+      "side": 1,
+      "message": "nit: indentation seems wonky.",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "2c24b10d402128b49f5431855d5f2a166d7b597c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
