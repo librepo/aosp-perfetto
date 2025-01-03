@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f108a696_b2d0fb22",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T13:19:11Z",
+      "side": 1,
+      "message": "Please add reasoning for adding this to a comment.",
+      "range": {
+        "startLine": 81,
+        "startChar": 49,
+        "endLine": 81,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d386d5b_d0a651b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/query_executor.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  // elements is less than 1/10th of the range, use indexed filtering. This is\n  // because indexed filtering is faster than linear filtering for small ranges.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "932427b695f22c8a5ae8f5ceb587cd95c22afce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
