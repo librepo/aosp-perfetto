@@ -45,20 +45,23 @@ export class CounterSelectionAggregator implements AreaSelectionAggregator {
             (MIN(ts + dur, ${area.end}) - MAX(ts,${area.start}))*value)/${duration},
             2
           ) AS avg_value,
-          (SELECT value FROM experimental_counter_dur WHERE track_id = ${trackIds[0]}
+          (SELECT value FROM counter WHERE track_id = ${trackIds[0]}
             AND ts + dur >= ${area.start}
             AND ts <= ${area.end} ORDER BY ts DESC LIMIT 1)
             AS last_value,
-          (SELECT value FROM experimental_counter_dur WHERE track_id = ${trackIds[0]}
+          (SELECT value FROM counter WHERE track_id = ${trackIds[0]}
             AND ts + dur >= ${area.start}
             AND ts <= ${area.end} ORDER BY ts ASC LIMIT 1)
             AS first_value,
           MIN(value) AS min_value,
           MAX(value) AS max_value
-        FROM experimental_counter_dur
+        FROM counter_leading_intervals!((
+          SELECT *
+          FROM counter
           WHERE track_id = ${trackIds[0]}
-          AND ts + dur >= ${area.start}
-          AND ts <= ${area.end})
+            AND ts + dur >= ${area.start}
+            AND ts <= ${area.end}
+        ))
       SELECT
         (SELECT name FROM counter_track WHERE id = ${trackIds[0]}) AS name,
         *,
@@ -79,10 +82,13 @@ export class CounterSelectionAggregator implements AreaSelectionAggregator {
           value_at_max_ts(ts, value) AS last,
           MIN(value) AS min_value,
           MAX(value) AS max_value
-        FROM experimental_counter_dur
-          WHERE track_id IN (${trackIds})
-          AND ts + dur >= ${area.start} AND
-          ts <= ${area.end}
+        FROM counter_leading_intervals!((
+          SELECT *
+          FROM counter
+          WHERE track_id in (${trackIds[0]})
+            AND ts + dur >= ${area.start}
+            AND ts <= ${area.end}
+        ))
         GROUP BY track_id
       )
       SELECT
