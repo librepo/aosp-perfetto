@@ -68,6 +68,29 @@
       },
       "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f696c0_794a9e01",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T13:20:20Z",
+      "side": 1,
+      "message": "I think those columns should have proper description, above whatever is the description of this column in slice table.",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 25
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
