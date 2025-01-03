@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466dfecb_f3b5a046",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T14:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff0d9f6_4be175e9",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 53
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4e0d38_2b8d23f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-03T11:55:31Z",
       "side": 1,
       "message": "I\u0027m sorry, I\u0027m not sure I undestand. Why are you using track name as dimension, and not buffer_id and layer_name?",
+      "range": {
+        "startLine": 171,
+        "startChar": 35,
+        "endLine": 171,
+        "endChar": 79
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558067bd_56e606d9",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T14:35:48Z",
+      "side": 1,
+      "message": "The PRESENT_FENCE does not have a buffer id. And I don\u0027t want to spend more time on to make this perfect, I spent several hours trying to understand and rewrite this code.",
+      "parentUuid": "4c4e0d38_2b8d23f6",
       "range": {
         "startLine": 171,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8e2cef_f87f214b",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T14:35:48Z",
+      "side": 1,
+      "message": "Yes I don\u0027t want to deal with the fallout of this changing.",
+      "parentUuid": "99a9260a_66a1ffc8",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 61
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f696c0_794a9e01",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-03T13:20:20Z",
       "side": 1,
       "message": "I think those columns should have proper description, above whatever is the description of this column in slice table.",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 25
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d29df87_aa4092ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T14:35:48Z",
+      "side": 1,
+      "message": "TOtally but we need to be consistent with that. I\u0027d rather do one pass in one go after we\u0027re done with everything than doing half here and there.",
+      "parentUuid": "88f696c0_794a9e01",
       "range": {
         "startLine": 828,
         "startChar": 0,
