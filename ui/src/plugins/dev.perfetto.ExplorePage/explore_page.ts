@@ -57,7 +57,7 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
     const sqlModules = trace.plugins
       .getPlugin(SqlModulesPlugin)
       .getSqlModules();
-    return sqlModules.listTables().map((tableName) => {
+    return sqlModules.listTablesNames().map((tableName) => {
       const sqlTable = sqlModules
         .getModuleForTable(tableName)
         ?.getTable(tableName);
