@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fb9a9a_6b8eb615",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T13:19:49Z",
+      "side": 1,
+      "message": "Hmm, I believe we might be more verbose about the names of the columns here. This is a useful table and those values have meaning above whatever the meaning of slice column is.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 25
+      },
+      "revId": "bc076e1ef3416d005da1684d3b7211bcfdbc53f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13848cfe_4358d67f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T13:19:49Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 999,
+        "startChar": 5,
+        "endLine": 999,
+        "endChar": 25
+      },
+      "revId": "bc076e1ef3416d005da1684d3b7211bcfdbc53f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
