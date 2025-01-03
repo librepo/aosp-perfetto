@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a870462_8ea2dc9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-03T17:45:43Z",
+      "side": 1,
+      "message": "Adding Lalit since I\u0027m not exactly qualified to review the trace processor part.",
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df56f8da_12deb5ff",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-03T17:45:43Z",
+      "side": 1,
+      "message": "Happy 2025! (hint)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db8a0c04_50a17877",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ceffaa_327f4762",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-03T17:45:43Z",
+      "side": 1,
+      "message": "Comments explaining the semantics of these fields would be great.\n\nAlso, is the plan to use count + duration to do aggregation of frequent events like nettrace does? If so, great, but please give a quick mention as to how that would work.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
