@@ -22,6 +22,30 @@
       },
       "revId": "7ac77be59009c916d8a5e2fb08090b298a7928d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba45c51_77af4405",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:10:23Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7a0a247a_7c51787e",
+      "range": {
+        "startLine": 329,
+        "startChar": 21,
+        "endLine": 329,
+        "endChar": 44
+      },
+      "revId": "7ac77be59009c916d8a5e2fb08090b298a7928d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
