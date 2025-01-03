@@ -138,62 +138,7 @@ GPU_SLICE_TABLE = Table(
         C('upid', CppOptional(CppUint32())),
         C('render_subpasses', CppString()),
     ],
-    parent=SLICE_TABLE,
-    tabledoc=TableDoc(
-        doc='''''',
-        group='Slice',
-        columns={
-            'context_id':
-                '''''',
-            'render_target':
-                '''''',
-            'render_target_name':
-                '''''',
-            'render_pass':
-                '''''',
-            'render_pass_name':
-                '''''',
-            'command_buffer':
-                '''''',
-            'command_buffer_name':
-                '''''',
-            'frame_id':
-                '''''',
-            'submission_id':
-                '''''',
-            'hw_queue_id':
-                '''''',
-            'upid':
-                '''
-                  Unique process id of the app that generates this gpu render
-                  stage event.
-                ''',
-            'render_subpasses':
-                ''''''
-        }))
-
-GRAPHICS_FRAME_SLICE_TABLE = Table(
-    python_module=__file__,
-    class_name='GraphicsFrameSliceTable',
-    sql_name='frame_slice',
-    columns=[
-        C('frame_number', CppUint32()),
-        C('layer_name', CppString()),
-        C('queue_to_acquire_time', CppInt64()),
-        C('acquire_to_latch_time', CppInt64()),
-        C('latch_to_present_time', CppInt64()),
-    ],
-    parent=SLICE_TABLE,
-    tabledoc=TableDoc(
-        doc='''''',
-        group='Slice',
-        columns={
-            'frame_number': '''''',
-            'layer_name': '''''',
-            'queue_to_acquire_time': '''''',
-            'acquire_to_latch_time': '''''',
-            'latch_to_present_time': ''''''
-        }))
+    parent=SLICE_TABLE)
 
 EXPECTED_FRAME_TIMELINE_SLICE_TABLE = Table(
     python_module=__file__,
@@ -401,6 +346,5 @@ ALL_TABLES = [
     EXPECTED_FRAME_TIMELINE_SLICE_TABLE,
     EXPERIMENTAL_FLAT_SLICE_TABLE,
     GPU_SLICE_TABLE,
-    GRAPHICS_FRAME_SLICE_TABLE,
     SLICE_TABLE,
 ]
