@@ -80,6 +80,175 @@
       },
       "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c5f016_04d10c5a",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "+1 all of this stuff needs comments (the enum and the message).",
+      "parentUuid": "37ceffaa_327f4762",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d77baee_19f07763",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "Please remove excess whitespace.",
+      "fixSuggestions": [
+        {
+          "fixId": "275352ee_266efd53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1868610_ed80f725",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "Just blob",
+      "range": {
+        "startLine": 498,
+        "startChar": 52,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e725e8a8_f024dc6d",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "Isn\u0027t this bt_trace_event_id_",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76ccf71b_32f2bae1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 512,
+                "endChar": 0
+              },
+              "replacement": "  context_-\u003eslice_tracker-\u003eScoped(ts, track_id, kNullStringId, bt_trace_event_id_, 0,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a8288f_8138800b",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "inserter",
+      "range": {
+        "startLine": 512,
+        "startChar": 45,
+        "endLine": 512,
+        "endChar": 55
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ff0dea_15dbdaf2",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-03T18:01:29Z",
+      "side": 1,
+      "message": "All the constants should be interned in the constructor.",
+      "range": {
+        "startLine": 517,
+        "startChar": 31,
+        "endLine": 551,
+        "endChar": 50
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
