@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff0d9f6_4be175e9",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T11:55:31Z",
+      "side": 1,
+      "message": "Please move it to line 155 to increase readability.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 53
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4e0d38_2b8d23f6",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T11:55:31Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I\u0027m not sure I undestand. Why are you using track name as dimension, and not buffer_id and layer_name?",
+      "range": {
+        "startLine": 171,
+        "startChar": 35,
+        "endLine": 171,
+        "endChar": 79
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a9260a_66a1ffc8",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-03T11:55:31Z",
+      "side": 1,
+      "message": "Do we want to keep it this way?",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 61
+      },
+      "revId": "4dc12934996c9ca12c775924a01f1c14910ec972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
