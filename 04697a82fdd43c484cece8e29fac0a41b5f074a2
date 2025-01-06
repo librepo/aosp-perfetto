@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f63597f_31f6eecc",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df56f8da_12deb5ff",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ceffaa_327f4762",
@@ -106,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bddf63_1d032951",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c5f016_04d10c5a",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d77baee_19f07763",
@@ -141,6 +189,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2daeb35_87d49b36",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d77baee_19f07763",
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1868610_ed80f725",
@@ -154,6 +220,30 @@
       "writtenOn": "2025-01-03T18:01:29Z",
       "side": 1,
       "message": "Just blob",
+      "range": {
+        "startLine": 498,
+        "startChar": 52,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825d7ae8_36c7b5e3",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1868610_ed80f725",
       "range": {
         "startLine": 498,
         "startChar": 52,
@@ -205,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11564d81_c4956980",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e725e8a8_f024dc6d",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 76
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0a8288f_8138800b",
@@ -228,6 +342,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a5d1ae_f7c826b7",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a8288f_8138800b",
+      "range": {
+        "startLine": 512,
+        "startChar": 45,
+        "endLine": 512,
+        "endChar": 55
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ff0dea_15dbdaf2",
@@ -241,6 +379,30 @@
       "writtenOn": "2025-01-03T18:01:29Z",
       "side": 1,
       "message": "All the constants should be interned in the constructor.",
+      "range": {
+        "startLine": 517,
+        "startChar": 31,
+        "endLine": 551,
+        "endChar": 50
+      },
+      "revId": "04697a82fdd43c484cece8e29fac0a41b5f074a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9924ec0_93ae6084",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "56ff0dea_15dbdaf2",
       "range": {
         "startLine": 517,
         "startChar": 31,

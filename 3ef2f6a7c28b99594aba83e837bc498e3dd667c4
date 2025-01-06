@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86476c7a_c08ac51e",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed21e593_ec50de32",
+      "range": {
+        "startLine": 21,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b7b05ea_93dd6446",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "134ec61f_730132a8",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7b05ea_93dd6446",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b5c3ece_3f1a6089",
@@ -106,6 +154,30 @@
       "writtenOn": "2025-01-06T12:26:28Z",
       "side": 1,
       "message": "Please document what laps of time is recorded by the duration, as well as the unit of measurement in the capture.",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb23f12_1b369119",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5c3ece_3f1a6089",
       "range": {
         "startLine": 47,
         "startChar": 18,
@@ -157,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2978af2f_12232388",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc72709c_f4179a4e",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "964a6f7c_b9cd9dbe",
@@ -194,6 +290,30 @@
           ]
         }
       ],
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b973b3c4_0c3e617d",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-06T18:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964a6f7c_b9cd9dbe",
+      "range": {
+        "startLine": 250,
+        "startChar": 24,
+        "endLine": 250,
+        "endChar": 38
+      },
       "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
