@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7795d9ca_d5637670",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2025-01-06T12:08:24Z",
+      "side": 0,
+      "message": "Making this an absolute counter may have a large effect on trace sizes. Let\u0027s make sure we understand why this is happening and whether there\u0027s another way to ensure there\u0027s only one sequence writing this counter first 😊",
+      "revId": "d0fbd4a2d0e1b565bf4c5a4e11d53113457bc293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
