@@ -33,6 +33,24 @@
       "message": "This looks good for apps, but stuff in `/system/` can also be frozen:\n```\nfor f in `find /sys/fs/cgroup/system -name cgroup.freeze -path \"*pid*\" -exec grep -q 1 {} \\; -print | sed \u0027s/.*pid_//\u0027 | cut -f1 -d/`; do ps $f | sed \u00271d\u0027; done\nshell         3608   415   15924428 103476 do_freezer_trap     0 S com.android.shell\nsystem        3239   415   15923028 104740 do_freezer_trap     0 S com.android.localtransport\nsystem        2633   415   16081656 188748 do_freezer_trap     0 S com.android.settings\nsystem        3513   415   15923016 103716 do_freezer_trap     0 S com.android.dynsystem:dynsystem\nsystem        3079   415   15958412 106252 do_freezer_trap     0 S com.android.keychain\nsystem        3493   415   15920968 103308 do_freezer_trap     0 S com.android.dynsystem\n```",
       "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743907d5_56534cf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930620
+      },
+      "writtenOn": "2025-01-06T19:03:36Z",
+      "side": 1,
+      "message": "I assume most stuff that could be frozen and is traced will be in `/apps/` though, so I would suggest trying the `path1` path first and then fallback to checking `/proc/\u003cpid\u003e/cgroup` for the correct path if that fails. The fallback would cover both `PRODUCT_CGROUP_V2_SYS_APP_ISOLATION_ENABLED \u003d false` and stuff in `/system/`.",
+      "parentUuid": "eb62bae0_81f47c92",
+      "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
