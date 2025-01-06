@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15b188a_8341b561",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2025-01-06T12:06:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand why there are multiple writers for the same thread. I thought the SDK makes sure that all these libs (chrome, v8, webrtc) share the same trace writer and incremental state.\n\n+Mika and Daniele, am I misremembering?",
+      "revId": "e64b3051a2b9969c61c3f572b700b123620aebb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
