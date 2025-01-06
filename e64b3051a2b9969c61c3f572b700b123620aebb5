@@ -34,6 +34,24 @@
       "parentUuid": "b15b188a_8341b561",
       "revId": "e64b3051a2b9969c61c3f572b700b123620aebb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8488eaf4_dc757f89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-01-06T16:09:28Z",
+      "side": 1,
+      "message": "While investigating b/382480109, I was hitting `ck_event_tracker.cc:535 Incremental counter track with uuid 9179978598177742090 was updated from the wrong packet sequence` error, in fd39e844-f1df-449-f613-030bd3a234cd.gz. This patch seemingly fixed the issue, but it doesn\u0027t repro on latest canary now, and I\u0027m not sure what fixed it.\nI\u0027ll abandon this CL though, because it seems like the wrong fix.",
+      "parentUuid": "10fc7ce2_bba94e50",
+      "revId": "e64b3051a2b9969c61c3f572b700b123620aebb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
