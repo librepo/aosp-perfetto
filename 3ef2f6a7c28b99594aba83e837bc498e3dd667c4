@@ -1,0 +1,201 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed21e593_ec50de32",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-06T12:26:28Z",
+      "side": 1,
+      "message": "nit: unidirectional",
+      "range": {
+        "startLine": 21,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8d659e2_e80e8fe0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "// Describes the packet type and direction. CMD and EVT are unidirectional, so\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7b05ea_93dd6446",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-06T12:26:28Z",
+      "side": 1,
+      "message": "Should it be named BluetoothTracePacketType to disambiguate (the package name does not seem to include bluetooth already)",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f78de91e_f95c8e9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "enum BluetoothTracePacketType {\n"
+            },
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  optional BluetoothTracePacketType packet_type \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5c3ece_3f1a6089",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-06T12:26:28Z",
+      "side": 1,
+      "message": "Please document what laps of time is recorded by the duration, as well as the unit of measurement in the capture.",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc72709c_f4179a4e",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-06T12:26:28Z",
+      "side": 1,
+      "message": "nit: Prefer connection_handle",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4516a795_6b773791",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/bluetooth_trace.proto",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  optional uint32 connection_handle \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964a6f7c_b9cd9dbe",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2025-01-06T12:26:28Z",
+      "side": 1,
+      "message": "nit: avoid abbreviations",
+      "range": {
+        "startLine": 250,
+        "startChar": 24,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51a742e9_1dbac161",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/trace_packet.proto",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "    BluetoothTraceEvent bluetooth_trace_event \u003d 114;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
