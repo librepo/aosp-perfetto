@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37242b8_d6ac41da",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-06T18:45:19Z",
+      "side": 1,
+      "message": "Use of the TrackCompressor is totally unnecessary when just adding instant events. Please remove and use track_tracker directly.",
+      "range": {
+        "startLine": 511,
+        "startChar": 58,
+        "endLine": 514,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30c75015_db3e02de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 508,
+                "startChar": 0,
+                "endLine": 509,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr auto kBlueprint \u003d tracks::CounterBlueprint(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 510,
+                "startChar": 0,
+                "endLine": 511,
+                "endChar": 0
+              },
+              "replacement": "      tracks::UnknownUnitBlueprint(),\n      tracks::DimensionBlueprints(\n        tracks::StringDimensionBlueprint(\"packet_type\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"count\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"length\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"duration\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"op_code\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"event_code\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"subevent_code\"),\n        tracks::UnsignedIntegerDimensionBlueprint(\"handle\")),\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 513,
+                "startChar": 0,
+                "endLine": 518,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003etrack_tracker-\u003eInternTrack(\n      kBlueprint, tracks::Dimensions(),\n      tracks::StaticName(\"BluetoothTraceEvent\"),\n      [\u0026evt, this](ArgsTracker::BoundInserter* inserter) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "557cdb24469798d74e419ae7274ecb7b46fc1a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
