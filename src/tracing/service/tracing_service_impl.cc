@@ -5041,20 +5041,31 @@ bool TracingServiceImpl::ProducerEndpointImpl::IsAndroidProcessFrozen() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   if (in_process_ || uid() == base::kInvalidUid || pid() == base::kInvalidPid)
     return false;
-  base::StackString<255> path(
+
+  // as per aosp/3406861, there are two possible mount paths for the app cgroup,
+  // depending on cgroupsV2 vs v1. Look at both
+  base::StackString<255> path1(
+      "/sys/fs/cgroup/apps/uid_%" PRIu32 "/pid_%" PRIu32 "/cgroup.freeze",
+      static_cast<uint32_t>(uid()), static_cast<uint32_t>(pid()));
+  base::StackString<255> path2(
       "/sys/fs/cgroup/uid_%" PRIu32 "/pid_%" PRIu32 "/cgroup.freeze",
       static_cast<uint32_t>(uid()), static_cast<uint32_t>(pid()));
-  char frozen = '0';
-  auto fd = base::OpenFile(path.c_str(), O_RDONLY);
-  ssize_t rsize = 0;
-  if (fd) {
-    rsize = base::Read(*fd, &frozen, sizeof(frozen));
-    if (rsize > 0) {
-      return frozen == '1';
+  const char* paths[] = {path1.c_str(), path2.c_str()};
+
+  for (const char* path : paths) {
+    char frozen = '0';
+    auto fd = base::OpenFile(path, O_RDONLY);
+    ssize_t rsize = 0;
+    if (fd) {
+      rsize = base::Read(*fd, &frozen, sizeof(frozen));
+      if (rsize > 0) {
+        return frozen == '1';
+      }
     }
   }
-  PERFETTO_DLOG("Failed to read %s (fd=%d, rsize=%d)", path.c_str(), !!fd,
-                static_cast<int>(rsize));
+  PERFETTO_DLOG("Failed to read cgroup.freeze from [%s, %s]", path1.c_str(),
+                path2.c_str());
+
 #endif
   return false;
 }
