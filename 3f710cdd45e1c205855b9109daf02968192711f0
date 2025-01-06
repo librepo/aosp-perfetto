@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d392606c_a2c85ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-06T15:23:22Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5828066_ed3b6628",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-06T15:23:22Z",
+      "side": 1,
+      "message": "Nit: PERFETTO_DCHECK\n\nWe tend not to use assert() directly in the perfetto codebase",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77d3bb12_b0e27506",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protozero/scattered_stream_writer.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_DCHECK(write_ptr_ \u003c\u003d cur_range_.end);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb39b30_b889de2e",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-06T15:23:22Z",
+      "side": 1,
+      "message": "IIUC, this has the same problem (although it only matters in debug builds).\n\nShould we replace this with:\n\nPERFETTO_DCHECK(write_ptr_ \u003c\u003d cur_range_.end);\nPERFETTO_DCHECK(size \u003c\u003d static_cast\u003csize_t\u003e(cur_range_.end - write_ptr_))",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4803e549_70336aa8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protozero/scattered_stream_writer.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_DCHECK(write_ptr_ \u003c\u003d cur_range_.end);\n    PERFETTO_DCHECK(size \u003c\u003d static_cast\u003csize_t\u003e(cur_range_.end - write_ptr_));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
