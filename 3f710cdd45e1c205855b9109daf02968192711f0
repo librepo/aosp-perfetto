@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22ef752_12155651",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-01-06T17:04:12Z",
+      "side": 1,
+      "message": "Fix applied.\n\nWhoops, not sure how I did not notice that.",
+      "parentUuid": "d5828066_ed3b6628",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb39b30_b889de2e",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c01f86_6570f0bc",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-01-06T17:04:12Z",
+      "side": 1,
+      "message": "Fix applied.\n\n(This one was \"okay\" in that, after `Extend()`, it is (one hopes!) indeed true that there is space for `write_ptr_ + size`. Except if we had a bug and it weren\u0027t true, the DCHECK would exhibit UB in the course of noticing this, which somewhat defeats the point of the DCHECK! 😄)",
+      "parentUuid": "bdb39b30_b889de2e",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 57
+      },
       "revId": "3f710cdd45e1c205855b9109daf02968192711f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
