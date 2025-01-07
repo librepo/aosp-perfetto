@@ -86,7 +86,7 @@ export class CriticalUserInteractionTrack extends CustomSqlTableSliceTrack {
 
     return {
       ts: Time.fromRaw(row.ts),
-      dur: Duration.fromRaw(row.dur),
+      dur: row.dur === -1n ? undefined : Duration.fromRaw(row.dur),
       interactionType: row.type,
     };
   }

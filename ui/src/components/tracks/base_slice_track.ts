@@ -979,7 +979,11 @@ export abstract class BaseSliceTrack<
       ts: LONG,
       dur: LONG,
     });
-    return {ts: Time.fromRaw(row.ts), dur: Duration.fromRaw(row.dur)};
+
+    return {
+      ts: Time.fromRaw(row.ts),
+      dur: row.dur <= 0n ? undefined : Duration.fromRaw(row.dur),
+    };
   }
 
   getDataset(): Dataset | undefined {

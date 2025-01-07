@@ -200,8 +200,8 @@ export class UiMainPerTrace implements m.ClassComponent {
       {
         id: 'perfetto.CopyTimeWindow',
         name: `Copy selected time window to clipboard`,
-        callback: async () => {
-          const window = await getTimeSpanOfSelectionOrVisibleWindow(trace);
+        callback: () => {
+          const window = getTimeSpanOfSelectionOrVisibleWindow(trace);
           const query = `ts >= ${window.start} and ts < ${window.end}`;
           copyToClipboard(query);
         },
@@ -221,25 +221,34 @@ export class UiMainPerTrace implements m.ClassComponent {
         defaultHotkey: 'Escape',
       },
       {
-        id: 'perfetto.SetTemporarySpanNote',
-        name: 'Set the temporary span note based on the current selection',
+        id: 'perfetto.SetTemporaryNote',
+        name: 'Set a temporary note based on the current selection',
         callback: () => {
           const range = trace.selection.findTimeRangeOfSelection();
           if (range) {
-            trace.notes.addSpanNote({
-              start: range.start,
-              end: range.end,
-              id: '__temp__',
-            });
-
-            // Also select an area for this span
-            const selection = trace.selection.selection;
-            if (selection.kind === 'track_event') {
-              trace.selection.selectArea({
+            if (typeof range === 'bigint') {
+              // Add a single note marker
+              trace.notes.addNote({
+                timestamp: range,
+                id: '__temp__',
+              });
+            } else {
+              // Add a time span marker
+              trace.notes.addSpanNote({
                 start: range.start,
                 end: range.end,
-                trackUris: [selection.trackUri],
+                id: '__temp__',
               });
+
+              // Also select an area for this span
+              const selection = trace.selection.selection;
+              if (selection.kind === 'track_event') {
+                trace.selection.selectArea({
+                  start: range.start,
+                  end: range.end,
+                  trackUris: [selection.trackUri],
+                });
+              }
             }
           }
         },
@@ -251,10 +260,27 @@ export class UiMainPerTrace implements m.ClassComponent {
         callback: () => {
           const range = trace.selection.findTimeRangeOfSelection();
           if (range) {
-            trace.notes.addSpanNote({
-              start: range.start,
-              end: range.end,
-            });
+            if (typeof range === 'bigint') {
+              // Add a single note marker
+              trace.notes.addNote({
+                timestamp: range,
+              });
+            } else {
+              // Add a time span note
+              trace.notes.addSpanNote({
+                start: range.start,
+                end: range.end,
+              });
+              // Also select an area for this span
+              const selection = trace.selection.selection;
+              if (selection.kind === 'track_event') {
+                trace.selection.selectArea({
+                  start: range.start,
+                  end: range.end,
+                  trackUris: [selection.trackUri],
+                });
+              }
+            }
           }
         },
         defaultHotkey: 'Shift+M',
@@ -344,9 +370,15 @@ export class UiMainPerTrace implements m.ClassComponent {
         id: 'perfetto.ConvertSelectionToArea',
         name: 'Convert the current selection to an area selection',
         callback: () => {
+          // If the current selection represents a time span, convert it to an
+          // area selection.
           const selection = trace.selection.selection;
           const range = trace.selection.findTimeRangeOfSelection();
-          if (selection.kind === 'track_event' && range) {
+          if (
+            range &&
+            typeof range !== 'bigint' &&
+            selection.kind === 'track_event'
+          ) {
             trace.selection.selectArea({
               start: range.start,
               end: range.end,

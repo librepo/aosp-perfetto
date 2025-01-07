@@ -37,10 +37,13 @@ export class ScrollHelper {
     const {time, track} = args;
     raf.scheduleCanvasRedraw();
 
-    if (time !== undefined) {
-      if (time.end === undefined) {
-        this.timeline.panToTimestamp(time.start);
-      } else if (time.viewPercentage !== undefined) {
+    if (time === undefined) {
+      return;
+    } else if (typeof time === 'bigint') {
+      this.timeline.panToTimestamp(time);
+      return;
+    } else {
+      if (time.viewPercentage !== undefined) {
         this.focusHorizontalRangePercentage(
           time.start,
           time.end,
