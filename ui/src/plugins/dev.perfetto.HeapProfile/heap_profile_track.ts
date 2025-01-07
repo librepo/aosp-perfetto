@@ -97,7 +97,7 @@ export class HeapProfileTrack extends BaseSliceTrack<
 
     return {
       ts: Time.fromRaw(row.ts),
-      dur: Duration.fromRaw(row.dur),
+      dur: row.dur <= 0n ? undefined : Duration.fromRaw(row.dur),
       profileType: profileType(row.type),
     };
   }
