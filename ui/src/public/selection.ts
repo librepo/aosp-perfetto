@@ -21,7 +21,15 @@ import {TrackDescriptor} from './track';
 export interface SelectionManager {
   readonly selection: Selection;
 
-  findTimeRangeOfSelection(): TimeSpan | undefined;
+  /**
+   * Returns the time range of the current selection, or just the timestamp if
+   * the event has no duration (e.g. instant events or DNF events).
+   */
+  findTimeRangeOfSelection(): TimeSpan | time | undefined;
+
+  /**
+   * Simply clear the current selection - i.e. select nothing.
+   */
   clear(): void;
 
   /**
@@ -154,8 +162,9 @@ export interface TrackSelection {
 export interface TrackEventDetails {
   // ts and dur are required by the core, and must be provided.
   readonly ts: time;
-  // Note: dur can be -1 for instant events.
-  readonly dur: duration;
+
+  // Note: dur is 0 for instant events and undefined for DNF events.
+  readonly dur?: duration;
 
   // Optional additional information.
   // TODO(stevegolton): Find an elegant way of moving this information out of

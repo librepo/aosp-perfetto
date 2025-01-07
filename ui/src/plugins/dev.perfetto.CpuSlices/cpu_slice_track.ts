@@ -480,7 +480,7 @@ export class CpuSliceTrack implements Track {
     const wakeup = await getSchedWakeupInfo(this.trace.engine, sched);
     return {
       ts: sched.ts,
-      dur: sched.dur,
+      dur: sched.dur === -1n ? undefined : sched.dur,
       wakeupTs: wakeup?.wakeupTs,
       wakerCpu: wakeup?.wakerCpu,
     };

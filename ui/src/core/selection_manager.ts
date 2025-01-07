@@ -22,7 +22,7 @@ import {
   SqlSelectionResolver,
   TrackEventSelection,
 } from '../public/selection';
-import {TimeSpan} from '../base/time';
+import {time, TimeSpan} from '../base/time';
 import {raf} from './raf_scheduler';
 import {exists} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
@@ -34,9 +34,6 @@ import {SelectionAggregationManager} from './selection_aggregation_manager';
 import {AsyncLimiter} from '../base/async_limiter';
 import m from 'mithril';
 import {SerializedSelection} from './state_serialization_schema';
-
-const INSTANT_FOCUS_DURATION = 1n;
-const INCOMPLETE_SLICE_DURATION = 30_000n;
 
 interface SelectionDetailsPanel {
   isLoading: boolean;
@@ -291,34 +288,48 @@ export class SelectionManagerImpl implements SelectionManager {
         case 'track_event':
         case 'track':
           return this.selection.trackUri;
-        // TODO(stevegolton): Handle scrolling to area and note selections.
         default:
           return undefined;
       }
     })();
-    const range = this.findFocusRangeOfSelection();
+    const range = this.findTimeRangeOfSelection();
     this.scrollHelper.scrollTo({
-      time: range ? {...range} : undefined,
+      time: range,
       track: uri ? {uri: uri, expandGroup: true} : undefined,
     });
   }
 
-  // Finds the time range range that we should actually focus on - using dummy
-  // values for instant and incomplete slices, so we don't end up super zoomed
-  // in.
-  private findFocusRangeOfSelection(): TimeSpan | undefined {
+  findTimeRangeOfSelection(): TimeSpan | time | undefined {
     const sel = this.selection;
-    if (sel.kind === 'track_event') {
-      // The focus range of slices is different to that of the actual span
-      if (sel.dur === -1n) {
-        return TimeSpan.fromTimeAndDuration(sel.ts, INCOMPLETE_SLICE_DURATION);
-      } else if (sel.dur === 0n) {
-        return TimeSpan.fromTimeAndDuration(sel.ts, INSTANT_FOCUS_DURATION);
-      } else {
-        return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
-      }
-    } else {
-      return this.findTimeRangeOfSelection();
+    const kind = sel.kind;
+    switch (kind) {
+      case 'track_event':
+        if (sel.dur === undefined) {
+          return sel.ts;
+        } else {
+          return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
+        }
+      case 'area':
+        return new TimeSpan(sel.start, sel.end);
+      case 'note':
+        const selectedNote = this.noteManager.getNote(sel.id);
+        if (selectedNote !== undefined) {
+          const noteKind = selectedNote.noteType;
+          switch (noteKind) {
+            case 'SPAN':
+              return new TimeSpan(selectedNote.start, selectedNote.end);
+            case 'DEFAULT':
+              return selectedNote.timestamp;
+            default:
+              assertUnreachable(noteKind);
+          }
+        }
+        return undefined;
+      case 'empty':
+      case 'track':
+        return undefined;
+      default:
+        assertUnreachable(kind);
     }
   }
 
@@ -334,6 +345,12 @@ export class SelectionManagerImpl implements SelectionManager {
 
     if (!exists(details)) {
       throw new Error('Unable to resolve selection details');
+    }
+
+    if (details.dur !== undefined && details.dur <= 0n) {
+      throw new Error(
+        "Don't use negative or zero duration values, use undefined instead",
+      );
     }
 
     const selection: TrackEventSelection = {
@@ -379,33 +396,6 @@ export class SelectionManagerImpl implements SelectionManager {
       detailsPanel.isLoading = false;
       raf.scheduleFullRedraw();
     });
-  }
-
-  findTimeRangeOfSelection(): TimeSpan | undefined {
-    const sel = this.selection;
-    if (sel.kind === 'area') {
-      return new TimeSpan(sel.start, sel.end);
-    } else if (sel.kind === 'note') {
-      const selectedNote = this.noteManager.getNote(sel.id);
-      if (selectedNote !== undefined) {
-        const kind = selectedNote.noteType;
-        switch (kind) {
-          case 'SPAN':
-            return new TimeSpan(selectedNote.start, selectedNote.end);
-          case 'DEFAULT':
-            return TimeSpan.fromTimeAndDuration(
-              selectedNote.timestamp,
-              INSTANT_FOCUS_DURATION,
-            );
-          default:
-            assertUnreachable(kind);
-        }
-      }
-    } else if (sel.kind === 'track_event') {
-      return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
-    }
-
-    return undefined;
   }
 
   get aggregation() {
