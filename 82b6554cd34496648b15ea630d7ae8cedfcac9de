@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a121679_1aa343ef",
+        "filename": "protos/perfetto/config/gpu/gpu_renderstages_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-07T15:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ad347f_e08460e3",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "82b6554cd34496648b15ea630d7ae8cedfcac9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a25e7db5_eb1dcf2d",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e819c9_68e18382",
+        "filename": "protos/perfetto/config/gpu/gpu_renderstages_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-07T15:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25e7db5_eb1dcf2d",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "82b6554cd34496648b15ea630d7ae8cedfcac9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c179e6_26b46d59",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-01-03T15:11:31Z",
       "side": 1,
       "message": "Could you please expand this comment?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "82b6554cd34496648b15ea630d7ae8cedfcac9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5263385_a45b25c9",
+        "filename": "protos/perfetto/config/gpu/gpu_renderstages_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-07T15:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c179e6_26b46d59",
       "range": {
         "startLine": 25,
         "startChar": 2,
