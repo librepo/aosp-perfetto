@@ -209,11 +209,6 @@ export const COUNTER_TRACK_SCHEMAS: ReadonlyArray<CounterTrackTypeSchema> = [
     group: undefined,
   },
   {
-    type: 'linux_device_frequency',
-    topLevelGroup: 'HARDWARE',
-    group: 'Linux Device Frequency',
-  },
-  {
     type: 'linux_rpm',
     topLevelGroup: 'HARDWARE',
     group: 'Linux RPM',

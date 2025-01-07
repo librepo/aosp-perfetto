@@ -3911,14 +3911,10 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
 
 void FtraceParser::ParseDeviceFrequency(int64_t ts,
                                         protozero::ConstBytes blob) {
-  static constexpr auto kBlueprint = tracks::CounterBlueprint(
-      "linux_device_frequency", tracks::UnknownUnitBlueprint(),
-      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
   protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
-  TrackId track_id =
-      context_->track_tracker->InternTrack(kBlueprint, {event.dev_name()});
-  context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
-                                       track_id);
+  TrackId track = context_->track_tracker->InternTrack(
+      tracks::kClockFrequencyBlueprint, tracks::Dimensions(event.dev_name()));
+  context_->event_tracker->PushCounter(ts, event.freq(), track);
 }
 
 void FtraceParser::ParseParamSetValueCpm(protozero::ConstBytes blob) {
