@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbf5198_6c1b6d29",
+        "filename": "protos/perfetto/trace/android/bluetooth_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1951243
+      },
+      "writtenOn": "2025-01-07T23:22:51Z",
+      "side": 1,
+      "message": "Thanks for the input! Updated the comment further",
+      "parentUuid": "3355796d_ba3602ba",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "3ef2f6a7c28b99594aba83e837bc498e3dd667c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc72709c_f4179a4e",
