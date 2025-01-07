@@ -116,12 +116,10 @@ export function getThreadUriPrefix(upid: number | null, utid: number): string {
 
 // Returns the time span of the current selection, or the visible window if
 // there is no current selection.
-export async function getTimeSpanOfSelectionOrVisibleWindow(
-  trace: Trace,
-): Promise<TimeSpan> {
-  const range = await trace.selection.findTimeRangeOfSelection();
-  if (exists(range)) {
-    return new TimeSpan(range.start, range.end);
+export function getTimeSpanOfSelectionOrVisibleWindow(trace: Trace): TimeSpan {
+  const range = trace.selection.findTimeRangeOfSelection();
+  if (range !== undefined && typeof range !== 'bigint') {
+    return range;
   } else {
     return trace.timeline.visibleWindow.toTimeSpan();
   }

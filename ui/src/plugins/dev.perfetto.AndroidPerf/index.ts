@@ -168,7 +168,7 @@ export default class implements PerfettoPlugin {
       id: 'dev.perfetto.AndroidPerf#SchedLatencyInSelectedWindow',
       name: 'Top 50 sched latency in selected time window',
       callback: async () => {
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+        const window = getTimeSpanOfSelectionOrVisibleWindow(ctx);
         addQueryResultsTab(ctx, {
           title: 'top 50 sched latency slice in selcted time window',
           query: `SELECT
