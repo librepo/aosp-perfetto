@@ -50,6 +50,30 @@
       ],
       "revId": "94526f27a8af44b54341aef46f0ffb04e9bb12c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc088dc_88e6af75",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-07T19:07:00Z",
+      "side": 1,
+      "message": "They can be in caps. Maybe I will move responsibility for formatting those earlier, but I don\u0027t want to do it in this CL.",
+      "parentUuid": "4010933e_e8a8d3f0",
+      "range": {
+        "startLine": 246,
+        "startChar": 24,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "94526f27a8af44b54341aef46f0ffb04e9bb12c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
