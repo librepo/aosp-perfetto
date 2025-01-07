@@ -306,6 +306,22 @@ struct SqlPackage {
   bool allow_override = false;
 };
 
+// Thin wrapper struct around the bytes defining a v2 trace-based metric.
+struct MetricV2Definition {
+  // The raw
+  std::string bytes;
+
+  enum class BytesType {
+    kProtoBinary,
+    kProtoText,
+  };
+  BytesType bytes_type = BytesType::kProtoText;
+
+  // If true, allowing overriding any metric definition already registered
+  // with trace processor.
+  bool allow_override = false;
+};
+
 // Deprecated. Please use `RegisterSqlPackage` and `SqlPackage` instead.
 struct SqlModule {
   std::string name;

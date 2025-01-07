@@ -130,10 +130,171 @@ message TraceAnalysisStats {
   repeated Stat stat = 1;
 }
 
+message TraceMetricV2Spec {
+  message Filter {
+    repeated string string_rhs = 1;
+    repeated double double_rhs = 2;
+    repeated int64 int64_rhs = 3;
+
+    enum Operator {
+      UNKNOWN = 0;
+      EQUALITY = 1;
+      LESS_THAN = 2;
+      LESS_THAN_EQUAL = 3;
+      GREATER_THAN = 4;
+      GREATER_THAN_EQUAL = 5;
+      GLOB = 6;
+    }
+    optional Operator operator = 4;
+  }
+
+  optional string id = 1;
+
+  message TemplateSelector {
+    optional string id = 1;
+  }
+  repeated TemplateSelector inherit_templates = 2;
+
+  message TableSelector {
+    optional string name = 1;
+    optional string module = 2;
+  }
+  message IntervalSource {
+    message SliceFilter {
+      optional Filter slice_name = 1;
+      optional Filter thread_name = 2;
+      optional Filter process_name = 3;
+      optional Filter track_name = 4;
+    }
+    oneof source {
+      TableSelector table = 1;
+      SliceFilter slices = 2;
+      string sql = 3;
+    }
+  }
+  optional IntervalSource interval_source = 3;
+
+  message MeasureSource {
+    enum WellKnownMeasure {
+      UNSPECIFIED = 0;
+      LATENCY = 1;
+    }
+    oneof source {
+      WellKnownMeasure well_known = 1;
+      TableSelector table = 2;
+      string sql = 3;
+    }
+  }
+  optional MeasureSource measure_source = 4;
+
+  message ColumnSpec {
+    optional string column_name = 1;
+    optional string alias = 2;
+
+    enum Source {
+      UNSPECIFIED = 0;
+      INTERVAL_SOURCE = 1;
+      MEASURE_SOURCE = 2;
+    }
+    optional Source source = 3;
+  }
+  optional ColumnSpec value = 5;
+  repeated Filter value_filters = 6;
+
+  message DimensionFilter {
+    optional string name = 1;
+    optional Filter filter = 2;
+  }
+  repeated ColumnSpec dimensions = 7;
+  repeated DimensionFilter dimension_filters = 8;
+
+  message Aggregation {
+    enum Operator {
+      UNSPECIFIED = 0;
+      NONE = 1;
+      SUM = 2;
+      MIN = 3;
+      MAX = 4;
+      MEAN = 5;
+      MEDIAN = 6;
+      DURATION_WEIGHTED_MEAN = 7;
+    }
+    optional Operator operator = 1;
+  }
+  optional Aggregation aggregation = 9;
+
+  message Sort {
+    enum Direction {
+      UNSPECIFIED = 0;
+      ASCENDING = 1;
+      DESCENDING = 2;
+    }
+    optional Direction direction = 1;
+
+    message ValueSortKey {}
+    message DimensionSortKey {
+      optional string name = 1;
+    }
+    oneof sort_key {
+      ValueSortKey by_value = 2;
+      DimensionSortKey by_dimension = 3;
+    }
+  }
+  optional Sort sort = 10;
+
+  optional uint32 limit = 11;
+}
+
+message TraceMetricSpecs {
+  repeated TraceMetricV2Spec v2_metric = 1;
+  repeated TraceMetricV2Spec v2_template = 2;
+}
+
+// Root message containing all the values for a single v2 trace-based metric.
+message TraceMetricV2 {
+  // The values corresponding to all the sets of dimensions present
+  // in the trace.
+  message MetricValue {
+    // The value of the metric associated with the `dimensions`.
+    optional double value = 1;
+
+    // The dimensions that `value` should be associated with. The order of
+    // dimensions matches precisely the order of dimension names given by
+    // `dimension_names` below.
+    message Dimension {
+      oneof value_oneof {
+        string string_value = 1;
+        int64 int64_value = 2;
+        double double_value = 3;
+      }
+    }
+    repeated Dimension dimension = 2;
+  }
+  repeated MetricValue value = 1;
+
+  // The id of the metric; is just an echo of the argument passed to trace
+  // processor.
+  optional string id = 2;
+
+  // The dimension names of the metric; this is just an echo of the dimension
+  // names specified in the metric definition.
+  repeated string dimension_names = 3;
+}
+
 // Root message for all Perfetto-based metrics.
-//
-// Next id: 78
 message TraceMetrics {
+  // The single proto used for all v2 trace-based metrics.
+  repeated TraceMetricV2 v2_metric = 79;
+
+  // Everything below this point corresponds to protos for v1 metrics.
+  // The v1 system is "soft" deprecated: no new metrics are allowed but
+  // we still fully support any existing metrics written using this
+  // system.
+  //
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
+
+  // Metrics which were later removed.
   reserved 4, 10, 13, 14, 16, 19;
 
   // Battery counters metric on Android.
@@ -355,8 +516,10 @@ message TraceMetrics {
 
   optional CloneDuration clone_duration = 77;
 
-  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI transitions).
-  optional AndroidCujBlockingCallsPerFrameMetric android_blocking_calls_cuj_per_frame_metric = 78;
+  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI
+  // transitions).
+  optional AndroidCujBlockingCallsPerFrameMetric
+      android_blocking_calls_cuj_per_frame_metric = 78;
 
   // Android
   // Demo extensions.
@@ -370,4 +533,7 @@ message TraceMetrics {
 
   // WebView metrics.
   extensions 2001 to 2500;
+
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
 }
