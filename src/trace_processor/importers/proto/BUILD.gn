@@ -164,7 +164,6 @@ source_set("full") {
     "vulkan_memory_tracker.h",
   ]
   deps = [
-    ":gen_cc_config_descriptor",
     ":gen_cc_statsd_atoms_descriptor",
     ":gen_cc_trace_descriptor",
     ":minimal",
@@ -261,11 +260,6 @@ perfetto_cc_proto_descriptor("gen_cc_android_track_event_descriptor") {
   descriptor_name = "android_track_event.descriptor"
   descriptor_target =
       "../../../../protos/perfetto/trace/android:android_track_event_descriptor"
-}
-
-perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
-  descriptor_name = "config.descriptor"
-  descriptor_target = "../../../../protos/perfetto/config:descriptor"
 }
 
 source_set("unittests") {
