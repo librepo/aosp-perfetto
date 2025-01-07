@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a1399df_55e63383",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-07T23:02:18Z",
+      "side": 1,
+      "message": "Commented down below on the interface definition.",
+      "parentUuid": "79da4c4e_32ef8be6",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1306c259_f0fbda79",
         "filename": "ui/src/public/scroll_helper.ts",
         "patchSetId": 5
@@ -199,6 +223,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b6b3299_ed7716ac",
+        "filename": "ui/src/public/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-07T23:02:18Z",
+      "side": 1,
+      "message": "I\u0027ll admit I got a bit carried away here - this change isn\u0027t strictly required for this CL (though it does make it easier to use at the callsites).\n\nThe rationale is this:\n\n`viewPercentage` doesn\u0027t have any effect when `dur` is undefined. Currently it\u0027s perfectly valid typescript to pass in `ts`, `viewPercentage`, but no `dur`. This could be confusing. I\u0027ve restructured the args so that it\u0027s impossible to do this - typescript will error out.\n\nIn general I always try to get typescript to validate as much as possible. Then if typescript is happy, you know the function is going to do what you expect it to.",
+      "parentUuid": "1306c259_f0fbda79",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffba2dee_d27e296d",
         "filename": "ui/src/public/selection.ts",
         "patchSetId": 5
@@ -244,6 +292,30 @@
           ]
         }
       ],
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22051e0_e0ca8834",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-07T23:02:18Z",
+      "side": 1,
+      "message": "I think it is. You usually want to do something different depending on whether we have an instant event or an event with a meaninfgul duration.\n\nIf this just returned a TimeSpan (like it does right now), the tempatation is to use it as a TimeSpan and pretend like the duration makes sense (which is what we do now and run into issues).\n\nFor example, it makes no sense to zoom right into an instant event, and it makes no sense to try to mark an instant event with a SpanNote.\n\nI feel like it\u0027s better to be obvious about it, and only return a TimeSpan if it\u0027s useful. Otherwise, just return a single timestamp. That way the user is forced to consider both options and do the right thing.\n\nBesides, there are only a handful of callsites of this function but all of them need to do something different depending on whether we have a duration or not.",
+      "parentUuid": "ffba2dee_d27e296d",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 58
+      },
       "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
