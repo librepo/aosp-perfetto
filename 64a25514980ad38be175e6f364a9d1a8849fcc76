@@ -16,6 +16,236 @@
       "message": "PTAL, thanks!",
       "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6939fcd1_573752fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-07T19:26:22Z",
+      "side": 1,
+      "message": "Spiritually ok with a few comments.\nOTOH, be prepared, I feel this is the sort of change that will cause subtle bugs elsewhere for months. GO figure which other places in the codebase depend on -1",
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da4c4e_32ef8be6",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-07T19:26:22Z",
+      "side": 1,
+      "message": "imho not a huge fan having to do these type checks. Imho was nicer to have optional args, and you do things based on whether the args are set or not.",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f6d4beb_a9201649",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {ScrollToArgs, ScrollToOptions} from \u0027../public/scroll_helper\u0027;\n"
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    const {time, track, options} \u003d args;\n"
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    if (time !\u003d\u003d undefined) {\n      this.focusHorizontalRange(time, options);\n"
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  private focusHorizontalRange(time: time, options?: ScrollToOptions): void {\n    const aoi \u003d HighPrecisionTimeSpan.fromTime(time.start, time.end);\n"
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/scroll_helper.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        this.timeline.updateVisibleTimeHP(aoi.pad(aoi.duration * padRatio));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1306c259_f0fbda79",
+        "filename": "ui/src/public/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-07T19:26:22Z",
+      "side": 1,
+      "message": "not a huge fan of this TBH, this causes having to do type cheks on the argument. Is it actually better than just the way it was?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57d28108_1eaef966",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/scroll_helper.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\n/**\n * A time range to zoom into.\n *\n * If [viewPercentage] is specified, the viewport will be zoomed so that\n * the given time range takes up this percentage of the viewport. The\n * following scenarios assume [viewPercentage] is undefined.\n *\n * If the new range is more than 50% of the viewport, zoom out to a level\n * where the range is 1/5 of the viewport.\n *\n * If the new range is already centered, update the zoom level for the\n * viewport to cover 1/5 of the viewport.\n *\n * Otherwise, preserve the zoom range.\n */\nexport interface TimeRange {\n  readonly start: time;\n  readonly end: time;\n  readonly viewPercentage?: number;\n}\n"
+            },
+            {
+              "path": "ui/src/public/scroll_helper.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * The time or time span to zoom into.\n   *\n   * If a time is supplied, the viewport will be centered on this time.\n   *\n   * If a span is supplied, move the viewport to center this range and zoom if\n   * necessary.\n   */\n  readonly time?: time | TimeRange;\n"
+            },
+            {
+              "path": "ui/src/public/scroll_helper.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * Find the track with a given uri in the current workspace and scroll it into\n   * view. Iftrack is nested inside a track group, scroll to that track group\n   * instead. If `expandGroup` \u003d\u003d true, open the track group and scroll to the\n   * track.\n   */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffba2dee_d27e296d",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-07T19:26:22Z",
+      "side": 1,
+      "message": "can\u0027t this just return TimeStamp|undefined, and in the no-duration  case you return a span with start\u003d\u003dend? Is it worth propagating the complexity everywhere else?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f669add_7833f4bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "   * Returns the time range of the current selection.\n   *\n   * For instant events and DNF events, the start and end of the time range will\n   * be equal to the timestamp of the event.\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  findTimeRangeOfSelection(): TimeSpan | undefined;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64a25514980ad38be175e6f364a9d1a8849fcc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
