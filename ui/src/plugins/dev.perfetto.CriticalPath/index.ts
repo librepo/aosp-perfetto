@@ -213,7 +213,7 @@ export default class implements PerfettoPlugin {
       name: 'Critical path lite (over area selection)',
       callback: async () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+        const window = getTimeSpanOfSelectionOrVisibleWindow(ctx);
         if (trackUtid === 0) {
           return showModalErrorAreaSelectionRequired();
         }
@@ -256,7 +256,7 @@ export default class implements PerfettoPlugin {
       name: 'Critical path  (over area selection)',
       callback: async () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+        const window = getTimeSpanOfSelectionOrVisibleWindow(ctx);
         if (trackUtid === 0) {
           return showModalErrorAreaSelectionRequired();
         }
@@ -289,9 +289,9 @@ export default class implements PerfettoPlugin {
     ctx.commands.registerCommand({
       id: 'perfetto.CriticalPathPprof_AreaSelection',
       name: 'Critical path pprof (over area selection)',
-      callback: async () => {
+      callback: () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+        const window = getTimeSpanOfSelectionOrVisibleWindow(ctx);
         if (trackUtid === 0) {
           return showModalErrorAreaSelectionRequired();
         }

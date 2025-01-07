@@ -27,8 +27,8 @@ export default class implements PerfettoPlugin {
     ctx.commands.registerCommand({
       id: 'perfetto.RunQueryInSelectedTimeWindow',
       name: `Run query in selected time window`,
-      callback: async () => {
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+      callback: () => {
+        const window = getTimeSpanOfSelectionOrVisibleWindow(ctx);
         const omnibox = AppImpl.instance.omnibox;
         omnibox.setMode(OmniboxMode.Query);
         omnibox.setText(
