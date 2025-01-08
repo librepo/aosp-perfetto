@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c7c5f7_e6c5e735",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T11:38:11Z",
+      "side": 1,
+      "message": "I think it would be better to do `max(ts), value` instead of `value_at_max_ts`. That should also be fast (maybe even faster) and also avoids a function I\u0027d like to get rid of at some point.",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4674da5_5d40a54d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        SELECT AS STRUCT\n          MAX(ts) AS ts,\n          value\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "      ) AS prev,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "    prev: {ts: LONG_NULL, value: NUM_NULL},\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "  const prevValue \u003d row.prev !\u003d\u003d null ? row.prev.value : value;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
