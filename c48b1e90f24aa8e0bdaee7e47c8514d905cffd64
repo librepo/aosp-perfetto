@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0cbf37_2498dc19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:35:23Z",
+      "side": 1,
+      "message": "I updated the CL with the further optimizations you suggested which significantly improved performance even further.\n\nI think there is still an open question on the callout Steve made though.",
+      "revId": "c48b1e90f24aa8e0bdaee7e47c8514d905cffd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

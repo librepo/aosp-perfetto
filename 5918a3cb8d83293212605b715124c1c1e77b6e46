@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dba01aa_ae553288",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:35:23Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. it does look like this. is in fact faster than value_at_max_ts.",
+      "parentUuid": "25c7c5f7_e6c5e735",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa0f94c_55997a39",
@@ -85,6 +109,30 @@
       "writtenOn": "2025-01-08T14:13:43Z",
       "side": 1,
       "message": "We could possibly make the same improvement here (see my comment below), though I haven\u0027t tested it.",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 18
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d7c36d_1b42b4bc",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:35:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1aa0f94c_55997a39",
       "range": {
         "startLine": 160,
         "startChar": 6,
@@ -120,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeff99bc_60702cd2",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:35:23Z",
+      "side": 1,
+      "message": "I was not aware that having two counter samples on the same track at the same timestamp was something we considered valid. Assuming we want to handle that, i have some questions.\n\nIn the corner case, how do you determine which is the next logical sample in the following cases?\n\n- the there are multiple samples that share the current sample\u0027s ts\n- there are multiple samples that share the next sample\u0027s ts.\n\nI can think on if there is a way we can handle this, but i\u0027d need to better understand the expected behavior.",
+      "parentUuid": "b5462263_0d5b4b14",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd572569_9f3a0229",
         "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
         "patchSetId": 3
@@ -131,6 +203,30 @@
       "writtenOn": "2025-01-08T14:13:43Z",
       "side": 1,
       "message": "I think we can go roughly an order of magnitude faster still using `ORDER BY ts` and `LIMIT 1` instead of MIN(ts). This takes advantage of some TP optimizaions on perfetto tables.\n\n```\n        (\n          SELECT\n            ts\n          FROM counter\n          WHERE track_id \u003d 0 AND ts \u003e leftTs\n          ORDER BY ts\n          LIMIT 1\n        ) as rightTs\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a6d83c_f3ac64b4",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:35:23Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Your suggestion is in fact signifiacntly faster than my original implementation.",
+      "parentUuid": "fd572569_9f3a0229",
       "range": {
         "startLine": 93,
         "startChar": 8,
