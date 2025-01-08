@@ -119,6 +119,11 @@ if (perfetto_build_standalone || is_perfetto_build_generator) {
   import("//build/config/android/config.gni")  # For android_api_level
 }
 
+if (build_with_chromium) {
+  import("//build/config/sanitizers/sanitizers.gni")  # For use_libfuzzer and
+                                                      # use_centipede
+}
+
 # Whether the ftrace producer and the service should be started
 # by the integration test or assumed to be running.
 # If we're building in the Android tree, we expect that the testing infra
@@ -204,7 +209,8 @@ declare_args() {
   enable_perfetto_benchmarks = perfetto_build_standalone && !is_win && !is_qnx
 
   enable_perfetto_fuzzers =
-      perfetto_build_standalone && defined(is_fuzzer) && is_fuzzer
+      (perfetto_build_standalone && defined(is_fuzzer) && is_fuzzer) ||
+      (build_with_chromium && (use_libfuzzer || use_centipede))
 
   # Enables the write_version_header.py tool that generates a .h that contains a
   # macro with the current git revision and latest release version from
