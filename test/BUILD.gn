@@ -120,7 +120,7 @@ perfetto_fuzzer_test("producer_socket_fuzzer") {
 }
 
 # perfetto_fuzzer_test() targets are no-ops if is_fuzzer = false.
-if (enable_perfetto_benchmarks || is_fuzzer ||
+if (enable_perfetto_benchmarks || enable_perfetto_fuzzers ||
     enable_perfetto_integration_tests) {
   source_set("test_helper") {
     testonly = true
@@ -169,9 +169,9 @@ if (enable_perfetto_integration_tests) {
     testonly = true
     deps = [
       ":integrationtest_initializer",
-      "../src/base",
       "../gn:default_deps",
       "../gn:gtest_and_gmock",
+      "../src/base",
     ]
     sources = [ "integrationtest_main.cc" ]
   }

@@ -459,7 +459,7 @@ group("base_platform") {
 }
 
 # Used by fuzzers.
-if (enable_perfetto_fuzzers && use_libfuzzer) {
+if (enable_perfetto_fuzzers && use_libfuzzer && !build_with_chromium) {
   group("libfuzzer") {
     assert(perfetto_root_path == "//")
     public_deps = [ "//buildtools:libfuzzer" ]

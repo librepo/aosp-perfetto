@@ -19,9 +19,10 @@ if (perfetto_root_path == "//") {
 } else {
   # TODO: integrate fuzzer support for chromium builds.
   # For now just create a dummy template to avoid GN warnings.
+  import("//testing/libfuzzer/fuzzer_test.gni")
   template("perfetto_fuzzer_test") {
-    not_needed(invoker, "*")
-    group(target_name) {
+    fuzzer_test(target_name) {
+      forward_variables_from(invoker, "*", [ "testonly" ])
     }
   }
 }
