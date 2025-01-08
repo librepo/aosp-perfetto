@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75a3a1d_f81ac42c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3916,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T01:10:29Z",
+      "side": 0,
+      "message": "This is not the correct fix. You just need to add an FnName to the end of this (similar to kSoftIrqBlueprint above).",
+      "range": {
+        "startLine": 3916,
+        "startChar": 6,
+        "endLine": 3916,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6169b5d_c8c8b4ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3912,
+                "startChar": 0,
+                "endLine": 3914,
+                "endChar": 0
+              },
+              "replacement": "void FtraceParser::ParseDeviceFrequency(int64_t ts, protozero::ConstBytes blob) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3916,
+                "startChar": 0,
+                "endLine": 3917,
+                "endChar": 0
+              },
+              "replacement": "      tracks::kClockFrequencyBlueprint, tracks::Dimensions(event.dev_name()),\n      tracks::FnNameBlueprint([](base::StringView dev_name) {\n        return base::StackString\u003c255\u003e(\"devfreq_frequency.%.*s\",\n                                      static_cast\u003cint\u003e(dev_name.size()),\n                                      dev_name.data());\n      }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc450f5ed55b3916cc487d258d3f894f041fb700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
