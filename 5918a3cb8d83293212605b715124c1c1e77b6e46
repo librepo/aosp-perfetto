@@ -70,6 +70,75 @@
       ],
       "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa0f94c_55997a39",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-08T14:13:43Z",
+      "side": 1,
+      "message": "We could possibly make the same improvement here (see my comment below), though I haven\u0027t tested it.",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 18
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5462263_0d5b4b14",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-08T14:13:43Z",
+      "side": 1,
+      "message": "I\u0027m slightly concerned about the edge case where we have multiple samples on the same timestamp. This next value will be the next value with a higher timestamp, not necesarially the next logical sample in the track.\n\nI seem to remember running into this issue in the past, hence why we stuck with the LEAD/LAG approach, but I can\u0027t seem to find any reference to it now. This stuff have moved around so much it\u0027s lost the relevant git history.\n\n@lalitm@google.com what do you think?",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd572569_9f3a0229",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-08T14:13:43Z",
+      "side": 1,
+      "message": "I think we can go roughly an order of magnitude faster still using `ORDER BY ts` and `LIMIT 1` instead of MIN(ts). This takes advantage of some TP optimizaions on perfetto tables.\n\n```\n        (\n          SELECT\n            ts\n          FROM counter\n          WHERE track_id \u003d 0 AND ts \u003e leftTs\n          ORDER BY ts\n          LIMIT 1\n        ) as rightTs\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
