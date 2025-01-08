@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410a690d_51057b08",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "Why repeated? For one operator you want to provide multiple values, like `Filter f \u003d \u0027\u003e {2, 4, 5}\u0027`? Or maybe we can add `in` operator.",
+      "range": {
+        "startLine": 3200,
+        "startChar": 4,
+        "endLine": 3200,
+        "endChar": 12
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa602b9_bc7486db",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "why not repeated filters?",
+      "range": {
+        "startLine": 3218,
+        "startChar": 6,
+        "endLine": 3218,
+        "endChar": 14
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba21766_565e7364",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "Maybe Value? Measure sounds like it should have aggregation inside",
+      "range": {
+        "startLine": 3232,
+        "startChar": 10,
+        "endLine": 3232,
+        "endChar": 17
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698a1cad_dd541788",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3241,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "Are you sure you are not overspefiying for the situation when you want to measure duration? How much complexity is added because of it?",
+      "range": {
+        "startLine": 3241,
+        "startChar": 13,
+        "endLine": 3241,
+        "endChar": 33
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432acfce_a549ad7e",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "what is the purpose of it?",
+      "range": {
+        "startLine": 3249,
+        "startChar": 0,
+        "endLine": 3249,
+        "endChar": 30
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27634016_31ee16ac",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "Maybe percentiles?",
+      "range": {
+        "startLine": 3276,
+        "startChar": 0,
+        "endLine": 3276,
+        "endChar": 15
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231dd530_56d095e4",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "What is the purpose of sort?",
+      "range": {
+        "startLine": 3284,
+        "startChar": 10,
+        "endLine": 3284,
+        "endChar": 14
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978987b0_744a3e73",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "Maybe result dimension or sth? Or at least mention the relation between this and",
+      "range": {
+        "startLine": 3322,
+        "startChar": 12,
+        "endLine": 3322,
+        "endChar": 21
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d0c31a_16aa0609",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-08T13:41:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 3595,
+        "startChar": 66,
+        "endLine": 3595,
+        "endChar": 70
+      },
+      "revId": "bbcd7d2e1a26d4841303bdbe21da4fcb5033d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
