@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2748ed7_1fe54d81",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T23:13:26Z",
+      "side": 1,
+      "message": "Ack I was actually going to suggest that as a followup after seeing Steve\u0027s comment.",
+      "parentUuid": "aafa9e46_1ec9af8a",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa0f94c_55997a39",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "I was not aware that having two counter samples on the same track at the same timestamp was something we considered valid. Assuming we want to handle that, i have some questions.\n\nIn the corner case, how do you determine which is the next logical sample in the following cases?\n\n- the there are multiple samples that share the current sample\u0027s ts\n- there are multiple samples that share the next sample\u0027s ts.\n\nI can think on if there is a way we can handle this, but i\u0027d need to better understand the expected behavior.",
       "parentUuid": "b5462263_0d5b4b14",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233a35d6_e9a202a5",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T23:13:26Z",
+      "side": 1,
+      "message": "I personally think we should not allow multiple counters at the same timestamp on the same track. It\u0027s very hard to understand what to do in those cases, there are a bunch of edge cases caused by that.\n\nI think the queries as they are in this CL are good.",
+      "parentUuid": "aeff99bc_60702cd2",
       "range": {
         "startLine": 97,
         "startChar": 47,
