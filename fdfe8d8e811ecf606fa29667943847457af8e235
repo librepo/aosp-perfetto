@@ -16,6 +16,70 @@
       "message": "PTAL, this is a straight and reasonably blind copy without trying to reuse any of the helpers --- lmk if there\u0027s any common behaviour you think should be extracted out (e.g. `BaseInstrumentsSamplesProfileTrack`, `computeInstrumentsSampleFlamegraph`, and `getUpidsFromInstrumentsSampleAreaSelection` all feel reasonably generic)",
       "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d456cf6_480b9425",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/mac/instruments/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T12:02:43Z",
+      "side": 1,
+      "message": "Can we change this directory to appleos please given that this can also work for ios?",
+      "range": {
+        "startLine": 5,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ae5fb8_b945f1f4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/mac/instruments/samples.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-08T12:02:43Z",
+      "side": 1,
+      "message": "Given you are doing this, can we also go and hide `instruments_sample` and expose it through this?",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb9bc211_07d89c90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/mac/instruments/samples.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "  FROM _mac_instruments_samples p\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
