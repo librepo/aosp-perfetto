@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafa9e46_1ec9af8a",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-08T17:58:53Z",
+      "side": 1,
+      "message": "I updated this one more time, incorperating Steve\u0027s suggestion to use order by and limit 1 which gives slightly better performance.",
+      "parentUuid": "5dba01aa_ae553288",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa0f94c_55997a39",
