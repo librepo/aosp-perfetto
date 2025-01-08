@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e74d7c_30acc726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3519459
+      },
+      "writtenOn": "2025-01-08T11:27:46Z",
+      "side": 1,
+      "message": "PTAL, this symbolofication makes it easier for us to differentiate JIT frames from C++ frames. I could make it a separate table/macro, but it feels like a sane default.",
+      "revId": "8a5094e52958f4c4b7e7a863403cae565a36fa32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
