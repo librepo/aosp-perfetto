@@ -50,6 +50,42 @@
       "message": "Can we also add an entry in CHANGELOG that mentions that there\u0027s a single data source now for multiple namespace and categories will be exported correctly only on recent perfetto traced tracing service?",
       "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cc7091_229f27fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-01-08T18:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e885bd7_0f2088d5",
+      "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62775400_02626109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-01-08T18:47:47Z",
+      "side": 1,
+      "message": "Yes, it builds and run on chrome.\nI didn\u0027t test that recordingv2 shows all the categories yet though.",
+      "parentUuid": "4636eaa9_770edd82",
+      "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
