@@ -951,14 +951,27 @@ message AndroidCodecMetrics {
 
   // profile details in messages
   message Detail {
-    // function thread
-    optional string thread_name = 1;
+    // was thread_name
+    reserved 1;
     // total time
     optional int64 total_cpu_ns = 2;
     // CPU time ( time 'Running' on cpu)
     optional int64 running_cpu_ns = 3;
     // CPU cycles
     optional int64 cpu_cycles = 4;
+    optional int64 cpu_mega_cycles = 5;
+    // Avg time for this slice type
+    optional int64 avg_time_ns = 6;
+    optional int32 count = 7;
+    message Self {
+      optional double max_us = 1;
+      optional double min_us = 2;
+      optional double avg_us = 3;
+      optional double agg_us = 4;
+      optional uint32 count = 5;
+    }
+    optional Self self = 8;
+
   }
 
   // These are traces and could indicate framework queue latency
@@ -968,28 +981,45 @@ message AndroidCodecMetrics {
   // processes.
   message CodecFunction {
     // codec string
-    optional string codec_string = 1;
-    // process_name
-    optional string process_name = 2;
+    optional string codec_str = 1;
+    message Process {
+      optional string name = 1;
+      message Thread {
+        optional string name = 1;
+        optional Detail detail = 2;
+      }
+      optional Thread thread = 2;
+    }
+    optional Process process = 2;
+    // string including the slice_process_thread 
+    // optional string s_codec_info = 2;
     // details
-    optional Detail detail = 3;
+    // optional Detail detail = 3;
   }
 
   // This message can indicate overall cpu
   // utilization of codec framework threads.
   message CpuUsage {
     // name of process using codec framework
-    optional string process_name = 1;
-    // name of the codec thread
-    optional string thread_name = 2;
+    optional string process = 1;
+
+    message ThreadInfo {
+      // name of the codec thread
+      optional string thread_name = 1;
+      message Details {
+      // total cpu usage of the codec thread
+      optional int64 thread_cpu_ns = 1;
+      // can be number of codec framework thread
+      optional uint32 num_threads = 2;
+      // core type data info used by codec thread
+      repeated AndroidCpuMetric.CoreTypeData core_data = 3;  
+      }
+      optional Details info = 2;
+    }
+    optional ThreadInfo info = 2;
     // was thread_cpu_us
     reserved 3;
-    // total cpu usage of the codec thread
-    optional int64 thread_cpu_ns = 6;
-    // can be number of codec framework thread
-    optional uint32 num_threads = 4;
-    // core type data info used by codec thread
-    repeated AndroidCpuMetric.CoreTypeData core_data = 5;
+    
   }
 
   // Rail details
@@ -1002,6 +1032,22 @@ message AndroidCodecMetrics {
       optional double energy = 1;
       // power consumption in this rail for codec use
       optional double power_mw = 2;
+    }
+    optional Info info = 2;
+  }
+
+  message LatencyDetails {
+    optional string name = 1;
+    message Info {
+      optional string thread = 1;
+      message Details {
+        optional double max_us = 1;
+        optional double min_us = 2;
+        optional double avg_us = 3;
+        optional double agg_us = 4;
+        optional uint32 count = 5;
+      }
+      optional Details metric = 2;
     }
     optional Info info = 2;
   }
@@ -1021,6 +1067,7 @@ message AndroidCodecMetrics {
   repeated CpuUsage cpu_usage = 1;
   repeated CodecFunction codec_function = 2;
   optional Energy energy = 3;
+  repeated LatencyDetails latency = 4;
 
 }
 

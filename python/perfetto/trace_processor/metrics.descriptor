@@ -404,38 +404,69 @@ avgFreqKhze
 threads (2(.perfetto.protos.AndroidCpuMetric.ThreadRthreads>
 core (2*.perfetto.protos.AndroidCpuMetric.CoreDataRcoreK
 	core_type (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreTypeJ
-’	
-3protos/perfetto/metrics/android/codec_metrics.protoperfetto.protos0protos/perfetto/metrics/android/cpu_metric.proto"⁄
+ê
+3protos/perfetto/metrics/android/codec_metrics.protoperfetto.protos0protos/perfetto/metrics/android/cpu_metric.proto"ï
 AndroidCodecMetricsJ
 	cpu_usage (2-.perfetto.protos.AndroidCodecMetrics.CpuUsageRcpuUsageY
 codec_function (22.perfetto.protos.AndroidCodecMetrics.CodecFunctionRcodecFunctionC
-energy (2+.perfetto.protos.AndroidCodecMetrics.EnergyRenergyê
-Detail
-thread_name (	R
-threadName 
+energy (2+.perfetto.protos.AndroidCodecMetrics.EnergyRenergyM
+latency (23.perfetto.protos.AndroidCodecMetrics.LatencyDetailsRlatencyì
+Detail 
 total_cpu_ns (R
 totalCpuNs$
 running_cpu_ns (RrunningCpuNs
 
-cpu_cycles (R	cpuCyclesö
-CodecFunction!
-codec_string (	RcodecString!
-process_name (	RprocessNameC
-detail (2+.perfetto.protos.AndroidCodecMetrics.DetailRdetailÊ
-CpuUsage!
-process_name (	RprocessName
-thread_name (	R
-threadName"
-thread_cpu_ns (RthreadCpuNs
-num_threads (R
+cpu_cycles (R	cpuCycles&
+cpu_mega_cycles (RcpuMegaCycles
+avg_time_ns (R	avgTimeNs
+count (RcountD
+self (20.perfetto.protos.AndroidCodecMetrics.Detail.SelfRselfx
+Self
+max_us (RmaxUs
+min_us (RminUs
+avg_us (RavgUs
+agg_us (RaggUs
+count (RcountJ‡
+CodecFunction
+	codec_str (	RcodecStrT
+process (2:.perfetto.protos.AndroidCodecMetrics.CodecFunction.ProcessRprocess€
+Process
+name (	RnameY
+thread (2A.perfetto.protos.AndroidCodecMetrics.CodecFunction.Process.ThreadRthreada
+Thread
+name (	RnameC
+detail (2+.perfetto.protos.AndroidCodecMetrics.DetailRdetailú
+CpuUsage
+process (	RprocessL
+info (28.perfetto.protos.AndroidCodecMetrics.CpuUsage.ThreadInfoRinfo°
+
+ThreadInfo
+thread_name (	R
+threadNameT
+info (2@.perfetto.protos.AndroidCodecMetrics.CpuUsage.ThreadInfo.DetailsRinfoõ
+Details"
+thread_cpu_ns (RthreadCpuNs
+num_threads (R
 numThreadsK
-	core_data (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreDataJô
+	core_data (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreDataJô
 Rail
 name (	RnameB
 info (2..perfetto.protos.AndroidCodecMetrics.Rail.InfoRinfo9
 Info
 energy (Renergy
-power_mw (RpowerMw°
+power_mw (RpowerMwÍ
+LatencyDetails
+name (	RnameL
+info (28.perfetto.protos.AndroidCodecMetrics.LatencyDetails.InfoRinfoı
+Info
+thread (	RthreadX
+metric (2@.perfetto.protos.AndroidCodecMetrics.LatencyDetails.Info.DetailsRmetric{
+Details
+max_us (RmaxUs
+min_us (RminUs
+avg_us (RavgUs
+agg_us (RaggUs
+count (Rcount°
 Energy!
 total_energy (RtotalEnergy
 duration (Rduration
