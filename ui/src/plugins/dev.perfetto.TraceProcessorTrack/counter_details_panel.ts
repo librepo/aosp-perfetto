@@ -145,13 +145,25 @@ async function loadCounterDetails(
         id,
         ts as leftTs,
         value,
-        LAG(value) OVER (ORDER BY ts) AS prevValue,
-        LEAD(ts) OVER (ORDER BY ts) AS rightTs,
         arg_set_id AS argSetId
       FROM ${rootTable}
-      WHERE track_id = ${trackId}
+      WHERE track_id = ${trackId} and id = ${id}
     )
-    SELECT * FROM CTE WHERE id = ${id}
+    SELECT
+      *,
+      (
+        SELECT
+          value_at_max_ts(ts, value)
+        FROM ${rootTable}
+        WHERE track_id = ${trackId} AND ts < leftTs
+      ) AS prevValue,
+      (
+        SELECT
+          MIN(ts)
+        FROM ${rootTable}
+        WHERE track_id = ${trackId} AND ts > leftTs
+      ) AS rightTs
+    FROM CTE
   `;
 
   const counter = await engine.query(query);
