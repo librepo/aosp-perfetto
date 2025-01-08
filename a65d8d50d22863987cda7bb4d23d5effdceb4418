@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9df1b71_5399ad0b",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-08T17:51:26Z",
+      "side": 0,
+      "message": "This needs to be kept here.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "a65d8d50d22863987cda7bb4d23d5effdceb4418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
