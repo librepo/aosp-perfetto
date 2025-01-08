@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c91ca7b_df2a65e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3519459
+      },
+      "writtenOn": "2025-01-08T09:35:16Z",
+      "side": 1,
+      "message": "PTAL, this is a straight and reasonably blind copy without trying to reuse any of the helpers --- lmk if there\u0027s any common behaviour you think should be extracted out (e.g. `BaseInstrumentsSamplesProfileTrack`, `computeInstrumentsSampleFlamegraph`, and `getUpidsFromInstrumentsSampleAreaSelection` all feel reasonably generic)",
+      "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
