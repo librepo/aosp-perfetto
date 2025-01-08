@@ -33,6 +33,23 @@
       "message": "Very nice, thanks!\n\nI had a quick look and I only have one comment, but let me have another look, since this is a big change.\n\nHave you tested this with chromium? Does it work there?\n\nI\u0027d also like to test with google3 to make sure that everything still builds.",
       "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e885bd7_0f2088d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-08T17:54:07Z",
+      "side": 1,
+      "message": "Can we also add an entry in CHANGELOG that mentions that there\u0027s a single data source now for multiple namespace and categories will be exported correctly only on recent perfetto traced tracing service?",
+      "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
