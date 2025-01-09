@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c21960_c174e05e",
+        "filename": "tools/truncate_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-09T23:16:56Z",
+      "side": 1,
+      "message": "I do wonder if instead of doing this, we should have an option with shell to chop by timestamp? It\u0027s reasonably easy to implement and basically does the equivalent of this, just in the time dimension.\n\nIt also allows for us to add support for truncating with the UI.\n\nThoughts?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "24694a18710a2c29dc056883572674f8be3079c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
