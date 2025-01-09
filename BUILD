@@ -122,6 +122,7 @@ perfetto_cc_library(
     ],
     deps = [
         ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
         ":include_perfetto_protozero_protozero",
         ":src_base_base",
     ],
@@ -220,7 +221,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/base:base
 perfetto_cc_library(
     name = "include_perfetto_base_base",
-    srcs = [
+    hdrs = [
         "include/perfetto/base/build_config.h",
         "include/perfetto/base/compiler.h",
         "include/perfetto/base/export.h",
@@ -243,7 +244,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/base/http:http
 perfetto_cc_library(
     name = "include_perfetto_ext_base_http_http",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/base/http/http_server.h",
         "include/perfetto/ext/base/http/sha1.h",
     ],
@@ -255,7 +256,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/base:base
 perfetto_cc_library(
     name = "include_perfetto_ext_base_base",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/base/android_utils.h",
         "include/perfetto/ext/base/base64.h",
         "include/perfetto/ext/base/circular_queue.h",
@@ -313,7 +314,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/base:version
 perfetto_cc_library(
     name = "include_perfetto_ext_base_version",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/base/version.h",
     ],
 )
@@ -321,7 +322,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/ipc:ipc
 perfetto_cc_library(
     name = "include_perfetto_ext_ipc_ipc",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/ipc/async_result.h",
         "include/perfetto/ext/ipc/basic_types.h",
         "include/perfetto/ext/ipc/client.h",
@@ -342,7 +343,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/protozero:protozero
 perfetto_cc_library(
     name = "include_perfetto_ext_protozero_protozero",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/protozero/proto_ring_buffer.h",
     ],
     deps = [
@@ -353,7 +354,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/trace_processor/importers/memory_tracker:memory_tracker
 perfetto_cc_library(
     name = "include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
         "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
         "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_node_id.h",
@@ -370,7 +371,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/trace_processor/rpc:query_result_serializer
 perfetto_cc_library(
     name = "include_perfetto_ext_trace_processor_rpc_query_result_serializer",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/trace_processor/rpc/query_result_serializer.h",
     ],
 )
@@ -378,15 +379,18 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/trace_processor:demangle
 perfetto_cc_library(
     name = "include_perfetto_ext_trace_processor_demangle",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/trace_processor/demangle.h",
+    ],
+    deps = [
+        ":include_perfetto_ext_base_base",
     ],
 )
 
 # GN target: //include/perfetto/ext/trace_processor:export_json
 perfetto_cc_library(
     name = "include_perfetto_ext_trace_processor_export_json",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/trace_processor/export_json.h",
     ],
 )
@@ -394,7 +398,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/traced:sys_stats_counters
 perfetto_cc_library(
     name = "include_perfetto_ext_traced_sys_stats_counters",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/traced/sys_stats_counters.h",
     ],
     deps = [
@@ -406,7 +410,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/traced:traced
 perfetto_cc_library(
     name = "include_perfetto_ext_traced_traced",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/traced/data_source_types.h",
         "include/perfetto/ext/traced/traced.h",
     ],
@@ -415,7 +419,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/tracing/core:core
 perfetto_cc_library(
     name = "include_perfetto_ext_tracing_core_core",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/tracing/core/basic_types.h",
         "include/perfetto/ext/tracing/core/client_identity.h",
         "include/perfetto/ext/tracing/core/commit_data_request.h",
@@ -441,7 +445,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/ext/tracing/ipc:ipc
 perfetto_cc_library(
     name = "include_perfetto_ext_tracing_ipc_ipc",
-    srcs = [
+    hdrs = [
         "include/perfetto/ext/tracing/ipc/consumer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/service_ipc_host.h",
@@ -455,7 +459,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/profiling:pprof_builder
 perfetto_cc_library(
     name = "include_perfetto_profiling_pprof_builder",
-    srcs = [
+    hdrs = [
         "include/perfetto/profiling/pprof_builder.h",
     ],
 )
@@ -463,7 +467,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/protozero:protozero
 perfetto_cc_library(
     name = "include_perfetto_protozero_protozero",
-    srcs = [
+    hdrs = [
         "include/perfetto/protozero/contiguous_memory_range.h",
         "include/perfetto/protozero/copyable_ptr.h",
         "include/perfetto/protozero/cpp_message_obj.h",
@@ -491,7 +495,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public/abi:base
 perfetto_cc_library(
     name = "include_perfetto_public_abi_base",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/abi/atomic.h",
         "include/perfetto/public/abi/export.h",
     ],
@@ -500,7 +504,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public/abi:public
 perfetto_cc_library(
     name = "include_perfetto_public_abi_public",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/abi/backend_type.h",
         "include/perfetto/public/abi/data_source_abi.h",
         "include/perfetto/public/abi/heap_buffer.h",
@@ -521,7 +525,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public/protos:protos
 perfetto_cc_library(
     name = "include_perfetto_public_protos_protos",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/protos/common/builtin_clock.pzc.h",
         "include/perfetto/public/protos/common/data_source_descriptor.pzc.h",
         "include/perfetto/public/protos/config/data_source_config.pzc.h",
@@ -542,7 +546,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public:base
 perfetto_cc_library(
     name = "include_perfetto_public_base",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/compiler.h",
     ],
     deps = [
@@ -553,7 +557,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public:protozero
 perfetto_cc_library(
     name = "include_perfetto_public_protozero",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/pb_utils.h",
     ],
 )
@@ -561,7 +565,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/public:public
 perfetto_cc_library(
     name = "include_perfetto_public_public",
-    srcs = [
+    hdrs = [
         "include/perfetto/public/data_source.h",
         "include/perfetto/public/fnv1a.h",
         "include/perfetto/public/pb_decoder.h",
@@ -586,7 +590,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/trace_processor:basic_types
 perfetto_cc_library(
     name = "include_perfetto_trace_processor_basic_types",
-    srcs = [
+    hdrs = [
         "include/perfetto/trace_processor/basic_types.h",
         "include/perfetto/trace_processor/status.h",
     ],
@@ -598,7 +602,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/trace_processor:storage
 perfetto_cc_library(
     name = "include_perfetto_trace_processor_storage",
-    srcs = [
+    hdrs = [
         "include/perfetto/trace_processor/ref_counted.h",
         "include/perfetto/trace_processor/trace_blob.h",
         "include/perfetto/trace_processor/trace_blob_view.h",
@@ -612,7 +616,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/trace_processor:trace_processor
 perfetto_cc_library(
     name = "include_perfetto_trace_processor_trace_processor",
-    srcs = [
+    hdrs = [
         "include/perfetto/trace_processor/iterator.h",
         "include/perfetto/trace_processor/metatrace_config.h",
         "include/perfetto/trace_processor/read_trace.h",
@@ -627,7 +631,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/tracing/core:core
 perfetto_cc_library(
     name = "include_perfetto_tracing_core_core",
-    srcs = [
+    hdrs = [
         "include/perfetto/tracing/core/chrome_config.h",
         "include/perfetto/tracing/core/data_source_config.h",
         "include/perfetto/tracing/core/data_source_descriptor.h",
@@ -646,7 +650,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/tracing/core:forward_decls
 perfetto_cc_library(
     name = "include_perfetto_tracing_core_forward_decls",
-    srcs = [
+    hdrs = [
         "include/perfetto/tracing/core/forward_decls.h",
     ],
 )
@@ -654,7 +658,7 @@ perfetto_cc_library(
 # GN target: //include/perfetto/tracing:tracing
 perfetto_cc_library(
     name = "include_perfetto_tracing_tracing",
-    srcs = [
+    hdrs = [
         "include/perfetto/tracing/backend_type.h",
         "include/perfetto/tracing/buffer_exhausted_policy.h",
         "include/perfetto/tracing/console_interceptor.h",
@@ -717,19 +721,15 @@ perfetto_cc_library(
 # GN target: //src/android_internal:headers
 perfetto_cc_library(
     name = "src_android_internal_headers",
-    srcs = [
-    ] + select({
-        "@platforms//os:windows": [],
-        "//conditions:default": [
-            "src/android_internal/atrace_hal.h",
-            "src/android_internal/health_hal.h",
-            "src/android_internal/incident_service.h",
-            "src/android_internal/power_stats.h",
-            "src/android_internal/statsd.h",
-            "src/android_internal/statsd_logging.h",
-            "src/android_internal/tracing_service_proxy.h",
-        ],
-    }),
+    hdrs = [
+        "src/android_internal/atrace_hal.h",
+        "src/android_internal/health_hal.h",
+        "src/android_internal/incident_service.h",
+        "src/android_internal/power_stats.h",
+        "src/android_internal/statsd.h",
+        "src/android_internal/statsd_logging.h",
+        "src/android_internal/tracing_service_proxy.h",
+    ],
     deps = [
         ":src_android_stats_perfetto_atoms",
     ],
@@ -743,9 +743,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/android_internal/lazy_library_loader.cc",
-            "src/android_internal/lazy_library_loader.h",
         ],
     }),
+    hdrs = [
+        "src/android_internal/lazy_library_loader.h",
+    ],
     deps = [
         ":src_android_internal_headers",
         ":src_base_base",
@@ -757,6 +759,8 @@ perfetto_cc_library(
     name = "src_android_stats_android_stats",
     srcs = [
         "src/android_stats/statsd_logging_helper.cc",
+    ],
+    hdrs = [
         "src/android_stats/statsd_logging_helper.h",
     ],
     deps = [
@@ -768,7 +772,7 @@ perfetto_cc_library(
 # GN target: //src/android_stats:perfetto_atoms
 perfetto_cc_library(
     name = "src_android_stats_perfetto_atoms",
-    srcs = [
+    hdrs = [
         "src/android_stats/perfetto_atoms.h",
     ],
 )
@@ -799,7 +803,6 @@ perfetto_cc_library(
         "src/base/event_fd.cc",
         "src/base/file_utils.cc",
         "src/base/getopt_compat.cc",
-        "src/base/log_ring_buffer.h",
         "src/base/logging.cc",
         "src/base/metatrace.cc",
         "src/base/paged_memory.cc",
@@ -827,6 +830,9 @@ perfetto_cc_library(
         "src/base/watchdog_posix.cc",
         "src/base/weak_runner.cc",
     ],
+    hdrs = [
+        "src/base/log_ring_buffer.h",
+    ],
     deps = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -850,9 +856,12 @@ perfetto_cc_library(
     name = "src_base_unix_socket",
     srcs = [
         "src/base/unix_socket.cc",
+    ],
+    hdrs = [
         "src/base/vm_sockets.h",
     ],
     deps = [
+        ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
     ],
 )
@@ -864,6 +873,7 @@ perfetto_cc_library(
         "src/base/version.cc",
     ],
     deps = [
+        ":include_perfetto_base_base",
         ":include_perfetto_ext_base_version",
         ":src_base_base",
     ] + PERFETTO_CONFIG.deps.version_header,
@@ -888,8 +898,10 @@ perfetto_cc_library(
     name = "src_ipc_client",
     srcs = [
         "src/ipc/client_impl.cc",
-        "src/ipc/client_impl.h",
         "src/ipc/service_proxy.cc",
+    ],
+    hdrs = [
+        "src/ipc/client_impl.h",
     ],
     deps = [
         ":include_perfetto_ext_ipc_ipc",
@@ -905,9 +917,11 @@ perfetto_cc_library(
     name = "src_ipc_common",
     srcs = [
         "src/ipc/buffered_frame_deserializer.cc",
-        "src/ipc/buffered_frame_deserializer.h",
         "src/ipc/deferred.cc",
         "src/ipc/virtual_destructors.cc",
+    ],
+    hdrs = [
+        "src/ipc/buffered_frame_deserializer.h",
     ],
     deps = [
         ":include_perfetto_ext_ipc_ipc",
@@ -921,6 +935,8 @@ perfetto_cc_library(
     name = "src_ipc_host",
     srcs = [
         "src/ipc/host_impl.cc",
+    ],
+    hdrs = [
         "src/ipc/host_impl.h",
     ],
     deps = [
@@ -940,11 +956,13 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/kallsyms/kernel_symbol_map.cc",
-            "src/kallsyms/kernel_symbol_map.h",
             "src/kallsyms/lazy_kernel_symbolizer.cc",
-            "src/kallsyms/lazy_kernel_symbolizer.h",
         ],
     }),
+    hdrs = [
+        "src/kallsyms/kernel_symbol_map.h",
+        "src/kallsyms/lazy_kernel_symbolizer.h",
+    ],
     deps = [
         ":include_perfetto_protozero_protozero",
         ":src_base_base",
@@ -956,6 +974,8 @@ perfetto_cc_library(
     name = "src_kernel_utils_syscall_table",
     srcs = [
         "src/kernel_utils/syscall_table.cc",
+    ],
+    hdrs = [
         "src/kernel_utils/syscall_table.h",
         "src/kernel_utils/syscall_table_generated.h",
     ],
@@ -967,7 +987,7 @@ perfetto_cc_library(
 # GN target: //src/perfetto_cmd:bugreport_path
 perfetto_cc_library(
     name = "src_perfetto_cmd_bugreport_path",
-    srcs = [
+    hdrs = [
         "src/perfetto_cmd/bugreport_path.h",
     ],
     deps = [
@@ -981,10 +1001,12 @@ perfetto_cc_library(
     name = "src_perfetto_cmd_perfetto_cmd",
     srcs = [
         "src/perfetto_cmd/config.cc",
-        "src/perfetto_cmd/config.h",
         "src/perfetto_cmd/packet_writer.cc",
-        "src/perfetto_cmd/packet_writer.h",
         "src/perfetto_cmd/perfetto_cmd.cc",
+    ],
+    hdrs = [
+        "src/perfetto_cmd/config.h",
+        "src/perfetto_cmd/packet_writer.h",
         "src/perfetto_cmd/perfetto_cmd.h",
     ],
     deps = [
@@ -1010,6 +1032,8 @@ perfetto_cc_library(
     name = "src_perfetto_cmd_trigger_producer",
     srcs = [
         "src/perfetto_cmd/trigger_producer.cc",
+    ],
+    hdrs = [
         "src/perfetto_cmd/trigger_producer.h",
     ],
     deps = [
@@ -1023,6 +1047,8 @@ perfetto_cc_library(
     name = "src_profiling_symbolizer_symbolize_database",
     srcs = [
         "src/profiling/symbolizer/symbolize_database.cc",
+    ],
+    hdrs = [
         "src/profiling/symbolizer/symbolize_database.h",
     ],
     deps = [
@@ -1042,22 +1068,25 @@ perfetto_cc_library(
     name = "src_profiling_symbolizer_symbolizer",
     srcs = [
         "src/profiling/symbolizer/breakpad_parser.cc",
-        "src/profiling/symbolizer/breakpad_parser.h",
         "src/profiling/symbolizer/breakpad_symbolizer.cc",
-        "src/profiling/symbolizer/breakpad_symbolizer.h",
-        "src/profiling/symbolizer/elf.h",
-        "src/profiling/symbolizer/filesystem.h",
         "src/profiling/symbolizer/filesystem_posix.cc",
         "src/profiling/symbolizer/filesystem_windows.cc",
         "src/profiling/symbolizer/local_symbolizer.cc",
-        "src/profiling/symbolizer/local_symbolizer.h",
-        "src/profiling/symbolizer/subprocess.h",
         "src/profiling/symbolizer/subprocess_posix.cc",
         "src/profiling/symbolizer/subprocess_windows.cc",
         "src/profiling/symbolizer/symbolizer.cc",
+    ],
+    hdrs = [
+        "src/profiling/symbolizer/breakpad_parser.h",
+        "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "src/profiling/symbolizer/elf.h",
+        "src/profiling/symbolizer/filesystem.h",
+        "src/profiling/symbolizer/local_symbolizer.h",
+        "src/profiling/symbolizer/subprocess.h",
         "src/profiling/symbolizer/symbolizer.h",
     ],
     deps = [
+        ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
     ],
 )
@@ -1067,6 +1096,8 @@ perfetto_cc_library(
     name = "src_profiling_deobfuscator",
     srcs = [
         "src/profiling/deobfuscator.cc",
+    ],
+    hdrs = [
         "src/profiling/deobfuscator.h",
     ],
     deps = [
@@ -1081,7 +1112,7 @@ perfetto_cc_library(
 # GN target: //src/protozero/filtering:bytecode_common
 perfetto_cc_library(
     name = "src_protozero_filtering_bytecode_common",
-    srcs = [
+    hdrs = [
         "src/protozero/filtering/filter_bytecode_common.h",
     ],
 )
@@ -1091,6 +1122,8 @@ perfetto_cc_library(
     name = "src_protozero_filtering_bytecode_generator",
     srcs = [
         "src/protozero/filtering/filter_bytecode_generator.cc",
+    ],
+    hdrs = [
         "src/protozero/filtering/filter_bytecode_generator.h",
     ],
     deps = [
@@ -1105,6 +1138,8 @@ perfetto_cc_library(
     name = "src_protozero_filtering_bytecode_parser",
     srcs = [
         "src/protozero/filtering/filter_bytecode_parser.cc",
+    ],
+    hdrs = [
         "src/protozero/filtering/filter_bytecode_parser.h",
     ],
     deps = [
@@ -1119,6 +1154,8 @@ perfetto_cc_library(
     name = "src_protozero_filtering_filter_util",
     srcs = [
         "src/protozero/filtering/filter_util.cc",
+    ],
+    hdrs = [
         "src/protozero/filtering/filter_util.h",
     ],
     deps = [
@@ -1134,6 +1171,8 @@ perfetto_cc_library(
     name = "src_protozero_filtering_message_filter",
     srcs = [
         "src/protozero/filtering/message_filter.cc",
+    ],
+    hdrs = [
         "src/protozero/filtering/message_filter.h",
         "src/protozero/filtering/message_tokenizer.h",
     ],
@@ -1150,6 +1189,8 @@ perfetto_cc_library(
     name = "src_protozero_filtering_string_filter",
     srcs = [
         "src/protozero/filtering/string_filter.cc",
+    ],
+    hdrs = [
         "src/protozero/filtering/string_filter.h",
     ],
     deps = [
@@ -1176,6 +1217,8 @@ perfetto_cc_library(
     name = "src_shared_lib_intern_map",
     srcs = [
         "src/shared_lib/intern_map.cc",
+    ],
+    hdrs = [
         "src/shared_lib/intern_map.h",
     ],
     deps = [
@@ -1192,12 +1235,14 @@ perfetto_cc_library(
         "src/shared_lib/heap_buffer.cc",
         "src/shared_lib/pb_decoder.cc",
         "src/shared_lib/producer.cc",
-        "src/shared_lib/reset_for_testing.h",
         "src/shared_lib/stream_writer.cc",
-        "src/shared_lib/stream_writer.h",
         "src/shared_lib/thread_utils.cc",
         "src/shared_lib/tracing_session.cc",
         "src/shared_lib/track_event.cc",
+    ],
+    hdrs = [
+        "src/shared_lib/reset_for_testing.h",
+        "src/shared_lib/stream_writer.h",
     ],
     deps = [
         ":include_perfetto_protozero_protozero",
@@ -1228,6 +1273,8 @@ perfetto_cc_library(
     name = "src_trace_config_utils_txt_to_pb",
     srcs = [
         "src/trace_config_utils/txt_to_pb.cc",
+    ],
+    hdrs = [
         "src/trace_config_utils/txt_to_pb.h",
     ],
     deps = [
@@ -1269,33 +1316,35 @@ perfetto_cc_library(
     name = "src_trace_processor_db_column_column",
     srcs = [
         "src/trace_processor/db/column/arrangement_overlay.cc",
-        "src/trace_processor/db/column/arrangement_overlay.h",
         "src/trace_processor/db/column/data_layer.cc",
-        "src/trace_processor/db/column/data_layer.h",
         "src/trace_processor/db/column/dense_null_overlay.cc",
-        "src/trace_processor/db/column/dense_null_overlay.h",
         "src/trace_processor/db/column/dummy_storage.cc",
-        "src/trace_processor/db/column/dummy_storage.h",
         "src/trace_processor/db/column/id_storage.cc",
-        "src/trace_processor/db/column/id_storage.h",
         "src/trace_processor/db/column/null_overlay.cc",
-        "src/trace_processor/db/column/null_overlay.h",
         "src/trace_processor/db/column/numeric_storage.cc",
-        "src/trace_processor/db/column/numeric_storage.h",
         "src/trace_processor/db/column/overlay_layer.cc",
-        "src/trace_processor/db/column/overlay_layer.h",
         "src/trace_processor/db/column/range_overlay.cc",
-        "src/trace_processor/db/column/range_overlay.h",
         "src/trace_processor/db/column/selector_overlay.cc",
-        "src/trace_processor/db/column/selector_overlay.h",
         "src/trace_processor/db/column/set_id_storage.cc",
-        "src/trace_processor/db/column/set_id_storage.h",
         "src/trace_processor/db/column/storage_layer.cc",
-        "src/trace_processor/db/column/storage_layer.h",
         "src/trace_processor/db/column/string_storage.cc",
+        "src/trace_processor/db/column/utils.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/db/column/arrangement_overlay.h",
+        "src/trace_processor/db/column/data_layer.h",
+        "src/trace_processor/db/column/dense_null_overlay.h",
+        "src/trace_processor/db/column/dummy_storage.h",
+        "src/trace_processor/db/column/id_storage.h",
+        "src/trace_processor/db/column/null_overlay.h",
+        "src/trace_processor/db/column/numeric_storage.h",
+        "src/trace_processor/db/column/overlay_layer.h",
+        "src/trace_processor/db/column/range_overlay.h",
+        "src/trace_processor/db/column/selector_overlay.h",
+        "src/trace_processor/db/column/set_id_storage.h",
+        "src/trace_processor/db/column/storage_layer.h",
         "src/trace_processor/db/column/string_storage.h",
         "src/trace_processor/db/column/types.h",
-        "src/trace_processor/db/column/utils.cc",
         "src/trace_processor/db/column/utils.h",
     ],
     deps = [
@@ -1314,7 +1363,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/db:compare
 perfetto_cc_library(
     name = "src_trace_processor_db_compare",
-    srcs = [
+    hdrs = [
         "src/trace_processor/db/compare.h",
     ],
     deps = [
@@ -1328,6 +1377,8 @@ perfetto_cc_library(
     name = "src_trace_processor_db_db",
     srcs = [
         "src/trace_processor/db/runtime_table.cc",
+    ],
+    hdrs = [
         "src/trace_processor/db/runtime_table.h",
     ],
     deps = [
@@ -1343,16 +1394,18 @@ perfetto_cc_library(
 perfetto_cc_library(
     name = "src_trace_processor_db_minimal",
     srcs = [
-        "src/trace_processor/db/base_id.h",
         "src/trace_processor/db/column.cc",
-        "src/trace_processor/db/column.h",
         "src/trace_processor/db/column_storage.cc",
+        "src/trace_processor/db/query_executor.cc",
+        "src/trace_processor/db/table.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/db/base_id.h",
+        "src/trace_processor/db/column.h",
         "src/trace_processor/db/column_storage.h",
         "src/trace_processor/db/column_storage_overlay.h",
         "src/trace_processor/db/compare.h",
-        "src/trace_processor/db/query_executor.cc",
         "src/trace_processor/db/query_executor.h",
-        "src/trace_processor/db/table.cc",
         "src/trace_processor/db/table.h",
         "src/trace_processor/db/typed_column.h",
         "src/trace_processor/db/typed_column_internal.h",
@@ -1373,20 +1426,22 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_android_bugreport_android_bugreport",
     srcs = [
         "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.cc",
-        "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
         "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
-        "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.h",
         "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
-        "src/trace_processor/importers/android_bugreport/android_bugreport_reader.h",
         "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
-        "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.h",
         "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
-        "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.h",
         "src/trace_processor/importers/android_bugreport/android_log_event_parser_impl.cc",
-        "src/trace_processor/importers/android_bugreport/android_log_event_parser_impl.h",
         "src/trace_processor/importers/android_bugreport/android_log_reader.cc",
-        "src/trace_processor/importers/android_bugreport/android_log_reader.h",
         "src/trace_processor/importers/android_bugreport/chunked_line_reader.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_history_string_tracker.h",
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.h",
+        "src/trace_processor/importers/android_bugreport/android_bugreport_reader.h",
+        "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.h",
+        "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.h",
+        "src/trace_processor/importers/android_bugreport/android_log_event_parser_impl.h",
+        "src/trace_processor/importers/android_bugreport/android_log_reader.h",
         "src/trace_processor/importers/android_bugreport/chunked_line_reader.h",
     ],
     deps = [
@@ -1411,7 +1466,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/android_bugreport:android_dumpstate_event
 perfetto_cc_library(
     name = "src_trace_processor_importers_android_bugreport_android_dumpstate_event",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/android_bugreport/android_dumpstate_event.h",
     ],
     deps = [
@@ -1425,6 +1480,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_android_bugreport_android_log_event",
     srcs = [
         "src/trace_processor/importers/android_bugreport/android_log_event.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/android_bugreport/android_log_event.h",
     ],
     deps = [
@@ -1438,12 +1495,14 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_archive_archive",
     srcs = [
         "src/trace_processor/importers/archive/archive_entry.cc",
-        "src/trace_processor/importers/archive/archive_entry.h",
         "src/trace_processor/importers/archive/gzip_trace_parser.cc",
-        "src/trace_processor/importers/archive/gzip_trace_parser.h",
         "src/trace_processor/importers/archive/tar_trace_reader.cc",
-        "src/trace_processor/importers/archive/tar_trace_reader.h",
         "src/trace_processor/importers/archive/zip_trace_reader.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/archive/archive_entry.h",
+        "src/trace_processor/importers/archive/gzip_trace_parser.h",
+        "src/trace_processor/importers/archive/tar_trace_reader.h",
         "src/trace_processor/importers/archive/zip_trace_reader.h",
     ],
     deps = [
@@ -1470,8 +1529,10 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_art_method_art_method",
     srcs = [
         "src/trace_processor/importers/art_method/art_method_parser_impl.cc",
-        "src/trace_processor/importers/art_method/art_method_parser_impl.h",
         "src/trace_processor/importers/art_method/art_method_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/art_method/art_method_parser_impl.h",
         "src/trace_processor/importers/art_method/art_method_tokenizer.h",
     ],
     deps = [
@@ -1491,7 +1552,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/art_method:art_method_event
 perfetto_cc_library(
     name = "src_trace_processor_importers_art_method_art_method_event",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/art_method/art_method_event.h",
     ],
     deps = [
@@ -1503,65 +1564,67 @@ perfetto_cc_library(
 perfetto_cc_library(
     name = "src_trace_processor_importers_common_common",
     srcs = [
-        "src/trace_processor/importers/common/address_range.h",
         "src/trace_processor/importers/common/args_tracker.cc",
-        "src/trace_processor/importers/common/args_tracker.h",
         "src/trace_processor/importers/common/args_translation_table.cc",
-        "src/trace_processor/importers/common/args_translation_table.h",
-        "src/trace_processor/importers/common/chunked_trace_reader.h",
         "src/trace_processor/importers/common/clock_converter.cc",
-        "src/trace_processor/importers/common/clock_converter.h",
         "src/trace_processor/importers/common/clock_tracker.cc",
-        "src/trace_processor/importers/common/clock_tracker.h",
         "src/trace_processor/importers/common/cpu_tracker.cc",
-        "src/trace_processor/importers/common/cpu_tracker.h",
-        "src/trace_processor/importers/common/create_mapping_params.h",
         "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
-        "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
         "src/trace_processor/importers/common/event_tracker.cc",
-        "src/trace_processor/importers/common/event_tracker.h",
         "src/trace_processor/importers/common/flow_tracker.cc",
-        "src/trace_processor/importers/common/flow_tracker.h",
         "src/trace_processor/importers/common/global_args_tracker.cc",
-        "src/trace_processor/importers/common/global_args_tracker.h",
         "src/trace_processor/importers/common/jit_cache.cc",
-        "src/trace_processor/importers/common/jit_cache.h",
         "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
-        "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
         "src/trace_processor/importers/common/machine_tracker.cc",
-        "src/trace_processor/importers/common/machine_tracker.h",
         "src/trace_processor/importers/common/mapping_tracker.cc",
-        "src/trace_processor/importers/common/mapping_tracker.h",
         "src/trace_processor/importers/common/metadata_tracker.cc",
-        "src/trace_processor/importers/common/metadata_tracker.h",
         "src/trace_processor/importers/common/process_track_translation_table.cc",
-        "src/trace_processor/importers/common/process_track_translation_table.h",
         "src/trace_processor/importers/common/process_tracker.cc",
-        "src/trace_processor/importers/common/process_tracker.h",
-        "src/trace_processor/importers/common/sched_event_state.h",
         "src/trace_processor/importers/common/sched_event_tracker.cc",
-        "src/trace_processor/importers/common/sched_event_tracker.h",
         "src/trace_processor/importers/common/slice_tracker.cc",
-        "src/trace_processor/importers/common/slice_tracker.h",
         "src/trace_processor/importers/common/slice_translation_table.cc",
-        "src/trace_processor/importers/common/slice_translation_table.h",
         "src/trace_processor/importers/common/stack_profile_tracker.cc",
-        "src/trace_processor/importers/common/stack_profile_tracker.h",
         "src/trace_processor/importers/common/system_info_tracker.cc",
-        "src/trace_processor/importers/common/system_info_tracker.h",
         "src/trace_processor/importers/common/thread_state_tracker.cc",
-        "src/trace_processor/importers/common/thread_state_tracker.h",
         "src/trace_processor/importers/common/trace_file_tracker.cc",
-        "src/trace_processor/importers/common/trace_file_tracker.h",
         "src/trace_processor/importers/common/trace_parser.cc",
         "src/trace_processor/importers/common/track_compressor.cc",
-        "src/trace_processor/importers/common/track_compressor.h",
         "src/trace_processor/importers/common/track_tracker.cc",
+        "src/trace_processor/importers/common/virtual_memory_mapping.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/common/address_range.h",
+        "src/trace_processor/importers/common/args_tracker.h",
+        "src/trace_processor/importers/common/args_translation_table.h",
+        "src/trace_processor/importers/common/chunked_trace_reader.h",
+        "src/trace_processor/importers/common/clock_converter.h",
+        "src/trace_processor/importers/common/clock_tracker.h",
+        "src/trace_processor/importers/common/cpu_tracker.h",
+        "src/trace_processor/importers/common/create_mapping_params.h",
+        "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "src/trace_processor/importers/common/event_tracker.h",
+        "src/trace_processor/importers/common/flow_tracker.h",
+        "src/trace_processor/importers/common/global_args_tracker.h",
+        "src/trace_processor/importers/common/jit_cache.h",
+        "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "src/trace_processor/importers/common/machine_tracker.h",
+        "src/trace_processor/importers/common/mapping_tracker.h",
+        "src/trace_processor/importers/common/metadata_tracker.h",
+        "src/trace_processor/importers/common/process_track_translation_table.h",
+        "src/trace_processor/importers/common/process_tracker.h",
+        "src/trace_processor/importers/common/sched_event_state.h",
+        "src/trace_processor/importers/common/sched_event_tracker.h",
+        "src/trace_processor/importers/common/slice_tracker.h",
+        "src/trace_processor/importers/common/slice_translation_table.h",
+        "src/trace_processor/importers/common/stack_profile_tracker.h",
+        "src/trace_processor/importers/common/system_info_tracker.h",
+        "src/trace_processor/importers/common/thread_state_tracker.h",
+        "src/trace_processor/importers/common/trace_file_tracker.h",
+        "src/trace_processor/importers/common/track_compressor.h",
         "src/trace_processor/importers/common/track_tracker.h",
         "src/trace_processor/importers/common/tracks.h",
         "src/trace_processor/importers/common/tracks_common.h",
         "src/trace_processor/importers/common/tracks_internal.h",
-        "src/trace_processor/importers/common/virtual_memory_mapping.cc",
         "src/trace_processor/importers/common/virtual_memory_mapping.h",
     ],
     deps = [
@@ -1593,7 +1656,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/common:parser_types
 perfetto_cc_library(
     name = "src_trace_processor_importers_common_parser_types",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/common/parser_types.h",
     ],
     deps = [
@@ -1606,7 +1669,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/common:trace_parser_hdr
 perfetto_cc_library(
     name = "src_trace_processor_importers_common_trace_parser_hdr",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/common/trace_parser.h",
     ],
 )
@@ -1619,10 +1682,12 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/trace_processor/importers/elf/binary_info.cc",
-            "src/trace_processor/importers/elf/binary_info.h",
-            "src/trace_processor/importers/elf/elf.h",
         ],
     }),
+    hdrs = [
+        "src/trace_processor/importers/elf/binary_info.h",
+        "src/trace_processor/importers/elf/elf.h",
+    ],
     deps = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -1637,35 +1702,37 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/trace_processor/importers/etm/element_cursor.cc",
-            "src/trace_processor/importers/etm/element_cursor.h",
             "src/trace_processor/importers/etm/error_logger.cc",
-            "src/trace_processor/importers/etm/error_logger.h",
             "src/trace_processor/importers/etm/etm_tracker.cc",
             "src/trace_processor/importers/etm/etm_v4_decoder.cc",
-            "src/trace_processor/importers/etm/etm_v4_decoder.h",
             "src/trace_processor/importers/etm/etm_v4_stream.cc",
-            "src/trace_processor/importers/etm/etm_v4_stream.h",
             "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.cc",
             "src/trace_processor/importers/etm/frame_decoder.cc",
-            "src/trace_processor/importers/etm/frame_decoder.h",
             "src/trace_processor/importers/etm/mapping_version.cc",
-            "src/trace_processor/importers/etm/mapping_version.h",
-            "src/trace_processor/importers/etm/opencsd.h",
-            "src/trace_processor/importers/etm/sql_values.h",
             "src/trace_processor/importers/etm/storage_handle.cc",
-            "src/trace_processor/importers/etm/storage_handle.h",
             "src/trace_processor/importers/etm/target_memory.cc",
-            "src/trace_processor/importers/etm/target_memory.h",
             "src/trace_processor/importers/etm/target_memory_reader.cc",
-            "src/trace_processor/importers/etm/target_memory_reader.h",
             "src/trace_processor/importers/etm/types.cc",
-            "src/trace_processor/importers/etm/types.h",
             "src/trace_processor/importers/etm/util.cc",
-            "src/trace_processor/importers/etm/util.h",
             "src/trace_processor/importers/etm/virtual_address_space.cc",
-            "src/trace_processor/importers/etm/virtual_address_space.h",
         ],
     }),
+    hdrs = [
+        "src/trace_processor/importers/etm/element_cursor.h",
+        "src/trace_processor/importers/etm/error_logger.h",
+        "src/trace_processor/importers/etm/etm_v4_decoder.h",
+        "src/trace_processor/importers/etm/etm_v4_stream.h",
+        "src/trace_processor/importers/etm/frame_decoder.h",
+        "src/trace_processor/importers/etm/mapping_version.h",
+        "src/trace_processor/importers/etm/opencsd.h",
+        "src/trace_processor/importers/etm/sql_values.h",
+        "src/trace_processor/importers/etm/storage_handle.h",
+        "src/trace_processor/importers/etm/target_memory.h",
+        "src/trace_processor/importers/etm/target_memory_reader.h",
+        "src/trace_processor/importers/etm/types.h",
+        "src/trace_processor/importers/etm/util.h",
+        "src/trace_processor/importers/etm/virtual_address_space.h",
+    ],
     deps = [
         ":include_perfetto_base_base",
         ":src_trace_processor_importers_common_common",
@@ -1689,11 +1756,13 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/trace_processor/importers/etm/elf_tracker.cc",
-            "src/trace_processor/importers/etm/elf_tracker.h",
             "src/trace_processor/importers/etm/file_tracker.cc",
-            "src/trace_processor/importers/etm/file_tracker.h",
         ],
     }),
+    hdrs = [
+        "src/trace_processor/importers/etm/elf_tracker.h",
+        "src/trace_processor/importers/etm/file_tracker.h",
+    ],
     deps = [
         ":include_perfetto_ext_base_base",
         ":include_perfetto_trace_processor_storage",
@@ -1708,14 +1777,10 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/etm:public_hdr
 perfetto_cc_library(
     name = "src_trace_processor_importers_etm_public_hdr",
-    srcs = [
-    ] + select({
-        "@platforms//os:windows": [],
-        "//conditions:default": [
-            "src/trace_processor/importers/etm/etm_tracker.h",
-            "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.h",
-        ],
-    }),
+    hdrs = [
+        "src/trace_processor/importers/etm/etm_tracker.h",
+        "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.h",
+    ],
     deps = [
         ":include_perfetto_ext_base_base",
         ":include_perfetto_trace_processor_storage",
@@ -1729,10 +1794,12 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_etw_full",
     srcs = [
         "src/trace_processor/importers/etw/etw_module_impl.cc",
-        "src/trace_processor/importers/etw/etw_module_impl.h",
         "src/trace_processor/importers/etw/etw_parser.cc",
-        "src/trace_processor/importers/etw/etw_parser.h",
         "src/trace_processor/importers/etw/etw_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/etw/etw_module_impl.h",
+        "src/trace_processor/importers/etw/etw_parser.h",
         "src/trace_processor/importers/etw/etw_tokenizer.h",
     ],
     deps = [
@@ -1760,6 +1827,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_etw_minimal",
     srcs = [
         "src/trace_processor/importers/etw/etw_module.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/etw/etw_module.h",
     ],
     deps = [
@@ -1774,6 +1843,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_ftrace_ftrace_descriptors",
     srcs = [
         "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/ftrace/ftrace_descriptors.h",
     ],
     deps = [
@@ -1787,36 +1858,38 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_ftrace_full",
     srcs = [
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
-        "src/trace_processor/importers/ftrace/binder_tracker.h",
         "src/trace_processor/importers/ftrace/drm_tracker.cc",
-        "src/trace_processor/importers/ftrace/drm_tracker.h",
         "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
-        "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
         "src/trace_processor/importers/ftrace/ftrace_parser.cc",
-        "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.cc",
-        "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
         "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
-        "src/trace_processor/importers/ftrace/ftrace_tokenizer.h",
         "src/trace_processor/importers/ftrace/gpu_work_period_tracker.cc",
-        "src/trace_processor/importers/ftrace/gpu_work_period_tracker.h",
         "src/trace_processor/importers/ftrace/iostat_tracker.cc",
-        "src/trace_processor/importers/ftrace/iostat_tracker.h",
         "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
-        "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
         "src/trace_processor/importers/ftrace/pixel_mm_kswapd_event_tracker.cc",
-        "src/trace_processor/importers/ftrace/pixel_mm_kswapd_event_tracker.h",
         "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.cc",
-        "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.h",
         "src/trace_processor/importers/ftrace/rss_stat_tracker.cc",
-        "src/trace_processor/importers/ftrace/rss_stat_tracker.h",
         "src/trace_processor/importers/ftrace/thermal_tracker.cc",
-        "src/trace_processor/importers/ftrace/thermal_tracker.h",
         "src/trace_processor/importers/ftrace/v4l2_tracker.cc",
-        "src/trace_processor/importers/ftrace/v4l2_tracker.h",
         "src/trace_processor/importers/ftrace/virtio_gpu_tracker.cc",
-        "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h",
         "src/trace_processor/importers/ftrace/virtio_video_tracker.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "src/trace_processor/importers/ftrace/drm_tracker.h",
+        "src/trace_processor/importers/ftrace/ftrace_module_impl.h",
+        "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "src/trace_processor/importers/ftrace/ftrace_tokenizer.h",
+        "src/trace_processor/importers/ftrace/gpu_work_period_tracker.h",
+        "src/trace_processor/importers/ftrace/iostat_tracker.h",
+        "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "src/trace_processor/importers/ftrace/pixel_mm_kswapd_event_tracker.h",
+        "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.h",
+        "src/trace_processor/importers/ftrace/rss_stat_tracker.h",
+        "src/trace_processor/importers/ftrace/thermal_tracker.h",
+        "src/trace_processor/importers/ftrace/v4l2_tracker.h",
+        "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h",
         "src/trace_processor/importers/ftrace/virtio_video_tracker.h",
     ],
     deps = [
@@ -1848,6 +1921,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_ftrace_minimal",
     srcs = [
         "src/trace_processor/importers/ftrace/ftrace_module.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/ftrace/ftrace_module.h",
     ],
     deps = [
@@ -1862,6 +1937,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_fuchsia_fuchsia_record",
     srcs = [
         "src/trace_processor/importers/fuchsia/fuchsia_record.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/fuchsia/fuchsia_record.h",
     ],
     deps = [
@@ -1875,10 +1952,12 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_fuchsia_full",
     srcs = [
         "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
-        "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h",
         "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
-        "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.h",
         "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h",
+        "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.h",
     ],
     deps = [
         ":src_trace_processor_importers_common_common",
@@ -1896,7 +1975,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/fuchsia:minimal
 perfetto_cc_library(
     name = "src_trace_processor_importers_fuchsia_minimal",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.h",
     ],
     deps = [
@@ -1913,8 +1992,10 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_gecko_gecko",
     srcs = [
         "src/trace_processor/importers/gecko/gecko_trace_parser_impl.cc",
-        "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
         "src/trace_processor/importers/gecko/gecko_trace_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
         "src/trace_processor/importers/gecko/gecko_trace_tokenizer.h",
     ],
     deps = [
@@ -1935,7 +2016,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/gecko:gecko_event
 perfetto_cc_library(
     name = "src_trace_processor_importers_gecko_gecko_event",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/gecko/gecko_event.h",
     ],
     deps = [
@@ -1949,6 +2030,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_i2c_full",
     srcs = [
         "src/trace_processor/importers/i2c/i2c_tracker.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/i2c/i2c_tracker.h",
     ],
     deps = [
@@ -1964,10 +2047,12 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_instruments_instruments",
     srcs = [
         "src/trace_processor/importers/instruments/instruments_xml_tokenizer.cc",
-        "src/trace_processor/importers/instruments/instruments_xml_tokenizer.h",
         "src/trace_processor/importers/instruments/row_data_tracker.cc",
-        "src/trace_processor/importers/instruments/row_data_tracker.h",
         "src/trace_processor/importers/instruments/row_parser.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/instruments/instruments_xml_tokenizer.h",
+        "src/trace_processor/importers/instruments/row_data_tracker.h",
         "src/trace_processor/importers/instruments/row_parser.h",
     ],
     deps = [
@@ -1987,7 +2072,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/instruments:row
 perfetto_cc_library(
     name = "src_trace_processor_importers_instruments_row",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/instruments/row.h",
     ],
     deps = [
@@ -2001,8 +2086,10 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_json_json",
     srcs = [
         "src/trace_processor/importers/json/json_trace_parser_impl.cc",
-        "src/trace_processor/importers/json/json_trace_parser_impl.h",
         "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/json/json_trace_parser_impl.h",
         "src/trace_processor/importers/json/json_trace_tokenizer.h",
     ],
     deps = [
@@ -2023,6 +2110,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_json_minimal",
     srcs = [
         "src/trace_processor/importers/json/json_utils.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/json/json_utils.h",
     ],
     deps = [
@@ -2053,6 +2142,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_ninja_ninja",
     srcs = [
         "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/ninja/ninja_log_parser.h",
     ],
     deps = [
@@ -2067,38 +2158,40 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_perf_perf",
     srcs = [
         "src/trace_processor/importers/perf/attrs_section_reader.cc",
-        "src/trace_processor/importers/perf/attrs_section_reader.h",
         "src/trace_processor/importers/perf/aux_data_tokenizer.cc",
-        "src/trace_processor/importers/perf/aux_data_tokenizer.h",
         "src/trace_processor/importers/perf/aux_record.cc",
-        "src/trace_processor/importers/perf/aux_record.h",
         "src/trace_processor/importers/perf/aux_stream_manager.cc",
-        "src/trace_processor/importers/perf/aux_stream_manager.h",
         "src/trace_processor/importers/perf/auxtrace_info_record.cc",
-        "src/trace_processor/importers/perf/auxtrace_info_record.h",
         "src/trace_processor/importers/perf/auxtrace_record.cc",
-        "src/trace_processor/importers/perf/auxtrace_record.h",
         "src/trace_processor/importers/perf/features.cc",
-        "src/trace_processor/importers/perf/features.h",
         "src/trace_processor/importers/perf/itrace_start_record.cc",
-        "src/trace_processor/importers/perf/itrace_start_record.h",
         "src/trace_processor/importers/perf/mmap_record.cc",
-        "src/trace_processor/importers/perf/mmap_record.h",
         "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "src/trace_processor/importers/perf/perf_tracker.cc",
+        "src/trace_processor/importers/perf/record_parser.cc",
+        "src/trace_processor/importers/perf/sample.cc",
+        "src/trace_processor/importers/perf/sample_id.cc",
+        "src/trace_processor/importers/perf/spe_record_parser.cc",
+        "src/trace_processor/importers/perf/spe_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/perf/attrs_section_reader.h",
+        "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "src/trace_processor/importers/perf/aux_record.h",
+        "src/trace_processor/importers/perf/aux_stream_manager.h",
+        "src/trace_processor/importers/perf/auxtrace_info_record.h",
+        "src/trace_processor/importers/perf/auxtrace_record.h",
+        "src/trace_processor/importers/perf/features.h",
+        "src/trace_processor/importers/perf/itrace_start_record.h",
+        "src/trace_processor/importers/perf/mmap_record.h",
         "src/trace_processor/importers/perf/perf_data_tokenizer.h",
         "src/trace_processor/importers/perf/perf_file.h",
-        "src/trace_processor/importers/perf/perf_tracker.cc",
         "src/trace_processor/importers/perf/perf_tracker.h",
-        "src/trace_processor/importers/perf/record_parser.cc",
         "src/trace_processor/importers/perf/record_parser.h",
-        "src/trace_processor/importers/perf/sample.cc",
         "src/trace_processor/importers/perf/sample.h",
-        "src/trace_processor/importers/perf/sample_id.cc",
         "src/trace_processor/importers/perf/sample_id.h",
         "src/trace_processor/importers/perf/spe.h",
-        "src/trace_processor/importers/perf/spe_record_parser.cc",
         "src/trace_processor/importers/perf/spe_record_parser.h",
-        "src/trace_processor/importers/perf/spe_tokenizer.cc",
         "src/trace_processor/importers/perf/spe_tokenizer.h",
         "src/trace_processor/importers/perf/time_conv_record.h",
         "src/trace_processor/importers/perf/util.h",
@@ -2128,11 +2221,13 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_perf_record",
     srcs = [
         "src/trace_processor/importers/perf/perf_counter.cc",
+        "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "src/trace_processor/importers/perf/perf_session.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/perf/perf_counter.h",
         "src/trace_processor/importers/perf/perf_event.h",
-        "src/trace_processor/importers/perf/perf_event_attr.cc",
         "src/trace_processor/importers/perf/perf_event_attr.h",
-        "src/trace_processor/importers/perf/perf_session.cc",
         "src/trace_processor/importers/perf/perf_session.h",
         "src/trace_processor/importers/perf/reader.h",
         "src/trace_processor/importers/perf/record.h",
@@ -2156,8 +2251,10 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_perf_text_perf_text",
     srcs = [
         "src/trace_processor/importers/perf_text/perf_text_trace_parser_impl.cc",
-        "src/trace_processor/importers/perf_text/perf_text_trace_parser_impl.h",
         "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/perf_text/perf_text_trace_parser_impl.h",
         "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.h",
     ],
     deps = [
@@ -2175,7 +2272,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/perf_text:perf_text_event
 perfetto_cc_library(
     name = "src_trace_processor_importers_perf_text_perf_text_event",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/perf_text/perf_text_event.h",
     ],
     deps = [
@@ -2189,6 +2286,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_perf_text_perf_text_sample_line_parser",
     srcs = [
         "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.h",
     ],
     deps = [
@@ -2202,22 +2301,24 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_proto_winscope_full",
     srcs = [
         "src/trace_processor/importers/proto/winscope/android_input_event_parser.cc",
-        "src/trace_processor/importers/proto/winscope/android_input_event_parser.h",
         "src/trace_processor/importers/proto/winscope/protolog_message_decoder.cc",
-        "src/trace_processor/importers/proto/winscope/protolog_message_decoder.h",
         "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
-        "src/trace_processor/importers/proto/winscope/protolog_parser.h",
         "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
-        "src/trace_processor/importers/proto/winscope/shell_transitions_parser.h",
         "src/trace_processor/importers/proto/winscope/shell_transitions_tracker.cc",
-        "src/trace_processor/importers/proto/winscope/shell_transitions_tracker.h",
         "src/trace_processor/importers/proto/winscope/surfaceflinger_layers_parser.cc",
-        "src/trace_processor/importers/proto/winscope/surfaceflinger_layers_parser.h",
         "src/trace_processor/importers/proto/winscope/surfaceflinger_transactions_parser.cc",
-        "src/trace_processor/importers/proto/winscope/surfaceflinger_transactions_parser.h",
         "src/trace_processor/importers/proto/winscope/viewcapture_args_parser.cc",
-        "src/trace_processor/importers/proto/winscope/viewcapture_args_parser.h",
         "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/proto/winscope/android_input_event_parser.h",
+        "src/trace_processor/importers/proto/winscope/protolog_message_decoder.h",
+        "src/trace_processor/importers/proto/winscope/protolog_parser.h",
+        "src/trace_processor/importers/proto/winscope/shell_transitions_parser.h",
+        "src/trace_processor/importers/proto/winscope/shell_transitions_tracker.h",
+        "src/trace_processor/importers/proto/winscope/surfaceflinger_layers_parser.h",
+        "src/trace_processor/importers/proto/winscope/surfaceflinger_transactions_parser.h",
+        "src/trace_processor/importers/proto/winscope/viewcapture_args_parser.h",
         "src/trace_processor/importers/proto/winscope/winscope_module.h",
     ],
     deps = [
@@ -2260,58 +2361,60 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_proto_full",
     srcs = [
         "src/trace_processor/importers/proto/additional_modules.cc",
-        "src/trace_processor/importers/proto/additional_modules.h",
         "src/trace_processor/importers/proto/android_camera_event_module.cc",
-        "src/trace_processor/importers/proto/android_camera_event_module.h",
         "src/trace_processor/importers/proto/android_probes_module.cc",
-        "src/trace_processor/importers/proto/android_probes_module.h",
         "src/trace_processor/importers/proto/android_probes_parser.cc",
-        "src/trace_processor/importers/proto/android_probes_parser.h",
         "src/trace_processor/importers/proto/android_probes_tracker.cc",
-        "src/trace_processor/importers/proto/android_probes_tracker.h",
         "src/trace_processor/importers/proto/content_analyzer.cc",
-        "src/trace_processor/importers/proto/content_analyzer.h",
         "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
-        "src/trace_processor/importers/proto/frame_timeline_event_parser.h",
         "src/trace_processor/importers/proto/gpu_event_parser.cc",
-        "src/trace_processor/importers/proto/gpu_event_parser.h",
         "src/trace_processor/importers/proto/graphics_event_module.cc",
-        "src/trace_processor/importers/proto/graphics_event_module.h",
         "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
-        "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
         "src/trace_processor/importers/proto/heap_graph_module.cc",
-        "src/trace_processor/importers/proto/heap_graph_module.h",
         "src/trace_processor/importers/proto/heap_graph_tracker.cc",
-        "src/trace_processor/importers/proto/heap_graph_tracker.h",
         "src/trace_processor/importers/proto/jit_tracker.cc",
-        "src/trace_processor/importers/proto/jit_tracker.h",
         "src/trace_processor/importers/proto/metadata_module.cc",
-        "src/trace_processor/importers/proto/metadata_module.h",
         "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
-        "src/trace_processor/importers/proto/pigweed_detokenizer.h",
         "src/trace_processor/importers/proto/pixel_modem_module.cc",
-        "src/trace_processor/importers/proto/pixel_modem_module.h",
         "src/trace_processor/importers/proto/pixel_modem_parser.cc",
-        "src/trace_processor/importers/proto/pixel_modem_parser.h",
         "src/trace_processor/importers/proto/profile_module.cc",
-        "src/trace_processor/importers/proto/profile_module.h",
         "src/trace_processor/importers/proto/statsd_module.cc",
-        "src/trace_processor/importers/proto/statsd_module.h",
         "src/trace_processor/importers/proto/string_encoding_utils.cc",
-        "src/trace_processor/importers/proto/string_encoding_utils.h",
         "src/trace_processor/importers/proto/system_probes_module.cc",
-        "src/trace_processor/importers/proto/system_probes_module.h",
         "src/trace_processor/importers/proto/system_probes_parser.cc",
-        "src/trace_processor/importers/proto/system_probes_parser.h",
         "src/trace_processor/importers/proto/translation_table_module.cc",
-        "src/trace_processor/importers/proto/translation_table_module.h",
         "src/trace_processor/importers/proto/v8_module.cc",
-        "src/trace_processor/importers/proto/v8_module.h",
         "src/trace_processor/importers/proto/v8_sequence_state.cc",
-        "src/trace_processor/importers/proto/v8_sequence_state.h",
         "src/trace_processor/importers/proto/v8_tracker.cc",
-        "src/trace_processor/importers/proto/v8_tracker.h",
         "src/trace_processor/importers/proto/vulkan_memory_tracker.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/proto/additional_modules.h",
+        "src/trace_processor/importers/proto/android_camera_event_module.h",
+        "src/trace_processor/importers/proto/android_probes_module.h",
+        "src/trace_processor/importers/proto/android_probes_parser.h",
+        "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "src/trace_processor/importers/proto/content_analyzer.h",
+        "src/trace_processor/importers/proto/frame_timeline_event_parser.h",
+        "src/trace_processor/importers/proto/gpu_event_parser.h",
+        "src/trace_processor/importers/proto/graphics_event_module.h",
+        "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "src/trace_processor/importers/proto/heap_graph_module.h",
+        "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "src/trace_processor/importers/proto/jit_tracker.h",
+        "src/trace_processor/importers/proto/metadata_module.h",
+        "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "src/trace_processor/importers/proto/pixel_modem_module.h",
+        "src/trace_processor/importers/proto/pixel_modem_parser.h",
+        "src/trace_processor/importers/proto/profile_module.h",
+        "src/trace_processor/importers/proto/statsd_module.h",
+        "src/trace_processor/importers/proto/string_encoding_utils.h",
+        "src/trace_processor/importers/proto/system_probes_module.h",
+        "src/trace_processor/importers/proto/system_probes_parser.h",
+        "src/trace_processor/importers/proto/translation_table_module.h",
+        "src/trace_processor/importers/proto/v8_module.h",
+        "src/trace_processor/importers/proto/v8_sequence_state.h",
+        "src/trace_processor/importers/proto/v8_tracker.h",
         "src/trace_processor/importers/proto/vulkan_memory_tracker.h",
     ],
     deps = [
@@ -2417,53 +2520,55 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_proto_minimal",
     srcs = [
         "src/trace_processor/importers/proto/active_chrome_processes_tracker.cc",
-        "src/trace_processor/importers/proto/active_chrome_processes_tracker.h",
         "src/trace_processor/importers/proto/args_parser.cc",
-        "src/trace_processor/importers/proto/args_parser.h",
         "src/trace_processor/importers/proto/chrome_string_lookup.cc",
-        "src/trace_processor/importers/proto/chrome_string_lookup.h",
         "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
-        "src/trace_processor/importers/proto/chrome_system_probes_module.h",
         "src/trace_processor/importers/proto/chrome_system_probes_parser.cc",
-        "src/trace_processor/importers/proto/chrome_system_probes_parser.h",
         "src/trace_processor/importers/proto/default_modules.cc",
-        "src/trace_processor/importers/proto/default_modules.h",
         "src/trace_processor/importers/proto/memory_tracker_snapshot_module.cc",
-        "src/trace_processor/importers/proto/memory_tracker_snapshot_module.h",
         "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
-        "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
         "src/trace_processor/importers/proto/metadata_minimal_module.cc",
-        "src/trace_processor/importers/proto/metadata_minimal_module.h",
         "src/trace_processor/importers/proto/multi_machine_trace_manager.cc",
-        "src/trace_processor/importers/proto/multi_machine_trace_manager.h",
         "src/trace_processor/importers/proto/network_trace_module.cc",
-        "src/trace_processor/importers/proto/network_trace_module.h",
         "src/trace_processor/importers/proto/packet_analyzer.cc",
-        "src/trace_processor/importers/proto/packet_analyzer.h",
-        "src/trace_processor/importers/proto/packet_sequence_state_builder.h",
         "src/trace_processor/importers/proto/packet_sequence_state_generation.cc",
         "src/trace_processor/importers/proto/perf_sample_tracker.cc",
-        "src/trace_processor/importers/proto/perf_sample_tracker.h",
         "src/trace_processor/importers/proto/profile_packet_sequence_state.cc",
-        "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
         "src/trace_processor/importers/proto/profile_packet_utils.cc",
-        "src/trace_processor/importers/proto/profile_packet_utils.h",
         "src/trace_processor/importers/proto/proto_trace_parser_impl.cc",
-        "src/trace_processor/importers/proto/proto_trace_parser_impl.h",
         "src/trace_processor/importers/proto/proto_trace_reader.cc",
-        "src/trace_processor/importers/proto/proto_trace_reader.h",
         "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
-        "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
         "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
-        "src/trace_processor/importers/proto/stack_profile_sequence_state.h",
         "src/trace_processor/importers/proto/track_event_module.cc",
-        "src/trace_processor/importers/proto/track_event_module.h",
         "src/trace_processor/importers/proto/track_event_parser.cc",
-        "src/trace_processor/importers/proto/track_event_parser.h",
         "src/trace_processor/importers/proto/track_event_sequence_state.cc",
         "src/trace_processor/importers/proto/track_event_tokenizer.cc",
-        "src/trace_processor/importers/proto/track_event_tokenizer.h",
         "src/trace_processor/importers/proto/track_event_tracker.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/proto/active_chrome_processes_tracker.h",
+        "src/trace_processor/importers/proto/args_parser.h",
+        "src/trace_processor/importers/proto/chrome_string_lookup.h",
+        "src/trace_processor/importers/proto/chrome_system_probes_module.h",
+        "src/trace_processor/importers/proto/chrome_system_probes_parser.h",
+        "src/trace_processor/importers/proto/default_modules.h",
+        "src/trace_processor/importers/proto/memory_tracker_snapshot_module.h",
+        "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "src/trace_processor/importers/proto/metadata_minimal_module.h",
+        "src/trace_processor/importers/proto/multi_machine_trace_manager.h",
+        "src/trace_processor/importers/proto/network_trace_module.h",
+        "src/trace_processor/importers/proto/packet_analyzer.h",
+        "src/trace_processor/importers/proto/packet_sequence_state_builder.h",
+        "src/trace_processor/importers/proto/perf_sample_tracker.h",
+        "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "src/trace_processor/importers/proto/profile_packet_utils.h",
+        "src/trace_processor/importers/proto/proto_trace_parser_impl.h",
+        "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "src/trace_processor/importers/proto/stack_profile_sequence_state.h",
+        "src/trace_processor/importers/proto/track_event_module.h",
+        "src/trace_processor/importers/proto/track_event_parser.h",
+        "src/trace_processor/importers/proto/track_event_tokenizer.h",
         "src/trace_processor/importers/proto/track_event_tracker.h",
     ],
     deps = [
@@ -2512,7 +2617,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/proto:packet_sequence_state_generation_hdr
 perfetto_cc_library(
     name = "src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
         "src/trace_processor/importers/proto/track_event_sequence_state.h",
     ],
@@ -2530,6 +2635,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_proto_proto_importer_module",
     srcs = [
         "src/trace_processor/importers/proto/proto_importer_module.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/proto/proto_importer_module.h",
     ],
     deps = [
@@ -2546,6 +2653,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_syscalls_full",
     srcs = [
         "src/trace_processor/importers/syscalls/syscall_tracker.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/syscalls/syscall_tracker.h",
     ],
     deps = [
@@ -2562,10 +2671,12 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_systrace_full",
     srcs = [
         "src/trace_processor/importers/systrace/systrace_line_parser.cc",
-        "src/trace_processor/importers/systrace/systrace_line_parser.h",
         "src/trace_processor/importers/systrace/systrace_line_tokenizer.cc",
-        "src/trace_processor/importers/systrace/systrace_line_tokenizer.h",
         "src/trace_processor/importers/systrace/systrace_trace_parser.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "src/trace_processor/importers/systrace/systrace_line_tokenizer.h",
         "src/trace_processor/importers/systrace/systrace_trace_parser.h",
     ],
     deps = [
@@ -2584,7 +2695,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/importers/systrace:systrace_line
 perfetto_cc_library(
     name = "src_trace_processor_importers_systrace_systrace_line",
-    srcs = [
+    hdrs = [
         "src/trace_processor/importers/systrace/systrace_line.h",
     ],
     deps = [
@@ -2597,6 +2708,8 @@ perfetto_cc_library(
     name = "src_trace_processor_importers_systrace_systrace_parser",
     srcs = [
         "src/trace_processor/importers/systrace/systrace_parser.cc",
+    ],
+    hdrs = [
         "src/trace_processor/importers/systrace/systrace_parser.h",
     ],
     deps = [
@@ -2896,6 +3009,8 @@ perfetto_cc_library(
     name = "src_trace_processor_metrics_metrics",
     srcs = [
         "src/trace_processor/metrics/metrics.cc",
+    ],
+    hdrs = [
         "src/trace_processor/metrics/metrics.h",
     ],
     deps = [
@@ -2924,12 +3039,14 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_engine_engine",
     srcs = [
         "src/trace_processor/perfetto_sql/engine/created_function.cc",
-        "src/trace_processor/perfetto_sql/engine/created_function.h",
         "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
-        "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
         "src/trace_processor/perfetto_sql/engine/runtime_table_function.cc",
-        "src/trace_processor/perfetto_sql/engine/runtime_table_function.h",
         "src/trace_processor/perfetto_sql/engine/table_pointer_module.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/perfetto_sql/engine/created_function.h",
+        "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "src/trace_processor/perfetto_sql/engine/runtime_table_function.h",
         "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
     ],
     deps = [
@@ -2959,6 +3076,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_grammar_grammar",
     srcs = [
         "src/trace_processor/perfetto_sql/grammar/perfettosql_grammar.c",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/grammar/perfettosql_grammar.h",
         "src/trace_processor/perfetto_sql/grammar/perfettosql_keywordhash.h",
         "src/trace_processor/perfetto_sql/grammar/perfettosql_keywordhash_helper.h",
@@ -2973,39 +3092,41 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_functions_functions",
     srcs = [
         "src/trace_processor/perfetto_sql/intrinsics/functions/base64.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/counter_intervals.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/dominator_tree.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/graph_traversal.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/import.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/math.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/sqlite3_str_split.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/stack_functions.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/intrinsics/functions/base64.h",
         "src/trace_processor/perfetto_sql/intrinsics/functions/clock_functions.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/counter_intervals.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/counter_intervals.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/dominator_tree.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/dominator_tree.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/graph_traversal.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/graph_traversal.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/import.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/import.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/math.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/math.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/sqlite3_str_split.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/sqlite3_str_split.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/stack_functions.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/stack_functions.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.h",
-        "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
         "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.h",
         "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
         "src/trace_processor/perfetto_sql/intrinsics/functions/window_functions.h",
@@ -3050,6 +3171,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_functions_interface",
     srcs = [
         "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.cc",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.h",
     ],
     deps = [
@@ -3073,14 +3196,10 @@ perfetto_cc_tp_tables(
 # GN target: //src/trace_processor/perfetto_sql/intrinsics/operators:etm_hdr
 perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_operators_etm_hdr",
-    srcs = [
-    ] + select({
-        "@platforms//os:windows": [],
-        "//conditions:default": [
-            "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.h",
-            "src/trace_processor/perfetto_sql/intrinsics/operators/etm_iterate_range_vtable.h",
-        ],
-    }),
+    hdrs = [
+        "src/trace_processor/perfetto_sql/intrinsics/operators/etm_decode_trace_vtable.h",
+        "src/trace_processor/perfetto_sql/intrinsics/operators/etm_iterate_range_vtable.h",
+    ],
     deps = [
                ":include_perfetto_base_base",
                ":include_perfetto_ext_base_base",
@@ -3117,12 +3236,14 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_operators_operators",
     srcs = [
         "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
         "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.h",
         "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h",
         "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
+        "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.h",
+        "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h",
         "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.h",
     ],
     deps = [
@@ -3145,6 +3266,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_table_functions_interface",
     srcs = [
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.cc",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h",
     ],
     deps = [
@@ -3159,26 +3282,28 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_table_functions_table_functions",
     srcs = [
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/ancestor.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/ancestor.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/connected_flow.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/connected_flow.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_annotated_stack.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_annotated_stack.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flat_slice.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flat_slice.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_slice_layout.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_slice_layout.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_info.cc",
-        "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_info.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/ancestor.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/connected_flow.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_annotated_stack.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flat_slice.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_slice_layout.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.h",
+        "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_info.h",
         "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.h",
     ],
     deps = [
@@ -3223,7 +3348,7 @@ perfetto_cc_tp_tables(
 # GN target: //src/trace_processor/perfetto_sql/intrinsics/types:types
 perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_intrinsics_types_types",
-    srcs = [
+    hdrs = [
         "src/trace_processor/perfetto_sql/intrinsics/types/array.h",
         "src/trace_processor/perfetto_sql/intrinsics/types/counter.h",
         "src/trace_processor/perfetto_sql/intrinsics/types/node.h",
@@ -3244,8 +3369,10 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_parser_parser",
     srcs = [
         "src/trace_processor/perfetto_sql/parser/function_util.cc",
-        "src/trace_processor/perfetto_sql/parser/function_util.h",
         "src/trace_processor/perfetto_sql/parser/perfetto_sql_parser.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/perfetto_sql/parser/function_util.h",
         "src/trace_processor/perfetto_sql/parser/perfetto_sql_parser.h",
     ],
     deps = [
@@ -3265,6 +3392,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_preprocessor_grammar",
     srcs = [
         "src/trace_processor/perfetto_sql/preprocessor/preprocessor_grammar.c",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/preprocessor/preprocessor_grammar.h",
         "src/trace_processor/perfetto_sql/preprocessor/preprocessor_grammar_interface.h",
     ],
@@ -3275,6 +3404,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_preprocessor_preprocessor",
     srcs = [
         "src/trace_processor/perfetto_sql/preprocessor/perfetto_sql_preprocessor.cc",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/preprocessor/perfetto_sql_preprocessor.h",
     ],
     deps = [
@@ -3728,6 +3859,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_tokenizer_tokenize_internal",
     srcs = [
         "src/trace_processor/perfetto_sql/tokenizer/tokenize_internal.c",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/tokenizer/tokenize_internal_helper.h",
     ],
     deps = [
@@ -3740,6 +3873,8 @@ perfetto_cc_library(
     name = "src_trace_processor_perfetto_sql_tokenizer_tokenizer",
     srcs = [
         "src/trace_processor/perfetto_sql/tokenizer/sqlite_tokenizer.cc",
+    ],
+    hdrs = [
         "src/trace_processor/perfetto_sql/tokenizer/sqlite_tokenizer.h",
     ],
     deps = [
@@ -3756,6 +3891,8 @@ perfetto_cc_library(
     name = "src_trace_processor_rpc_httpd",
     srcs = [
         "src/trace_processor/rpc/httpd.cc",
+    ],
+    hdrs = [
         "src/trace_processor/rpc/httpd.h",
     ],
     deps = [
@@ -3774,6 +3911,8 @@ perfetto_cc_library(
     srcs = [
         "src/trace_processor/rpc/query_result_serializer.cc",
         "src/trace_processor/rpc/rpc.cc",
+    ],
+    hdrs = [
         "src/trace_processor/rpc/rpc.h",
     ],
     deps = [
@@ -3795,6 +3934,8 @@ perfetto_cc_library(
     name = "src_trace_processor_rpc_stdiod",
     srcs = [
         "src/trace_processor/rpc/stdiod.cc",
+    ],
+    hdrs = [
         "src/trace_processor/rpc/stdiod.h",
     ],
     deps = [
@@ -3809,8 +3950,10 @@ perfetto_cc_library(
     name = "src_trace_processor_sorter_sorter",
     srcs = [
         "src/trace_processor/sorter/trace_sorter.cc",
-        "src/trace_processor/sorter/trace_sorter.h",
         "src/trace_processor/sorter/trace_token_buffer.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/sorter/trace_sorter.h",
         "src/trace_processor/sorter/trace_token_buffer.h",
     ],
     deps = [
@@ -3837,7 +3980,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/sqlite/bindings:bindings
 perfetto_cc_library(
     name = "src_trace_processor_sqlite_bindings_bindings",
-    srcs = [
+    hdrs = [
         "src/trace_processor/sqlite/bindings/sqlite_aggregate_function.h",
         "src/trace_processor/sqlite/bindings/sqlite_bind.h",
         "src/trace_processor/sqlite/bindings/sqlite_column.h",
@@ -3860,18 +4003,20 @@ perfetto_cc_library(
     name = "src_trace_processor_sqlite_sqlite",
     srcs = [
         "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "src/trace_processor/sqlite/sql_source.cc",
+        "src/trace_processor/sqlite/sql_stats_table.cc",
+        "src/trace_processor/sqlite/sqlite_engine.cc",
+        "src/trace_processor/sqlite/sqlite_utils.cc",
+        "src/trace_processor/sqlite/stats_table.cc",
+    ],
+    hdrs = [
         "src/trace_processor/sqlite/db_sqlite_table.h",
         "src/trace_processor/sqlite/module_lifecycle_manager.h",
         "src/trace_processor/sqlite/scoped_db.h",
-        "src/trace_processor/sqlite/sql_source.cc",
         "src/trace_processor/sqlite/sql_source.h",
-        "src/trace_processor/sqlite/sql_stats_table.cc",
         "src/trace_processor/sqlite/sql_stats_table.h",
-        "src/trace_processor/sqlite/sqlite_engine.cc",
         "src/trace_processor/sqlite/sqlite_engine.h",
-        "src/trace_processor/sqlite/sqlite_utils.cc",
         "src/trace_processor/sqlite/sqlite_utils.h",
-        "src/trace_processor/sqlite/stats_table.cc",
         "src/trace_processor/sqlite/stats_table.h",
     ],
     deps = [
@@ -3901,9 +4046,11 @@ perfetto_cc_library(
 perfetto_cc_library(
     name = "src_trace_processor_storage_storage",
     srcs = [
+        "src/trace_processor/storage/trace_storage.cc",
+    ],
+    hdrs = [
         "src/trace_processor/storage/metadata.h",
         "src/trace_processor/storage/stats.h",
-        "src/trace_processor/storage/trace_storage.cc",
         "src/trace_processor/storage/trace_storage.h",
     ],
     deps = [
@@ -3922,6 +4069,8 @@ perfetto_cc_library(
     name = "src_trace_processor_tables_macros_internal",
     srcs = [
         "src/trace_processor/tables/macros_internal.cc",
+    ],
+    hdrs = [
         "src/trace_processor/tables/macros_internal.h",
     ],
     deps = [
@@ -3989,11 +4138,13 @@ perfetto_cc_library(
     name = "src_trace_processor_types_types",
     srcs = [
         "src/trace_processor/types/destructible.cc",
-        "src/trace_processor/types/destructible.h",
         "src/trace_processor/types/gfp_flags.cc",
+        "src/trace_processor/types/task_state.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/types/destructible.h",
         "src/trace_processor/types/gfp_flags.h",
         "src/trace_processor/types/softirq_action.h",
-        "src/trace_processor/types/task_state.cc",
         "src/trace_processor/types/task_state.h",
         "src/trace_processor/types/tcp_state.h",
         "src/trace_processor/types/trace_processor_context.h",
@@ -4014,9 +4165,12 @@ perfetto_cc_library(
     name = "src_trace_processor_util_build_id",
     srcs = [
         "src/trace_processor/util/build_id.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/build_id.h",
     ],
     deps = [
+        ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
     ],
 )
@@ -4026,6 +4180,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_bump_allocator",
     srcs = [
         "src/trace_processor/util/bump_allocator.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/bump_allocator.h",
     ],
     deps = [
@@ -4038,6 +4194,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_descriptors",
     srcs = [
         "src/trace_processor/util/descriptors.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/descriptors.h",
     ],
     deps = [
@@ -4055,6 +4213,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_glob",
     srcs = [
         "src/trace_processor/util/glob.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/glob.h",
     ],
     deps = [
@@ -4067,6 +4227,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_gzip",
     srcs = [
         "src/trace_processor/util/gzip_utils.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/gzip_utils.h",
     ],
     deps = [
@@ -4077,7 +4239,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/util:interned_message_view
 perfetto_cc_library(
     name = "src_trace_processor_util_interned_message_view",
-    srcs = [
+    hdrs = [
         "src/trace_processor/util/interned_message_view.h",
     ],
     deps = [
@@ -4091,8 +4253,10 @@ perfetto_cc_library(
     name = "src_trace_processor_util_profile_builder",
     srcs = [
         "src/trace_processor/util/annotated_callsites.cc",
-        "src/trace_processor/util/annotated_callsites.h",
         "src/trace_processor/util/profile_builder.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/util/annotated_callsites.h",
         "src/trace_processor/util/profile_builder.h",
     ],
     deps = [
@@ -4113,6 +4277,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_profiler_util",
     srcs = [
         "src/trace_processor/util/profiler_util.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/profiler_util.h",
     ],
     deps = [
@@ -4127,6 +4293,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_proto_profiler",
     srcs = [
         "src/trace_processor/util/proto_profiler.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/proto_profiler.h",
     ],
     deps = [
@@ -4143,8 +4311,10 @@ perfetto_cc_library(
     name = "src_trace_processor_util_proto_to_args_parser",
     srcs = [
         "src/trace_processor/util/debug_annotation_parser.cc",
-        "src/trace_processor/util/debug_annotation_parser.h",
         "src/trace_processor/util/proto_to_args_parser.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/util/debug_annotation_parser.h",
         "src/trace_processor/util/proto_to_args_parser.h",
     ],
     deps = [
@@ -4167,6 +4337,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_protozero_to_json",
     srcs = [
         "src/trace_processor/util/protozero_to_json.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/protozero_to_json.h",
     ],
     deps = [
@@ -4184,6 +4356,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_protozero_to_text",
     srcs = [
         "src/trace_processor/util/protozero_to_text.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/protozero_to_text.h",
     ],
     deps = [
@@ -4199,7 +4373,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/util:regex
 perfetto_cc_library(
     name = "src_trace_processor_util_regex",
-    srcs = [
+    hdrs = [
         "src/trace_processor/util/regex.h",
     ],
     deps = [
@@ -4212,6 +4386,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_sql_argument",
     srcs = [
         "src/trace_processor/util/sql_argument.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/sql_argument.h",
     ],
     deps = [
@@ -4225,7 +4401,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/util:stdlib
 perfetto_cc_library(
     name = "src_trace_processor_util_stdlib",
-    srcs = [
+    hdrs = [
         "src/trace_processor/util/sql_modules.h",
     ],
 )
@@ -4235,6 +4411,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_trace_blob_view_reader",
     srcs = [
         "src/trace_processor/util/trace_blob_view_reader.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/trace_blob_view_reader.h",
     ],
     deps = [
@@ -4248,6 +4426,8 @@ perfetto_cc_library(
     name = "src_trace_processor_util_trace_type",
     srcs = [
         "src/trace_processor/util/trace_type.cc",
+    ],
+    hdrs = [
         "src/trace_processor/util/trace_type.h",
     ],
     deps = [
@@ -4263,7 +4443,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/util:util
 perfetto_cc_library(
     name = "src_trace_processor_util_util",
-    srcs = [
+    hdrs = [
         "src/trace_processor/util/status_macros.h",
     ],
     deps = [
@@ -4274,7 +4454,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/util:winscope_proto_mapping
 perfetto_cc_library(
     name = "src_trace_processor_util_winscope_proto_mapping",
-    srcs = [
+    hdrs = [
         "src/trace_processor/util/winscope_proto_mapping.h",
     ],
     deps = [
@@ -4288,8 +4468,10 @@ perfetto_cc_library(
     name = "src_trace_processor_util_zip_reader",
     srcs = [
         "src/trace_processor/util/streaming_line_reader.cc",
-        "src/trace_processor/util/streaming_line_reader.h",
         "src/trace_processor/util/zip_reader.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/util/streaming_line_reader.h",
         "src/trace_processor/util/zip_reader.h",
     ],
     deps = [
@@ -4319,6 +4501,8 @@ perfetto_cc_library(
     name = "src_trace_processor_export_json",
     srcs = [
         "src/trace_processor/export_json.cc",
+    ],
+    hdrs = [
         "src/trace_processor/export_json.h",
     ],
     deps = [
@@ -4340,12 +4524,14 @@ perfetto_cc_library(
     name = "src_trace_processor_lib",
     srcs = [
         "src/trace_processor/iterator_impl.cc",
-        "src/trace_processor/iterator_impl.h",
         "src/trace_processor/read_trace.cc",
         "src/trace_processor/read_trace_internal.cc",
-        "src/trace_processor/read_trace_internal.h",
         "src/trace_processor/trace_processor.cc",
         "src/trace_processor/trace_processor_impl.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/iterator_impl.h",
+        "src/trace_processor/read_trace_internal.h",
         "src/trace_processor/trace_processor_impl.h",
     ],
     deps = [
@@ -4409,6 +4595,8 @@ perfetto_cc_library(
     name = "src_trace_processor_metatrace",
     srcs = [
         "src/trace_processor/tp_metatrace.cc",
+    ],
+    hdrs = [
         "src/trace_processor/tp_metatrace.h",
     ],
     deps = [
@@ -4423,15 +4611,17 @@ perfetto_cc_library(
     name = "src_trace_processor_storage_minimal",
     srcs = [
         "src/trace_processor/forwarding_trace_parser.cc",
-        "src/trace_processor/forwarding_trace_parser.h",
         "src/trace_processor/trace_blob.cc",
         "src/trace_processor/trace_processor_context.cc",
         "src/trace_processor/trace_processor_storage.cc",
         "src/trace_processor/trace_processor_storage_impl.cc",
-        "src/trace_processor/trace_processor_storage_impl.h",
         "src/trace_processor/trace_reader_registry.cc",
-        "src/trace_processor/trace_reader_registry.h",
         "src/trace_processor/virtual_destructors.cc",
+    ],
+    hdrs = [
+        "src/trace_processor/forwarding_trace_parser.h",
+        "src/trace_processor/trace_processor_storage_impl.h",
+        "src/trace_processor/trace_reader_registry.h",
     ],
     deps = [
         ":include_perfetto_trace_processor_storage",
@@ -4483,22 +4673,24 @@ perfetto_cc_library(
     name = "src_traceconv_lib",
     srcs = [
         "src/traceconv/deobfuscate_profile.cc",
-        "src/traceconv/deobfuscate_profile.h",
         "src/traceconv/symbolize_profile.cc",
-        "src/traceconv/symbolize_profile.h",
         "src/traceconv/trace_to_firefox.cc",
-        "src/traceconv/trace_to_firefox.h",
         "src/traceconv/trace_to_hprof.cc",
-        "src/traceconv/trace_to_hprof.h",
         "src/traceconv/trace_to_json.cc",
-        "src/traceconv/trace_to_json.h",
         "src/traceconv/trace_to_profile.cc",
-        "src/traceconv/trace_to_profile.h",
         "src/traceconv/trace_to_systrace.cc",
-        "src/traceconv/trace_to_systrace.h",
         "src/traceconv/trace_to_text.cc",
-        "src/traceconv/trace_to_text.h",
         "src/traceconv/trace_unpack.cc",
+    ],
+    hdrs = [
+        "src/traceconv/deobfuscate_profile.h",
+        "src/traceconv/symbolize_profile.h",
+        "src/traceconv/trace_to_firefox.h",
+        "src/traceconv/trace_to_hprof.h",
+        "src/traceconv/trace_to_json.h",
+        "src/traceconv/trace_to_profile.h",
+        "src/traceconv/trace_to_systrace.h",
+        "src/traceconv/trace_to_text.h",
         "src/traceconv/trace_unpack.h",
     ],
     deps = [
@@ -4564,6 +4756,8 @@ perfetto_cc_library(
     name = "src_traceconv_utils",
     srcs = [
         "src/traceconv/utils.cc",
+    ],
+    hdrs = [
         "src/traceconv/utils.h",
     ],
     deps = [
@@ -4588,9 +4782,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
-            "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_common_zero",
@@ -4612,9 +4808,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/android_log/android_log_data_source.cc",
-            "src/traced/probes/android_log/android_log_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/android_log/android_log_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_common_zero",
@@ -4636,9 +4834,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/android_system_property/android_system_property_data_source.cc",
-            "src/traced/probes/android_system_property/android_system_property_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/android_system_property/android_system_property_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_android_zero",
@@ -4660,9 +4860,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/common/cpu_freq_info.cc",
-            "src/traced/probes/common/cpu_freq_info.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/common/cpu_freq_info.h",
+    ],
     deps = [
         ":src_base_base",
     ],
@@ -4676,19 +4878,21 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/filesystem/file_scanner.cc",
-            "src/traced/probes/filesystem/file_scanner.h",
             "src/traced/probes/filesystem/fs_mount.cc",
-            "src/traced/probes/filesystem/fs_mount.h",
             "src/traced/probes/filesystem/inode_file_data_source.cc",
-            "src/traced/probes/filesystem/inode_file_data_source.h",
             "src/traced/probes/filesystem/lru_inode_cache.cc",
-            "src/traced/probes/filesystem/lru_inode_cache.h",
             "src/traced/probes/filesystem/prefix_finder.cc",
-            "src/traced/probes/filesystem/prefix_finder.h",
             "src/traced/probes/filesystem/range_tree.cc",
-            "src/traced/probes/filesystem/range_tree.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/filesystem/file_scanner.h",
+        "src/traced/probes/filesystem/fs_mount.h",
+        "src/traced/probes/filesystem/inode_file_data_source.h",
+        "src/traced/probes/filesystem/lru_inode_cache.h",
+        "src/traced/probes/filesystem/prefix_finder.h",
+        "src/traced/probes/filesystem/range_tree.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_inode_file_zero",
@@ -4706,6 +4910,8 @@ perfetto_cc_library(
     name = "src_traced_probes_ftrace_format_parser_format_parser",
     srcs = [
         "src/traced/probes/ftrace/format_parser/format_parser.cc",
+    ],
+    hdrs = [
         "src/traced/probes/ftrace/format_parser/format_parser.h",
     ],
     deps = [
@@ -4721,40 +4927,42 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/ftrace/atrace_hal_wrapper.cc",
-            "src/traced/probes/ftrace/atrace_hal_wrapper.h",
             "src/traced/probes/ftrace/atrace_wrapper.cc",
-            "src/traced/probes/ftrace/atrace_wrapper.h",
             "src/traced/probes/ftrace/compact_sched.cc",
-            "src/traced/probes/ftrace/compact_sched.h",
             "src/traced/probes/ftrace/cpu_reader.cc",
-            "src/traced/probes/ftrace/cpu_reader.h",
             "src/traced/probes/ftrace/cpu_stats_parser.cc",
-            "src/traced/probes/ftrace/cpu_stats_parser.h",
             "src/traced/probes/ftrace/event_info.cc",
-            "src/traced/probes/ftrace/event_info.h",
             "src/traced/probes/ftrace/event_info_constants.cc",
-            "src/traced/probes/ftrace/event_info_constants.h",
             "src/traced/probes/ftrace/ftrace_config_muxer.cc",
-            "src/traced/probes/ftrace/ftrace_config_muxer.h",
             "src/traced/probes/ftrace/ftrace_config_utils.cc",
-            "src/traced/probes/ftrace/ftrace_config_utils.h",
             "src/traced/probes/ftrace/ftrace_controller.cc",
-            "src/traced/probes/ftrace/ftrace_controller.h",
             "src/traced/probes/ftrace/ftrace_data_source.cc",
-            "src/traced/probes/ftrace/ftrace_data_source.h",
-            "src/traced/probes/ftrace/ftrace_metadata.h",
             "src/traced/probes/ftrace/ftrace_print_filter.cc",
-            "src/traced/probes/ftrace/ftrace_print_filter.h",
             "src/traced/probes/ftrace/ftrace_stats.cc",
-            "src/traced/probes/ftrace/ftrace_stats.h",
             "src/traced/probes/ftrace/printk_formats_parser.cc",
-            "src/traced/probes/ftrace/printk_formats_parser.h",
             "src/traced/probes/ftrace/proto_translation_table.cc",
-            "src/traced/probes/ftrace/proto_translation_table.h",
             "src/traced/probes/ftrace/vendor_tracepoints.cc",
-            "src/traced/probes/ftrace/vendor_tracepoints.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/ftrace/atrace_hal_wrapper.h",
+        "src/traced/probes/ftrace/atrace_wrapper.h",
+        "src/traced/probes/ftrace/compact_sched.h",
+        "src/traced/probes/ftrace/cpu_reader.h",
+        "src/traced/probes/ftrace/cpu_stats_parser.h",
+        "src/traced/probes/ftrace/event_info.h",
+        "src/traced/probes/ftrace/event_info_constants.h",
+        "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "src/traced/probes/ftrace/ftrace_config_utils.h",
+        "src/traced/probes/ftrace/ftrace_controller.h",
+        "src/traced/probes/ftrace/ftrace_data_source.h",
+        "src/traced/probes/ftrace/ftrace_metadata.h",
+        "src/traced/probes/ftrace/ftrace_print_filter.h",
+        "src/traced/probes/ftrace/ftrace_stats.h",
+        "src/traced/probes/ftrace/printk_formats_parser.h",
+        "src/traced/probes/ftrace/proto_translation_table.h",
+        "src/traced/probes/ftrace/vendor_tracepoints.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_common_zero",
@@ -4784,9 +4992,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/ftrace/ftrace_procfs.cc",
-            "src/traced/probes/ftrace/ftrace_procfs.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/ftrace/ftrace_procfs.h",
+    ],
     deps = [
         ":src_base_base",
     ],
@@ -4800,9 +5010,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
-            "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_android_zero",
@@ -4824,9 +5036,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/metatrace/metatrace_data_source.cc",
-            "src/traced/probes/metatrace/metatrace_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/metatrace/metatrace_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_trace_minimal_zero",
@@ -4847,9 +5061,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/packages_list/packages_list_data_source.cc",
-            "src/traced/probes/packages_list/packages_list_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/packages_list/packages_list_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_common_zero",
@@ -4872,9 +5088,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/packages_list/packages_list_parser.cc",
-            "src/traced/probes/packages_list/packages_list_parser.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/packages_list/packages_list_parser.h",
+    ],
     deps = [
         ":src_base_base",
     ],
@@ -4888,11 +5106,13 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/power/android_power_data_source.cc",
-            "src/traced/probes/power/android_power_data_source.h",
             "src/traced/probes/power/linux_power_sysfs_data_source.cc",
-            "src/traced/probes/power/linux_power_sysfs_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/power/android_power_data_source.h",
+        "src/traced/probes/power/linux_power_sysfs_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_common_zero",
@@ -4915,9 +5135,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/ps/process_stats_data_source.cc",
-            "src/traced/probes/ps/process_stats_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/ps/process_stats_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_process_stats_zero",
@@ -4939,11 +5161,13 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/statsd_client/common.cc",
-            "src/traced/probes/statsd_client/common.h",
             "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
-            "src/traced/probes/statsd_client/statsd_binder_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/statsd_client/common.h",
+        "src/traced/probes/statsd_client/statsd_binder_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_statsd_cpp",
@@ -4971,9 +5195,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/sys_stats/sys_stats_data_source.cc",
-            "src/traced/probes/sys_stats/sys_stats_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/sys_stats/sys_stats_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_sys_stats_counters",
         ":include_perfetto_ext_traced_traced",
@@ -4997,9 +5223,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/system_info/system_info_data_source.cc",
-            "src/traced/probes/system_info/system_info_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/system_info/system_info_data_source.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_trace_minimal_zero",
@@ -5020,9 +5248,11 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/probes_data_source.cc",
-            "src/traced/probes/probes_data_source.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/probes_data_source.h",
+    ],
     deps = [
         ":src_tracing_core_core",
     ],
@@ -5054,11 +5284,13 @@ perfetto_cc_library(
         "@platforms//os:windows": [],
         "//conditions:default": [
             "src/traced/probes/kmem_activity_trigger.cc",
-            "src/traced/probes/kmem_activity_trigger.h",
             "src/traced/probes/probes_producer.cc",
-            "src/traced/probes/probes_producer.h",
         ],
     }),
+    hdrs = [
+        "src/traced/probes/kmem_activity_trigger.h",
+        "src/traced/probes/probes_producer.h",
+    ],
     deps = [
         ":include_perfetto_ext_traced_traced",
         ":protos_perfetto_config_ftrace_cpp",
@@ -5094,6 +5326,8 @@ perfetto_cc_library(
     name = "src_traced_service_builtin_producer",
     srcs = [
         "src/traced/service/builtin_producer.cc",
+    ],
+    hdrs = [
         "src/traced/service/builtin_producer.h",
     ],
     deps = [
@@ -5130,19 +5364,21 @@ perfetto_cc_library(
     name = "src_tracing_core_core",
     srcs = [
         "src/tracing/core/id_allocator.cc",
-        "src/tracing/core/id_allocator.h",
         "src/tracing/core/in_process_shared_memory.cc",
-        "src/tracing/core/in_process_shared_memory.h",
         "src/tracing/core/null_trace_writer.cc",
-        "src/tracing/core/null_trace_writer.h",
-        "src/tracing/core/patch_list.h",
         "src/tracing/core/shared_memory_abi.cc",
         "src/tracing/core/shared_memory_arbiter_impl.cc",
-        "src/tracing/core/shared_memory_arbiter_impl.h",
         "src/tracing/core/trace_packet.cc",
         "src/tracing/core/trace_writer_impl.cc",
-        "src/tracing/core/trace_writer_impl.h",
         "src/tracing/core/virtual_destructors.cc",
+    ],
+    hdrs = [
+        "src/tracing/core/id_allocator.h",
+        "src/tracing/core/in_process_shared_memory.h",
+        "src/tracing/core/null_trace_writer.h",
+        "src/tracing/core/patch_list.h",
+        "src/tracing/core/shared_memory_arbiter_impl.h",
+        "src/tracing/core/trace_writer_impl.h",
     ],
     deps = [
         ":include_perfetto_ext_tracing_core_core",
@@ -5160,6 +5396,8 @@ perfetto_cc_library(
     name = "src_tracing_ipc_consumer_consumer",
     srcs = [
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+    ],
+    hdrs = [
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
     ],
     deps = [
@@ -5178,6 +5416,8 @@ perfetto_cc_library(
     name = "src_tracing_ipc_producer_producer",
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+    ],
+    hdrs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
     ],
     deps = [
@@ -5198,12 +5438,14 @@ perfetto_cc_library(
     name = "src_tracing_ipc_service_service",
     srcs = [
         "src/tracing/ipc/service/consumer_ipc_service.cc",
-        "src/tracing/ipc/service/consumer_ipc_service.h",
         "src/tracing/ipc/service/producer_ipc_service.cc",
-        "src/tracing/ipc/service/producer_ipc_service.h",
         "src/tracing/ipc/service/relay_ipc_service.cc",
-        "src/tracing/ipc/service/relay_ipc_service.h",
         "src/tracing/ipc/service/service_ipc_host_impl.cc",
+    ],
+    hdrs = [
+        "src/tracing/ipc/service/consumer_ipc_service.h",
+        "src/tracing/ipc/service/producer_ipc_service.h",
+        "src/tracing/ipc/service/relay_ipc_service.h",
         "src/tracing/ipc/service/service_ipc_host_impl.h",
     ],
     deps = [
@@ -5223,10 +5465,12 @@ perfetto_cc_library(
     name = "src_tracing_ipc_common",
     srcs = [
         "src/tracing/ipc/memfd.cc",
-        "src/tracing/ipc/memfd.h",
         "src/tracing/ipc/posix_shared_memory.cc",
-        "src/tracing/ipc/posix_shared_memory.h",
         "src/tracing/ipc/shared_memory_windows.cc",
+    ],
+    hdrs = [
+        "src/tracing/ipc/memfd.h",
+        "src/tracing/ipc/posix_shared_memory.h",
         "src/tracing/ipc/shared_memory_windows.h",
     ],
     deps = [
@@ -5258,18 +5502,20 @@ perfetto_cc_library(
     name = "src_tracing_service_service",
     srcs = [
         "src/tracing/service/clock.cc",
+        "src/tracing/service/metatrace_writer.cc",
+        "src/tracing/service/packet_stream_validator.cc",
+        "src/tracing/service/random.cc",
+        "src/tracing/service/trace_buffer.cc",
+        "src/tracing/service/tracing_service_impl.cc",
+    ],
+    hdrs = [
         "src/tracing/service/clock.h",
         "src/tracing/service/dependencies.h",
         "src/tracing/service/histogram.h",
-        "src/tracing/service/metatrace_writer.cc",
         "src/tracing/service/metatrace_writer.h",
-        "src/tracing/service/packet_stream_validator.cc",
         "src/tracing/service/packet_stream_validator.h",
-        "src/tracing/service/random.cc",
         "src/tracing/service/random.h",
-        "src/tracing/service/trace_buffer.cc",
         "src/tracing/service/trace_buffer.h",
-        "src/tracing/service/tracing_service_impl.cc",
         "src/tracing/service/tracing_service_impl.h",
     ],
     deps = [
@@ -5297,6 +5543,8 @@ perfetto_cc_library(
     name = "src_tracing_service_zlib_compressor",
     srcs = [
         "src/tracing/service/zlib_compressor.cc",
+    ],
+    hdrs = [
         "src/tracing/service/zlib_compressor.h",
     ],
     deps = [
@@ -5318,9 +5566,7 @@ perfetto_cc_library(
         "src/tracing/internal/interceptor_trace_writer.cc",
         "src/tracing/internal/tracing_backend_fake.cc",
         "src/tracing/internal/tracing_muxer_fake.cc",
-        "src/tracing/internal/tracing_muxer_fake.h",
         "src/tracing/internal/tracing_muxer_impl.cc",
-        "src/tracing/internal/tracing_muxer_impl.h",
         "src/tracing/internal/track_event_internal.cc",
         "src/tracing/internal/track_event_interned_fields.cc",
         "src/tracing/platform.cc",
@@ -5334,6 +5580,10 @@ perfetto_cc_library(
         "src/tracing/track_event_legacy.cc",
         "src/tracing/track_event_state_tracker.cc",
         "src/tracing/virtual_destructors.cc",
+    ],
+    hdrs = [
+        "src/tracing/internal/tracing_muxer_fake.h",
+        "src/tracing/internal/tracing_muxer_impl.h",
     ],
     deps = [
         ":include_perfetto_tracing_core_core",
@@ -7566,7 +7816,7 @@ perfetto_proto_library(
 # GN target: //:libperfetto_client_experimental
 perfetto_cc_library(
     name = "libperfetto_client_experimental",
-    srcs = [
+    hdrs = [
         "include/perfetto/tracing.h",
     ],
     visibility = [

@@ -68,7 +68,8 @@ source_set("build_id") {
   ]
   deps = [
     "../../../gn:default_deps",
-    "../../../include/perfetto/ext/base:base",
+    "../../../include/perfetto/base",
+    "../../../include/perfetto/ext/base",
   ]
 }
 
@@ -286,7 +287,7 @@ source_set("trace_type") {
 }
 
 source_set("winscope_proto_mapping") {
-  sources = ["winscope_proto_mapping.h"]
+  sources = [ "winscope_proto_mapping.h" ]
   deps = [
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/base:base",
