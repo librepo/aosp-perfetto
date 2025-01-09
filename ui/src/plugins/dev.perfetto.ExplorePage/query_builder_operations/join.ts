@@ -108,6 +108,12 @@ export class QueryBuilderJoin implements m.ClassComponent<JoinOperationAttrs> {
           .forEach((val) =>
             attrs.joinState.primaryColumnsPicked?.push(Object.assign({}, val)),
           );
+        for (const c of attrs.joinState.primaryColumnsPicked) {
+          if (c.alias) {
+            c.name = c.alias;
+            c.alias = undefined;
+          }
+        }
       }
 
       if (attrs.joinState.secondaryColumnsPicked === undefined) {
@@ -124,15 +130,17 @@ export class QueryBuilderJoin implements m.ClassComponent<JoinOperationAttrs> {
           Section,
           {title: `From table: ${primaryTable.name}`},
           m(ColumnController, {
+            validColumns: true,
             options: attrs.joinState.primaryColumnsPicked,
             onChange: (diffs: ColumnControllerDiff[]) => {
-              diffs.forEach(({id, checked}) => {
+              diffs.forEach(({id, checked, alias}) => {
                 if (attrs.joinState.primaryColumnsPicked === undefined) {
                   return;
                 }
                 for (const option of attrs.joinState.primaryColumnsPicked) {
                   if (option.id == id) {
                     option.checked = checked;
+                    option.alias = alias;
                   }
                 }
               });
@@ -147,14 +155,16 @@ export class QueryBuilderJoin implements m.ClassComponent<JoinOperationAttrs> {
           },
           m(ColumnController, {
             options: attrs.joinState.secondaryColumnsPicked,
+            validColumns: true,
             onChange: (diffs: ColumnControllerDiff[]) => {
-              diffs.forEach(({id, checked}) => {
+              diffs.forEach(({id, checked, alias}) => {
                 if (attrs.joinState.secondaryColumnsPicked === undefined) {
                   return;
                 }
                 for (const option of attrs.joinState.secondaryColumnsPicked) {
                   if (option.id == id) {
                     option.checked = checked;
+                    option.alias = alias;
                   }
                 }
               });
