@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cd0361_b011d7d2",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-09T14:48:43Z",
+      "side": 1,
+      "message": "This seems wrong?",
+      "range": {
+        "startLine": 275,
+        "startChar": 11,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "a86356561ad322d8ed2d379f6bf60e335dc809d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
