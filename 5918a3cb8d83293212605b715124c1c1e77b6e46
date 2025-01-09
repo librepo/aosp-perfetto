@@ -264,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e90824_bf2c5782",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-09T01:02:07Z",
+      "side": 1,
+      "message": "Steve: are you sure you are not thinking of situations where the same timestamp counters are on different tracks?",
+      "parentUuid": "233a35d6_e9a202a5",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "5918a3cb8d83293212605b715124c1c1e77b6e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd572569_9f3a0229",
         "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/trace_processor_counter_track.ts",
         "patchSetId": 3
