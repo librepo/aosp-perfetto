@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c645d1b3_0d499b04",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-09T15:00:24Z",
+      "side": 0,
+      "message": "It looks like we can also remove this file then (separate cl is fine)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "804e1cd33a1f0dba5e022c87e7cb8623dabb4397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
