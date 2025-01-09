@@ -103,8 +103,9 @@ export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack 
   }
 
   detailsPanel(sel: TrackEventSelection) {
-    const upid = assertExists(sel.upid);
-    const ts = sel.ts;
+    const details = assertExists(sel.details);
+    const upid = assertExists(details.upid);
+    const ts = details.ts;
 
     const metrics = metricsFromTableOrSubquery(
       `
@@ -198,8 +199,9 @@ export class ThreadPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
   }
 
   detailsPanel(sel: TrackEventSelection): TrackEventDetailsPanel {
-    const utid = assertExists(sel.utid);
-    const ts = sel.ts;
+    const details = assertExists(sel.details);
+    const utid = assertExists(details?.utid);
+    const ts = details?.ts;
 
     const metrics = metricsFromTableOrSubquery(
       `
