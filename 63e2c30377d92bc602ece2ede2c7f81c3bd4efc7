@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5f3e75_2ae6136b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-09T13:23:52Z",
+      "side": 1,
+      "message": "Need a new lggtm because I had to update android.bp too",
+      "revId": "63e2c30377d92bc602ece2ede2c7f81c3bd4efc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
