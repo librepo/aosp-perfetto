@@ -85,16 +85,17 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
       }
       return m(ColumnController, {
         options: primaryTable.columnOptions,
-
+        validColumns: true,
         onChange: (diffs: ColumnControllerDiff[]) => {
-          diffs.forEach(({id, checked}) => {
+          diffs.forEach(({id, checked, alias}) => {
             const primaryTable = attrs.queryState.primaryTable;
             if (primaryTable === undefined) {
               return;
             }
             for (const option of primaryTable.columnOptions) {
-              if (option.id == id) {
+              if (option.id === id) {
                 option.checked = checked;
+                option.alias = alias;
               }
             }
           });
@@ -164,7 +165,9 @@ function getSql(
 ): string {
   const checkedCols = columnOptions
     .filter((opt) => opt.checked)
-    .map((opt) => opt.column.name);
+    .map((opt) =>
+      opt.alias ? `${opt.column.name} as ${opt.alias}` : opt.column.name,
+    );
 
   if (checkedCols.length === 0) {
     return 'NO COLUMNS SELECTED';

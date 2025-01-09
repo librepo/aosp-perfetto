@@ -20,6 +20,7 @@ import {Button} from '../../widgets/button';
 import {Icons} from '../../base/semantic_icons';
 import {Checkbox} from '../../widgets/checkbox';
 import {SqlColumn} from '../dev.perfetto.SqlModules/sql_modules';
+import {TextInput} from '../../widgets/text_input';
 
 export class ColumnControllerRows {
   // The ID is used to indentify this option, and is used in callbacks.
@@ -28,24 +29,47 @@ export class ColumnControllerRows {
   checked: boolean;
   // This is the name displayed and used for searching.
   column: SqlColumn;
+  name: string;
+  alias: string | undefined;
 
   constructor(column: SqlColumn) {
     this.id = column.name;
+    this.name = column.name;
     this.checked = true;
 
     this.column = column;
   }
 }
 
+export function hasDuplicateColumnsSelected(
+  cols: ColumnControllerRows[],
+): string[] {
+  const seenNames: {[key: string]: boolean} = {};
+  const duplicates: string[] = [];
+
+  for (const col of cols) {
+    const name = col.alias || col.name;
+    if (seenNames[name] && col.checked) {
+      duplicates.push(name);
+    } else {
+      seenNames[name] = true;
+    }
+  }
+
+  return duplicates;
+}
+
 export interface ColumnControllerDiff {
   id: string;
   checked: boolean;
+  alias: string | undefined;
 }
 
 export interface ColumnControllerAttrs {
   options: ColumnControllerRows[];
   onChange?: (diffs: ColumnControllerDiff[]) => void;
   fixedSize?: boolean;
+  validColumns: boolean;
 }
 
 export class ColumnController
@@ -92,7 +116,7 @@ export class ColumnController
                 onclick: () => {
                   const diffs = options
                     .filter(({checked}) => !checked)
-                    .map(({id}) => ({id, checked: true}));
+                    .map(({id, alias}) => ({id, checked: true, alias: alias}));
                   onChange(diffs);
                 },
                 disabled: allChecked,
@@ -104,7 +128,7 @@ export class ColumnController
                 onclick: () => {
                   const diffs = options
                     .filter(({checked}) => checked)
-                    .map(({id}) => ({id, checked: false}));
+                    .map(({id, alias}) => ({id, checked: false, alias: alias}));
                   onChange(diffs);
                 },
                 disabled: !anyChecked,
@@ -124,16 +148,27 @@ export class ColumnController
     const {onChange = () => {}} = attrs;
 
     return options.map((item) => {
-      const {id, checked, column} = item;
+      const {id, checked, alias, name} = item;
       return m(
         '',
         {key: id},
         m(Checkbox, {
-          label: column.name,
+          label: name,
           checked,
           className: 'pf-column-controller-item',
           onchange: () => {
-            onChange([{id, checked: !checked}]);
+            onChange([{id, alias: alias, checked: !checked}]);
+          },
+        }),
+        ' as ',
+        m(TextInput, {
+          placeholder: item.alias ? item.alias : name,
+          type: 'string',
+          oninput: (e: KeyboardEvent) => {
+            if (!e.target) return;
+            onChange([
+              {id, checked, alias: (e.target as HTMLInputElement).value.trim()},
+            ]);
           },
         }),
         m(Popup, {
