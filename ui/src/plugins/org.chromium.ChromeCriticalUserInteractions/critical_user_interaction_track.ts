@@ -25,6 +25,7 @@ import {PageLoadDetailsPanel} from './page_load_details_panel';
 import {StartupDetailsPanel} from './startup_details_panel';
 import {WebContentInteractionPanel} from './web_content_interaction_details_panel';
 import {GenericSliceDetailsTab} from './generic_slice_details_tab';
+import {assertExists} from '../../base/logging';
 
 export const CRITICAL_USER_INTERACTIONS_KIND =
   'org.chromium.CriticalUserInteraction.track';
@@ -103,7 +104,8 @@ export class CriticalUserInteractionTrack extends CustomSqlTableSliceTrack {
   }
 
   override detailsPanel(sel: TrackEventSelection) {
-    switch (sel.interactionType) {
+    const details = assertExists(sel.details);
+    switch (details.interactionType) {
       case 'chrome_page_loads':
         return new PageLoadDetailsPanel(this.trace, sel.eventId);
       case 'chrome_startups':

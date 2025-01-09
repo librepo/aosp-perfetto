@@ -76,7 +76,8 @@ export class CpuProfileTrack extends BaseSliceTrack<Slice, CpuProfileRow> {
   }
 
   detailsPanel(selection: TrackEventSelection) {
-    const {ts, utid} = selection;
+    const details = assertExists(selection.details);
+    const {ts, utid} = details;
     return new CpuProfileSampleFlamegraphDetailsPanel(
       this.trace,
       ts,
