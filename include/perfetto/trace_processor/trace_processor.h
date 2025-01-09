@@ -77,6 +77,12 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   virtual base::Status RegisterSqlModule(SqlModule) = 0;
 
   // =================================================================
+  // |  Trace-based metrics (v2) related functionality starts here   |
+  // =================================================================
+
+  virtual base::Status RegisterMetricV2Specs(MetricV2Specs) = 0;
+
+  // =================================================================
   // |        Metatracing related functionality starts here          |
   // =================================================================
 
