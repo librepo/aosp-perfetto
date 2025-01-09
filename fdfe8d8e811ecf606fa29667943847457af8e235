@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ee37fa_91e0948f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/mac/instruments/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-09T11:48:24Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "9d456cf6_480b9425",
+      "range": {
+        "startLine": 5,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40ae5fb8_b945f1f4",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d480c04_6a247490",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/mac/instruments/samples.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-09T11:48:24Z",
+      "side": 1,
+      "message": "Can I do that in a followup? It would break a few workflows we have and I\u0027ll need to port them.",
+      "parentUuid": "40ae5fb8_b945f1f4",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 25
+      },
       "revId": "fdfe8d8e811ecf606fa29667943847457af8e235",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
