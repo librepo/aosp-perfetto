@@ -61,7 +61,8 @@ export class HeapProfileFlamegraphDetailsPanel
     private upid: number,
     sel: TrackEventSelection,
   ) {
-    const {profileType, ts} = sel;
+    const details = assertExists(sel.details);
+    const {profileType, ts} = details;
     const metrics = flamegraphMetrics(assertExists(profileType), ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
