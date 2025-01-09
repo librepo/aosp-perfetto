@@ -16,6 +16,47 @@
       "message": "Zim owns this module so sending to him.",
       "revId": "b29451af11b915249d9f1fcab500ca20ac9fe106",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddb3fc1_e784092d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-01-09T23:42:10Z",
+      "side": 1,
+      "message": "Seems we should remove this or expose it",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d51ed81_aaacdffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b29451af11b915249d9f1fcab500ca20ac9fe106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
