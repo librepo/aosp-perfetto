@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9435edb1_ab5c67df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-09T15:15:21Z",
+      "side": 1,
+      "message": "Very nice, thanks!",
+      "revId": "cce9c5b3df3f66738658c6014288406acef1b1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6718c894_5ddf01c2",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-09T15:15:21Z",
+      "side": 1,
+      "message": "It looks like we can remove this now since it\u0027s unused",
+      "range": {
+        "startLine": 381,
+        "startChar": 8,
+        "endLine": 381,
+        "endChar": 33
+      },
+      "revId": "cce9c5b3df3f66738658c6014288406acef1b1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
