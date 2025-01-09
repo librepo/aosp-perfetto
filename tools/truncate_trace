@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Truncates a long perfetto trace using the sync-marker (which is only available
+# in long write_into_file traces).
+
+import os
+import sys
+
+
+def truncate_perfetto_trace(input_file, output_file, target_size_mb):
+  # Convert target size to bytes
+  target_size = target_size_mb * 1024 * 1024
+  sync_marker = '82477a76-b28d-42ba-81dc-33326d57a079'.replace('-', '')
+  sync_marker = bytes.fromhex(sync_marker)
+
+  try:
+    with open(input_file, 'rb') as file:
+      # Find the last valid sync marker before target_size
+      last_valid_position = 0
+      current_position = 0
+      while current_position < target_size:
+        chunk = file.read(1024 * 1024)  # Read in 1MB chunks
+        if not chunk:
+          break
+        # Find the last occurrence of the sync marker in this chunk
+        last_pos_in_chunk = chunk.rfind(sync_marker)
+        if last_pos_in_chunk != -1:
+          last_valid_position = current_position + last_pos_in_chunk
+          print('Found marker at %d' % last_valid_position)
+        current_position += len(chunk)
+
+      # If no sync marker found and we are under target size, use full file
+      if last_valid_position == 0 and current_position < target_size:
+        last_valid_position = current_position
+
+    # Truncate the file at the last valid sync marker found
+    with open(input_file, 'rb') as file:
+      file_content = file.read(last_valid_position + len(sync_marker))
+
+    with open(output_file, 'wb') as file:
+      file.write(file_content)
+
+    print(f"File truncated successfully to {len(file_content)/1000000} MB.")
+
+  except Exception as e:
+    print(f"An error occurred: {e}")
+
+
+def main():
+  if len(sys.argv) < 2:
+    print('Truncates traces captured in long-trace mode (write_into_file=true)')
+    print("Usage: python script.py <input_file> [max-size in MB]")
+    return
+
+  target_size_mb = int(sys.argv[2]) if len(sys.argv) >= 3 else 100
+  input_file = sys.argv[1]
+  fname, ext = os.path.splitext(input_file)
+  output_file = f"{fname}-truncated{ext}"
+
+  truncate_perfetto_trace(input_file, output_file, target_size_mb)
+
+
+if __name__ == '__main__':
+  main()
