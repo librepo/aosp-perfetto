@@ -16,6 +16,23 @@
       "message": "I tested locally with an in tree build of perfetto and it fixes things for Pixel Watch. PTAL.",
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372bce80_e3406c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-09T16:25:38Z",
+      "side": 1,
+      "message": "Ioannis/Simon: any opinions on this?",
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
