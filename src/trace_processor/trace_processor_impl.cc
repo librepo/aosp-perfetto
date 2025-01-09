@@ -630,6 +630,16 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule module) {
 }
 
 // =================================================================
+// |  Trace-based metrics (v2) related functionality starts here   |
+// =================================================================
+
+base::Status TraceProcessorImpl::RegisterMetricV2Specs(MetricV2Specs specs) {
+  DescriptorPool pool;
+  switch (specs.bytes_type) {}
+  return base::OkStatus();
+}
+
+// =================================================================
 // |        Metatracing related functionality starts here          |
 // =================================================================
 

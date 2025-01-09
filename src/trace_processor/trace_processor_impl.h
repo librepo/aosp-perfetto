@@ -76,6 +76,12 @@ class TraceProcessorImpl : public TraceProcessor,
   base::Status RegisterSqlModule(SqlModule module) override;
 
   // =================================================================
+  // |  Trace-based metrics (v2) related functionality starts here   |
+  // =================================================================
+
+  base::Status RegisterMetricV2Specs(MetricV2Specs) override;
+
+  // =================================================================
   // |        Metatracing related functionality starts here          |
   // =================================================================
 

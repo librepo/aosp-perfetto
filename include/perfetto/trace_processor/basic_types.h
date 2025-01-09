@@ -306,6 +306,18 @@ struct SqlPackage {
   bool allow_override = false;
 };
 
+struct MetricV2Specs {
+  std::string bytes;
+
+  enum class BytesType {
+    kProtoBinary,
+    kProtoText,
+  };
+  BytesType bytes_type = BytesType::kProtoText;
+
+  bool allow_override = false;
+};
+
 // Deprecated. Please use `RegisterSqlPackage` and `SqlPackage` instead.
 struct SqlModule {
   std::string name;

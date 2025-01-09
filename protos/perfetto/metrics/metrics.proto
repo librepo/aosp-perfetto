@@ -130,10 +130,136 @@ message TraceAnalysisStats {
   repeated Stat stat = 1;
 }
 
+message TraceMetricV2Spec {
+  optional string id = 1;
+
+  repeated string inherit_template_ids = 2;
+
+  message DataSource {
+    message Table {
+      optional string table_name = 1;
+      optional string module_path = 2;
+
+      message ColumnAlias {
+        optional string old_name = 1;
+        optional string new_name = 2;
+      }
+      repeated ColumnAlias column_alias = 3;
+    }
+    message Slices {
+      optional string slice_name_glob = 1;
+      optional string thread_name_glob = 2;
+      optional string process_name_glob = 3;
+      optional string track_name_glob = 4;
+
+      optional string slice_name_alias = 5;
+      optional string thread_name_alias = 6;
+      optional string process_name_alias = 7;
+      optional string track_name_alias = 8;
+    }
+    oneof source {
+      Table table = 1;
+      string sql = 2;
+
+      Slices slices = 3;
+    }
+  }
+  optional DataSource source = 3;
+
+  repeated DataSource intervals_of_interest = 4;
+
+  repeated string dimension_names = 5;
+
+  optional string value_name = 6;
+
+  message Filter {
+    enum Operator {
+      UNKNOWN = 0;
+      EQUAL = 1;
+      LESS_THAN = 2;
+      LESS_THAN_EQUAL = 3;
+      GREATER_THAN = 4;
+      GREATER_THAN_EQUAL = 5;
+      GLOB = 6;
+    }
+    optional Operator operator = 1;
+
+    repeated string string_rhs = 2;
+    repeated double double_rhs = 3;
+    repeated int64 int64_rhs = 4;
+  }
+  message DimensionFilter {
+    optional string dimension_name = 1;
+    optional Filter filter = 2;
+  }
+  repeated DimensionFilter dimension_filters = 7;
+
+  repeated Filter value_filters = 8;
+
+  enum AggregationOp {
+    UNSPECIFIED = 0;
+    UNAGGREGATED = 1;
+    COUNT = 2;
+    SUM = 3;
+    MIN = 4;
+    MAX = 5;
+    MEAN = 6;
+    MEDIAN = 7;
+    DURATION_WEIGHTED_MEAN = 8;
+  }
+  optional AggregationOp aggregation_op = 9;
+}
+
+message TraceMetricV2Specs {
+  repeated TraceMetricV2Spec v2_metric = 1;
+  repeated TraceMetricV2Spec v2_template = 2;
+}
+
+// Root message containing all the values for a single v2 trace-based metric.
+message TraceMetricV2 {
+  // The values corresponding to all the sets of dimensions present
+  // in the trace.
+  message MetricValue {
+    // The value of the metric associated with the `dimensions`.
+    optional double value = 1;
+
+    // The dimensions that `value` should be associated with. The order of
+    // dimensions matches precisely the order of dimension names given by
+    // `dimension_names` below.
+    message Dimension {
+      oneof value_oneof {
+        string string_value = 1;
+        int64 int64_value = 2;
+        double double_value = 3;
+      }
+    }
+    repeated Dimension dimension = 2;
+  }
+  repeated MetricValue value = 1;
+
+  // The id of the metric; is just an echo of the argument passed to trace
+  // processor.
+  optional string id = 2;
+
+  // The dimension names of the metric; this is just an echo of the dimension
+  // names specified in the metric definition.
+  repeated string dimension_names = 3;
+}
+
 // Root message for all Perfetto-based metrics.
-//
-// Next id: 78
 message TraceMetrics {
+  // The single proto used for all v2 trace-based metrics.
+  repeated TraceMetricV2 v2_metric = 79;
+
+  // Everything below this point corresponds to protos for v1 metrics.
+  // The v1 system is "soft" deprecated: no new metrics are allowed but
+  // we still fully support any existing metrics written using this
+  // system.
+  //
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
+
+  // Metrics which were later removed.
   reserved 4, 10, 13, 14, 16, 19;
 
   // Battery counters metric on Android.
@@ -355,8 +481,10 @@ message TraceMetrics {
 
   optional CloneDuration clone_duration = 77;
 
-  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI transitions).
-  optional AndroidCujBlockingCallsPerFrameMetric android_blocking_calls_cuj_per_frame_metric = 78;
+  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI
+  // transitions).
+  optional AndroidCujBlockingCallsPerFrameMetric
+      android_blocking_calls_cuj_per_frame_metric = 78;
 
   // Android
   // Demo extensions.
@@ -370,4 +498,7 @@ message TraceMetrics {
 
   // WebView metrics.
   extensions 2001 to 2500;
+
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
 }
