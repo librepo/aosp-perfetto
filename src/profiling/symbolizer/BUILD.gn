@@ -16,8 +16,11 @@ import("../../../gn/perfetto.gni")
 import("../../../gn/test.gni")
 
 source_set("symbolizer") {
-  public_deps = [ "../../../include/perfetto/ext/base" ]
-  deps = [ "../../../gn:default_deps" ]
+  deps = [
+    "../../../gn:default_deps",
+    "../../../include/perfetto/base",
+    "../../../include/perfetto/ext/base",
+  ]
   sources = [
     "breakpad_parser.cc",
     "breakpad_parser.h",
@@ -64,6 +67,8 @@ perfetto_unittest_source_set("unittests") {
     ":symbolizer",
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
+    "../../../include/perfetto/base",
+    "../../../include/perfetto/ext/base",
     "../../base:test_support",
   ]
   sources = [
