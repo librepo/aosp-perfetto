@@ -13,11 +13,16 @@
 // limitations under the License.
 
 import m from 'mithril';
+import SqlModulesPlugin from '../dev.perfetto.SqlModules';
+
 import {PageWithTraceAttrs} from '../../public/page';
 import {SqlTableState as SqlTableViewState} from '../../components/widgets/sql/legacy_table/state';
 import {Chart} from '../../components/widgets/charts/chart';
 import {SegmentedButtons} from '../../widgets/segmented_buttons';
 import {DataVisualiser} from './data_visualiser';
+import {QueryBuilder} from './query_builder';
+import {DataSourceViewer} from './data_source_viewer';
+import {QueryState} from './query_state';
 
 export interface ExploreTableState {
   sqlTableViewState?: SqlTableViewState;
@@ -25,6 +30,7 @@ export interface ExploreTableState {
 }
 
 interface ExplorePageAttrs extends PageWithTraceAttrs {
+  readonly plugin: SqlModulesPlugin;
   readonly state: ExploreTableState;
   readonly charts: Set<Chart>;
 }
@@ -41,6 +47,7 @@ const ExplorePageModeToLabel: Record<ExplorePageModes, string> = {
 
 export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
   private selectedMode = ExplorePageModes.QUERY_BUILDER;
+  private queryState: QueryState = {};
 
   view({attrs}: m.CVnode<ExplorePageAttrs>) {
     const {trace, state, charts} = attrs;
@@ -59,8 +66,22 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
           onOptionSelected: (i) => (this.selectedMode = i),
         }),
       ),
+
       this.selectedMode === ExplorePageModes.QUERY_BUILDER &&
-        m('div', 'Query builder goes here'),
+        m(
+          'div',
+          m(QueryBuilder, {
+            trace: attrs.trace,
+            sqlModules: attrs.plugin.getSqlModules(),
+            queryState: this.queryState,
+          }),
+          this.queryState.primaryTable &&
+            m(DataSourceViewer, {
+              trace: attrs.trace,
+              plugin: attrs.plugin,
+              queryState: this.queryState,
+            }),
+        ),
       this.selectedMode === ExplorePageModes.DATA_VISUALISER &&
         m(DataVisualiser, {
           trace,
