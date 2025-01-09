@@ -22,6 +22,30 @@
       },
       "revId": "804e1cd33a1f0dba5e022c87e7cb8623dabb4397",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3d263d_0bb3550f",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-09T15:00:57Z",
+      "side": 0,
+      "message": "Ack will do in separate CL.",
+      "parentUuid": "c645d1b3_0d499b04",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "804e1cd33a1f0dba5e022c87e7cb8623dabb4397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
