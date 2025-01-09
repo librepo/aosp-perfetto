@@ -137,7 +137,9 @@ PERFETTO_CONFIG = struct(
         jspb_proto_library = None,
     ),
 
-    # The default copts which we use to compile C++ code.
+    # The default copts which we use to compile C++ code. Note that these do *not*
+    # apply to any code: this parameter was badly named and really should have been
+    # `default_cxxopts`.
     default_copts = [
         "-std=c++17",
     ]

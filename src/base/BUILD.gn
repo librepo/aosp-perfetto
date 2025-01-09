@@ -108,7 +108,10 @@ perfetto_component("version") {
     ":base",
     "../../gn:default_deps",
   ]
-  public_deps = [ "../../include/perfetto/ext/base:version" ]
+  public_deps = [
+    "../../include/perfetto/base",
+    "../../include/perfetto/ext/base:version",
+  ]
   sources = [ "version.cc" ]
 
   if (enable_perfetto_version_gen) {
@@ -135,7 +138,6 @@ if (enable_perfetto_stderr_crash_dump) {
     deps = [
       "../../gn:default_deps",
       "../../include/perfetto/ext/base",
-      "../../include/perfetto/ext/base",
     ]
     if (is_linux || is_android) {
       deps += [ "../../gn:libbacktrace" ]
@@ -149,6 +151,7 @@ if (enable_perfetto_ipc) {
   perfetto_component("unix_socket") {
     deps = [
       "../../gn:default_deps",
+      "../../include/perfetto/base",
       "../../include/perfetto/ext/base",
     ]
     sources = [
