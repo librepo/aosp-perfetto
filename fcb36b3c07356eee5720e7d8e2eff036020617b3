@@ -33,6 +33,24 @@
       "message": "Ioannis/Simon: any opinions on this?",
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554e38be_49d849de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-09T16:28:15Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve been speaking to Jonathon about this. suspend_resume_minimal does not work on watches at all at the moment; I think this fix is correct (but would also like to check with Ioannis).",
+      "parentUuid": "372bce80_e3406c43",
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
