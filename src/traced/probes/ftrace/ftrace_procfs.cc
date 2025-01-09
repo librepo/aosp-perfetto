@@ -50,7 +50,8 @@ constexpr char kRssStatThrottledTrigger[] =
 
 constexpr char kSuspendResumeMinimalTrigger[] =
     "hist:keys=start:size=128:onmatch(power.suspend_resume)"
-    ".trace(suspend_resume_minimal, start) if action == 'syscore_resume'";
+    ".trace(suspend_resume_minimal, start) if (action == 'syscore_resume')"
+    "||(action == 'timekeeping_freeze')";
 }  // namespace
 
 void KernelLogWrite(const char* s) {
