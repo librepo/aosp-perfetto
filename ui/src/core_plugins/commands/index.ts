@@ -266,6 +266,27 @@ export default class implements PerfettoPlugin {
     });
 
     ctx.commands.registerCommand({
+      id: 'perfetto.CoreCommands#MarkTimestamp',
+      name: 'Mark timestamp',
+      callback: (tsRaw: unknown) => {
+        if (exists(tsRaw)) {
+          if (typeof tsRaw !== 'bigint') {
+            throw Error(`${tsRaw} is not a bigint`);
+          }
+          ctx.timeline.panToTimestamp(Time.fromRaw(tsRaw));
+        } else {
+          // No args passed, probably run from the command palette.
+          const ts = promptForTimestamp('Enter a timestamp');
+          if (exists(ts)) {
+            ctx.notes.addNote({
+              timestamp: Time.fromRaw(ts),
+            });
+          }
+        }
+      },
+    });
+
+    ctx.commands.registerCommand({
       id: 'perfetto.CoreCommands#ShowCurrentSelectionTab',
       name: 'Show current selection tab',
       callback: () => {
