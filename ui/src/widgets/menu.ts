@@ -159,18 +159,16 @@ export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
     const {
       trigger,
       popupPosition = PopupPosition.Bottom,
+      renderChildren,
       ...popupAttrs
     } = attrs;
 
-    return m(
-      Popup,
-      {
-        trigger,
-        position: popupPosition,
-        className: 'pf-popup-menu',
-        ...popupAttrs,
-      },
-      m(Menu, children),
-    );
+    return m(Popup, {
+      trigger,
+      position: popupPosition,
+      className: 'pf-popup-menu',
+      renderChildren: () => m(Menu, renderChildren?.() ?? children),
+      ...popupAttrs,
+    });
   }
 }

@@ -278,65 +278,69 @@ export class TrackView {
   }
 
   private renderTrackMenuButton(): m.Children {
-    return m(
-      PopupMenu2,
-      {
-        trigger: m(Button, {
-          className: 'pf-visible-on-hover',
-          icon: 'more_vert',
-          compact: true,
-          title: 'Track options',
-        }),
-      },
-      m(MenuItem, {
-        label: 'Select track',
-        disabled: !this.node.uri,
-        onclick: () => {
-          this.trace.selection.selectTrack(this.node.uri!);
-        },
-        title: this.node.uri
-          ? 'Select track'
-          : 'Track has no URI and cannot be selected',
+    return m(PopupMenu2, {
+      trigger: m(Button, {
+        className: 'pf-visible-on-hover',
+        icon: 'more_vert',
+        compact: true,
+        title: 'Track options',
       }),
-      m(MenuItem, {label: 'Track details'}, this.renderTrackDetails()),
-      m(MenuDivider),
-      m(
-        MenuItem,
-        {label: 'Copy to workspace'},
-        this.trace.workspaces.all.map((ws) =>
+      // Popup content is somewhat expensive to render, so use renderChildren,
+      // which is only called when the popup is open, to avoid rendering the
+      // popup menu content when it's not event visible.
+      renderChildren: () => {
+        return [
           m(MenuItem, {
-            label: ws.title,
-            onclick: () => this.copyToWorkspace(ws),
-          }),
-        ),
-        m(MenuDivider),
-        m(MenuItem, {
-          label: 'New workspace',
-          onclick: () => this.copyToWorkspace(),
-        }),
-      ),
-      m(
-        MenuItem,
-        {label: 'Take to workspace'},
-        this.trace.workspaces.all.map((ws) =>
-          m(MenuItem, {
-            label: ws.title,
-            onclick: async () => {
-              await this.copyToWorkspace(ws);
-              this.trace.workspaces.switchWorkspace(ws);
+            label: 'Select track',
+            disabled: !this.node.uri,
+            onclick: () => {
+              this.trace.selection.selectTrack(this.node.uri!);
             },
+            title: this.node.uri
+              ? 'Select track'
+              : 'Track has no URI and cannot be selected',
           }),
-        ),
-        m(MenuDivider),
-        m(MenuItem, {
-          label: 'New workspace',
-          onclick: async () => {
-            const ws = await this.copyToWorkspace();
-            ws && this.trace.workspaces.switchWorkspace(ws);
-          },
-        }),
-      ),
-    );
+          m(MenuItem, {label: 'Track details'}, this.renderTrackDetails()),
+          m(MenuDivider),
+          m(
+            MenuItem,
+            {label: 'Copy to workspace'},
+            this.trace.workspaces.all.map((ws) =>
+              m(MenuItem, {
+                label: ws.title,
+                onclick: () => this.copyToWorkspace(ws),
+              }),
+            ),
+            m(MenuDivider),
+            m(MenuItem, {
+              label: 'New workspace',
+              onclick: () => this.copyToWorkspace(),
+            }),
+          ),
+          m(
+            MenuItem,
+            {label: 'Take to workspace'},
+            this.trace.workspaces.all.map((ws) =>
+              m(MenuItem, {
+                label: ws.title,
+                onclick: async () => {
+                  await this.copyToWorkspace(ws);
+                  this.trace.workspaces.switchWorkspace(ws);
+                },
+              }),
+            ),
+            m(MenuDivider),
+            m(MenuItem, {
+              label: 'New workspace',
+              onclick: async () => {
+                const ws = await this.copyToWorkspace();
+                ws && this.trace.workspaces.switchWorkspace(ws);
+              },
+            }),
+          ),
+        ];
+      },
+    });
   }
 
   private async copyToWorkspace(ws?: Workspace) {

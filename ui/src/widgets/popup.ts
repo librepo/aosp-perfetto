@@ -96,6 +96,11 @@ export interface PopupAttrs {
   // of the popup.
   // If position is not *-end or *-start, this setting has no effect.
   edgeOffset?: number;
+  // If supplied, this function will be used to render the popup content instead
+  // of using `children`. This function is only called if the popup is open, so
+  // it can be used to improve performance when the popup content is expensive
+  // to render and the popup is normally closed.
+  renderChildren?: () => m.Children;
 }
 
 // A popup is a portal whose position is dynamically updated so that it floats
@@ -125,6 +130,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
       onChange = () => {},
       closeOnEscape = true,
       closeOnOutsideClick = true,
+      renderChildren,
     } = attrs;
 
     this.isOpen = isOpen;
@@ -134,7 +140,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
 
     return [
       this.renderTrigger(trigger),
-      isOpen && this.renderPopup(attrs, children),
+      isOpen && this.renderPopup(attrs, renderChildren?.() ?? children),
     ];
   }
 
