@@ -33,18 +33,21 @@ class AndroidDumpstateReader : public ChunkedLineReader {
   // given list.
   AndroidDumpstateReader(
       TraceProcessorContext* context,
-      int32_t year = 0,
-      std::vector<TimestampedAndroidLogEvent> logcat_events = {});
+      int32_t year = 0);
   ~AndroidDumpstateReader() override;
 
   base::Status ParseLine(base::StringView line) override;
   void EndOfStream(base::StringView leftovers) override;
 
+  BufferingAndroidLogReader& log_reader() {
+    return log_reader_;
+  };
+
  private:
   enum class Section { kOther = 0, kDumpsys, kLog, kBatteryStats };
   TraceProcessorContext* const context_;
   AndroidBatteryStatsReader battery_stats_reader_;
-  DedupingAndroidLogReader log_reader_;
+  BufferingAndroidLogReader log_reader_;
   Section current_section_ = Section::kOther;
   StringId current_section_id_ = StringId::Null();
   StringId current_service_id_ = StringId::Null();
