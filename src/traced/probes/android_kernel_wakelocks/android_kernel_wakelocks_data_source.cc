@@ -1,0 +1,171 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h"
+
+#include <optional>
+#include <vector>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/base/task_runner.h"
+#include "perfetto/base/time.h"
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/tracing/core/trace_packet.h"
+#include "perfetto/ext/tracing/core/trace_writer.h"
+#include "perfetto/tracing/core/data_source_config.h"
+#include "src/android_internal/lazy_library_loader.h"
+#include "src/android_internal/suspend_control_service.h"
+
+#include "protos/perfetto/common/android_energy_consumer_descriptor.pbzero.h"
+#include "protos/perfetto/config/android/kernel_wakelocks_config.pbzero.h"
+#include "protos/perfetto/trace/android/kernel_wakelock_data.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
+
+namespace perfetto {
+
+namespace {
+constexpr uint32_t kMinPollIntervalMs = 100;
+constexpr uint32_t kDefaultPollIntervalMs = 1000;
+// constexpr size_t kMaxNumRails = 32;
+// constexpr size_t kMaxNumEnergyConsumer = 32;
+constexpr size_t kMaxNumWakelocks = 1024;
+}  // namespace
+
+// static
+const ProbesDataSource::Descriptor
+    AndroidKernelWakelocksDataSource::descriptor = {
+        /*name*/ "android.kernel_wakelocks",
+        /*flags*/ Descriptor::kHandlesIncrementalState,
+        /*fill_descriptor_func*/ nullptr,
+};
+
+// Dynamically loads the libperfetto_android_internal.so library which
+// allows to proxy calls to android hwbinder in in-tree builds.
+struct AndroidKernelWakelocksDataSource::DynamicLibLoader {
+  PERFETTO_LAZY_LOAD(android_internal::GetKernelWakelocks,
+                     get_kernel_wakelocks_);
+
+  std::vector<android_internal::KernelWakelock> GetKernelWakelocks() {
+    if (!get_kernel_wakelocks_)
+      return std::vector<android_internal::KernelWakelock>();
+
+    std::vector<android_internal::KernelWakelock> wakelock(kMaxNumWakelocks);
+    size_t num_wakelocks = wakelock.size();
+    if (!get_kernel_wakelocks_(&wakelock[0], &num_wakelocks)) {
+      PERFETTO_ELOG("Failed to retrieve kernel wakelocks.");
+      num_wakelocks = 0;
+    }
+    wakelock.resize(num_wakelocks);
+    return wakelock;
+  }
+};
+
+AndroidKernelWakelocksDataSource::AndroidKernelWakelocksDataSource(
+    DataSourceConfig cfg,
+    base::TaskRunner* task_runner,
+    TracingSessionID session_id,
+    std::unique_ptr<TraceWriter> writer)
+    : ProbesDataSource(session_id, &descriptor),
+      task_runner_(task_runner),
+      writer_(std::move(writer)),
+      weak_factory_(this) {
+  using protos::pbzero::KernelWakelocksConfig;
+  KernelWakelocksConfig::Decoder kcfg(cfg.kernel_wakelocks_config_raw());
+  poll_interval_ms_ = kcfg.poll_frequency_ms();
+
+  if (poll_interval_ms_ == 0)
+    poll_interval_ms_ = kDefaultPollIntervalMs;
+
+  if (poll_interval_ms_ < kMinPollIntervalMs) {
+    PERFETTO_ELOG("Kernel wakelock poll interval of %" PRIu32
+                  " ms is too low. Capping to %" PRIu32 " ms",
+                  poll_interval_ms_, kMinPollIntervalMs);
+    poll_interval_ms_ = kMinPollIntervalMs;
+  }
+  for (auto prefix = kcfg.normalize_digits_prefix(); prefix; ++prefix) {
+    normalize_digits_prefix_.emplace_back((*prefix).ToStdString());
+  }
+}
+
+AndroidKernelWakelocksDataSource::~AndroidKernelWakelocksDataSource() = default;
+
+void AndroidKernelWakelocksDataSource::Start() {
+  lib_.reset(new DynamicLibLoader());
+  Tick();
+}
+
+void AndroidKernelWakelocksDataSource::Tick() {
+  // Post next task.
+  auto now_ms = base::GetWallTimeMs().count();
+  auto weak_this = weak_factory_.GetWeakPtr();
+  task_runner_->PostDelayedTask(
+      [weak_this] {
+        if (weak_this)
+          weak_this->Tick();
+      },
+      poll_interval_ms_ - static_cast<uint32_t>(now_ms % poll_interval_ms_));
+
+  WriteKernelWakelocks();
+}
+
+void AndroidKernelWakelocksDataSource::WriteKernelWakelocks() {
+  auto packet = writer_->NewTracePacket();
+  packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
+
+  if (wakelock_names_.size() == 0) {
+    packet->set_sequence_flags(
+        protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED |
+        protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
+  } else {
+    packet->set_sequence_flags(
+        protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
+  }
+
+  auto* proto = packet->set_kernel_wakelock_data();
+
+  for (const auto& wakelock : lib_->GetKernelWakelocks()) {
+    // TODO normalize names
+    std::string name = std::string(wakelock.wakelock_name);
+    uint32_t* id = wakelock_names_.Find(name);
+    if (!id) {
+      next_id_++;
+      id = &next_id_;
+      wakelock_names_.Insert(name, *id);
+      auto* wakelock_descriptor = proto->add_wakelock();
+      wakelock_descriptor->set_wakelock_index(*id);
+      wakelock_descriptor->set_wakelock_name(name);
+      wakelock_descriptor->set_wakelock_type(
+          wakelock.is_kernel ? protos::pbzero::KernelWakelockData::Wakelock::
+                                   Type::WAKELOCK_TYPE_KERNEL
+                             : protos::pbzero::KernelWakelockData::Wakelock::
+                                   Type::WAKELOCK_TYPE_NATIVE);
+    }
+
+    proto->add_wakelock_index(*id);
+    proto->add_time_held_millis(wakelock.total_time_ms);
+  }
+}
+
+void AndroidKernelWakelocksDataSource::Flush(FlushRequestID,
+                                             std::function<void()> callback) {
+  writer_->Flush(callback);
+}
+
+void AndroidKernelWakelocksDataSource::ClearIncrementalState() {
+  wakelock_names_.Clear();
+}
+
+}  // namespace perfetto
