@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c77885_f47a450a",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-01-10T14:18:45Z",
+      "side": 1,
+      "message": "Have you seen the Details helper (e.g. see its usage in [process_details_tab.ts](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/components/details/process_details_tab.ts;l\u003d34;drc\u003d0a9bc87c6c00aad88fb5623245b1daa9a53e66f5)) — it should help to cut down on the verbosity of fetching and displaying data here.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "1850b00456df692f276d8e64d876308220e7a531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
