@@ -22,6 +22,30 @@
       },
       "revId": "c464efad578dbf5f9a78f53d7aba63d41164d05d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1067ef6d_27aecd79",
+        "filename": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-10T15:27:14Z",
+      "side": 1,
+      "message": "Sure we could do but this would involve restructuring things a little bit or doing the hasData check above.\n\nThis stuff will go away pretty soon. I\u0027m working on getting this mechanism working with dataset anyway.",
+      "parentUuid": "f4a5af19_cfa65095",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "c464efad578dbf5f9a78f53d7aba63d41164d05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
