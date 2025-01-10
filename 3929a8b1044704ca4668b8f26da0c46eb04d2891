@@ -86,6 +86,24 @@
       "message": "Nice, thanks. I\u0027ve tested this and it seems perfetto is not stalled anymore by frozen apps.",
       "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8177e9d_f4b9a4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930620
+      },
+      "writtenOn": "2025-01-10T22:16:55Z",
+      "side": 1,
+      "message": "That looks good to me too.\n\nFor the documentation, all of these are cgroup v2 paths though. Freezer on cgroup v1 hasn\u0027t been a thing on Android for a few years now.\n\nJust for reference, something like this is what I was thinking:\n```\nbool ReadCgroupFreeze(const base::StackString\u003c255\u003e\u0026 path, char\u0026 frozen) {\n  auto fd \u003d base::OpenFile(path.ToStdString(), O_RDONLY);\n  ssize_t rsize \u003d 0;\n  if (fd) {\n    rsize \u003d base::Read(*fd, \u0026frozen, sizeof(frozen));\n    if (rsize \u003e 0) {\n      return true;\n    }\n  }\n  PERFETTO_DLOG(\"Failed to read %s (fd\u003d%d, rsize\u003d%d)\", path.c_str(), !!fd,\n                static_cast\u003cint\u003e(rsize));\n  return false;\n}\n\nbool TracingServiceImpl::ProducerEndpointImpl::IsAndroidProcessFrozen() {\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n  if (in_process_ || uid() \u003d\u003d base::kInvalidUid || pid() \u003d\u003d base::kInvalidPid)\n    return false;\n\n  // Try the most likely path for the app cgroup first to avoid an extra read \n  // of /proc/\u003cpid\u003e/cgroup\n  base::StackString\u003c255\u003e path(\n      \"/sys/fs/cgroup/apps/uid_%\" PRIu32 \"/pid_%\" PRIu32 \"/cgroup.freeze\",\n      static_cast\u003cuint32_t\u003e(uid()), static_cast\u003cuint32_t\u003e(pid()));\n  if (char frozen; ReadCgroupFreeze(path, frozen)) return frozen \u003d\u003d \u00271\u0027;\n\n  // Fallback to looking up the cgroup placement of the process\n  const std::string proc_pid_cgroup_path \u003d \"/proc/\" + std::to_string(pid()) + \"/cgroup\";\n  if (std::string cgroups;\n      base::ReadFile(proc_pid_cgroup_path, \u0026cgroups)) {\n    base::StringViewSplitter ss(base::StringView(cgroups), \u0027\\n\u0027);\n\n    base::StringView pathname;\n    while (ss.Next()) {\n      base::StringView line \u003d ss.cur_token();\n      if (line.StartsWith(\"0::\")) { // The cgroup v2 pathname\n        pathname \u003d line.substr(3);\n        break;\n      }\n    }\n\n    if (pathname.empty()) {\n      PERFETTO_DLOG(\"Cgroup v2 pathname not found in %s\",\n        proc_pid_cgroup_path.c_str());\n      return false;\n    }\n\n    base::StackString\u003c255\u003e path(\"/sys/fs/cgroup%s/cgroup.freeze\", pathname.data());\n    if (char frozen; ReadCgroupFreeze(path, frozen)) {\n        return frozen \u003d\u003d \u00271\u0027;\n    } \n  } else {\n    PERFETTO_ELOG(\"Failed to read2 %s: %s\", proc_pid_cgroup_path.c_str(),\n      std::strerror(errno));\n  }\n\n#endif\n  return false;\n}\n\n```",
+      "parentUuid": "4b45aef1_4a9e0330",
+      "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
