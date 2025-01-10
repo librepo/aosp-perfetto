@@ -51,6 +51,29 @@
       "parentUuid": "372bce80_e3406c43",
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce518150_0e2a69fe",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-10T13:25:08Z",
+      "side": 1,
+      "message": "Some questions:\n1. Will these create multiple events for kernels that emit both syscore_resume \u0026 timekeeping_freeze or are they disjoint? (can this cause problems to the data consumers?)\n2. Is timekeeping_freeze more general, is it worth replacing the existing action with this? @simonmacm@google.com as well",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
