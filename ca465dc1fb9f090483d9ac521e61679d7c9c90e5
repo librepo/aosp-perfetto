@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd30372_92387082",
+        "filename": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-10T02:54:25Z",
+      "side": 1,
+      "message": "Here and below: is assertExists really the right way to do this? Feels a bit wrong?",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c082b359_cdf239e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    const name \u003d row.name;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    const {ts, utid} \u003d selection.details;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "      utid,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca465dc1fb9f090483d9ac521e61679d7c9c90e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
