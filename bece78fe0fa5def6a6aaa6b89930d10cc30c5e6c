@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900ad169_8a8b3266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-10T17:50:22Z",
+      "side": 1,
+      "message": "@mayzner@google.com please make sure that the dependency on SqlModules plugin is something we can support.",
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
