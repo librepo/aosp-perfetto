@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd90ff17_16d6c3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-10T17:55:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dbdcd0e6_be8351a5",
+      "revId": "b29451af11b915249d9f1fcab500ca20ac9fe106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddb3fc1_e784092d",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "b29451af11b915249d9f1fcab500ca20ac9fe106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfe822a_366c84c5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-10T17:55:33Z",
+      "side": 1,
+      "message": "Removed root_name as this is not used by other tables.",
+      "parentUuid": "8ddb3fc1_e784092d",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 70
+      },
       "revId": "b29451af11b915249d9f1fcab500ca20ac9fe106",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
