@@ -86,6 +86,24 @@
       "parentUuid": "4636eaa9_770edd82",
       "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c26035_61076206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-01-10T16:33:09Z",
+      "side": 1,
+      "message": "Confirmed that recordingv2 shows all categories (e.g. v8 ones). It sometimes takes refreshing the page, though I think that\u0027s true before this CL as well.",
+      "parentUuid": "62775400_02626109",
+      "revId": "ccfeb1138b9f8add3f4e7cf7b1d8e5ec1af2d9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
