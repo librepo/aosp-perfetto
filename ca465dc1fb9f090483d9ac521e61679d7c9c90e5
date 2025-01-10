@@ -70,6 +70,30 @@
       ],
       "revId": "ca465dc1fb9f090483d9ac521e61679d7c9c90e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39ca02c_4145b8f6",
+        "filename": "ui/src/plugins/dev.perfetto.CpuProfile/cpu_profile_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-10T10:23:15Z",
+      "side": 1,
+      "message": "Agreed. Changed the type of selection so that details are required, as we know we definitely have details by the time this function is called.\n\nThis is all a bit of a hack, and will change very soon anwyay to be based around dataset.",
+      "parentUuid": "0bd30372_92387082",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "ca465dc1fb9f090483d9ac521e61679d7c9c90e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
