@@ -3916,12 +3916,26 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
 
 void FtraceParser::ParseDeviceFrequency(int64_t ts,
                                         protozero::ConstBytes blob) {
+  protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
+  std::string dev_name = event.dev_name().ToStdString();
+
+  // Truncate the hex address prefix before the "devfreq_" substring, and make
+  // sure device name includes "devfreq_". Track names will be in the form of
+  // "devfreq_bci", "devfreq_dsu", etc.
+  auto position = dev_name.find("devfreq_");
+  if (position == std::string::npos) {
+    return;
+  }
+
   static constexpr auto kBlueprint = tracks::CounterBlueprint(
       "linux_device_frequency", tracks::UnknownUnitBlueprint(),
-      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
-  protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
-  TrackId track_id =
-      context_->track_tracker->InternTrack(kBlueprint, {event.dev_name()});
+      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint),
+      tracks::FnNameBlueprint([](base::StringView dev_name) {
+        return base::StackString<255>("%.*s", int(dev_name.size()),
+                                      dev_name.data());
+      }));
+  TrackId track_id = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(dev_name.substr(position).c_str()));
   context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
                                        track_id);
 }
