@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4a4a5af_b54222fb",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-10T18:12:08Z",
+      "side": 1,
+      "message": "Why differentiate between primary and intersection sources? In the end this boils down to an ts-based intersection of all of these tables.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "479e291f_5880808a",
         "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
         "patchSetId": 13
