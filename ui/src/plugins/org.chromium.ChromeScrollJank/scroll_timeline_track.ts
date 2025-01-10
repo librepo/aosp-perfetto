@@ -19,7 +19,6 @@ import {
   NamedSliceTrack,
 } from '../../components/tracks/named_slice_track';
 import {Slice} from '../../public/track';
-import {SqlTableSliceTrackDetailsPanel} from '../../components/tracks/sql_table_slice_track_details_tab';
 import {Trace} from '../../public/trace';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {TrackEventSelection} from '../../public/selection';
@@ -27,6 +26,7 @@ import {STR, STR_NULL} from '../../trace_processor/query_result';
 import {escapeQuery} from '../../trace_processor/query_utils';
 import {Engine} from '../../trace_processor/engine';
 import {rows} from './utils';
+import {ScrollTimelineDetailsPanel} from './scroll_timeline_details_panel';
 
 interface StepTemplate {
   // The name of a stage of a scroll.
@@ -97,7 +97,7 @@ export class ScrollTimelineTrack extends NamedSliceTrack<Slice, NamedRow> {
   }
 
   override detailsPanel(sel: TrackEventSelection): TrackEventDetailsPanel {
-    return new SqlTableSliceTrackDetailsPanel(
+    return new ScrollTimelineDetailsPanel(
       this.trace,
       this.tableName,
       sel.eventId,
@@ -130,7 +130,7 @@ export class ScrollTimelineTrack extends NamedSliceTrack<Slice, NamedRow> {
           .map(
             (step) => `
               SELECT
-                id AS scroll_id,
+                id AS scroll_update_id,
                 ${step.tsColumnName ?? 'NULL'} AS ts,
                 ${step.durColumnName ?? 'NULL'} AS dur,
                 ${escapeQuery(step.stepName)} AS name
@@ -148,19 +148,19 @@ export class ScrollTimelineTrack extends NamedSliceTrack<Slice, NamedRow> {
         -- joining the top-level table with the individual steps.
         scroll_update_bounds AS (
           SELECT
-            scroll_update.id AS scroll_id,
+            scroll_update.id AS scroll_update_id,
             MIN(scroll_steps.ts) AS ts,
             MAX(scroll_steps.ts) - MIN(scroll_steps.ts) AS dur
           FROM
             chrome_scroll_update_info AS scroll_update
-            JOIN scroll_steps ON scroll_steps.scroll_id = scroll_update.id
+            JOIN scroll_steps ON scroll_steps.scroll_update_id = scroll_update.id
           GROUP BY scroll_update.id
         ),
         -- Now that we know the ts+dur of all scroll updates, we can lay them
         -- out efficiently (i.e. assign depths to them to avoid overlaps).
         scroll_update_layouts AS (
           ${generateSqlWithInternalLayout({
-            columns: ['scroll_id', 'ts', 'dur'],
+            columns: ['scroll_update_id', 'ts', 'dur'],
             sourceTable: 'scroll_update_bounds',
             ts: 'ts',
             dur: 'dur',
@@ -175,16 +175,18 @@ export class ScrollTimelineTrack extends NamedSliceTrack<Slice, NamedRow> {
             ts,
             dur,
             2 * depth AS depth,
-            'Scroll Update' AS name
+            'Scroll Update' AS name,
+            scroll_update_id
           FROM scroll_update_layouts
           UNION ALL
           SELECT
             scroll_steps.ts,
             MAX(scroll_steps.dur, 0) AS dur,
             2 * scroll_update_layouts.depth + 1 AS depth,
-            scroll_steps.name
+            scroll_steps.name,
+            scroll_update_layouts.scroll_update_id
           FROM scroll_steps
-          JOIN scroll_update_layouts USING(scroll_id)
+          JOIN scroll_update_layouts USING(scroll_update_id)
           WHERE scroll_steps.ts IS NOT NULL AND scroll_steps.dur IS NOT NULL
         )
       -- Finally, we sort all slices chronologically and assign them
