@@ -3918,10 +3918,14 @@ void FtraceParser::ParseDeviceFrequency(int64_t ts,
                                         protozero::ConstBytes blob) {
   static constexpr auto kBlueprint = tracks::CounterBlueprint(
       "linux_device_frequency", tracks::UnknownUnitBlueprint(),
-      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint));
+      tracks::DimensionBlueprints(tracks::kLinuxDeviceDimensionBlueprint),
+      tracks::FnNameBlueprint([](base::StringView dev_name) {
+        return base::StackString<255>("%.*s", int(dev_name.size()),
+                                      dev_name.data());
+      }));
   protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob);
-  TrackId track_id =
-      context_->track_tracker->InternTrack(kBlueprint, {event.dev_name()});
+  TrackId track_id = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(event.dev_name()));
   context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
                                        track_id);
 }
