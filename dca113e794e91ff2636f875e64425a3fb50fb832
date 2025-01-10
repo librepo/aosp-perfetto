@@ -34,6 +34,24 @@
       ],
       "revId": "dca113e794e91ff2636f875e64425a3fb50fb832",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76b9ebd_28c524c0",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-10T17:30:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "48a41796_74548a2d",
+      "revId": "dca113e794e91ff2636f875e64425a3fb50fb832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
