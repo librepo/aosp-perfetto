@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a41796_74548a2d",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-10T17:29:08Z",
+      "side": 1,
+      "message": "nit: +()",
+      "fixSuggestions": [
+        {
+          "fixId": "f05caa85_0bc06258",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/shared_lib/data_source.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "    c_args.stopper \u003d new PerfettoDsAsyncStopper();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dca113e794e91ff2636f875e64425a3fb50fb832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
