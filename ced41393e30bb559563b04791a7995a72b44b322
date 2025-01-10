@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479e291f_5880808a",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Clash with what?",
+      "range": {
+        "startLine": 3188,
+        "startChar": 48,
+        "endLine": 3188,
+        "endChar": 53
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6ffc43_412b5bf9",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "path? or include key? Path might be confusing to users - should they provide the .sql file or without .sql. Should they provide relpath?",
+      "range": {
+        "startLine": 3199,
+        "startChar": 22,
+        "endLine": 3199,
+        "endChar": 33
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af2e0e7_2249b9d7",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "It doesn\u0027t parse + typo",
+      "range": {
+        "startLine": 3208,
+        "startChar": 38,
+        "endLine": 3208,
+        "endChar": 74
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b287343_0455bb3e",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Maybe it\u0027s better to have something like:\n```\nmessage Slices {\n  enum Operation {\n    GLOB,\n    ALIAS\n  },\n  message Filter {\n    Operation operation\n    oneof {\n      slice_name,\n      thread_name,\n      process_name,\n      track_name\n    }\n  }\n  repeated Filter filter;\n}\n```\nI can imagine us wanting to filter on more things (or different things) and add more operations and current way is not flexible. I don\u0027t understand why we would limit ourserves so much.",
+      "range": {
+        "startLine": 3210,
+        "startChar": 0,
+        "endLine": 3218,
+        "endChar": 43
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb22243_6f4dfc7f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Are we sure sql shouldn\u0027t be {sql, columns}? Knowing the schema of source sounds like useful thing. (Also needed for the sake of explore page and being bidirectional)",
+      "range": {
+        "startLine": 3223,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 21
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe4f0ca_c4fab1f9",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "primary_source",
+      "range": {
+        "startLine": 3236,
+        "startChar": 22,
+        "endLine": 3236,
+        "endChar": 28
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7fd116_e779fac7",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "I should think of this as this `intervals` set we talked about before?",
+      "range": {
+        "startLine": 3240,
+        "startChar": 22,
+        "endLine": 3240,
+        "endChar": 45
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de714a7_08486065",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3248,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "It seems good (for validation purposes) to have column names in SQL source for this purpose",
+      "range": {
+        "startLine": 3248,
+        "startChar": 18,
+        "endLine": 3248,
+        "endChar": 28
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32042f7a_ce082d47",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "I would state that those map to sqlite operators and behave the same. Plus: what about IS NULL and IS NOT NULL?",
+      "range": {
+        "startLine": 3252,
+        "startChar": 9,
+        "endLine": 3252,
+        "endChar": 17
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744aaa9e_b3815298",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3271,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Again, a case towards knowing sql result columns.",
+      "range": {
+        "startLine": 3271,
+        "startChar": 20,
+        "endLine": 3271,
+        "endChar": 34
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a8734a_f0500f55",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Hmm... I can\u0027t imagine people not wanting this in the future. I might vote for leaving this here.",
+      "range": {
+        "startLine": 3276,
+        "startChar": 0,
+        "endLine": 3277,
+        "endChar": 36
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a50ec5_5f4ae09c",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-10T11:18:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just default to unaggregated?",
+      "range": {
+        "startLine": 3280,
+        "startChar": 0,
+        "endLine": 3280,
+        "endChar": 20
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
