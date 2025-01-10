@@ -51,6 +51,41 @@
       "parentUuid": "eb62bae0_81f47c92",
       "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b45aef1_4a9e0330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-10T19:02:56Z",
+      "side": 1,
+      "message": "The following incremental\n\n```\ndiff --git a/src/tracing/service/tracing_service_impl.cc b/src/tracing/service/tracing_service_impl.cc\nindex ca34eb154c..d56d3b987f 100644\n--- a/src/tracing/service/tracing_service_impl.cc\n+++ b/src/tracing/service/tracing_service_impl.cc\n@@ -5042,15 +5042,19 @@ bool TracingServiceImpl::ProducerEndpointImpl::IsAndroidProcessFrozen() {\n   if (in_process_ || uid() \u003d\u003d base::kInvalidUid || pid() \u003d\u003d base::kInvalidPid)\n     return false;\n \n-  // as per aosp/3406861, there are two possible mount paths for the app cgroup,\n-  // depending on cgroupsV2 vs v1. Look at both\n-  base::StackString\u003c255\u003e path1(\n+  // as per aosp/3406861, there are three possible mount paths for the cgroup,\n+  // depending on cgroupsV2 vs v1 and app vs system. Look at all of them.\n+  base::StackString\u003c255\u003e path_v1(\n+      \"/sys/fs/cgroup/uid_%\" PRIu32 \"/pid_%\" PRIu32 \"/cgroup.freeze\",\n+      static_cast\u003cuint32_t\u003e(uid()), static_cast\u003cuint32_t\u003e(pid()));\n+  base::StackString\u003c255\u003e path_v2_app(\n       \"/sys/fs/cgroup/apps/uid_%\" PRIu32 \"/pid_%\" PRIu32 \"/cgroup.freeze\",\n       static_cast\u003cuint32_t\u003e(uid()), static_cast\u003cuint32_t\u003e(pid()));\n-  base::StackString\u003c255\u003e path2(\n-      \"/sys/fs/cgroup/uid_%\" PRIu32 \"/pid_%\" PRIu32 \"/cgroup.freeze\",\n+  base::StackString\u003c255\u003e path_v2_system(\n+      \"/sys/fs/cgroup/system/uid_%\" PRIu32 \"/pid_%\" PRIu32 \"/cgroup.freeze\",\n       static_cast\u003cuint32_t\u003e(uid()), static_cast\u003cuint32_t\u003e(pid()));\n-  const char* paths[] \u003d {path1.c_str(), path2.c_str()};\n+  const char* paths[] \u003d {path_v1.c_str(), path_v2_app.c_str(),\n+                         path_v2_system.c_str()};\n \n   for (const char* path : paths) {\n     char frozen \u003d \u00270\u0027;\n@@ -5063,8 +5067,8 @@ bool TracingServiceImpl::ProducerEndpointImpl::IsAndroidProcessFrozen() {\n       }\n     }\n   }\n-  PERFETTO_DLOG(\"Failed to read cgroup.freeze from [%s, %s]\", path1.c_str(),\n-                path2.c_str());\n+  PERFETTO_DLOG(\"Failed to read cgroup.freeze from [%s, %s, %s]\",\n+                path_v1.c_str(), path_v2_app.c_str(), path_v2_system.c_str());\n \n #endif\n   return false;\n```\n\nsolves the problem even for system apps (without the incremental, after launching settings, `am freeze com.android.settings --sticky` causes flush and start delays).",
+      "parentUuid": "743907d5_56534cf5",
+      "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098242a3_e8abe039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-10T19:02:56Z",
+      "side": 1,
+      "message": "Nice, thanks. I\u0027ve tested this and it seems perfetto is not stalled anymore by frozen apps.",
+      "revId": "3929a8b1044704ca4668b8f26da0c46eb04d2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
