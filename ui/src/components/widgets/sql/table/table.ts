@@ -42,7 +42,7 @@ export interface SimpleColumn {
   renderCell: (value: SqlValue, tableManager: LegacyTableManager) => m.Children;
 }
 
-function renderNumericCell(
+export function renderNumericCell(
   name: string,
   value: SqlValue,
   tableManager: LegacyTableManager,
