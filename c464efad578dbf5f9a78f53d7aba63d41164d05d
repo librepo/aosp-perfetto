@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a5af19_cfa65095",
+        "filename": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-01-10T15:12:40Z",
+      "side": 1,
+      "message": "I wonder if we could move this outside of the `if` to make sure that we set this in only one place?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "c464efad578dbf5f9a78f53d7aba63d41164d05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
