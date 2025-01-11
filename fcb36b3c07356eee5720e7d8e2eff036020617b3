@@ -53,6 +53,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824d625a_8871abd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-01-11T00:13:21Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand the hist trigger syntax, but this looks right from the perspective of event names.",
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce518150_0e2a69fe",
@@ -66,6 +83,30 @@
       "writtenOn": "2025-01-10T13:25:08Z",
       "side": 1,
       "message": "Some questions:\n1. Will these create multiple events for kernels that emit both syscore_resume \u0026 timekeeping_freeze or are they disjoint? (can this cause problems to the data consumers?)\n2. Is timekeeping_freeze more general, is it worth replacing the existing action with this? @simonmacm@google.com as well",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54f8583_ab1adec4",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-01-11T00:13:21Z",
+      "side": 1,
+      "message": "syscore_* is mutually exclusive with timekeeping_freeze. For any given suspend, only one of them will be emitted depending on S2RAM vs S2idle respectively. So, we don\u0027t need to worry about duplicate events.\n\nAlso, there is not more generic version of these events.\n\nBtw, it\u0027s not fully clear to me what the point of this synthetic event is, but assuming this is trying to count suspend entries, why not look for syscore_suspend for the S2RAM case? That\u0027s the start of suspend AFAIK.\n\nBut in the context of this patch, that\u0027s not relevant.",
+      "parentUuid": "ce518150_0e2a69fe",
       "range": {
         "startLine": 53,
         "startChar": 0,
