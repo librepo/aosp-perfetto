@@ -111,6 +111,30 @@
       ],
       "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3d5bbd_3524d6bb",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2025-01-13T20:09:07Z",
+      "side": 1,
+      "message": "might be misunderstanding your question, but the transition_id to base64_proto_id relationship is 1:n, not 1:1 so we can\u0027t just set the `C(\u0027transition_id\u0027 : \u003cbase64_proto_id\u003e)`\n\nor do you mean storing `base64_proto` directly here?",
+      "parentUuid": "a23811bc_632d4992",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 211,
+        "endChar": 55
+      },
+      "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
