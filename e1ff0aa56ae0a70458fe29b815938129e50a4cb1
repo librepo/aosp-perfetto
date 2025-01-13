@@ -40,6 +40,30 @@
       ],
       "revId": "e1ff0aa56ae0a70458fe29b815938129e50a4cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bede5c5_170cb338",
+        "filename": "src/protozero/message_arena.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3818176
+      },
+      "writtenOn": "2025-01-13T17:59:25Z",
+      "side": 0,
+      "message": "Sadly no, because the alignment is a property of the member rather than of its type, so such an assertion will fail.",
+      "parentUuid": "8de45e19_8b74cfea",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "e1ff0aa56ae0a70458fe29b815938129e50a4cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
