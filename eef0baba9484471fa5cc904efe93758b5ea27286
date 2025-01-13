@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c12fb3_cb57f8e7",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T19:38:39Z",
+      "side": 1,
+      "message": "This needs to be __intrinsic prefixed.",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c100ae2e_22b44988",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/winscope_tables.py",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\u0027__intrinsic_window_manager_shell_transition_protos\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23811bc_632d4992",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T19:38:39Z",
+      "side": 1,
+      "message": "Why is the proto this way round instead of having the transitions just referencing the id here? It\u0027s usually much preferred to have O(1) id joins instead of O(logn) as you have here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 211,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adaa3c6e_2e0b2b65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/winscope_tables.py",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "        C(\u0027base64_proto_id\u0027, CppOptional(CppUint32())),\n"
+            },
+            {
+              "path": "src/trace_processor/tables/winscope_tables.py",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/tables/winscope_tables.py",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "            \u0027base64_proto_id\u0027: \u0027String id for raw proto message\u0027,\n"
+            },
+            {
+              "path": "src/trace_processor/tables/winscope_tables.py",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
