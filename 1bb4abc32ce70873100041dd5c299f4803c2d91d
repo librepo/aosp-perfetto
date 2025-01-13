@@ -1,0 +1,397 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8421b3f8_9447d5f0",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/column_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Copy-paste? Should at least be 2024 right?",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7917ed7_136deb3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/column_controller.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21a06cd_b3a6435a",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "I think this could be readonly",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "734b5818_f604ce60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  private readonly queryState: QueryState \u003d {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83aacab_f889693d",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Maybe make this field name a bit clearer? Which plugin?",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01213a9a_ca7c7e93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/index.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "            sqlModulesPlugin: attrs.trace.plugins.getPlugin(SqlModulesPlugin),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cbb1a9_36535545",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Old comment?",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e964fd79_151dbdef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69988f30_1eab3902",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Maybe using .find here might be slightly more idomatic",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73128499_bd5f1793",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "            const col \u003d attrs.table.asSqlTable.columns.find(\n              (c) \u003d\u003e c.name \u003d\u003d\u003d colName,\n            );\n            if (col !\u003d\u003d undefined) {\n              Object.assign(attrs.joinState, emptyJoinState());\n              attrs.joinState.primaryJoinColumn \u003d col;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "            return;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928104c8_cdc406bf",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Could this live in the view function?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 30
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deaa564_44e2c019",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Does this need to live on this? COuldn\u0027t it just live in this function?",
+      "range": {
+        "startLine": 267,
+        "startChar": 9,
+        "endLine": 267,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ce8a46f_bb495efa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "    const linkedIdTables \u003d attrs.sqlModules.findAllTablesWithLinkedId(\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "            for (const t of linkedIdTables) {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "        linkedIdTables.map((t) \u003d\u003e m(\u0027option\u0027, t.name)),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "      linkedIdTables.length !\u003d\u003d 0 \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe08af5_e38a4b8e",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_explorer.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Change makes sense but the as is redundant now",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58bb622_90bce285",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-13T14:35:08Z",
+      "side": 1,
+      "message": "Interesting naming?",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "064b22fb_255ac58f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "      const inter \u003d allLinkedCols.filter((c) \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "      if (inter.length !\u003d\u003d 0) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
