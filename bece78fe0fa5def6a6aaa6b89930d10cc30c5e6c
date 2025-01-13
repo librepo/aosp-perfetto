@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80f0cd5_0c3fe535",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-13T13:56:18Z",
+      "side": 1,
+      "message": "(marking as resolved)",
+      "parentUuid": "9c5adfdc_5b97d5d2",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6280be7_54911ac5",
