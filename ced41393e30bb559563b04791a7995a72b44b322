@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4162161b_7bbc8702",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Amongst metrics.",
+      "parentUuid": "479e291f_5880808a",
+      "range": {
+        "startLine": 3188,
+        "startChar": 48,
+        "endLine": 3188,
+        "endChar": 53
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6ffc43_412b5bf9",
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef60a209_666806bc",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "I like include_key.",
+      "parentUuid": "8d6ffc43_412b5bf9",
+      "range": {
+        "startLine": 3199,
+        "startChar": 22,
+        "endLine": 3199,
+        "endChar": 33
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0af2e0e7_2249b9d7",
@@ -83,6 +131,30 @@
       "writtenOn": "2025-01-10T11:18:23Z",
       "side": 1,
       "message": "It doesn\u0027t parse + typo",
+      "range": {
+        "startLine": 3208,
+        "startChar": 38,
+        "endLine": 3208,
+        "endChar": 74
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283a77f6_fdabc0a1",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af2e0e7_2249b9d7",
       "range": {
         "startLine": 3208,
         "startChar": 38,
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8439fdbb_7dda4748",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "No I specifically don\u0027t want that. I don\u0027t want this proto to be bloated, it should be simple and let you do easy things easily.",
+      "parentUuid": "1b287343_0455bb3e",
+      "range": {
+        "startLine": 3210,
+        "startChar": 0,
+        "endLine": 3218,
+        "endChar": 43
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fb22243_6f4dfc7f",
         "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
         "patchSetId": 13
@@ -129,6 +225,30 @@
       "writtenOn": "2025-01-10T11:18:23Z",
       "side": 1,
       "message": "Are we sure sql shouldn\u0027t be {sql, columns}? Knowing the schema of source sounds like useful thing. (Also needed for the sake of explore page and being bidirectional)",
+      "range": {
+        "startLine": 3223,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 21
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8c3c4b_52969534",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We can find schema from SQL very easily (just need to prepare statement, don\u0027t even need to execute it) and dimensions/values below do a lot of heavy lifting for us anyway.",
+      "parentUuid": "2fb22243_6f4dfc7f",
       "range": {
         "startLine": 3223,
         "startChar": 0,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c2f006_26e7b87e",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fe4f0ca_c4fab1f9",
+      "range": {
+        "startLine": 3236,
+        "startChar": 22,
+        "endLine": 3236,
+        "endChar": 28
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7fd116_e779fac7",
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a25872_2e8b1922",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "6e7fd116_e779fac7",
+      "range": {
+        "startLine": 3240,
+        "startChar": 22,
+        "endLine": 3240,
+        "endChar": 45
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de714a7_08486065",
@@ -198,6 +366,30 @@
       "writtenOn": "2025-01-10T11:18:23Z",
       "side": 1,
       "message": "It seems good (for validation purposes) to have column names in SQL source for this purpose",
+      "range": {
+        "startLine": 3248,
+        "startChar": 18,
+        "endLine": 3248,
+        "endChar": 28
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6cc6b3_6050db6f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "I think it\u0027s fine as discussed above.",
+      "parentUuid": "3de714a7_08486065",
       "range": {
         "startLine": 3248,
         "startChar": 18,
@@ -233,6 +425,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40d6c979_be6b7182",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "IMO that\u0027s too low leve, people here should not care, these should be intuitive.\n\nAnd I don\u0027t want to do those until we need them (I\u0027m not convinced we will need them tbh).",
+      "parentUuid": "32042f7a_ce082d47",
+      "range": {
+        "startLine": 3252,
+        "startChar": 9,
+        "endLine": 3252,
+        "endChar": 17
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "744aaa9e_b3815298",
         "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
         "patchSetId": 13
@@ -244,6 +460,30 @@
       "writtenOn": "2025-01-10T11:18:23Z",
       "side": 1,
       "message": "Again, a case towards knowing sql result columns.",
+      "range": {
+        "startLine": 3271,
+        "startChar": 20,
+        "endLine": 3271,
+        "endChar": 34
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3243043a_1f1af41f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "But the execution engine will take care of that for people. It\u0027ll be hard error and people can use aliasing to deal with it.",
+      "parentUuid": "744aaa9e_b3815298",
       "range": {
         "startLine": 3271,
         "startChar": 20,
@@ -277,6 +517,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d483da_c61397f8",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59a8734a_f0500f55",
+      "range": {
+        "startLine": 3276,
+        "startChar": 0,
+        "endLine": 3277,
+        "endChar": 36
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a50ec5_5f4ae09c",
@@ -290,6 +554,30 @@
       "writtenOn": "2025-01-10T11:18:23Z",
       "side": 1,
       "message": "Shouldn\u0027t we just default to unaggregated?",
+      "range": {
+        "startLine": 3280,
+        "startChar": 0,
+        "endLine": 3280,
+        "endChar": 20
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231edfcf_f4f41b76",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:38:17Z",
+      "side": 1,
+      "message": "Yes that\u0027s what will happen but it\u0027s good hygine to leave unspecified as the first entry.",
+      "parentUuid": "22a50ec5_5f4ae09c",
       "range": {
         "startLine": 3280,
         "startChar": 0,
