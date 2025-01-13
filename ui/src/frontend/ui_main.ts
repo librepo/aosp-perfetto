@@ -295,6 +295,26 @@ export class UiMainPerTrace implements m.ClassComponent {
         defaultHotkey: '[',
       },
       {
+        id: 'perfetto.FindSliceByRootTableAndId',
+        name: 'Find slice by root table and ID',
+        callback: async () => {
+          const rootTableName = await trace.omnibox.prompt(
+            'Enter root table name',
+          );
+
+          if (rootTableName === undefined) {
+            return;
+          }
+
+          const id = await trace.omnibox.prompt('Enter ID');
+
+          if (id === undefined) return;
+          const num = Number(id);
+
+          trace.selection.selectSqlEvent(rootTableName, num);
+        },
+      },
+      {
         id: 'perfetto.SelectAll',
         name: 'Select all',
         callback: () => {
