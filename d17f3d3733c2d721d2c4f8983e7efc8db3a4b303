@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa907ab_6cdfdc7c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T15:39:07Z",
+      "side": 1,
+      "message": "This should have some indication that it\u0027s the linux device frequency track.",
+      "range": {
+        "startLine": 3923,
+        "startChar": 39,
+        "endLine": 3923,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0545a96c_4d4e12e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3923,
+                "startChar": 0,
+                "endLine": 3924,
+                "endChar": 0
+              },
+              "replacement": "        return base::StackString\u003c255\u003e(\"device %.*s\", int(dev_name.size()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d17f3d3733c2d721d2c4f8983e7efc8db3a4b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
