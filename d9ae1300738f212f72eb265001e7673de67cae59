@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6772ccfc_b3c9146f",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-13T10:28:55Z",
+      "side": 1,
+      "message": "the cpu_counter_track table has `cpu` and `machine_id` columns. Updated the predicate accordingly.",
+      "parentUuid": "45b7ce24_f1fafecc",
+      "range": {
+        "startLine": 431,
+        "startChar": 16,
+        "endLine": 431,
+        "endChar": 19
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32fc52a_4f37dba7",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf07425_4de56fee",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-13T10:28:55Z",
+      "side": 1,
+      "message": "cpu_counter_track now only has `cpu` (and this is *not* an alias of `ucpu`) and `machine_id` so the predicate needs to have both (and ifnull(machine_id, 0) to make it able to be compared using \u003d).",
+      "parentUuid": "c32fc52a_4f37dba7",
+      "range": {
+        "startLine": 436,
+        "startChar": 35,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23863cdb_6cae4c74",
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4235e5b_cb714b62",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-13T10:28:55Z",
+      "side": 1,
+      "message": "The optional `(machine cpu.machine)` label is added to make it unique.",
+      "parentUuid": "23863cdb_6cae4c74",
+      "range": {
+        "startLine": 457,
+        "startChar": 18,
+        "endLine": 457,
+        "endChar": 42
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5b390b_fa7f333e",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-07-29T10:34:26Z",
       "side": 1,
       "message": "Might need to include the machine ID somewhere in this title",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2045ffef_a548a6f0",
+        "filename": "ui/src/core_plugins/cpu_slices/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-13T10:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5b390b_fa7f333e",
       "range": {
         "startLine": 38,
         "startChar": 0,
