@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e71938_db9bb96e",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T16:57:34Z",
+      "side": 1,
+      "message": "memory usage *of the process* over time",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 55
+      },
+      "revId": "123e69852bff7ea01b6783ebb75add7c7693d6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfa5a62_c1200922",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T16:57:34Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 194,
+        "startChar": 39,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8354bef7_850c8730",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/metrics.proto",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "  //  3) Compute dropped frames during a layout while scrolling\n"
+            }
+          ]
+        }
+      ],
+      "revId": "123e69852bff7ea01b6783ebb75add7c7693d6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cb62fc_ab83efc7",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T16:57:34Z",
+      "side": 1,
+      "message": "I would mention what is the point for this (and generally having two data sources)",
+      "range": {
+        "startLine": 196,
+        "startChar": 67,
+        "endLine": 197,
+        "endChar": 42
+      },
+      "revId": "123e69852bff7ea01b6783ebb75add7c7693d6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51b419b_76c1b86c",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T16:57:34Z",
+      "side": 1,
+      "message": "I would mention that other columns can still be propagated, i.e so that we can see how things were changing per CUJ",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "123e69852bff7ea01b6783ebb75add7c7693d6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac737f4_2c8e24f5",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T16:57:34Z",
+      "side": 1,
+      "message": "Mention that it\u0027s for counter data",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 50
+      },
+      "revId": "123e69852bff7ea01b6783ebb75add7c7693d6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
