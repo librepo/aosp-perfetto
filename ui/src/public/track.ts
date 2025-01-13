@@ -101,6 +101,12 @@ export interface TrackDescriptor {
   readonly chips?: ReadonlyArray<string>;
 
   readonly pluginId?: string;
+
+  // This is a string that defines the 'namespace' of ids on this track. Given
+  // the dataset from this track, we can filter tracks using this namespace and
+  // then use the dataset to build a union query that can to resolve a track uri
+  // for this event. The id should just be what's passed in.
+  readonly rootTable?: string;
 }
 
 /**
