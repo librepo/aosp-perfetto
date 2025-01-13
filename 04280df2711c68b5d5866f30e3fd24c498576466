@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8770129_264ec64c",
+        "filename": "src/trace_processor/metrics/sql/android/trusty_tee_cpu_timeline.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-01-13T19:50:58Z",
+      "side": 1,
+      "message": "can we add a name for this CPU timeline?\nalso I am not sure this will work. For Perfetto to show it all the time, shouldn\u0027t this be integrated as a metric lioke what was done in aosp/1956442",
+      "fixSuggestions": [
+        {
+          "fixId": "b2275e36_44fdede7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/trusty_tee_cpu_timeline.sql",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "  \u0027Trusty Tee CPU Timeline\u0027 AS name,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04280df2711c68b5d5866f30e3fd24c498576466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
