@@ -34,6 +34,24 @@
       ],
       "revId": "04280df2711c68b5d5866f30e3fd24c498576466",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c58a5d_eb426091",
+        "filename": "src/trace_processor/metrics/sql/android/trusty_tee_cpu_timeline.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-01-13T19:54:05Z",
+      "side": 1,
+      "message": "it\u0027d be actually best to update the existing metric so that we don\u0027t keep an outdated one.",
+      "parentUuid": "c8770129_264ec64c",
+      "revId": "04280df2711c68b5d5866f30e3fd24c498576466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
