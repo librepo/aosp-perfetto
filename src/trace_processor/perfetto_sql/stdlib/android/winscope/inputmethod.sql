@@ -21,8 +21,6 @@ CREATE PERFETTO VIEW android_inputmethod_clients(
   ts TIMESTAMP,
   -- Extra args parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG
 ) AS
@@ -30,7 +28,6 @@ SELECT
   id,
   ts,
   arg_set_id,
-  base64_proto,
   base64_proto_id
 FROM __intrinsic_inputmethod_clients;
 
@@ -42,8 +39,6 @@ CREATE PERFETTO VIEW android_inputmethod_manager_service(
   ts TIMESTAMP,
   -- Extra args parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG
 ) AS
@@ -51,7 +46,6 @@ SELECT
   id,
   ts,
   arg_set_id,
-  base64_proto,
   base64_proto_id
 FROM __intrinsic_inputmethod_manager_service;
 
@@ -63,8 +57,6 @@ CREATE PERFETTO VIEW android_inputmethod_service(
   ts TIMESTAMP,
   -- Extra args parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG
 ) AS
@@ -72,6 +64,5 @@ SELECT
   id,
   ts,
   arg_set_id,
-  base64_proto,
   base64_proto_id
 FROM __intrinsic_inputmethod_service;

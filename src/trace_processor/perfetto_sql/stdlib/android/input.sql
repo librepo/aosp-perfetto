@@ -301,8 +301,6 @@ CREATE PERFETTO VIEW android_key_events(
   ts TIMESTAMP,
   -- Details of the input event parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG
 ) AS
@@ -311,7 +309,6 @@ SELECT
   event_id,
   ts,
   arg_set_id,
-  base64_proto,
   base64_proto_id
 FROM __intrinsic_android_key_events;
 
@@ -326,8 +323,6 @@ CREATE PERFETTO VIEW android_motion_events(
   ts TIMESTAMP,
   -- Details of the input event parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG
 ) AS
@@ -336,7 +331,6 @@ SELECT
   event_id,
   ts,
   arg_set_id,
-  base64_proto,
   base64_proto_id
 FROM __intrinsic_android_motion_events;
 
@@ -348,8 +342,6 @@ CREATE PERFETTO VIEW android_input_event_dispatch(
   event_id LONG,
   -- Details of the input event parsed from the proto message
   arg_set_id ARGSETID,
-  -- Raw proto message encoded in base64
-  base64_proto STRING,
   -- String id for raw proto message
   base64_proto_id LONG,
   -- Vsync ID that identifies the state of the windows during which the dispatch decision was made
@@ -361,7 +353,6 @@ SELECT
   id,
   event_id,
   arg_set_id,
-  base64_proto,
   base64_proto_id,
   vsync_id,
   window_id
