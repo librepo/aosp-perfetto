@@ -46,6 +46,30 @@
       },
       "revId": "24694a18710a2c29dc056883572674f8be3079c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "682960f1_567a7b35",
+        "filename": "tools/truncate_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-13T17:05:57Z",
+      "side": 1,
+      "message": "\u003e Specifically any trace where for whatever reason there is a data source that emits few events with big time jumps (e.g. sysprop poller), and all the rest happens later in trace file order.\n\nI think that should still be OK no? If we require a full sort with mmap, then it will still be fine.\n\n\u003e Without even mentioning using other clocks reather than the default clock domain (maybe I should just ignore it if there is any clock spcified)\n\nWhat I was proposing is post time conversion.",
+      "parentUuid": "952fa35b_eeeec80c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "24694a18710a2c29dc056883572674f8be3079c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
