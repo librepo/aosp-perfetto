@@ -16,6 +16,75 @@
       "message": "@mayzner@google.com please make sure that the dependency on SqlModules plugin is something we can support.",
       "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc94bb6f_39169ac7",
+        "filename": "ui/src/components/widgets/sql/table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T10:27:38Z",
+      "side": 1,
+      "message": "please just copy this function to your own code, let\u0027s not create a dependency for such a small util function.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 1
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd274cdf_3cdf5db1",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T10:27:38Z",
+      "side": 1,
+      "message": "Why do you do this? Why don\u0027t you just take a table description of stdlib table?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6280be7_54911ac5",
+        "filename": "ui/src/widgets/sql_ref.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-13T10:27:38Z",
+      "side": 1,
+      "message": "m.Children is the approach we are taking in perfetto/ui. Here and below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
