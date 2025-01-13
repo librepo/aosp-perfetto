@@ -294,6 +294,25 @@ export class UiMainPerTrace implements m.ClassComponent {
         callback: () => trace.flows.moveByFocusedFlow('Backward'),
         defaultHotkey: '[',
       },
+
+      // Provides a test bed for resolving events using a SQL table name and ID
+      // which is used in deep-linking.
+      {
+        id: 'perfetto.SelectEventByTableNameAndId',
+        name: 'Select event by table name and ID',
+        callback: async () => {
+          const rootTableName = await trace.omnibox.prompt('Enter table name');
+          if (rootTableName === undefined) return;
+
+          const id = await trace.omnibox.prompt('Enter ID');
+          if (id === undefined) return;
+
+          const num = Number(id);
+          if (isNaN(num)) return;
+
+          trace.selection.selectSqlEvent(rootTableName, num);
+        },
+      },
       {
         id: 'perfetto.SelectAll',
         name: 'Select all',
