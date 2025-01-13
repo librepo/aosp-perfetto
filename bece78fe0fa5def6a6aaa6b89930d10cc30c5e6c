@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f57890_31ebebb7",
+        "filename": "ui/src/components/widgets/sql/table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-13T11:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc94bb6f_39169ac7",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 1
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd274cdf_3cdf5db1",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c5adfdc_5b97d5d2",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-13T11:22:53Z",
+      "side": 1,
+      "message": "Because this table doesn\u0027t come from the stdlib. The table was created by the Chrome Scroll Jank plugin (https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/plugins/org.chromium.ChromeScrollJank/scroll_timeline_track.ts;l\u003d197;drc\u003da94c6ee6b7605ea1994dd9fe4a600173676f8345). If there\u0027s an easy way to retrieve / automatically construct the description for the table, I\u0027d love to use it instead of creating it manually. I suspect I\u0027d still need to customize the `id` column though.",
+      "parentUuid": "cd274cdf_3cdf5db1",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6280be7_54911ac5",
         "filename": "ui/src/widgets/sql_ref.ts",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2025-01-13T10:27:38Z",
       "side": 1,
       "message": "m.Children is the approach we are taking in perfetto/ui. Here and below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "bece78fe0fa5def6a6aaa6b89930d10cc30c5e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9de2379_5eadac5c",
+        "filename": "ui/src/widgets/sql_ref.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-13T11:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6280be7_54911ac5",
       "range": {
         "startLine": 30,
         "startChar": 24,
