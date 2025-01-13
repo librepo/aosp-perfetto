@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de45e19_8b74cfea",
+        "filename": "src/protozero/message_arena.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-13T16:53:09Z",
+      "side": 0,
+      "message": "can this become\n```\nstatic_assert(\n    alignof(decltype(blocks_.front().storage[0])) \u003e\u003d alignof(Message),\n    \"MessageArea\u0027s storage is not properly aligned\");    \n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76ddd698_af294e6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/protozero/message_arena.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "MessageArena::~MessageArena() {\n  // This is a sanity check to ensure that the storage is properly aligned.\n  // If this fails, it means that the Message class has been changed in a way\n  // that is incompatible with the MessageArena implementation.\n  static_assert(\n      alignof(decltype(blocks_.front().storage[0])) \u003e\u003d alignof(Message),\n      \"MessageArea\u0027s storage is not properly aligned\");\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1ff0aa56ae0a70458fe29b815938129e50a4cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
