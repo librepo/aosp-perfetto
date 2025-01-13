@@ -93,6 +93,7 @@ ARGS_WITH_DEFAULTS_TABLE = Table(
         C('string_value', CppOptional(CppString())),
         C('real_value', CppOptional(CppDouble())),
         C('value_type', CppString()),
+        C('group_id', CppOptional(CppUint32())),
     ])
 
 DESCENDANT_SLICE_TABLE = Table(
