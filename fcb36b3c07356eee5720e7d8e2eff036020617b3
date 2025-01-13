@@ -115,6 +115,30 @@
       },
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1024d50e_4ac50e6a",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-13T16:02:21Z",
+      "side": 1,
+      "message": "I see, thanks. Please add a comment clarifying what these tracpoints are tracking and that they are mutually exclusive.\n\nRe the point of the synthetic event: it\u0027s a filtered version of suspend_resume to avoid producing too much data and bloating the trace buffers. AFAIK the choice of syscore_resume vs syscore_suspend was done because the act of suspending takes time during which the system is awake (and therefore we don\u0027t want to count it as suspended). But @simonmacm@google.com is more familiar with the selection here.",
+      "parentUuid": "c54f8583_ab1adec4",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
