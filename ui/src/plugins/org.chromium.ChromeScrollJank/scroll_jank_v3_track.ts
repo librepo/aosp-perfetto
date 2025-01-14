@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NamedRow} from '../../components/tracks/named_slice_track';
 import {Slice} from '../../public/track';
 import {
+  CustomSqlSliceRow,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../components/tracks/custom_sql_table_slice_track';
@@ -44,7 +44,7 @@ export class ScrollJankV3Track extends CustomSqlTableSliceTrack {
     };
   }
 
-  rowToSlice(row: NamedRow): Slice {
+  rowToSlice(row: CustomSqlSliceRow): Slice {
     const slice = super.rowToSlice(row);
 
     let stage = slice.title.substring(0, slice.title.indexOf(JANK_SLICE_NAME));

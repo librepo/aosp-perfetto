@@ -59,6 +59,7 @@ export interface SqlDataSource {
 export interface SliceColumnMapping {
   readonly ts: string;
   readonly dur: string;
+  readonly threadDur: string;
   readonly name: string;
 }
 
@@ -99,7 +100,8 @@ async function createPerfettoTableForTrack(
   columns: Partial<SliceColumnMapping> = {},
   argColumns: string[] = [],
 ) {
-  const {ts = 'ts', dur = 'dur', name = 'name'} = columns;
+  // 'thread_dur' defaults to null, unless the caller passes another mapping.
+  const {ts = 'ts', dur = 'dur', threadDur = 'null', name = 'name'} = columns;
 
   // If the view has clashing names (e.g. "name" coming from joining two
   // different tables, we will see names like "name_1", "name_2", but they
@@ -116,6 +118,7 @@ async function createPerfettoTableForTrack(
       select
         ${ts} as ts,
         ifnull(cast(${dur} as int), -1) as dur,
+        cast(${threadDur} as int) as threadDur,
         printf('%s', ${name}) as name
         ${argColumns.length > 0 ? ',' : ''}
         ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',\n')}

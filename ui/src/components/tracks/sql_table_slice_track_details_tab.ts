@@ -24,6 +24,7 @@ import {
   ColumnType,
   durationFromSql,
   LONG,
+  LONG_NULL,
   STR,
   timeFromSql,
 } from '../../trace_processor/query_result';
@@ -72,6 +73,7 @@ export class SqlTableSliceTrackDetailsPanel implements TrackEventDetailsPanel {
     name: string;
     ts: time;
     dur: duration;
+    threadDur: duration | null;
     args: {[key: string]: ColumnType};
   };
   // We will try to interpret the arguments as references into well-known
@@ -187,12 +189,14 @@ export class SqlTableSliceTrackDetailsPanel implements TrackEventDetailsPanel {
     const row = queryResult.firstRow({
       ts: LONG,
       dur: LONG,
+      threadDur: LONG_NULL,
       name: STR,
     });
     this.data = {
       name: row.name,
       ts: Time.fromRaw(row.ts),
       dur: row.dur,
+      threadDur: row.threadDur,
       args: {},
     };
 
@@ -230,6 +234,10 @@ export class SqlTableSliceTrackDetailsPanel implements TrackEventDetailsPanel {
       'Name': this.data['name'] as string,
       'Start time': m(Timestamp, {ts: timeFromSql(this.data['ts'])}),
       'Duration': m(DurationWidget, {dur: durationFromSql(this.data['dur'])}),
+      'Thread duration':
+        this.data['threadDur'] !== null
+          ? m(DurationWidget, {dur: durationFromSql(this.data['threadDur'])})
+          : undefined,
       'Slice id': `${this.tableName}[${this.eventId}]`,
     });
     details.push(this.renderThreadStateInfo());

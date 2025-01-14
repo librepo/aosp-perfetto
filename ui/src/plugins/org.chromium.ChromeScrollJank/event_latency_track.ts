@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NamedRow} from '../../components/tracks/named_slice_track';
 import {Slice} from '../../public/track';
 import {
+  CustomSqlSliceRow,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../components/tracks/custom_sql_table_slice_track';
@@ -40,7 +40,7 @@ export class EventLatencyTrack extends CustomSqlTableSliceTrack {
     };
   }
 
-  rowToSlice(row: NamedRow): Slice {
+  rowToSlice(row: CustomSqlSliceRow): Slice {
     const baseSlice = super.rowToSlice(row);
     if (baseSlice.title === JANKY_LATENCY_NAME) {
       return {...baseSlice, colorScheme: JANK_COLOR};

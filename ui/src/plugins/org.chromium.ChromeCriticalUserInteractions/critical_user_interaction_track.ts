@@ -12,10 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NAMED_ROW} from '../../components/tracks/named_slice_track';
 import {LONG, NUM, STR} from '../../trace_processor/query_result';
 import {Slice} from '../../public/track';
 import {
+  CUSTOM_SQL_SLICE_ROW,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../components/tracks/custom_sql_table_slice_track';
@@ -30,7 +30,7 @@ export const CRITICAL_USER_INTERACTIONS_KIND =
   'org.chromium.CriticalUserInteraction.track';
 
 export const CRITICAL_USER_INTERACTIONS_ROW = {
-  ...NAMED_ROW,
+  ...CUSTOM_SQL_SLICE_ROW,
   scopedId: NUM,
   type: STR,
 };

@@ -48,6 +48,7 @@ export class AddDebugTrackMenu
   renderParams: {
     ts: string;
     dur: string;
+    threadDur: string;
     name: string;
     value: string;
     pivot: string;
@@ -68,12 +69,18 @@ export class AddDebugTrackMenu
       if (name === 'dur') {
         return '0';
       }
+      // Debug tracks support data without thread_dur, in which case it's
+      // treated as 'null'.
+      if (name === 'thread_dur') {
+        return 'null';
+      }
       return this.columns[0];
     };
 
     this.renderParams = {
       ts: chooseDefaultOption('ts'),
       dur: chooseDefaultOption('dur'),
+      threadDur: chooseDefaultOption('thread_dur'),
       name: chooseDefaultOption('name'),
       value: chooseDefaultOption('value'),
       pivot: '',
@@ -123,7 +130,9 @@ export class AddDebugTrackMenu
   }
 
   view(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
-    const renderSelect = (name: 'ts' | 'dur' | 'name' | 'value' | 'pivot') => {
+    const renderSelect = (
+      name: 'ts' | 'dur' | 'threadDur' | 'name' | 'value' | 'pivot',
+    ) => {
       const options = [];
 
       if (name === 'pivot') {
@@ -153,6 +162,15 @@ export class AddDebugTrackMenu
           ),
         );
       }
+      if (name === 'threadDur') {
+        options.push(
+          m(
+            'option',
+            {selected: this.renderParams[name] === 'null' ? true : undefined},
+            m('i', 'null'),
+          ),
+        );
+      }
       return [
         m(FormLabel, {for: name}, name),
         m(
@@ -178,6 +196,7 @@ export class AddDebugTrackMenu
               const sliceColumns: SliceColumnMapping = {
                 ts: this.renderParams.ts,
                 dur: this.renderParams.dur,
+                threadDur: this.renderParams.threadDur,
                 name: this.renderParams.name,
               };
               if (this.renderParams.pivot) {
@@ -255,6 +274,7 @@ export class AddDebugTrackMenu
       this.renderTrackTypeSelect(),
       renderSelect('ts'),
       this.trackType === 'slice' && renderSelect('dur'),
+      this.trackType === 'slice' && renderSelect('threadDur'),
       this.trackType === 'slice' && renderSelect('name'),
       this.trackType === 'counter' && renderSelect('value'),
       renderSelect('pivot'),

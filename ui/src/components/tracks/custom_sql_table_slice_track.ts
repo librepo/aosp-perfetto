@@ -12,15 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath as BIMath} from '../../base/bigint_math';
+import {clamp} from '../../base/math_utils';
 import {generateSqlWithInternalLayout} from '../sql_utils/layout';
-import {NAMED_ROW, NamedRow, NamedSliceTrack} from './named_slice_track';
+import {NamedSliceTrack} from './named_slice_track';
+import {THREAD_SLICE_ROW} from './thread_slice_track';
 import {createView} from '../../trace_processor/sql_utils';
 import {Slice} from '../../public/track';
 import {AsyncDisposableStack} from '../../base/disposable_stack';
 import {sqlNameSafe} from '../../base/string_utils';
 import {Trace} from '../../public/trace';
 import {Dataset, SourceDataset} from '../../trace_processor/dataset';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
+import {LONG, LONG_NULL, NUM, STR} from '../../trace_processor/query_result';
 
 export interface CustomSqlTableDefConfig {
   sqlTableName: string;
@@ -28,9 +31,12 @@ export interface CustomSqlTableDefConfig {
   whereClause?: string;
 }
 
+export const CUSTOM_SQL_SLICE_ROW = THREAD_SLICE_ROW;
+export type CustomSqlSliceRow = typeof CUSTOM_SQL_SLICE_ROW;
+
 export abstract class CustomSqlTableSliceTrack extends NamedSliceTrack<
   Slice,
-  NamedRow
+  CustomSqlSliceRow
 > {
   protected readonly tableName;
 
@@ -39,12 +45,18 @@ export abstract class CustomSqlTableSliceTrack extends NamedSliceTrack<
     this.tableName = `customsqltableslicetrack_${sqlNameSafe(uri)}`;
   }
 
-  getRowSpec(): NamedRow {
-    return NAMED_ROW;
+  getRowSpec(): CustomSqlSliceRow {
+    return CUSTOM_SQL_SLICE_ROW;
   }
 
-  rowToSlice(row: NamedRow): Slice {
-    return this.rowToSliceBase(row);
+  rowToSlice(row: CustomSqlSliceRow): Slice {
+    const namedSlice = this.rowToSliceBase(row);
+    if (row.dur > 0n && row.threadDur !== null) {
+      const fillRatio = clamp(BIMath.ratio(row.threadDur, row.dur), 0, 1);
+      return {...namedSlice, fillRatio};
+    } else {
+      return namedSlice;
+    }
   }
 
   // TODO(stevegolton): We should just make this return a dataset going forward,
@@ -86,6 +98,7 @@ export abstract class CustomSqlTableSliceTrack extends NamedSliceTrack<
         name: STR,
         ts: LONG,
         dur: LONG,
+        thread_dur: LONG_NULL,
       },
     });
   }
