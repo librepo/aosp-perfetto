@@ -92,6 +92,30 @@
       ],
       "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f9199d_26884391",
+        "filename": "ui/src/frontend/viewer_page/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T18:16:23Z",
+      "side": 1,
+      "message": "Removed in a future PS.",
+      "parentUuid": "5c0fc793_af57c923",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

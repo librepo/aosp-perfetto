@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77bb202_fe675433",
+        "filename": "ui/src/core/track_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T18:16:23Z",
+      "side": 1,
+      "message": "It\u0027s redundant, and usually I\u0027d omit, but in this case I think it\u0027s actually a little clearer.",
+      "parentUuid": "13c90a93_78e22605",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a67a4653_2f206fde",
@@ -133,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07c94df_2247e71a",
+        "filename": "ui/src/frontend/viewer_page/notes_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T18:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67a4653_2f206fde",
+      "range": {
+        "startLine": 450,
+        "startChar": 10,
+        "endLine": 450,
+        "endChar": 42
+      },
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4881e27b_18c5a8c5",
@@ -200,6 +248,30 @@
           ]
         }
       ],
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1172e3ba_2e194ae5",
+        "filename": "ui/src/frontend/viewer_page/track_tree_view.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T18:16:23Z",
+      "side": 1,
+      "message": "When no tracks match the filter, the EmptyState widget is rendered instead of the VirtualOverlayCanvas. For various reasons it\u0027s more convenient to do it this way rather than rendering it inside the VOC or something.\n\nThis code is required to re-hook up the ZonedInteractionHandler with the canvas interaction target element if it\u0027s removed and re-added. I think it also makes the code more robust to future changes to view(), as we no longer assume the interaction target DOM element is always going to be present and will never change.\n\nI\u0027ll fix the cliff hanger comment 😊",
+      "parentUuid": "4881e27b_18c5a8c5",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 5
+      },
       "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
