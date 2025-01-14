@@ -75,7 +75,8 @@ export class WattsonEstimateSelectionAggregator
         SELECT
         '${estimateTrack}' as name,
         ROUND(SUM(${estimateTrack}_mw * dur) / ${duration}, 2) as power,
-        ROUND(SUM(${estimateTrack}_mw * dur) / 1000000000, 2) as energy
+        ROUND(SUM(${estimateTrack}_mw * dur) / 1000000000, 2) as energy,
+        (ROUND(SUM(${estimateTrack}_mw * dur) / 1000000000) / ROUND(SUM(${estimateTrack}_mw * dur), 2) as percent_energy_total
         FROM _windowed_cpuss_estimate
       `;
     });
@@ -104,6 +105,13 @@ export class WattsonEstimateSelectionAggregator
         kind: 'NUMBER',
         columnConstructor: Float64Array,
         columnId: 'energy',
+        sum: true,
+      },
+      {
+        title: 'Percent of total energy',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'percent_energy_total',
         sum: true,
       },
     ];
