@@ -59,11 +59,13 @@ class PERFETTO_EXPORT_COMPONENT ServiceIPCHost {
   virtual bool Start(const std::vector<std::string>& producer_socket_names,
                      const char* consumer_socket_name) = 0;
 
-  // Like the above, but takes two file descriptors to already bound sockets.
-  // This is used when building as part of the Android tree, where init opens
-  // and binds the socket beore exec()-ing us.
+  // Like the above, but takes two file descriptors to already bound sockets and
+  // takes an optional guest producer socket name for virtualized environment
+  // support. This is used when building as part of the Android tree, where
+  // init opens and binds the socket beore exec()-ing us.
   virtual bool Start(base::ScopedSocketHandle producer_socket_fd,
-                     base::ScopedSocketHandle consumer_socket_fd) = 0;
+                     base::ScopedSocketHandle consumer_socket_fd,
+                     const char* guest_producer_socket_name) = 0;
 
   // Allows callers to supply preconstructed Hosts.
   virtual bool Start(std::unique_ptr<ipc::Host> producer_host,
