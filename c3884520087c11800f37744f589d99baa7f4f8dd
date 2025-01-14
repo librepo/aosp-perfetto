@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16b56ea_e502ada2",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T18:55:45Z",
+      "side": 1,
+      "message": "This is changing the semantic: we want `DoneParsing` to be called regardless of whether there was a parse error AFAIK",
+      "range": {
+        "startLine": 155,
+        "startChar": 60,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d84013c3_9a5a08e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  auto status \u003d bug_report_.file.DecompressLines(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "      });\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "  RETURN_IF_ERROR(status);\n  std::vector\u003cTimestampedAndroidLogEvent\u003e logcat_events \u003d\n      std::move(reader.log_reader()).ConsumeBufferedEvents();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "    auto status \u003d log_file.file.DecompressLines(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "        });\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(status);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3884520087c11800f37744f589d99baa7f4f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
