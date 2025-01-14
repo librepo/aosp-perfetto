@@ -22,6 +22,30 @@
       },
       "revId": "6ebdbe8c4e4f4c148f8ecab253f675ee1370a87a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6856f03b_b023f83b",
+        "filename": "protos/perfetto/config/gpu/gpu_renderstages_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2022485
+      },
+      "writtenOn": "2025-01-14T19:43:34Z",
+      "side": 1,
+      "message": "changed to full_loadstore and default to false.",
+      "parentUuid": "0a11bf94_47490c99",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 45
+      },
+      "revId": "6ebdbe8c4e4f4c148f8ecab253f675ee1370a87a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
