@@ -3184,10 +3184,190 @@ message TraceAnalysisStats {
   repeated Stat stat = 1;
 }
 
+message StructuredQuery {
+  // Table in SQL module.
+  message Table {
+    optional string table_name = 1;
+    optional string include_key = 2;
+  }
+
+  // Pure convinience for a usecase I expect to be used in 90% of cases.
+  message SimpleSlices {
+    optional string slice_name_glob = 1;
+    optional string thread_name_glob = 2;
+    optional string process_name_glob = 3;
+    optional string track_name_glob = 4;
+
+    optional string slice_name_alias = 5;
+    optional string thread_name_alias = 6;
+    optional string process_name_alias = 7;
+    optional string track_name_alias = 8;
+  }
+
+  // Performs a "time-based" intersection of data from `base` with multiple
+  // sets of intervals.
+  //
+  // # Examples
+  // The best way to understand this operator is through example usecases
+  //  1) Compute the CPU usage during some CUJs:
+  //    * `base` points to a structured query contain CPU scheduling data.
+  //    * `interval_intersect` points to a structured query containing the
+  //       CUJ boundaries.
+  //  2) Compute the memory usage during an app startup
+  //    * `base` points to a structured query contain the memory usage over
+  //       time.
+  //    * `interval_intersect` points to a structued query containing the app
+  //      startups.
+  //  3) Compute dropped frames during an layout while scrolling
+  //    * `base` points to a strucuted query containing the dropped frames
+  //       over time.
+  //    * `interval_intersect` points to two structured queries: the first
+  //      containing the layout intervals, the second containing the scroll
+  //      intervals.
+  //
+  // # Schema
+  //  1) Every structured query in `interval_intersect` must have both `ts` and
+  //     `dur` columns.
+  //  2) The structured query in `base` must either have:
+  //    * Both `ts` and `dur` columns. In this case, the `base` interval
+  //      must overlap with one interval from each of `interval_intersect`
+  //      to be included.
+  //    * `ts` column without `dur` column. In this case, the `base`
+  //      timestmap must lie *between* one interval from each of
+  //      `interval_intersect` to be included.
+  //
+  // # Handling of `dur`
+  // The `dur` column is treated specially. It is changed to have the amount of
+  // time for which intervals in `base` overlaps with all structured queries in
+  // `interval_intersect`.
+  //
+  // # Overlap with multiple intervals
+  // If one row in `base` overlaps with *multiple* sets of intervals from each
+  // structured query in `interval_intersect`, then *multiple* rows will be
+  // produced, one for each sets of overlaps.
+  message IntervalIntersect {
+    optional StructuredQuery base = 1;
+    repeated StructuredQuery interval_intersect = 2;
+  }
+
+  optional string id = 1;
+
+  oneof source {
+    Table table = 2;
+    string sql = 3;
+    SimpleSlices simple_slices = 4;
+
+    StructuredQuery nested_query = 5;
+    string nested_query_id = 6;
+
+    IntervalIntersect interval_intersect = 7;
+  }
+
+  // Classic filtering proto.
+  message Filter {
+    optional string column_name = 1;
+
+    enum Operator {
+      UNKNOWN = 0;
+      EQUAL = 1;
+      NOT_EQUAL = 2;
+      LESS_THAN = 3;
+      LESS_THAN_EQUAL = 4;
+      GREATER_THAN = 5;
+      GREATER_THAN_EQUAL = 6;
+      GLOB = 7;
+    }
+    optional Operator operator = 2;
+
+    // Repeated as these will all be OR-ed together.
+    repeated string string_rhs = 3;
+    repeated double double_rhs = 4;
+    repeated int64 int64_rhs = 5;
+  }
+  repeated Filter filters = 8;
+
+  message GroupBy {
+    repeated string column_names = 1;
+
+    message Aggregate {
+      enum Op {
+        UNSPECIFIED = 0;
+        COUNT = 1;
+        SUM = 2;
+        MIN = 3;
+        MAX = 4;
+        MEAN = 5;
+        MEDIAN = 6;
+        DURATION_WEIGHTED_MEAN = 7;
+      }
+      optional string column_name = 1;
+      optional Op op = 2;
+    }
+    repeated Aggregate aggregates = 2;
+  }
+  repeated GroupBy group_by = 9;
+
+  message Alias {
+    optional string column_name = 1;
+    optional string alias = 2;
+  }
+  repeated Alias aliases = 10;
+}
+
+message TraceMetricV2Spec {
+  // Opaque id, can be any string, needs to not clash.
+  optional string id = 1;
+
+  repeated string dimensions = 2;
+
+  optional string value = 3;
+
+  optional StructuredQuery query = 4;
+}
+
+message TraceMetricV2SpecFile {
+  repeated TraceMetricV2Spec v2_metric = 1;
+}
+
+// Root message containing all the values for a single v2 trace-based metric.
+message TraceMetricV2 {
+  // The values corresponding to all the sets of dimensions present
+  // in the trace.
+  message MetricValue {
+    // The value of the metric associated with the `dimensions`.
+    optional double value = 1;
+
+    // The dimensions that `value` should be associated with. The order of
+    // dimensions matches precisely the order of dimension names given by
+    // `dimension_names` below.
+    message Dimension {
+      oneof value_oneof {
+        string string_value = 1;
+        int64 int64_value = 2;
+        double double_value = 3;
+      }
+    }
+    repeated Dimension dimension = 2;
+  }
+  repeated MetricValue value = 1;
+
+  optional TraceMetricV2Spec spec = 2;
+}
+
 // Root message for all Perfetto-based metrics.
-//
-// Next id: 78
 message TraceMetrics {
+  // The single proto used for all v2 trace-based metrics.
+  repeated TraceMetricV2 v2_metric = 79;
+
+  // Everything below this point corresponds to protos for v1 metrics.
+  // The v1 system is "soft" deprecated: no new metrics are allowed but
+  // we still fully support any existing metrics written using this
+  // system.
+  //
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
+
+  // Metrics which were later removed.
   reserved 4, 10, 13, 14, 16, 19;
 
   // Battery counters metric on Android.
@@ -3409,8 +3589,10 @@ message TraceMetrics {
 
   optional CloneDuration clone_duration = 77;
 
-  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI transitions).
-  optional AndroidCujBlockingCallsPerFrameMetric android_blocking_calls_cuj_per_frame_metric = 78;
+  // Per-frame blocking calls (e.g. binder calls) during CUJs (important UI
+  // transitions).
+  optional AndroidCujBlockingCallsPerFrameMetric
+      android_blocking_calls_cuj_per_frame_metric = 78;
 
   // Android
   // Demo extensions.
@@ -3424,6 +3606,9 @@ message TraceMetrics {
 
   // WebView metrics.
   extensions 2001 to 2500;
+
+  // DO NOT ADD ANY OTHER FIELDS HERE. ADDITION OF NEW v1 METRICS WITH
+  // IS NO LONGER ALLOWED. PLEASE USE METRICS v2 INSTEAD.
 }
 
 // End of protos/perfetto/metrics/metrics.proto
