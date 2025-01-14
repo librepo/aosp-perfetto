@@ -241,6 +241,8 @@ void WinscopeModule::ParseViewCaptureData(
                                 *util::winscope_proto_mapping::GetProtoName(
                                     tables::ViewCaptureTable::Name()),
                                 nullptr /* parse all fields */, writer);
+  context_->storage->AddIidArgsMap(row.base64_proto_id.value(),
+                                   writer.flat_key_to_iid_args);
   if (!status.ok()) {
     context_->storage->IncrementStats(stats::winscope_viewcapture_parse_errors);
   }

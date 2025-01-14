@@ -27,7 +27,9 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/base64.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -35,6 +37,7 @@
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables_py.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/proto_to_args_parser.h"
@@ -51,6 +54,7 @@ using RowReference = tables::WinscopeArgsWithDefaultsTable::RowReference;
 using Row = tables::WinscopeArgsWithDefaultsTable::Row;
 using RowId = tables::WinscopeArgsWithDefaultsTable::Id;
 using KeyToRowMap = std::unordered_map<StringPool::Id, RowId>;
+using ProtoToIidArgsMap = perfetto::trace_processor::ProtoToIidArgsMap;
 
 class Delegate : public util::ProtoToArgsParser::Delegate {
  public:
@@ -58,17 +62,25 @@ class Delegate : public util::ProtoToArgsParser::Delegate {
   explicit Delegate(StringPool* pool,
                     const uint32_t base64_proto_id,
                     tables::WinscopeArgsWithDefaultsTable* table,
-                    KeyToRowMap* key_to_row)
+                    KeyToRowMap* key_to_row,
+                    std::optional<FlatKeyToIidArgsMap> iid_args_map)
       : pool_(pool),
         base64_proto_id_(base64_proto_id),
         table_(table),
-        key_to_row_(key_to_row) {}
+        key_to_row_(key_to_row),
+        iid_args_map_(iid_args_map) {}
 
   void AddInteger(const Key& key, int64_t res) override {
+    if (TryAddDeinternedString(key, static_cast<uint64_t>(res))) {
+      return;
+    }
     RowReference r = GetOrCreateRow(key);
     r.set_int_value(res);
   }
   void AddUnsignedInteger(const Key& key, uint64_t res) override {
+    if (TryAddDeinternedString(key, static_cast<uint64_t>(res))) {
+      return;
+    }
     RowReference r = GetOrCreateRow(key);
     r.set_int_value(int64_t(res));
   }
@@ -147,10 +159,45 @@ class Delegate : public util::ProtoToArgsParser::Delegate {
     return row;
   }
 
+  bool TryAddDeinternedString(const Key& key, uint64_t iid) {
+    if (!iid_args_map_ || !base::EndsWith(key.key, "_iid")) {
+      return false;
+    }
+
+    const auto deintern_key = key.key.substr(0, key.key.size() - 4);
+    const auto deintern_flat_key =
+        key.flat_key.substr(0, key.flat_key.size() - 4);
+    const auto deintern_key_combined = Key{deintern_flat_key, deintern_key};
+
+    const auto deintern_val = TryDeinternString(key, iid);
+    if (!deintern_val) {
+      AddString(deintern_key_combined,
+                protozero::ConstChars{ERROR_MSG.data(), ERROR_MSG.size()});
+      return false;
+    }
+    AddString(deintern_key_combined, *deintern_val);
+    return true;
+  }
+
+  std::optional<std::string> TryDeinternString(const Key& key, uint64_t iid) {
+    auto iid_args = iid_args_map_->find(
+        pool_->InternString(base::StringView(key.flat_key)));
+    if (iid_args == iid_args_map_->end()) {
+      return std::nullopt;
+    }
+    auto deinterned_string = iid_args->second.find(iid);
+    if (deinterned_string == iid_args->second.end()) {
+      return std::nullopt;
+    }
+    return pool_->Get(deinterned_string->second).data();
+  }
+
   StringPool* pool_;
   const uint32_t base64_proto_id_;
   tables::WinscopeArgsWithDefaultsTable* table_;
   KeyToRowMap* key_to_row_;
+  std::optional<FlatKeyToIidArgsMap> iid_args_map_;
+  const base::StringView ERROR_MSG{"STRING DE-INTERNING ERROR"};
 };
 
 base::Status InsertRows(
@@ -160,7 +207,8 @@ base::Status InsertRows(
     const std::vector<uint32_t>* allowed_fields,
     const std::string* group_id_col_name,
     DescriptorPool& descriptor_pool,
-    StringPool* string_pool) {
+    StringPool* string_pool,
+    const ProtoToIidArgsMap& proto_to_iid_args) {
   util::ProtoToArgsParser args_parser{descriptor_pool};
   const auto base64_proto_id_col_idx =
       static_table.ColumnIdxFromName("base64_proto_id").value();
@@ -197,8 +245,14 @@ base::Status InsertRows(
       }
     }
 
+    auto iid_args_ptr = proto_to_iid_args.find(base64_proto_id);
+    std::optional<FlatKeyToIidArgsMap> iid_args = std::nullopt;
+    if (iid_args_ptr != proto_to_iid_args.end()) {
+      iid_args = iid_args_ptr->second;
+    }
+
     Delegate delegate(string_pool, base64_proto_id, inflated_args_table,
-                      key_to_row);
+                      key_to_row, iid_args);
     RETURN_IF_ERROR(args_parser.ParseMessage(cb, proto_name, allowed_fields,
                                              delegate, nullptr, true));
   }
@@ -238,12 +292,12 @@ WinscopeProtoToArgsWithDefaults::ComputeTable(
       util::winscope_proto_mapping::GetAllowedFields(table_name);
   auto group_id_col_name =
       util::winscope_proto_mapping::GetGroupIdColName(table_name);
-
+  const auto& iid_args = context_->storage.get()->GetProtoToIidArgs();
   RETURN_IF_ERROR(
       InsertRows(*static_table, table.get(), proto_name,
                  allowed_fields ? &allowed_fields.value() : nullptr,
                  group_id_col_name ? &group_id_col_name.value() : nullptr,
-                 *context_->descriptor_pool_, string_pool_));
+                 *context_->descriptor_pool_, string_pool_, iid_args));
 
   return std::unique_ptr<Table>(std::move(table));
 }
