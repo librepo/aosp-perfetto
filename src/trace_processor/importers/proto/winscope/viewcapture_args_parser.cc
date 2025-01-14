@@ -69,6 +69,12 @@ bool ViewCaptureArgsParser::TryAddDeinternedString(const Key& key,
   }
 
   ArgsParser::AddString(deintern_key_combined, *deintern_val);
+
+  const auto flat_key_id = storage_.InternString(key.flat_key);
+  const auto value_id = storage_.InternString(*deintern_val);
+  IidArgsMap& iid_args = flat_key_to_iid_args[flat_key_id];
+  iid_args.Insert(iid, value_id);
+
   return true;
 }
 

@@ -36,6 +36,8 @@ class ViewCaptureArgsParser : public ArgsParser {
   void AddInteger(const Key&, int64_t) override;
   void AddUnsignedInteger(const Key&, uint64_t) override;
 
+  FlatKeyToIidArgsMap flat_key_to_iid_args;
+
  private:
   bool TryAddDeinternedString(const Key&, uint64_t);
   std::optional<protozero::ConstChars> TryDeinternString(const Key&, uint64_t);
