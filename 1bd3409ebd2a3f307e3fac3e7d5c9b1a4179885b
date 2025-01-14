@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb9252b_6de70af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T16:40:27Z",
+      "side": 1,
+      "message": "Hey thanks for the contribution. However I think there are some major flaws in this implementation that are going to be slightly tricky to work around given the current track architecture.\n\nI am about to embark on a complere rewrite of the way tracks work. Might I ask you to hold off until then, and I\u0027ll consider this use case during the rewrite?",
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903c7f4b_4cf1da6a",
+        "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T16:40:27Z",
+      "side": 1,
+      "message": "We\u0027re currently in the process of removing the concept of threads, processes et al from the core (moving into plugins), I\u0027m not sure I\u0027m comfortable adding something called `thread_XXX` back _into_ the core at this point.\n\nWe could possibly call it something thread agnostic like `fill_ratio` or something, but that would imply a number between 0 and 1. Perhaps `fill_dur`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e22fa2_d1a023ba",
+        "filename": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T16:40:27Z",
+      "side": 1,
+      "message": "The added `thread_dur` requirement here crashes a lot of the other tracks that use this base class. TBH I don\u0027t think it\u0027s reasonable to expect these tracks to expose thread_dur. We should find another way.",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa0d01d6_831d1f0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "export const CUSTOM_SQL_SLICE_ROW \u003d {\n  id: NUM,\n  name: STR,\n  ts: LONG,\n  dur: LONG,\n  thread_dur: LONG_NULL,\n};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fb9f22_d7381338",
+        "filename": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T16:40:27Z",
+      "side": 1,
+      "message": "There\u0027s no guarantee that the statement returned from `makeSqlSelectStatement()` will have a `thread_dur` column. The other columns are a very reasonable requirement for any implementing tracks but thread_dur is quite specific and I wouldn\u0027t expect other tracks to consider it.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08eef394_2ed9af07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "import {LONG, NUM, STR} from \u0027../../trace_processor/query_result\u0027;\n"
+            },
+            {
+              "path": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    const config \u003d this.getSqlDataSource();\n    const schema \u003d {\n      id: NUM,\n      name: STR,\n      ts: LONG,\n      dur: LONG,\n    };\n    if (config.whereClause) {\n      schema.thread_dur \u003d LONG;\n    }\n"
+            },
+            {
+              "path": "ui/src/components/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "      schema,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
