@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf0bb465_1b6e754b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-14T17:06:00Z",
+      "side": 1,
+      "message": "Fair enough -- I was going for a \"worse is better\" kind of solution since slices are pretty fundamental in perfetto and the slice table does have thread_dur, but I appreciate there\u0027s some layering violation here.\n\nLMK when you\u0027re done and whether you\u0027d still want this at that point vs, adding this functionality in the rewrite yourselfi.",
+      "parentUuid": "cdb9252b_6de70af8",
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903c7f4b_4cf1da6a",
         "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-14T16:40:27Z",
       "side": 1,
       "message": "We\u0027re currently in the process of removing the concept of threads, processes et al from the core (moving into plugins), I\u0027m not sure I\u0027m comfortable adding something called `thread_XXX` back _into_ the core at this point.\n\nWe could possibly call it something thread agnostic like `fill_ratio` or something, but that would imply a number between 0 and 1. Perhaps `fill_dur`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b041b73_cb0ab04f",
+        "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-14T17:06:00Z",
+      "side": 1,
+      "message": "if we did something like fill_ratio, then we\u0027d also need expression support in the debug track definition I guess. fill_dur could work as a more fundamental kind of value (otherwise equivalent to thread_dur functionally, but more reasonable to request from other tracks).",
+      "parentUuid": "903c7f4b_4cf1da6a",
       "range": {
         "startLine": 74,
         "startChar": 20,
