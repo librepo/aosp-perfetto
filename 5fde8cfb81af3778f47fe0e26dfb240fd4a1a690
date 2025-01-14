@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cabc2bb_44e8d59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T14:52:41Z",
+      "side": 1,
+      "message": "Yay! Can we also mark https://github.com/google/perfetto/issues/965 as fixed by this CL?",
+      "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca0faf8_9caf9420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T14:52:41Z",
+      "side": 1,
+      "message": "Yay! Can we also mark https://github.com/google/perfetto/issues/965 as fixed by this CL?",
+      "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
