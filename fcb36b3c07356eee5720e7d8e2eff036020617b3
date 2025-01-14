@@ -139,6 +139,30 @@
       },
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08bf736_ce6a27de",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-01-14T00:30:18Z",
+      "side": 1,
+      "message": "The trace interface already allows enabled traces with a filter. Why not just use that? So, something like \"spit out suspend_resume traces only when the fieldX\u003dY\".\n\nIf we can actually add support for this in the trace config of perfetto, it\u0027d be even better.",
+      "parentUuid": "1024d50e_4ac50e6a",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
