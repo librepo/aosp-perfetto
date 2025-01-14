@@ -606,3 +606,113 @@ class PerfettoTable(TestSuite):
         "where","where","[NULL]","bufferLatched","[NULL]"
         "displays.dpi_x","displays[0].dpi_x","[NULL]","[NULL]",0.000000
         """))
+
+  def test_winscope_proto_to_args_with_defaults_with_interned_strings(self):
+    return DiffTestBlueprint(
+        trace=Path('../parser/android/viewcapture.textproto'),
+        query="""
+        SELECT flat_key, key, int_value, string_value FROM __intrinsic_winscope_proto_to_args_with_defaults('__intrinsic_viewcapture')
+        WHERE flat_key LIKE '%_iid'
+          OR flat_key LIKE '%_name'
+          OR flat_key LIKE '%view_id'
+        ORDER BY base64_proto_id, key
+        """,
+        out=Csv("""
+        "flat_key","key","int_value","string_value"
+        "package_name","package_name","[NULL]","com.google.android.apps.nexuslauncher"
+        "views.class_name","views[0].class_name","[NULL]","com.android.internal.policy.PhoneWindow@6cec234"
+        "views.view_id","views[0].view_id","[NULL]","NO_ID"
+        "views.class_name","views[1].class_name","[NULL]","com.android.internal.policy.DecorView"
+        "views.view_id","views[1].view_id","[NULL]","STRING DE-INTERNING ERROR"
+        "views.view_id_iid","views[1].view_id_iid",3,"[NULL]"
+        "window_name","window_name","[NULL]","STRING DE-INTERNING ERROR"
+        "window_name_iid","window_name_iid",1,"[NULL]"
+        "package_name","package_name","[NULL]","com.google.android.apps.nexuslauncher"
+        "views.class_name","views[0].class_name","[NULL]","com.android.internal.policy.PhoneWindow@6cec234"
+        "views.view_id","views[0].view_id","[NULL]","NO_ID"
+        "views.class_name","views[1].class_name","[NULL]","STRING DE-INTERNING ERROR"
+        "views.class_name_iid","views[1].class_name_iid",3,"[NULL]"
+        "views.view_id","views[1].view_id","[NULL]","NO_ID"
+        "window_name","window_name","[NULL]","STRING DE-INTERNING ERROR"
+        "window_name_iid","window_name_iid",1,"[NULL]"
+        """))
+
+  def test_winscope_proto_to_args_with_defaults_with_multiple_packets_per_proto(self):
+      return DiffTestBlueprint(
+          trace=Path('../parser/android/shell_transitions.textproto'),
+          query="""
+          SELECT base64_proto_id, flat_key, key, int_value, real_value FROM __intrinsic_winscope_proto_to_args_with_defaults('__intrinsic_window_manager_shell_transition_protos')
+          ORDER BY base64_proto_id, key
+          LIMIT 68
+          """,
+          out=Csv("""
+          "base64_proto_id","flat_key","key","int_value","real_value"
+          27640,"create_time_ns","create_time_ns",76799049027,"[NULL]"
+          27640,"finish_time_ns","finish_time_ns",0,"[NULL]"
+          27640,"finish_transaction_id","finish_transaction_id",5604932321954,"[NULL]"
+          27640,"flags","flags",0,"[NULL]"
+          27640,"merge_request_time_ns","merge_request_time_ns",0,"[NULL]"
+          27640,"merge_target","merge_target",0,"[NULL]"
+          27640,"merge_time_ns","merge_time_ns",0,"[NULL]"
+          27640,"send_time_ns","send_time_ns",76875395422,"[NULL]"
+          27640,"shell_abort_time_ns","shell_abort_time_ns",0,"[NULL]"
+          27640,"start_transaction_id","start_transaction_id",5604932321952,"[NULL]"
+          27640,"targets","targets","[NULL]","[NULL]"
+          27640,"type","type",0,"[NULL]"
+          27640,"wm_abort_time_ns","wm_abort_time_ns",0,"[NULL]"
+          27761,"create_time_ns","create_time_ns",77854865352,"[NULL]"
+          27761,"finish_transaction_id","finish_transaction_id",5604932322159,"[NULL]"
+          27761,"flags","flags",0,"[NULL]"
+          27761,"merge_request_time_ns","merge_request_time_ns",0,"[NULL]"
+          27761,"merge_target","merge_target",0,"[NULL]"
+          27761,"merge_time_ns","merge_time_ns",0,"[NULL]"
+          27761,"send_time_ns","send_time_ns",77894307328,"[NULL]"
+          27761,"shell_abort_time_ns","shell_abort_time_ns",0,"[NULL]"
+          27761,"start_transaction_id","start_transaction_id",5604932322158,"[NULL]"
+          27761,"starting_window_remove_time_ns","starting_window_remove_time_ns",0,"[NULL]"
+          27761,"targets","targets","[NULL]","[NULL]"
+          27761,"type","type",0,"[NULL]"
+          27761,"wm_abort_time_ns","wm_abort_time_ns",0,"[NULL]"
+          27807,"create_time_ns","create_time_ns",82498121051,"[NULL]"
+          27807,"finish_time_ns","finish_time_ns",0,"[NULL]"
+          27807,"finish_transaction_id","finish_transaction_id",5604932322347,"[NULL]"
+          27807,"flags","flags",0,"[NULL]"
+          27807,"merge_request_time_ns","merge_request_time_ns",0,"[NULL]"
+          27807,"merge_target","merge_target",0,"[NULL]"
+          27807,"merge_time_ns","merge_time_ns",0,"[NULL]"
+          27807,"send_time_ns","send_time_ns",82535513345,"[NULL]"
+          27807,"shell_abort_time_ns","shell_abort_time_ns",0,"[NULL]"
+          27807,"start_transaction_id","start_transaction_id",5604932322346,"[NULL]"
+          27807,"starting_window_remove_time_ns","starting_window_remove_time_ns",0,"[NULL]"
+          27807,"targets","targets","[NULL]","[NULL]"
+          27807,"type","type",0,"[NULL]"
+          27807,"wm_abort_time_ns","wm_abort_time_ns",0,"[NULL]"
+          27853,"create_time_ns","create_time_ns",76955664017,"[NULL]"
+          27853,"finish_time_ns","finish_time_ns",0,"[NULL]"
+          27853,"finish_transaction_id","finish_transaction_id",5604932322029,"[NULL]"
+          27853,"flags","flags",0,"[NULL]"
+          27853,"merge_request_time_ns","merge_request_time_ns",0,"[NULL]"
+          27853,"send_time_ns","send_time_ns",77277756832,"[NULL]"
+          27853,"shell_abort_time_ns","shell_abort_time_ns",0,"[NULL]"
+          27853,"start_transaction_id","start_transaction_id",5604932322028,"[NULL]"
+          27853,"starting_window_remove_time_ns","starting_window_remove_time_ns",0,"[NULL]"
+          27853,"targets","targets","[NULL]","[NULL]"
+          27853,"type","type",0,"[NULL]"
+          27853,"wm_abort_time_ns","wm_abort_time_ns",0,"[NULL]"
+          27899,"starting_window_remove_time_ns","starting_window_remove_time_ns",77706603918,"[NULL]"
+          27949,"create_time_ns","create_time_ns",77825423417,"[NULL]"
+          27949,"finish_transaction_id","finish_transaction_id",5604932322138,"[NULL]"
+          27949,"flags","flags",0,"[NULL]"
+          27949,"merge_request_time_ns","merge_request_time_ns",0,"[NULL]"
+          27949,"merge_target","merge_target",0,"[NULL]"
+          27949,"merge_time_ns","merge_time_ns",0,"[NULL]"
+          27949,"send_time_ns","send_time_ns",77843436723,"[NULL]"
+          27949,"shell_abort_time_ns","shell_abort_time_ns",0,"[NULL]"
+          27949,"start_transaction_id","start_transaction_id",5604932322137,"[NULL]"
+          27949,"starting_window_remove_time_ns","starting_window_remove_time_ns",0,"[NULL]"
+          27949,"targets","targets","[NULL]","[NULL]"
+          27949,"type","type",0,"[NULL]"
+          27949,"wm_abort_time_ns","wm_abort_time_ns",0,"[NULL]"
+          27995,"finish_time_ns","finish_time_ns",77873935462,"[NULL]"
+          28025,"finish_time_ns","finish_time_ns",78621610429,"[NULL]"
+          """))

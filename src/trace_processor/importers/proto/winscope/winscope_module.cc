@@ -20,6 +20,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/base64.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/trace_processor/ref_counted.h"
@@ -241,6 +242,8 @@ void WinscopeModule::ParseViewCaptureData(
                                 *util::winscope_proto_mapping::GetProtoName(
                                     tables::ViewCaptureTable::Name()),
                                 nullptr /* parse all fields */, writer);
+  context_->storage->AddFlatKeyToIidArgs(row.base64_proto_id.value(),
+                                         writer.flat_key_to_iid_args);
   if (!status.ok()) {
     context_->storage->IncrementStats(stats::winscope_viewcapture_parse_errors);
   }
