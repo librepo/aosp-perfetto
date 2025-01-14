@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29379a39_5b1be15b",
+        "filename": "include/perfetto/ext/tracing/ipc/service_ipc_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T16:51:08Z",
+      "side": 1,
+      "message": "I\u0027d mention here that calling this has the semantic of taking ownership of the FD provided.",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "869f40fd_b1db289d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/tracing/ipc/service_ipc_host.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  // socket beore exec()-ing us. This overload is not meant to be used in\n  // production.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e6ece39c01cc79abb13684d56d12aaddb13445e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
