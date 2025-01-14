@@ -50,6 +50,30 @@
       ],
       "revId": "ccd2b7853d0264a8275475db62cc668178b45967",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee663e5_21c0048a",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T11:04:58Z",
+      "side": 1,
+      "message": "And please wrap it in RETURN_IF_ERROR macro",
+      "parentUuid": "96522458_1a426444",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 60
+      },
+      "revId": "ccd2b7853d0264a8275475db62cc668178b45967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
