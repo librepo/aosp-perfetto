@@ -33,6 +33,24 @@
       "message": "Yay! Can we also mark https://github.com/google/perfetto/issues/965 as fixed by this CL?",
       "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3f29a6_773fd45f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-14T15:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bca0faf8_9caf9420",
+      "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
