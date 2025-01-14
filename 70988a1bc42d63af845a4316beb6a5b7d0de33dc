@@ -1,0 +1,207 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c90a93_78e22605",
+        "filename": "ui/src/core/track_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-14T16:36:53Z",
+      "side": 1,
+      "message": "micro-nit: I believe `:string` here is redundant (but also not opposed if you think it\u0027s clearer)",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "744e0ee2_f9c10bba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/track_manager.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  trackFilterTerm \u003d \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67a4653_2f206fde",
+        "filename": "ui/src/frontend/viewer_page/notes_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-14T16:36:53Z",
+      "side": 1,
+      "message": "why do you have this indirection layer, just than doing here here\n\n`this.trace.tracks.trackFilterTerm \u003d value` ?\n\nseems a bit unnecesary given it\u0027s in the same file and hurts a little bit readability (but not a huge deal)",
+      "range": {
+        "startLine": 450,
+        "startChar": 10,
+        "endLine": 450,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94102a75_33d8c312",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "import {Select} from \u0027../../widgets/select\u0027;\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 433,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 451,
+                "endChar": 0
+              },
+              "replacement": "            this.trace.tracks.trackFilterTerm \u003d value;\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/notes_panel.ts",
+              "range": {
+                "startLine": 457,
+                "startChar": 0,
+                "endLine": 458,
+                "endChar": 0
+              },
+              "replacement": "            this.trace.tracks.trackFilterTerm \u003d \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4881e27b_18c5a8c5",
+        "filename": "ui/src/frontend/viewer_page/track_tree_view.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-14T16:36:53Z",
+      "side": 1,
+      "message": "just out of curisity how come this change? the previous code taht was using trash was quite clear? but i feel you want to do something else here?\n\nAlso a comment would help to understand what this does. it\u0027s not obvious to me\n\nNote also the cliffhanger in the comment \"or if the\" ....",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e6d00a2_21fc2994",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/track_tree_view.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_tree_view.ts",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_tree_view.ts",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "    vnode.attrs.trace.perfDebugging.addContainer({\n      setPerfStatsEnabled: (enable: boolean) \u003d\u003e {\n        this.perfStatsEnabled \u003d enable;\n      },\n      renderPerfStats: () \u003d\u003e {\n        return [\n          m(\n            \u0027\u0027,\n            `${this.perfStats.totalTracks} tracks, ` +\n              `${this.perfStats.tracksOnCanvas} on canvas.`,\n          ),\n          m(\u0027\u0027, runningStatStr(this.perfStats.renderStats)),\n        ];\n      },\n    });\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_tree_view.ts",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "    // If the interaction target has changed, dispose of the old interactions\n    // handler and create a new one.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70988a1bc42d63af845a4316beb6a5b7d0de33dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

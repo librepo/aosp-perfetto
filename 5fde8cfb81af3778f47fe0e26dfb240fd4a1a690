@@ -51,6 +51,47 @@
       "parentUuid": "bca0faf8_9caf9420",
       "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0fc793_af57c923",
+        "filename": "ui/src/frontend/viewer_page/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-14T16:36:53Z",
+      "side": 1,
+      "message": "this seems overly generic and this is clearly not the whole state of the viewqer page. Seems a bit random to see this thing here just for a string.\n\nIf you need to store the state somewhere, just put it in trace.tracks.trackFilterTerm ?\nOtherwise if you need something to plumb across mithril components just call it TrackFilterSettings and rename it if it ever becoems more generic.\n\nJust as is i find it confusing",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d81e54a_9f0be5d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/state.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "export interface TrackFilterState {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fde8cfb81af3778f47fe0e26dfb240fd4a1a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
