@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e961968_9ad3774e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T17:07:30Z",
+      "side": 1,
+      "message": "To be clear, the addition of thread_dur/thread_instruction_count in the slice table was a mistake and should never have happened but it\u0027s tricky to get rid of now. I\u0027m supportive of Steve\u0027s stance to not make the situation worse at the UI level.",
+      "parentUuid": "bf0bb465_1b6e754b",
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903c7f4b_4cf1da6a",
         "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
         "patchSetId": 2
