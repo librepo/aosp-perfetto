@@ -28,6 +28,7 @@ import {TrackEventDetails, TrackEventSelection} from '../../public/selection';
 import {ThreadStateDetailsPanel} from './thread_state_details_panel';
 import {Trace} from '../../public/trace';
 import {Dataset, SourceDataset} from '../../trace_processor/dataset';
+import {Time} from '../../base/time';
 
 export const THREAD_STATE_ROW = {
   ...BASE_ROW,
@@ -104,12 +105,27 @@ export class ThreadStateTrack extends BaseSliceTrack<Slice, ThreadStateRow> {
     }
   }
 
-  // Add utid to selection details
   override async getSelectionDetails(
     id: number,
   ): Promise<TrackEventDetails | undefined> {
-    const details = await super.getSelectionDetails(id);
-    return details && {...details, utid: this.utid};
+    const result = await this.trace.engine.query(`
+      select
+        ts,
+        dur
+      from thread_state
+      where
+        utid = ${this.utid}
+        and id = ${id}
+    `);
+
+    const firstRow = result.maybeFirstRow({ts: LONG, dur: LONG});
+    if (!firstRow) return undefined;
+
+    return {
+      ts: Time.fromRaw(firstRow.ts),
+      dur: firstRow.dur,
+      utid: this.utid,
+    };
   }
 
   detailsPanel({eventId}: TrackEventSelection) {
