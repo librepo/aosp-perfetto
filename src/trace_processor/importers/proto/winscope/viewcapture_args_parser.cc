@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/winscope/viewcapture_args_parser.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -69,6 +70,16 @@ bool ViewCaptureArgsParser::TryAddDeinternedString(const Key& key,
   }
 
   ArgsParser::AddString(deintern_key_combined, *deintern_val);
+
+  const auto flat_key_id = storage_.InternString(key.flat_key);
+  const auto value_id = storage_.InternString(*deintern_val);
+  auto iids = flat_key_to_iid_args.Find(flat_key_id);
+  if (!iids) {
+    auto& new_iids = flat_key_to_iid_args[flat_key_id];
+    new_iids.Insert(iid, value_id);
+  } else {
+    (*iids).Insert(iid, value_id);
+  }
   return true;
 }
 
