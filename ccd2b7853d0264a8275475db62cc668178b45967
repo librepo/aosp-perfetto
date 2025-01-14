@@ -74,6 +74,30 @@
       },
       "revId": "ccd2b7853d0264a8275475db62cc668178b45967",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb2b48f_bb67b8e9",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-14T18:52:38Z",
+      "side": 1,
+      "message": "\u003e Should be done after the consume? \n\nI didn\u0027t see a reason to do this initially, since I don\u0027t think the consume can fail. updated the code with this anyways.\n\n\u003e You can use status.Update to keep track of the first error and return that instead\n\nI went with what i think Anna was suggesting below instead, since it looked cleaner.\n\n\u003e And please wrap it in RETURN_IF_ERROR macro\n\nDone",
+      "parentUuid": "6ee663e5_21c0048a",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 60
+      },
+      "revId": "ccd2b7853d0264a8275475db62cc668178b45967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
