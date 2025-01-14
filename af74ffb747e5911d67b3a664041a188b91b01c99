@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677d5e2d_8882c2d0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T10:52:13Z",
+      "side": 0,
+      "message": "Do we need to expose `base64_proto_id` at the table level for SQL queries? Seems a bit useless? Can we just remove at this level?",
+      "range": {
+        "startLine": 305,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06803cbf_1e2a6564",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "  arg_set_id ARGSETID\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "  arg_set_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "  arg_set_id ARGSETID\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 335,
+                "endChar": 0
+              },
+              "replacement": "  arg_set_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 356,
+                "startChar": 0,
+                "endLine": 357,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "af74ffb747e5911d67b3a664041a188b91b01c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
