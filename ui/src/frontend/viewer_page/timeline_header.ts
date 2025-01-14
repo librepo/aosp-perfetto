@@ -34,10 +34,15 @@ import {
   shiftDragPanInteraction,
   wheelNavigationInteraction,
 } from './timeline_interactions';
+import {ViewerPageState} from './state';
 
 export interface TimelineHeaderAttrs {
   // The trace to use for timeline access et al.
   readonly trace: TraceImpl;
+
+  // The state of the viewer page - currently just contains the track filter
+  // state.
+  readonly viewerPageState: ViewerPageState;
 
   // Called when the visible area of the timeline changes size. This is the area
   // to the right of the header is actually rendered on.
@@ -76,7 +81,7 @@ export class TimelineHeader implements m.ClassComponent<TimelineHeaderAttrs> {
     this.panels = [
       new TimeAxisPanel(attrs.trace),
       new TimeSelectionPanel(attrs.trace),
-      new NotesPanel(attrs.trace),
+      new NotesPanel(attrs.trace, attrs.viewerPageState),
       new TickmarkPanel(attrs.trace),
     ];
   }

@@ -26,6 +26,7 @@ import {TabPanel} from './tab_panel';
 import {TimelineHeader} from './timeline_header';
 import {TrackTreeView} from './track_tree_view';
 import {KeyboardNavigationHandler} from './wasd_navigation_handler';
+import {ViewerPageState} from './state';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -37,6 +38,7 @@ const OVERVIEW_PANEL_FLAG = featureFlags.register({
 export class ViewerPage implements m.ClassComponent<PageWithTraceImplAttrs> {
   private readonly trash = new DisposableStack();
   private timelineBounds?: Rect2D;
+  private readonly viewerPageState: ViewerPageState = {trackFilterTerm: ''};
 
   view({attrs}: m.CVnode<PageWithTraceImplAttrs>) {
     const {trace} = attrs;
@@ -53,6 +55,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceImplAttrs> {
           }),
         m(TimelineHeader, {
           trace,
+          viewerPageState: this.viewerPageState,
           className: 'pf-viewer-page__header',
           // There are three independent canvases on this page which we could
           // use keep track of the timeline width, but we use the header one
@@ -74,6 +77,10 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceImplAttrs> {
             trace,
             className: 'pf-viewer-page__scrolling-track-tree',
             rootNode: trace.workspace.tracks,
+            trackFilterTerm: this.viewerPageState.trackFilterTerm,
+            onTrackFilterTermChange: (term) => {
+              this.viewerPageState.trackFilterTerm = term;
+            },
           }),
         ],
       ),
