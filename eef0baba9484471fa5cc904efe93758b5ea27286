@@ -207,6 +207,30 @@
       },
       "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e965e2_82d3c34d",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2025-01-14T10:35:15Z",
+      "side": 1,
+      "message": "done in aosp/3452448",
+      "parentUuid": "74547f7f_83f9b51d",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 211,
+        "endChar": 55
+      },
+      "revId": "eef0baba9484471fa5cc904efe93758b5ea27286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
