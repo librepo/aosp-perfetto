@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd84526_38815902",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "133",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00d23bb4_2dbb72a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/config/data_source_config.proto",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "// Next id: 133\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfa69e3284be824a96f3824d00bf7f139e13206a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

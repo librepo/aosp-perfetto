@@ -1,0 +1,346 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84beb59c_241fd527",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "116",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e503d2d_f9ff05af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/trace_packet.proto",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "// Next id: 116.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ed67f7_e36e855d",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "const \u0026",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a983f04_d4d91dab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    const DataSourceConfig\u0026 cfg,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e41bcc8_f9a8cec2",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "Nit: this relies on reference lifetime extension, which is hard to maintain.\n\nLet\u0027s make it clearer by specifically storing the result in a vector.\n\nhttps://abseil.io/tips/101 https://abseil.io/tips/107",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5270c0c9_8ca3a237",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003candroid_internal::KernelWakelock\u003e wakelocks \u003d\n      lib_-\u003eGetKernelWakelocks();\n\n  for (const auto\u0026 wakelock : wakelocks) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc094e2_e9211c50",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "Nit (optional)\n\nIn C++ it\u0027s common to just do:\n\n`totals[name] +\u003d wakelock.total_time_ms;`\n\nthis relies on the fact that the map initializes the value to 0 if it\u0027s the first time that the key is seen.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ca36c28_b4e40db9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    totals[name] +\u003d wakelock.total_time_ms;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a87e5f_facc40d2",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "Nit (optional)\n\nTo avoid the find/insert double lookup, we can do\n\nauto [info, inserted] \u003d wakelocks_.Insert(name, KernelWakelockInfo{});\nif (inserted) {\n  info-\u003eid \u003d ++next_id_;\n  info-\u003elast_value \u003d 0;\n}",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52374221_7c4638e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    auto [info, inserted] \u003d wakelocks_.Insert(name, KernelWakelockInfo{});\n    if (inserted) {\n      info-\u003eid \u003d ++next_id_;\n      info-\u003elast_value \u003d 0;\n"
+            },
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "      wakelock_descriptor-\u003eset_wakelock_id(info-\u003eid);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6085968_eb82f06c",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "next_id_ \u003d 0;",
+      "fixSuggestions": [
+        {
+          "fixId": "91d06b12_78fddcde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.cc",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "  next_id_ \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359b8994_f58f1ee2",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "const \u0026",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "caa1f1b4_c90b5980",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  AndroidKernelWakelocksDataSource(const DataSourceConfig\u0026,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0952684_f2edd7c6",
+        "filename": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-14T16:36:31Z",
+      "side": 1,
+      "message": "Nit: can be private?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f45a663_47f5337c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/android_kernel_wakelocks/android_kernel_wakelocks_data_source.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  base::WeakPtr\u003cAndroidKernelWakelocksDataSource\u003e GetWeakPtr() const;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a8c58d307d53b25e5429f97c60306f9cb9c8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
