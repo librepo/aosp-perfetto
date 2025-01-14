@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96522458_1a426444",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T10:44:52Z",
+      "side": 1,
+      "message": "Should be done after the consume? You can use status.Update to keep track of the first error and return that instead",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "707c31ad_b7dc860a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "  auto events \u003d std::move(reader.log_reader()).ConsumeBufferedEvents();\n  status.Update(context_-\u003etrace_file_tracker-\u003eDoneParsing(\n      bug_report_.id, bug_report_.file.uncompressed_size()));\n  return status;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(context_-\u003etrace_file_tracker-\u003eDoneParsing(\n        log_file.id, log_file.file.uncompressed_size()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ccd2b7853d0264a8275475db62cc668178b45967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
