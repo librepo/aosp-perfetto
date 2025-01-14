@@ -30,12 +30,14 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
@@ -107,6 +109,12 @@ using VulkanAllocId = tables::VulkanMemoryAllocationsTable::Id;
 using ProcessMemorySnapshotId = tables::ProcessMemorySnapshotTable::Id;
 
 using SnapshotNodeId = tables::MemorySnapshotNodeTable::Id;
+
+using IidArgsMap = base::FlatHashMap<uint64_t, StringId>;
+
+using FlatKeyToIidArgsMap = base::FlatHashMap<StringId, IidArgsMap>;
+
+using ProtoToIidArgsMap = base::FlatHashMap<uint32_t, FlatKeyToIidArgsMap>;
 
 static const TrackId kInvalidTrackId =
     TrackId(std::numeric_limits<uint32_t>::max());
@@ -961,6 +969,24 @@ class TraceStorage {
     return static_cast<Variadic::Type>(idx);
   }
 
+  void AddFlatKeyToIidArgs(const uint32_t base64_proto_id,
+                           const FlatKeyToIidArgsMap& args_to_add) {
+    auto& flat_key_to_iid_args = proto_to_iid_args_[base64_proto_id];
+    for (auto i = args_to_add.GetIterator(); i; ++i) {
+      auto& flat_key_to_add = i.key();
+      auto& iid_args_to_add = i.value();
+
+      auto& iid_args = flat_key_to_iid_args[flat_key_to_add];
+      for (auto j = iid_args_to_add.GetIterator(); j; ++j) {
+        auto iid = j.key();
+        auto& deinterned_string = j.value();
+        iid_args.Insert(iid, deinterned_string);
+      }
+    }
+  }
+
+  const ProtoToIidArgsMap& GetProtoToIidArgs() { return proto_to_iid_args_; }
+
  private:
   using StringHash = uint64_t;
 
@@ -1143,6 +1169,8 @@ class TraceStorage {
   // The below array allow us to map between enums and their string
   // representations.
   std::array<StringId, Variadic::kMaxType + 1> variadic_type_ids_;
+
+  ProtoToIidArgsMap proto_to_iid_args_;
 };
 
 }  // namespace perfetto::trace_processor
