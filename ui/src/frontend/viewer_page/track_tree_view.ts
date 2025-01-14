@@ -25,7 +25,6 @@
 import {hex} from 'color-convert';
 import m from 'mithril';
 import {canvasClip, canvasSave} from '../../base/canvas_utils';
-import {classNames} from '../../base/classnames';
 import {DisposableStack} from '../../base/disposable_stack';
 import {findRef, toHTMLElement} from '../../base/dom_utils';
 import {
@@ -43,10 +42,12 @@ import {
   DragEvent,
   ZonedInteractionHandler,
 } from '../../base/zoned_interaction_handler';
+import {VirtualOverlayCanvas} from '../../components/widgets/virtual_overlay_canvas';
+import {featureFlags} from '../../core/feature_flags';
 import {PerfStats, runningStatStr} from '../../core/perf_stats';
 import {TraceImpl} from '../../core/trace_impl';
 import {TrackNode} from '../../public/workspace';
-import {VirtualOverlayCanvas} from '../../components/widgets/virtual_overlay_canvas';
+import {EmptyState} from '../../widgets/empty_state';
 import {
   SELECTION_STROKE_COLOR,
   TRACK_BORDER_COLOR,
@@ -60,7 +61,7 @@ import {
 } from './timeline_interactions';
 import {TrackView} from './track_view';
 import {drawVerticalLineAtTime} from './vertical_line_helper';
-import {featureFlags} from '../../core/feature_flags';
+import {classNames} from '../../base/classnames';
 
 const VIRTUAL_TRACK_SCROLLING = featureFlags.register({
   id: 'virtualTrackScrolling',
@@ -89,6 +90,10 @@ export interface TrackTreeViewAttrs {
   // Scroll to scroll to new tracks as they are added.
   // Default: false
   readonly scrollToNewTracks?: boolean;
+
+  // Optional track filter term. Only tracks whose titles contain this keyword
+  // will be displayed.
+  readonly trackFilter?: string;
 }
 
 const TRACK_CONTAINER_REF = 'track-container';
@@ -113,15 +118,33 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
   }
 
   view({attrs}: m.Vnode<TrackTreeViewAttrs>): m.Children {
-    const {trace, scrollToNewTracks, reorderable, className, rootNode} = attrs;
+    const {
+      trace,
+      scrollToNewTracks,
+      reorderable,
+      className,
+      rootNode,
+      trackFilter,
+    } = attrs;
     const renderedTracks = new Array<TrackView>();
     let top = 0;
+
+    function filterMatches(node: TrackNode): boolean {
+      const term = trackFilter?.toLowerCase() || '';
+      if (!term) return true; // No filter, show all tracks.
+      if (node.title?.toLowerCase().includes(term)) return true; // Node matches.
+      // Recursively check children.
+      return node.children?.some(filterMatches) ?? false;
+    }
 
     const renderTrack = (
       node: TrackNode,
       depth = 0,
       stickyTop = 0,
     ): m.Children => {
+      // Skip nodes that don't match the filter and have no matching children.
+      if (!filterMatches(node)) return undefined;
+
       const trackView = new TrackView(trace, node, top);
       renderedTracks.push(trackView);
 
@@ -134,7 +157,7 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
       }
 
       const children =
-        (node.headless || node.expanded) &&
+        (node.headless || node.expanded || trackFilter) &&
         node.hasChildren &&
         node.children.map((track) =>
           renderTrack(track, childDepth, childStickyTop),
@@ -162,11 +185,30 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
             reorderable,
             stickyTop,
             depth,
+            collapsible: !Boolean(trackFilter),
           },
           children,
         );
       }
     };
+
+    const trackVnodes = rootNode.children.map((track) => renderTrack(track));
+
+    if (trackVnodes.every((x) => !Boolean(x))) {
+      if (attrs.trackFilter) {
+        return m(EmptyState, {
+          className,
+          icon: 'search_off',
+          title: `No matching tracks found for "${attrs.trackFilter}"`,
+        });
+      } else {
+        return m(EmptyState, {
+          className,
+          icon: 'inbox',
+          title: 'Empty workspace',
+        });
+      }
+    }
 
     return m(
       VirtualOverlayCanvas,
@@ -200,22 +242,13 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
           }
         },
       },
-      m(
-        '',
-        {ref: TRACK_CONTAINER_REF},
-        rootNode.children.map((track) => renderTrack(track)),
-      ),
+      m('', {ref: TRACK_CONTAINER_REF}, trackVnodes),
     );
   }
 
-  oncreate({attrs, dom}: m.VnodeDOM<TrackTreeViewAttrs>) {
-    const interactionTarget = toHTMLElement(
-      assertExists(findRef(dom, TRACK_CONTAINER_REF)),
-    );
-    this.interactions = new ZonedInteractionHandler(interactionTarget);
-    this.trash.use(this.interactions);
+  oncreate(vnode: m.VnodeDOM<TrackTreeViewAttrs>) {
     this.trash.use(
-      attrs.trace.perfDebugging.addContainer({
+      vnode.attrs.trace.perfDebugging.addContainer({
         setPerfStatsEnabled: (enable: boolean) => {
           this.perfStatsEnabled = enable;
         },
@@ -231,10 +264,27 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
         },
       }),
     );
+
+    this.onupdate(vnode);
+  }
+
+  onupdate({dom}: m.VnodeDOM<TrackTreeViewAttrs>) {
+    const interactionTarget = findRef(dom, TRACK_CONTAINER_REF) ?? undefined;
+    if (interactionTarget !== this.interactions?.target) {
+      this.interactions?.[Symbol.dispose]();
+      if (!interactionTarget) {
+        this.interactions = undefined;
+      } else {
+        // Reset the interactions target if it has never been set up or if the
+        this.interactions = new ZonedInteractionHandler(
+          toHTMLElement(interactionTarget),
+        );
+      }
+    }
   }
 
   onremove() {
-    this.trash.dispose();
+    this.interactions?.[Symbol.dispose]();
   }
 
   private drawCanvas(

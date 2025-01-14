@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 import {canvasClip} from '../../base/canvas_utils';
-import {currentTargetOffset} from '../../base/dom_utils';
+import {currentTargetOffset, findRef} from '../../base/dom_utils';
 import {Size2D} from '../../base/geom';
 import {assertUnreachable} from '../../base/logging';
 import {Icons} from '../../base/semantic_icons';
@@ -25,9 +25,12 @@ import {TraceImpl} from '../../core/trace_impl';
 import {Note, SpanNote} from '../../public/note';
 import {Button, ButtonBar} from '../../widgets/button';
 import {MenuItem, PopupMenu} from '../../widgets/menu';
-import {Select} from '../../widgets/select';
+import {Popup} from '../../widgets/popup';
+import {TextInput} from '../../widgets/text_input';
 import {TRACK_SHELL_WIDTH} from '../css_constants';
 import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
+import {ViewerPageState} from './state';
+import {Select} from '../../widgets/select';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -51,15 +54,15 @@ function getStartTimestamp(note: Note | SpanNote) {
 }
 
 export class NotesPanel {
-  private readonly trace: TraceImpl;
   private timescale?: TimeScale; // The timescale from the last render()
   private hoveredX: null | number = null;
   private mouseDragging = false;
   readonly height = 20;
 
-  constructor(trace: TraceImpl) {
-    this.trace = trace;
-  }
+  constructor(
+    private readonly trace: TraceImpl,
+    private readonly state: ViewerPageState,
+  ) {}
 
   render(): m.Children {
     const allCollapsed = this.trace.workspace.flatTracks.every(
@@ -132,6 +135,21 @@ export class NotesPanel {
           compact: true,
         }),
         m(
+          Popup,
+          {
+            trigger: m(Button, {
+              icon: 'filter_alt',
+              title: 'Track filter',
+              compact: true,
+              iconFilled: Boolean(this.state.trackFilterTerm),
+            }),
+          },
+          m(TrackFilterForm, {
+            filterTerm: this.state.trackFilterTerm,
+            onFilterChange: (x) => (this.state.trackFilterTerm = x),
+          }),
+        ),
+        m(
           Select,
           {
             className: 'pf-timeline-toolbar__workspace-selector',
@@ -197,27 +215,6 @@ export class NotesPanel {
             },
           }),
         ),
-        // TODO(stevegolton): Re-introduce this when we fix track filtering
-        // m(TextInput, {
-        //   placeholder: 'Filter tracks...',
-        //   title:
-        //     'Track filter - enter one or more comma-separated search terms',
-        //   value: this.trace.state.trackFilterTerm,
-        //   oninput: (e: Event) => {
-        //     const filterTerm = (e.target as HTMLInputElement).value;
-        //     this.trace.dispatch(Actions.setTrackFilterTerm({filterTerm}));
-        //   },
-        // }),
-        // m(Button, {
-        //   type: 'reset',
-        //   icon: 'backspace',
-        //   onclick: () => {
-        //     this.trace.dispatch(
-        //       Actions.setTrackFilterTerm({filterTerm: undefined}),
-        //     );
-        //   },
-        //   title: 'Clear track filter',
-        // }),
       ),
     );
   }
@@ -433,4 +430,43 @@ export class NotesPanel {
       return noteX <= x && x < noteX + width;
     }
   }
+}
+
+interface TrackFilterFormAttrs {
+  readonly filterTerm: string;
+  onFilterChange(filterTerm: string): void;
+}
+
+function TrackFilterForm() {
+  const FILTER_TEXT_BOX = 'filter-text-box';
+  return {
+    view({attrs}: m.Vnode<TrackFilterFormAttrs>) {
+      return m(
+        'pf-timeline-toolbar__track-filter',
+        m(TextInput, {
+          ref: FILTER_TEXT_BOX,
+          placeholder: 'Filter tracks...',
+          title:
+            'Track filter - enter one or more comma-separated search terms',
+          value: attrs.filterTerm,
+          oninput: (e: Event) => {
+            const value = (e.target as HTMLInputElement).value;
+            attrs.onFilterChange?.(value);
+          },
+        }),
+        m(Button, {
+          type: 'reset',
+          icon: 'backspace',
+          onclick: () => {
+            attrs.onFilterChange?.('');
+          },
+          title: 'Clear track filter',
+        }),
+      );
+    },
+    oncreate({dom}: m.VnodeDOM<TrackFilterFormAttrs>) {
+      // Select the filter box when we're first created.
+      (findRef(dom, FILTER_TEXT_BOX) as HTMLInputElement).focus();
+    },
+  };
 }
