@@ -68,14 +68,20 @@ bool ServiceIPCHostImpl::Start(
 }
 
 bool ServiceIPCHostImpl::Start(base::ScopedSocketHandle producer_socket_fd,
-                               base::ScopedSocketHandle consumer_socket_fd) {
+                               base::ScopedSocketHandle consumer_socket_fd,
+                               const char* guest_producer_socket_name) {
   PERFETTO_CHECK(!svc_);  // Check if already started.
 
   // Initialize the IPC transport.
   producer_ipc_ports_.emplace_back(
       ipc::Host::CreateInstance(std::move(producer_socket_fd), task_runner_));
+  if (guest_producer_socket_name != nullptr)
+    producer_ipc_ports_.emplace_back(
+        ipc::Host::CreateInstance(guest_producer_socket_name, task_runner_));
+
   consumer_ipc_port_ =
       ipc::Host::CreateInstance(std::move(consumer_socket_fd), task_runner_);
+
   return DoStart();
 }
 
