@@ -28,6 +28,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/base64.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -35,6 +36,7 @@
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables_py.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/proto_to_args_parser.h"
@@ -238,7 +240,6 @@ WinscopeProtoToArgsWithDefaults::ComputeTable(
       util::winscope_proto_mapping::GetAllowedFields(table_name);
   auto group_id_col_name =
       util::winscope_proto_mapping::GetGroupIdColName(table_name);
-
   RETURN_IF_ERROR(
       InsertRows(*static_table, table.get(), proto_name,
                  allowed_fields ? &allowed_fields.value() : nullptr,
