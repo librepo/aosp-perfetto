@@ -70,6 +70,30 @@
       },
       "revId": "24694a18710a2c29dc056883572674f8be3079c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997ce970_5940738c",
+        "filename": "tools/truncate_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-14T23:38:20Z",
+      "side": 1,
+      "message": "Yeah but this is slowly turning a 70 lines python script into a mini-trace-processor (at which point we might argue why doesn\u0027t trace-processor offer a way to get truncated traces post-sorter and before parsing)?",
+      "parentUuid": "682960f1_567a7b35",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "24694a18710a2c29dc056883572674f8be3079c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
