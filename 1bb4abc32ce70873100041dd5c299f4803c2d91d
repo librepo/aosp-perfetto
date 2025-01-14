@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562dad7f_162eb560",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/column_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8421b3f8_9447d5f0",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f21a06cd_b3a6435a",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356ea9fb_58b25794",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "I don\u0027t really see how. I moved it to the attrs though",
+      "parentUuid": "f21a06cd_b3a6435a",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 20
+      },
       "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -124,6 +172,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f466d2c9_a1dd9703",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83aacab_f889693d",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9cbb1a9_36535545",
@@ -161,6 +233,30 @@
           ]
         }
       ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d66fad_36ca6461",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cbb1a9_36535545",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 42
+      },
       "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -216,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0a996b_9265905b",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69988f30_1eab3902",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "928104c8_cdc406bf",
@@ -229,6 +349,30 @@
       "writtenOn": "2025-01-13T14:35:08Z",
       "side": 1,
       "message": "Could this live in the view function?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 30
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c878bf0_df2e905f",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "I should save the state of picked stuff somewhere, shouldn\u0027t I?\nResolving because all of it will be rewritten 10 times.",
+      "parentUuid": "928104c8_cdc406bf",
       "range": {
         "startLine": 257,
         "startChar": 10,
@@ -320,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139da8d_b1bdbbcc",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder_operations/join.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7deaa564_44e2c019",
+      "range": {
+        "startLine": 267,
+        "startChar": 9,
+        "endLine": 267,
+        "endChar": 23
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe08af5_e38a4b8e",
@@ -333,6 +501,30 @@
       "writtenOn": "2025-01-13T14:35:08Z",
       "side": 1,
       "message": "Change makes sense but the as is redundant now",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5b61e4_cab4c11f",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_explorer.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe08af5_e38a4b8e",
       "range": {
         "startLine": 21,
         "startChar": 23,
@@ -390,6 +582,30 @@
           ]
         }
       ],
+      "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e62fe8_41d93652",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-14T15:19:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a58bb622_90bce285",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 15
+      },
       "revId": "1bb4abc32ce70873100041dd5c299f4803c2d91d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
