@@ -163,6 +163,30 @@
       },
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc781bd_ee8579c5",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-14T10:54:09Z",
+      "side": 1,
+      "message": "Filters would be simpler to use, but they\u0027d have a global effect on the ftrace instance (meaning other concurrent tracing sessions using suspend_resume would be affected, the perfetto muxer would need to figure out how to handle adding filtering etc). The synthetic event does not have this problem.",
+      "parentUuid": "c08bf736_ce6a27de",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
