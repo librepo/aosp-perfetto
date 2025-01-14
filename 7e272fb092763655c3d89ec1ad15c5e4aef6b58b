@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78ada1b_8cd57eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-14T11:59:18Z",
+      "side": 1,
+      "message": "PTAL, I added this because I had misleading slice visualisation when creating a debug track from thread slices that spent a lot of time descheduled.",
+      "revId": "7e272fb092763655c3d89ec1ad15c5e4aef6b58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
