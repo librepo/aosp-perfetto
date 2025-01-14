@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c245ab_d3ebd631",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-14T15:42:09Z",
+      "side": 1,
+      "message": "Is this literally the name for \"INCLUDE PERFETTO MODULE\"? Should this be module_name or something?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "c821c320ac934bb18ecfaa12e04f3a4a93781b69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e416e0e_f8d0a02b",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-14T15:42:09Z",
+      "side": 1,
+      "message": "metric_spec?",
+      "range": {
+        "startLine": 275,
+        "startChar": 29,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "c821c320ac934bb18ecfaa12e04f3a4a93781b69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
