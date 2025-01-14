@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22136413_5c1da9ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-14T18:18:55Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest doing Fixes: instead of Bug: which will automatically mark the bug as closed.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "305ce8ff865218d3b94472a550653dd1cbbdd201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
