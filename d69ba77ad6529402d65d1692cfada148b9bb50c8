@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4329e757_8dc53738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-01-15T21:29:28Z",
+      "side": 1,
+      "message": "I understand the want to consolidate the logic but I don\u0027t follow how the proposal achieves this. The GetProducerSocket() call isn\u0027t made in the code path we are addressing (starting Andriod tree-based traced). If we want to consolidate everything in a single call (GetProducerSocketsListening) then we would also need to migrate the logic in service.cc which gets the Android-tree sockets (ANDROID_SOCKET_traced_producer) into the GetProducerSocketsListening method. Which means that things start to get complicated. For example, we need to differentiate between a standalone Android build and an in-tree Android build. Also, we still need to check if we are in Android-tree build outside, because we do a bunch of other things with sockets if are not in a in-tree Android build.\n\nIf the idea is to only consolidate the GetProducerSocket and GetGuestProducerSocket calls, then in GetProducerSocketsListening you still need to check if you are in standalone or in-tree Android, such that you don’t add the default local producer, since we should be using ANDROID_SOCKET_traced_producer instead. Not sure if this is what we really want?",
+      "parentUuid": "e009c41e_5d3febfc",
+      "revId": "d69ba77ad6529402d65d1692cfada148b9bb50c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81e11c82_69496d65",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-15T18:44:17Z",
       "side": 1,
       "message": "This is going to leak memory? Why are we not returning an std::string here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 43,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "d69ba77ad6529402d65d1692cfada148b9bb50c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfcd052_ac892316",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-01-15T21:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e11c82_69496d65",
       "range": {
         "startLine": 93,
         "startChar": 43,
