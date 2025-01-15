@@ -40,6 +40,30 @@
       ],
       "revId": "c5d93ba83eb95632f5b65a0b49c01e493da81773",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9dd405_a8833fe0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3938,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-01-15T00:59:43Z",
+      "side": 1,
+      "message": "Just making sure I understand you correctly- do you mean to use `InternTrack(..., tracks::Dimensions(event.dev_name()))` and move the string manipulation inside of `tracks::FnNameBlueprint`?",
+      "parentUuid": "f0b2bc8d_b10bed54",
+      "range": {
+        "startLine": 3938,
+        "startChar": 18,
+        "endLine": 3938,
+        "endChar": 71
+      },
+      "revId": "c5d93ba83eb95632f5b65a0b49c01e493da81773",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
