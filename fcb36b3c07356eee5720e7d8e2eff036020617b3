@@ -187,6 +187,30 @@
       },
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a3207c_4ec2671b",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-01-15T02:33:29Z",
+      "side": 1,
+      "message": "Perfetto doesn\u0027t play well with concurrent tracing by other threads anyway AFAIK. It always clears the buffer and the events that are enabled, right?",
+      "parentUuid": "9bc781bd_ee8579c5",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
