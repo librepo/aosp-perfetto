@@ -23,6 +23,8 @@ import {TopLevelScrollTrack} from './scroll_track';
 import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {TrackNode} from '../../public/workspace';
 import SqlModulesPlugin from '../dev.perfetto.SqlModules';
+import {createQuerySliceTrack} from '../../components/tracks/query_slice_track';
+import {FlatColoredDurationTrack} from './flat_colored_duration_track';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'org.chromium.ChromeScrollJank';
@@ -39,6 +41,7 @@ export default class implements PerfettoPlugin {
     await this.addScrollJankV3ScrollTrack(ctx, group);
     await ScrollJankCauseMap.initialize(ctx.engine);
     await this.addScrollTimelineTrack(ctx, group);
+    await this.addVsyncTracks(ctx, group);
     ctx.workspace.addChildInOrder(group);
     group.expand();
   }
@@ -215,5 +218,65 @@ export default class implements PerfettoPlugin {
 
     const track = new TrackNode({uri, title});
     group.addChildInOrder(track);
+  }
+
+  private async addVsyncTracks(ctx: Trace, group: TrackNode) {
+    const vsyncTable = '_chrome_scroll_jank_plugin_vsyncs';
+    await ctx.engine.query(`
+      CREATE PERFETTO TABLE ${vsyncTable} AS
+      SELECT
+        id,
+        ts,
+        dur,
+        track_id,
+        name
+      FROM slice
+      WHERE name = 'Extend_VSync'`);
+
+    {
+      // Add a track for the VSync slices.
+      const uri = 'org.chromium.ChromeScrollJank#ExtendVSync';
+      const track = await createQuerySliceTrack({
+        trace: ctx,
+        data: {sqlSource: `SELECT * FROM ${vsyncTable}`},
+        argColumns: ['id', 'track_id', 'ts', 'dur'],
+        uri,
+      });
+      const title = 'Chrome VSync';
+      ctx.tracks.registerTrack({uri, title, track});
+      group.addChildInOrder(new TrackNode({uri, title}));
+    }
+
+    {
+      // Add a track which tracks the differences between VSyncs.
+      const uri = 'org.chromium.ChromeScrollJank#vsyncInterval';
+      const track = new FlatColoredDurationTrack(
+        ctx,
+        uri,
+        `(SELECT id, ts, lead(ts) OVER (ORDER BY ts) - ts as dur FROM ${vsyncTable})`,
+      );
+      const title = 'Chrome VSync interval';
+      ctx.tracks.registerTrack({uri, title, track});
+      group.addChildInOrder(new TrackNode({uri, title}));
+    }
+
+    {
+      // Add a track which tracks the differences between inputs.
+      const uri = 'org.chromium.ChromeScrollJank#inputInterval';
+      const track = new FlatColoredDurationTrack(
+        ctx,
+        uri,
+        `(
+        SELECT
+          row_number() OVER () AS id,
+          generation_ts AS ts,
+          lead(generation_ts) OVER (ORDER BY generation_ts) - generation_ts as dur
+        FROM chrome_scroll_update_info
+        WHERE generation_ts IS NOT NULL)`,
+      );
+      const title = 'Chrome input interval';
+      ctx.tracks.registerTrack({uri, title, track});
+      group.addChildInOrder(new TrackNode({uri, title}));
+    }
   }
 }
