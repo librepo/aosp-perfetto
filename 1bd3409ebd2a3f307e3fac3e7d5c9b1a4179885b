@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a429cf2_810fbb73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-15T10:38:46Z",
+      "side": 1,
+      "message": "Having some information in the UI about scheduled/descheduled time for slices is super valuable, I hope you mean that the mistake is just in the naming and/or table layout?",
+      "parentUuid": "5e961968_9ad3774e",
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903c7f4b_4cf1da6a",
         "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
         "patchSetId": 2
