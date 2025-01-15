@@ -80,6 +80,30 @@
       ],
       "revId": "2bb29d92b1892f86a44966879ced69d4d1cfa89e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006648e3_1ff2d3f9",
+        "filename": "ui/src/components/widgets/vega_view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-01-15T18:06:35Z",
+      "side": 1,
+      "message": "Not explicitly, but IIUC the view object gets destroyed whenever there\u0027s any update so it looks like the event listener only ever gets attached once. Let me know if you think it\u0027s better to explicitly call removeEventListener.",
+      "parentUuid": "10be6fe9_3f9e0c47",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 11
+      },
+      "revId": "2bb29d92b1892f86a44966879ced69d4d1cfa89e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
