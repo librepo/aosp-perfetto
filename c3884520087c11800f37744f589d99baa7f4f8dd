@@ -90,6 +90,30 @@
       ],
       "revId": "c3884520087c11800f37744f589d99baa7f4f8dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5058e7e_6de93144",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-01-15T02:38:42Z",
+      "side": 1,
+      "message": "ok i might have misunderstood. I moved the status return to after DoneParsing and ConsumeBufferedEvents() is called. Let me know if looks correct from your perspective.",
+      "parentUuid": "e16b56ea_e502ada2",
+      "range": {
+        "startLine": 155,
+        "startChar": 60,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "c3884520087c11800f37744f589d99baa7f4f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
