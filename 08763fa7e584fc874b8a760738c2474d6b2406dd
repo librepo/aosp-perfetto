@@ -1,0 +1,603 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40067db9_117979f3",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "opt: Consider using /** This style of comments. */",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957a58f8_a178c32e",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "nit: \"colors\" for consistency\n```suggestion\n// and colors the durations based on the duration of the interval, focusing\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24a45f8_20500807",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n    private readonly table: string,\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2e656e_20dfb6f0",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n      printf(\u0027%.3fms\u0027, dur / 1e6) AS name,\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996fd6ce_4cb01170",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": ": NamedRow",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f07c936b_d91e93b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  protected getRowSpec(): NamedRow {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0367abd6_58d9cce8",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "top-level constants or inline?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef30f5d0_0457a5bf",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "You could rewrite this as:\n\n```\nconst rawValue \u003d Math.log2(Math.max(Number(row.dur) / 2e6, 1));\nconst value \u003d clamp(rawValue, 0, 5);\n```\n\nMy point is that you can avoid the `- 1` subtraction by doubling the divisor inside the `log2`:\n\n```\nclamp(Math.log2(Math.max(Number(row.dur) / 1e6, 1)), 1, 6) - 1\n  \u003d clamp(Math.log2(Math.max(Number(row.dur) / 1e6, 1)) - 1, 0, 5)\n  \u003d clamp(Math.log2(Math.max(Number(row.dur) / 1e6, 1) / 2), 0, 5)\n  \u003d clamp(Math.log2(Math.max(Number(row.dur) / 1e6, 1) / 2), 0, 5)\n  \u003d clamp(Math.log2(Math.max(Number(row.dur) / 2e6, 1 / 2)), 0, 5)\n  \u003d clamp(Math.log2(Math.max(Number(row.dur) / 2e6, 1)), 0, 5)\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c638722a_06d5fdcf",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n    // 60 offset in hue forces the colors to be visually distinct.\n```",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe54d839_7ac197f4",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "Something that I\u0027ve been wondering about in general: Since `rowToSlice()` is called _a lot_, would it be better (for performance) to modify `baseSlice` instead of copying it each time?\n\n```\nbaseSlice.colorScheme \u003d makeColorScheme(...);\nreturn baseSlice;\n```\n\nperhaps the compiler is so clever that it does this under the hood anyway. Anyway, food for thought.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc02ccce_72cf344e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    baseSlice.colorScheme \u003d makeColorScheme(\n      new HSLColor([60 * value, 80, 70]),\n    );\n    return baseSlice;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9738cc8_0fee5612",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "opt: Probably for a future CL, consider adding a link to the slice where this came from (e.g. the relevant ExtendVSync slice).",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65729069_a162aaeb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import {DurationWidget} from \u0027../../components/widgets/duration\u0027;\nimport {Timestamp} from \u0027../../components/widgets/timestamp\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  constructor(trace: Trace, uri: string, private table: string) {\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/flat_colored_duration_track.ts",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "            // TODO: Add a link to the slice where this came from (e.g. the ExtendVSy).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c19b5c_063c8378",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "opt: consider also including the relevant Perfetto module so that addVsyncTracks doesn\u0027t rely on being called after it has been imported",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7c08d89_6cf5204f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "      INCLUDE PERFETTO MODULE chrome.scroll_jank.vsyncs;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "      SELECT * FROM vsyncs(slice);`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fa023b_0bc96f0b",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "nit: the #names don\u0027t seem to match the comments well. Would #vsync, #vsyncDelta and #inputDelta perhaps be better names?",
+      "range": {
+        "startLine": 253,
+        "startChar": 49,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0af3875b_08ac904d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "      const uri \u003d \u0027org.chromium.ChromeScrollJank#vsyncDelta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "      const title \u003d \u0027Chrome VSync delta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "      const uri \u003d \u0027org.chromium.ChromeScrollJank#inputDelta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "      const title \u003d \u0027Chrome input delta\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a12268_7afb333f",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n        `(SELECT id, ts, LEAD(ts) OVER (ORDER BY ts) - ts AS dur FROM ${vsyncTable})`,\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 58,
+        "endLine": 257,
+        "endChar": 60
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56328566_78bbcc88",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "should this be \"delta\", \"difference\", or \"change\"? \"interval\" seems like a slightly strange name for this.",
+      "range": {
+        "startLine": 259,
+        "startChar": 34,
+        "endLine": 259,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8f6d141_33f33221",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "      const uri \u003d \u0027org.chromium.ChromeScrollJank#vsyncDelta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "      const title \u003d \u0027Chrome VSync delta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "      const uri \u003d \u0027org.chromium.ChromeScrollJank#inputDelta\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "      const title \u003d \u0027Chrome input delta\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb76b644_0e0383d3",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n        `(SELECT\n```",
+      "range": {
+        "startLine": 270,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 13
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5169a846_5f917447",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "```suggestion\n          LEAD(generation_ts) OVER (ORDER BY generation_ts) - generation_ts AS dur\n```",
+      "range": {
+        "startLine": 274,
+        "startChar": 76,
+        "endLine": 274,
+        "endChar": 78
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4b4258_0ae39433",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-15T15:20:41Z",
+      "side": 1,
+      "message": "ditto (name)",
+      "range": {
+        "startLine": 278,
+        "startChar": 34,
+        "endLine": 278,
+        "endChar": 42
+      },
+      "revId": "08763fa7e584fc874b8a760738c2474d6b2406dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
