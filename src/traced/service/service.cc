@@ -18,6 +18,7 @@
 #include <algorithm>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/android_utils.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -135,7 +136,11 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
   init_opts.compressor_fn = &ZlibCompressFn;
 #endif
-  if (enable_relay_endpoint)
+  // If a guest producer port is defined, then the relay endpoint should be
+  // enabled regardless. This is used in cases where perf data is passed from
+  // guest machines or the hypervisor to Android.
+  const char* guest_producer_socket = GetGuestProducerSocket();
+  if (enable_relay_endpoint || guest_producer_socket != nullptr)
     init_opts.enable_relay_endpoint = true;
   svc = ServiceIPCHost::CreateInstance(&task_runner, init_opts);
 
@@ -152,7 +157,10 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 #else
     base::StackString<32> prod_sock("fd://%s", env_prod);
     base::StackString<32> cons_sock("fd://%s", env_cons);
-    started = svc->Start({prod_sock.ToStdString()}, cons_sock.c_str());
+    std::vector<std::string> producer_sockets = {prod_sock.ToStdString()};
+    if (guest_producer_socket != nullptr)
+      producer_sockets.push_back(std::string(guest_producer_socket));
+    started = svc->Start(producer_sockets, cons_sock.c_str());
 #endif
   } else {
     auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
