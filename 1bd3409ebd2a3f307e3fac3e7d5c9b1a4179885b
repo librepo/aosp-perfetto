@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30083946_7f555f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-15T11:31:16Z",
+      "side": 1,
+      "message": "I\u0027m talking about specifically adding those as top level columns in slice table. To me, that table design indicates that many/most slices have this filled but that\u0027s basically never the case in Android (we don\u0027t use TrackEvent properly yet and even when we do, we probably will not enable thread time) and a lot of other trace types.\n\nWe should have made it a trackevent specific thing (maybe an arg in args table?) instead.",
+      "parentUuid": "5a429cf2_810fbb73",
+      "revId": "1bd3409ebd2a3f307e3fac3e7d5c9b1a4179885b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903c7f4b_4cf1da6a",
         "filename": "ui/src/components/tracks/add_debug_track_menu.ts",
         "patchSetId": 2
