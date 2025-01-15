@@ -136,6 +136,7 @@ export class WattsonThreadSelectionAggregator
           COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,
           2
         ) as total_mws,
+        ROUND((total_mws * 100.0) / SUM(total_mws) OVER (), 2) AS percent_of_total_energy,
         thread_name,
         utid,
         tid,
@@ -198,6 +199,14 @@ export class WattsonThreadSelectionAggregator
         columnId: 'total_mws',
         sum: true,
       },
+      {
+        title: '% of Total Energy',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'percent_of_total_energy',
+        sum: true,
+      },
+
     ];
   }
 
