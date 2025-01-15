@@ -211,6 +211,30 @@
       },
       "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e0edb1_d8da9b09",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-15T02:44:11Z",
+      "side": 1,
+      "message": "This is not about Perfetto and some other tracing service interfering with each other (you are right about us wanting to be to only user), this is about two different Perfetto sessions interefering with each other which we try our absolute best to avoid.",
+      "parentUuid": "98a3207c_4ec2671b",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "fcb36b3c07356eee5720e7d8e2eff036020617b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
