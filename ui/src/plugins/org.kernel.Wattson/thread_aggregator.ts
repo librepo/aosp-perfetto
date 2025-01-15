@@ -136,6 +136,7 @@ export class WattsonThreadSelectionAggregator
           COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,
           2
         ) as total_mws,
+        total_pws as Test3
         thread_name,
         utid,
         tid,
@@ -196,6 +197,13 @@ export class WattsonThreadSelectionAggregator
         kind: 'NUMBER',
         columnConstructor: Float64Array,
         columnId: 'total_mws',
+        sum: true,
+      },
+      {
+        title: 'Test3',
+        kind: 'Number',
+        columnConstructor: Float64Array,
+        columnId: 'Test3',
         sum: true,
       },
     ];
