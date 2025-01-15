@@ -94,6 +94,30 @@
       },
       "revId": "24694a18710a2c29dc056883572674f8be3079c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708a9347_5d44eb24",
+        "filename": "tools/truncate_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-15T00:48:14Z",
+      "side": 1,
+      "message": "Two things:\n1) Can we name this such that it\u0027s obvious it\u0027s a best effort thing and not something which should be treated as standard\n2) Can we have a comment here saying the same.",
+      "parentUuid": "997ce970_5940738c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "24694a18710a2c29dc056883572674f8be3079c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
