@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10be6fe9_3f9e0c47",
+        "filename": "ui/src/components/widgets/vega_view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-15T12:07:51Z",
+      "side": 1,
+      "message": "Do we remove this event listener?",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd060823_a39c0704",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Vega-Lite specific interactions\n * types (https://vega.github.io/vega-lite/docs/selection.html#select)\n */\n"
+            },
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Vega event types\n */\n"
+            },
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Vega view data\n */\n"
+            },
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Vega view wrapper\n */\n"
+            },
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 314,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Vega view component\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bb29d92b1892f86a44966879ced69d4d1cfa89e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
