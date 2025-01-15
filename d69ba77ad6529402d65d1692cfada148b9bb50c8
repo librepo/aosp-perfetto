@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e009c41e_5d3febfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-15T19:38:07Z",
+      "side": 1,
+      "message": "Some context, and a proposal.\n\nContext\n-------\nThe purpose why default_socket.cc exist is twofold:\n\n1. It embeds the logic that deals with the \"try the env var first, if not fall back on some per-os defaults using ifdefs\"\n\n2. It\u0027s code that is used both on the client side and server side (Because up until a while ago there was only one socket possible)\n\n\nProposal\n--------\n\nI think the best way forward is the following:\n\n\n- Keep GetProducerSocket() (which is called by several places) as-is and introduce a new function called GetProducerSocketsForListening()\n- GetProducerSocketsForListening() should return a vector\u003cstring\u003e\n- GetProducerSocketsForListening should return\n - [0]: GetProducerSocket() (the current code)\n - [1]: on OS_ANDROID, your sysprop code\n \n- change service.cc to call GetProducerSocketsForListening() rather than GetProducerSocket() (also move the tokenization that it makes in GetProducerSocketsForListening())\n \nThis has the benefit of keeping all the socket-logic in one place rather than spreading apart too many places.",
+      "revId": "d69ba77ad6529402d65d1692cfada148b9bb50c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81e11c82_69496d65",
