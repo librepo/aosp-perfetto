@@ -18,6 +18,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/android_utils.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/basic_types.h"
@@ -28,6 +29,7 @@
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+#include <string.h>
 #include <unistd.h>
 #endif
 
@@ -84,6 +86,14 @@ const char* GetProducerSocket() {
   }
   base::ignore_result(UseRunPerfettoBaseDir);  // Silence unused func warnings.
   return name;
+}
+
+std::string GetGuestProducerSocket() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  return base::GetAndroidProp("persist.traced.guest_producer_port");
+#else
+  return std::string();
+#endif
 }
 
 const char* GetRelaySocket() {
