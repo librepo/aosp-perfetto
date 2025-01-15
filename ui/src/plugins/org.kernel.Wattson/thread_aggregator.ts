@@ -136,6 +136,7 @@ export class WattsonThreadSelectionAggregator
           COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,
           2
         ) as total_mws,
+        (select SUM(total_pws) FROM _unioned_per_cpu_total LEFT JOIN _per_thread_idle_cost USING (utid)) as Test3,
         thread_name,
         utid,
         tid,
@@ -192,10 +193,17 @@ export class WattsonThreadSelectionAggregator
         sum: true,
       },
       {
-        title: 'Total energy (estimated mWs)',
+        title: '% of total energy - Test2',
+        kind: 'Percent',
+        columnConstructor: Float64Array,
+        columnId: 'percent_mws',
+        sum: true,
+      },
+      {
+        title: 'Test3',
         kind: 'NUMBER',
         columnConstructor: Float64Array,
-        columnId: 'total_mws',
+        columnId: 'Test3',
         sum: true,
       },
     ];
