@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e11c82_69496d65",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-15T18:44:17Z",
+      "side": 1,
+      "message": "This is going to leak memory? Why are we not returning an std::string here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 43,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "d69ba77ad6529402d65d1692cfada148b9bb50c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
