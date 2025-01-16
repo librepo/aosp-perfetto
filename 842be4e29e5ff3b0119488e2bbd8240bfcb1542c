@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d550ad7_db063fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T11:18:26Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "842be4e29e5ff3b0119488e2bbd8240bfcb1542c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fabe47_121fd6e0",
+        "filename": "src/java_sdk/main/java/com/google/perfetto/sdk/MainActivity.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T11:18:26Z",
+      "side": 1,
+      "message": "Here and below: these are missing copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "842be4e29e5ff3b0119488e2bbd8240bfcb1542c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
