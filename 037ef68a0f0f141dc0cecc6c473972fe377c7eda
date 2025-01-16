@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d59a77_aebadc3f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/kernel_wakelocks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-16T16:56:27Z",
+      "side": 1,
+      "message": "About 25% faster in an example trace, thanks.",
+      "parentUuid": "3e9488b6_75cd7ce7",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "037ef68a0f0f141dc0cecc6c473972fe377c7eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a8c3528_8836d046",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "037ef68a0f0f141dc0cecc6c473972fe377c7eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa31b0e_f36e8558",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-16T16:56:27Z",
+      "side": 1,
+      "message": "They\u0027re both \"should never happen\" really, but I\u0027ve noted that.",
+      "parentUuid": "9a8c3528_8836d046",
+      "range": {
+        "startLine": 101,
+        "startChar": 80,
+        "endLine": 103,
+        "endChar": 80
+      },
       "revId": "037ef68a0f0f141dc0cecc6c473972fe377c7eda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
