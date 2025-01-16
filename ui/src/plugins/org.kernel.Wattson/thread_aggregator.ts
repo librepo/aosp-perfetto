@@ -125,9 +125,9 @@ export class WattsonThreadSelectionAggregator
     });
     query += `
       ;
-
-      -- Grouped again by UTID, but this time to make it CPU agnostic
+    -- Grouped again by UTID, but this time to make it CPU agnostic
       CREATE VIEW ${this.id} AS
+        WITH base as (
       SELECT
         ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,
         ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,
@@ -143,10 +143,16 @@ export class WattsonThreadSelectionAggregator
       FROM _unioned_per_cpu_total
       LEFT JOIN _per_thread_idle_cost USING (utid)
       GROUP BY utid;
-    `;
+      )
+      SELECT
+        *,
+        sum(total_mws)
+          AS percent_of_total_energy
+      FROM base
+        group by utid;
+      `;
 
     engine.query(query);
-
     return;
   }
 
@@ -197,6 +203,13 @@ export class WattsonThreadSelectionAggregator
         columnConstructor: Float64Array,
         columnId: 'total_mws',
         sum: true,
+      },
+      {
+        title: '% of Total Energy',
+        kind: 'PERCENT',
+        columnConstructor: Float64Array,
+        columnId: 'percent_of_total_energy',
+        sum: false,
       },
     ];
   }
