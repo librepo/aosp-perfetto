@@ -104,6 +104,30 @@
       },
       "revId": "2bb29d92b1892f86a44966879ced69d4d1cfa89e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538512b1_348579eb",
+        "filename": "ui/src/components/widgets/vega_view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-16T11:05:59Z",
+      "side": 1,
+      "message": "Gotcha",
+      "parentUuid": "006648e3_1ff2d3f9",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 11
+      },
+      "revId": "2bb29d92b1892f86a44966879ced69d4d1cfa89e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
