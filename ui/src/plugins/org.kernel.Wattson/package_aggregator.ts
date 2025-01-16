@@ -50,14 +50,20 @@ export class WattsonPackageSelectionAggregator
     engine.query(`
       -- Grouped by UID and made CPU agnostic
       CREATE VIEW ${this.id} AS
-      SELECT
+      WITH base AS (
+        SELECT
         ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,
         ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,
         ROUND(SUM(dur) / 1000000.0, 2) as dur_ms,
         uid,
         package_name
       FROM _unioned_per_cpu_total
-      GROUP BY uid;
+      GROUP BY uid
+      SELECT
+        *,
+        ROUND(100 * (total_mws) / (SUM(total_mws) OVER()), 2)
+          AS percent_of_total_energy
+      FROM base;
     `);
 
     return true;
@@ -96,6 +102,13 @@ export class WattsonPackageSelectionAggregator
         columnConstructor: Float64Array,
         columnId: 'active_mws',
         sum: true,
+      },
+      {
+        title: '% of total energy',
+        kind: 'Percent',
+        columnConstructor: Float64Array,
+        columnId: 'percent_mws',
+        sum: false,
       },
     ];
   }
