@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c546e615_f6eff5e9",
+        "filename": "src/trace_processor/importers/proto/android_kernel_wakelocks_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-16T16:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cfd26b_da7da827",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "c1834ce37a3414469f853f2a783b6af6f8141797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eafbf09_3c9067f3",
