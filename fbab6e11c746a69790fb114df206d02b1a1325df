@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b619118e_e05cd281",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-01-16T02:28:16Z",
+      "side": 1,
+      "message": "Do we also need this for process aggregator tab and package aggregator tab?",
+      "revId": "fbab6e11c746a69790fb114df206d02b1a1325df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b5323b_93eb2ec3",
+        "filename": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-01-16T02:28:16Z",
+      "side": 1,
+      "message": "```suggestion\n      WITH base AS (\n        SELECT\n          ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,\n          ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,\n          COALESCE(idle_cost_mws, 0) as idle_cost_mws,\n          ROUND(\n            COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,\n            2\n          ) as total_mws,\n          thread_name,\n          utid,\n          tid,\n          pid\n        FROM _unioned_per_cpu_total_energy\n        LEFT JOIN _per_thread_idle_cost USING (utid)\n        GROUP BY utid\n      )\n      SELECT\n        *,\n        ROUND(100 * (total_mws) / (SUM(total_mws) OVER()), 2)\n          AS percent_of_total_energy\n      FROM base;\n```\n\nI was seeing some really strange values that didn\u0027t match up. This should be a little cleaner, with the CTE helping with readability as well as making sure the calculations are proper. Also, the 100x multiplier I\u0027ve moved to be done before the rounding to 2 decimals",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 20
+      },
+      "revId": "fbab6e11c746a69790fb114df206d02b1a1325df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9b3f43_84e3d4c9",
+        "filename": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-01-16T02:28:16Z",
+      "side": 1,
+      "message": "Because of rounding errors, I\u0027m seeing the SUM column be ~99.5 instead of 100, which may cause confusion- I think better to set this to false?",
+      "fixSuggestions": [
+        {
+          "fixId": "ac633b6c_8b8f73f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "        sum: false,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fbab6e11c746a69790fb114df206d02b1a1325df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
