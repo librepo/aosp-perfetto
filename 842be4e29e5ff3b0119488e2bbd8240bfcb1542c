@@ -39,6 +39,30 @@
       },
       "revId": "842be4e29e5ff3b0119488e2bbd8240bfcb1542c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db3b4f0_473d8f68",
+        "filename": "src/java_sdk/main/java/com/google/perfetto/sdk/MainActivity.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-01-16T14:30:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a3fabe47_121fd6e0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "842be4e29e5ff3b0119488e2bbd8240bfcb1542c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
