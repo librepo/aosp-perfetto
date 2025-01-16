@@ -97,6 +97,132 @@
       },
       "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1abc3a_aea1780a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:56:39Z",
+      "side": 1,
+      "message": "+1 we should mrk this as deprecated and suggest people use one of the below.",
+      "parentUuid": "8a54b0d2_6bd92d83",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8524a6d5_859e8499",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:56:39Z",
+      "side": 1,
+      "message": "In the process table this is called android_appid which I think is a pretty good name for this concept. Calling this user_id is quite confusing IMO when there is also a uid column",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "220eecd0_1f91350f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  android_appid INT,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  DIV(process.uid, 100000) AS android_appid,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280064c_5bbb0adf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:56:39Z",
+      "side": 1,
+      "message": "process.android_appid which already exists. I was speaking to @zezeozue@google.com about this and was saying the same to him",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c3d3b8e_97e92d60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
