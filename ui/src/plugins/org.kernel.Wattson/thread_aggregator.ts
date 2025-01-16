@@ -128,6 +128,7 @@ export class WattsonThreadSelectionAggregator
 
       -- Grouped again by UTID, but this time to make it CPU agnostic
       CREATE VIEW ${this.id} AS
+      WITH primary as (
       SELECT
         ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,
         ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,
@@ -142,7 +143,12 @@ export class WattsonThreadSelectionAggregator
         pid
       FROM _unioned_per_cpu_total
       LEFT JOIN _per_thread_idle_cost USING (utid)
-      GROUP BY utid;
+      GROUP BY utid
+      )
+
+      select *
+        from primary
+        
     `;
 
     engine.query(query);
