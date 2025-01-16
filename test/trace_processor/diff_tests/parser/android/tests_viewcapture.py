@@ -92,3 +92,21 @@ class ViewCapture(TestSuite):
         "COUNT(*)"
         2
         """))
+
+  def test_stores_interned_data(self):
+    return DiffTestBlueprint(
+        trace=Path('viewcapture.textproto'),
+        query="""
+        INCLUDE PERFETTO MODULE android.winscope.viewcapture;
+        SELECT base64_proto_id, flat_key, iid, deinterned_value FROM __intrinsic_viewcapture_interned_data
+        """,
+        out=Csv("""
+        "base64_proto_id","flat_key","iid","deinterned_value"
+        27721,"package_name_iid",1,"com.google.android.apps.nexuslauncher"
+        27721,"views.view_id_iid",1,"NO_ID"
+        27721,"views.class_name_iid",2,"com.android.internal.policy.DecorView"
+        27721,"views.class_name_iid",1,"com.android.internal.policy.PhoneWindow@6cec234"
+        28663,"package_name_iid",1,"com.google.android.apps.nexuslauncher"
+        28663,"views.view_id_iid",1,"NO_ID"
+        28663,"views.class_name_iid",1,"com.android.internal.policy.PhoneWindow@6cec234"
+        """))
