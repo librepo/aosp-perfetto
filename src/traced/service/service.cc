@@ -18,6 +18,7 @@
 #include <algorithm>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/android_utils.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -152,7 +153,19 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 #else
     base::StackString<32> prod_sock("fd://%s", env_prod);
     base::StackString<32> cons_sock("fd://%s", env_cons);
-    started = svc->Start({prod_sock.ToStdString()}, cons_sock.c_str());
+    std::vector<std::string> producer_sockets = {prod_sock.ToStdString()};
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    const std::string guest_producer_socket =
+        base::GetAndroidProp("persist.traced.guest_producer_port");
+    if (!guest_producer_socket.empty()) {
+      producer_sockets.push_back(guest_producer_socket);
+      // If a guest producer port is defined, then the relay endpoint should be
+      // enabled regardless. This is used in cases where perf data is passed
+      // from guest machines or the hypervisor to Android.
+      init_opts.enable_relay_endpoint = true;
+    }
+#endif
+    started = svc->Start(producer_sockets, cons_sock.c_str());
 #endif
   } else {
     auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
