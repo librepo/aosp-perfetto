@@ -458,7 +458,9 @@ void GpuEventParser::ParseGpuRenderStageEvent(
                                             command_buffer_name.value().c_str())
                                       : kNullStringId;
     StringId name_id = GetFullStageName(sequence_state, event);
-
+    if (event.has_submission_id() && hw_queue_id_id_ == name_id) {
+      name_id = context_->storage->InternString(std::to_string(event.submission_id()).c_str());
+    }
     context_->slice_tracker->Scoped(
         ts, track_id, kNullStringId, name_id,
         static_cast<int64_t>(event.duration()),
