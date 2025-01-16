@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf43499_ed15a833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-16T15:42:41Z",
+      "side": 1,
+      "message": "Please fix the CI issues",
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
