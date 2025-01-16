@@ -33,6 +33,70 @@
       "message": "Please fix the CI issues",
       "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ef3d4a_93a71880",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-16T15:45:22Z",
+      "side": 1,
+      "message": "UID",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15ddf667_6be69ccc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  -- Android app id, miscalled as UID, which stands for user identifier.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a54b0d2_6bd92d83",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-16T15:45:22Z",
+      "side": 1,
+      "message": "If UID is a wrong name for it, please add a column with proper name, mention that it is a duplicate of uid column, explain why it exists and, in a `uid` columns, mention that it\u0027s deprecated.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
