@@ -42,7 +42,7 @@ class WattsonStdlib(TestSuite):
         trace=DataPath('wattson_dsu_pmu.pb'),
         query="""
         INCLUDE PERFETTO MODULE wattson.system_state;
-        SELECT * from wattson_system_states
+        SELECT * from _wattson_system_states
         ORDER by ts DESC
         LIMIT 20
         """,
