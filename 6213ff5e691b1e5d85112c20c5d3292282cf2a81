@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e582d9_2680227d",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3699,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T15:26:47Z",
+      "side": 0,
+      "message": "There was a race between this CL and aosp/3444976 with taking field id 132. Seems like both merged cleanly without a merge conflict.\n\n@renfeng@google.com When we reland this, can we please put this at the bottom (i.e. in field order) to make sure this does not happen again?",
+      "range": {
+        "startLine": 3697,
+        "startChar": 67,
+        "endLine": 3699,
+        "endChar": 77
+      },
+      "revId": "6213ff5e691b1e5d85112c20c5d3292282cf2a81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
