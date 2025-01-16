@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2881bbed_01a8dd10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-16T15:27:37Z",
+      "side": 1,
+      "message": "You have been really unlucky here. THis is why this CL broke the android build:\n\n- You did everything right, and this CL passed the CI (actually passed TWO CIs, ci.perfetto.dev and the android build)\n- Meanwhile somebody else landed a CL that touches the same file and takes ID\u003d132\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/3444976/6/protos/perfetto/config/data_source_config.proto\n\n- Usually this would generate a merge conflict, but you have been so unlucky that the two CLs merged fine from a git viewpoint, but then clashed because both got 132.\n\n\nThis is one of those \"theoretically possible but practically very unlikely\" situations that I see once in 10y (two people touching the same file within short time frame, making sematnically incompatible changes without causing diff merge conflicts)\n\nSo please reland this taking ID\u003d133 😊",
+      "revId": "6213ff5e691b1e5d85112c20c5d3292282cf2a81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
