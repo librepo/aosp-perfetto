@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9488b6_75cd7ce7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/kernel_wakelocks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:14:20Z",
+      "side": 1,
+      "message": "Given name is a dimension, can you not partition by track_id instead? that would be a lot more efficient (avoids sorts on strings).",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4dda66b8_501f25fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/kernel_wakelocks.sql",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    ts,\n    dur,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/kernel_wakelocks.sql",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    value as held_dur\n"
+            }
+          ]
+        }
+      ],
+      "revId": "037ef68a0f0f141dc0cecc6c473972fe377c7eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8c3528_8836d046",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:14:20Z",
+      "side": 1,
+      "message": "nit: the last entry should have some commentary about what this stat means and what the user should do about it (if it can be fixed) and/or how it will affect the trace viewing/visualization experience.",
+      "range": {
+        "startLine": 101,
+        "startChar": 80,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69fb4b1d_1837e799",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/storage/stats.h",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  F(kernel_wakelock_reused_id,            kSingle,  kError,    kAnalysis,        \\\n      \"A kernel wakelock was seen with an ID that was already used in the \"   \\\n      \"trace. This is a bug in the kernel.\"),                                \\\n  F(kernel_wakelock_unknown_id,           kSingle,  kError,    kAnalysis,        \\\n      \"A kernel wakelock was seen with an ID that was not found in the \"      \\\n      \"trace. This is a bug in the kernel.\"),                                \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "037ef68a0f0f141dc0cecc6c473972fe377c7eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
