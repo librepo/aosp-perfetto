@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5b5219_6afa2631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2025-01-16T13:57:28Z",
+      "side": 1,
+      "message": "Lalit, do you have any concerns about adding more power rail translations?",
+      "revId": "cc75c2555ddfd6bc678cfed36d6fe66d1789d673",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
