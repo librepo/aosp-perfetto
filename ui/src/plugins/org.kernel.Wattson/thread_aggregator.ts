@@ -125,28 +125,41 @@ export class WattsonThreadSelectionAggregator
     });
     query += `
       ;
-
-      -- Grouped again by UTID, but this time to make it CPU agnostic
+    -- Grouped again by UTID, but this time to make it CPU agnostic
       CREATE VIEW ${this.id} AS
-      SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,
-        COALESCE(idle_cost_mws, 0) as idle_cost_mws,
-        ROUND(
-          COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,
-          2
-        ) as total_mws,
-        thread_name,
-        utid,
-        tid,
-        pid
-      FROM _unioned_per_cpu_total
-      LEFT JOIN _per_thread_idle_cost USING (utid)
-      GROUP BY utid;
-    `;
+      with
+      primary as (
+        SELECT
+          ROUND(SUM(total_pws) / ${duration}, 2) as active_mw,
+          ROUND(SUM(total_pws) / 1000000000, 2) as active_mws,
+          COALESCE(idle_cost_mws, 0) as idle_cost_mws,
+          ROUND(
+            COALESCE(idle_cost_mws, 0) + SUM(total_pws) / 1000000000,
+            2
+          ) as total_mws,
+          thread_name,
+          utid,
+          tid,
+          pid
+        FROM _unioned_per_cpu_total
+        LEFT JOIN _per_thread_idle_cost USING (utid)
+        GROUP BY utid
+      ),
+      secondary AS (
+        SELECT utid,
+          ROUND(100 * (total_mws) / (SUM(total_mws) OVER()), 2)
+            AS percent_of_total_energy
+        FROM primary
+        GROUP BY utid
+      )
+
+      select *,
+        percent_of_total_energy
+        from primary INNER JOIN secondary
+        USING (utid);
+      `;
 
     engine.query(query);
-
     return;
   }
 
@@ -197,6 +210,12 @@ export class WattsonThreadSelectionAggregator
         columnConstructor: Float64Array,
         columnId: 'total_mws',
         sum: true,
+      },
+      {
+        title: '% of Total Energy',
+        kind: 'PERCENT',
+        columnConstructor: Float64Array,
+        columnId: 'percent_of_total_energy',
       },
     ];
   }
