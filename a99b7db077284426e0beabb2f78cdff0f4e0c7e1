@@ -40,6 +40,30 @@
       ],
       "revId": "a99b7db077284426e0beabb2f78cdff0f4e0c7e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85e654f_018d39fc",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2025-01-16T16:32:29Z",
+      "side": 1,
+      "message": "as discussed, need to expose this to use on Winscope side",
+      "parentUuid": "f695a68d_f699023e",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 74
+      },
+      "revId": "a99b7db077284426e0beabb2f78cdff0f4e0c7e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
