@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f695a68d_f699023e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T16:26:43Z",
+      "side": 1,
+      "message": "Do you need to expose this to SQL? If not, I wouldn\u0027t do it.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35f971ab_98aedf9a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 1138,
+                "startChar": 0,
+                "endLine": 1139,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a99b7db077284426e0beabb2f78cdff0f4e0c7e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
