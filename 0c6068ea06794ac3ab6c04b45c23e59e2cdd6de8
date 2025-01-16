@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0845f3ec_b4a31364",
+        "filename": "ui/src/plugins/dev.perfetto.Screenshots/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T15:29:22Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "1cd2d519_d98d88a1",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "0c6068ea06794ac3ab6c04b45c23e59e2cdd6de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3639afbb_aca8c77f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-16T12:38:06Z",
       "side": 0,
       "message": "Note: This tag wasn\u0027t being used anywhere.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "0c6068ea06794ac3ab6c04b45c23e59e2cdd6de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6218c9_576a8254",
+        "filename": "ui/src/plugins/org.chromium.ChromeCriticalUserInteractions/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-16T15:29:22Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3639afbb_aca8c77f",
       "range": {
         "startLine": 40,
         "startChar": 6,
