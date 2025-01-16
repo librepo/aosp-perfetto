@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d91a71_e08c475e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-16T12:50:51Z",
+      "side": 1,
+      "message": "sorry you are right, i misread the existing code w.r.t else branches. \nThen just move that coe in service.cc, soon after the getenv for ANDROID_producer_... nad keep the code there.\n\nI didn\u0027t realize that path is already special and doesn\u0027t use GetProducerSOcket()",
+      "parentUuid": "4329e757_8dc53738",
+      "revId": "d69ba77ad6529402d65d1692cfada148b9bb50c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81e11c82_69496d65",
