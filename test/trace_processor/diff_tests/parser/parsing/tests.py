@@ -910,31 +910,46 @@ class Parsing(TestSuite):
               pid: 1
               ppid: 0
               cmdline: "init"
-              uid: 0
+              uid: 0,
+              app_uid: 0,
+              linux_uid: 0,
+              user_id: 0
             }
             processes {
               pid: 2
               ppid: 1
               cmdline: "system_server"
               uid: 1000
+              app_uid: 1000,
+              linux_uid: 1000,
+              user_id: 0
             }
             processes {
               pid: 3
               ppid: 1
               cmdline: "com.google.android.gms"
               uid: 10100
+              app_uid: 10100,
+              linux_uid: 10100,
+              user_id: 0
             }
             processes {
               pid: 4
               ppid: 1
               cmdline: "com.google.android.gms.persistent"
               uid: 10100
+              app_uid: 10100,
+              linux_uid: 10100,
+              user_id: 0
             }
             processes {
               pid: 5
               ppid: 1
               cmdline: "com.google.android.gms"
               uid: 1010100
+              app_uid: 1010100,
+              linux_uid: 1010100,
+              user_id: 10
             }
           }
         }
@@ -956,7 +971,7 @@ class Parsing(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE android.process_metadata;
 
-        SELECT upid, process_name, uid, shared_uid, package_name, version_code
+        SELECT upid, process_name, uid, android_appid, linux_uid, user_id, shared_uid, package_name, version_code
         FROM android_process_metadata
         WHERE upid != 0;
         """,
@@ -967,7 +982,8 @@ class Parsing(TestSuite):
         3,"com.google.android.gms",10100,1,"com.google.android.gms",1234
         4,"com.google.android.gms.persistent",10100,1,"com.google.android.gms",1234
         5,"com.google.android.gms",10100,1,"com.google.android.gms",1234
-        """))
+        """),
+    )
 
   # Flow events importing from json
   def test_flow_events_json_v1(self):
