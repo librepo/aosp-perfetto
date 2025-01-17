@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f385829d_60b4db07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2025-01-17T01:18:36Z",
+      "side": 1,
+      "message": "TBH,I don’t have full context on Breakpad symbols. However, it seems possible that the records could potentially collide. I mostly follow the practise in breakpad\u0027s stackwalk[0]. I\u0027m looking into the commit history understand why the two were separated.\n\n[0] https://github.com/google/breakpad/blob/41b6533e5f3dd7f0320ef58608ee32e8e4f132fb/src/processor/fast_source_line_resolver_types.h#L214-L215",
+      "parentUuid": "8c38af39_6be00990",
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7a63f3_70f00bdc",
         "filename": "src/profiling/symbolizer/breakpad_parser.h",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-17T01:08:07Z",
       "side": 1,
       "message": "Is there a reason we need to seaprate these? Why not just have one map and one function?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e675c6_90ae594f",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2025-01-17T01:18:36Z",
+      "side": 1,
+      "message": "FUNC records are prefered over PUBLIC, as they contain line number info and ININLINE records. however INLINE support has not been implemented yet.",
+      "parentUuid": "cb7a63f3_70f00bdc",
       "range": {
         "startLine": 63,
         "startChar": 0,
