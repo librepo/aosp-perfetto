@@ -419,6 +419,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
   if (event.has_event_id()) {
     TrackId track_id;
     uint64_t hw_queue_id = 0;
+    StringId hw_queue_name_id;
     if (event.has_hw_queue_iid()) {
       hw_queue_id = event.hw_queue_iid();
       auto* decoder = sequence_state->LookupInternedMessage<
@@ -428,6 +429,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
         // Skip
         return;
       }
+      hw_queue_name_id = context_->storage->InternString(decoder->name());
       // TODO: Add RenderStageCategory to gpu_track table.
       track_id = context_->track_tracker->InternTrack(
           kRenderStageBlueprint,
@@ -443,6 +445,11 @@ void GpuEventParser::ParseGpuRenderStageEvent(
       if (hw_queue_id < gpu_hw_queue_ids_.size() &&
           gpu_hw_queue_ids_[hw_queue_id].has_value()) {
         track_id = gpu_hw_queue_ids_[hw_queue_id].value();
+	const auto& track_table = context_->storage->track_table();
+	auto row = track_table.FindById(track_id);
+	if (row) {
+          hw_queue_name_id = row->name();
+	}
       } else {
         // If the event has a hw_queue_id that does not have a Specification,
         // create a new track for it.
@@ -463,6 +470,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
                 context_->storage->InternString(writer.GetStringView())));
         gpu_hw_queue_ids_.resize(hw_queue_id + 1);
         gpu_hw_queue_ids_[hw_queue_id] = track_id;
+	hw_queue_name_id = context_->storage->InternString(writer.GetStringView());
       }
     }
 
@@ -485,6 +493,11 @@ void GpuEventParser::ParseGpuRenderStageEvent(
                                             command_buffer_name.value().c_str())
                                       : kNullStringId;
 
+    StringId name_id = GetFullStageName(sequence_state, event);
+    if (event.has_submission_id() && hw_queue_name_id == name_id) {
+        name_id = context_->storage->InternString(
+           std::to_string(event.submission_id()).c_str());
+    }
     tables::GpuSliceTable::Row row;
     row.ts = ts;
     row.track_id = track_id;
