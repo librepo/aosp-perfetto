@@ -27,6 +27,8 @@ import {Router} from '../../core/router';
 import {scrollTo} from '../../public/scroll_helper';
 import {AppImpl} from '../../core/app_impl';
 import {Trace} from '../../public/trace';
+import {MenuItem, PopupMenu} from '../../widgets/menu';
+import {Icons} from '../../base/semantic_icons';
 
 interface QueryTableRowAttrs {
   trace: Trace;
@@ -255,12 +257,27 @@ export class QueryTable implements m.ClassComponent<QueryTableAttrs> {
       }),
       resp &&
         resp.error === undefined &&
-        m(Button, {
-          label: 'Copy result (.tsv)',
-          onclick: () => {
-            queryResponseToClipboard(resp);
+        m(
+          PopupMenu,
+          {
+            trigger: m(Button, {
+              label: 'Copy result',
+              rightIcon: Icons.ContextMenu,
+            }),
           },
-        }),
+          m(MenuItem, {
+            label: 'Tab-separated values (.tsv)',
+            onclick: () => {
+              queryResponseAsTsvToClipboard(resp);
+            },
+          }),
+          m(MenuItem, {
+            label: 'Markdown (.md)',
+            onclick: () => {
+              queryResponseAsMarkdownToClipboard(resp);
+            },
+          }),
+        ),
     ];
   }
 
@@ -283,7 +300,9 @@ export class QueryTable implements m.ClassComponent<QueryTableAttrs> {
   }
 }
 
-async function queryResponseToClipboard(resp: QueryResponse): Promise<void> {
+async function queryResponseAsTsvToClipboard(
+  resp: QueryResponse,
+): Promise<void> {
   const lines: string[][] = [];
   lines.push(resp.columns);
   for (const row of resp.rows) {
@@ -294,5 +313,48 @@ async function queryResponseToClipboard(resp: QueryResponse): Promise<void> {
     }
     lines.push(line);
   }
-  copyToClipboard(lines.map((line) => line.join('\t')).join('\n'));
+  await copyToClipboard(lines.map((line) => line.join('\t')).join('\n'));
+}
+
+async function queryResponseAsMarkdownToClipboard(
+  resp: QueryResponse,
+): Promise<void> {
+  // Convert all values to strings.
+  // rows = [header, separators, ...body]
+  const rows: string[][] = [];
+  rows.push(resp.columns);
+  rows.push(resp.columns.map((_) => '---'));
+  for (const responseRow of resp.rows) {
+    rows.push(
+      resp.columns.map((responseCol) => {
+        const value = responseRow[responseCol];
+        return value === null ? 'NULL' : `${value}`;
+      }),
+    );
+  }
+
+  // Find the maximum width of each column.
+  const maxWidths: number[] = Array(resp.columns.length).fill(0);
+  for (const row of rows) {
+    for (let i = 0; i < resp.columns.length; i++) {
+      if (row[i].length > maxWidths[i]) {
+        maxWidths[i] = row[i].length;
+      }
+    }
+  }
+
+  const text = rows
+    .map((row, rowIndex) => {
+      // Pad each column to the maximum width with hyphens (separator row) or
+      // spaces (all other rows).
+      const expansionChar = rowIndex === 1 ? '-' : ' ';
+      const line: string[] = row.map(
+        (str, colIndex) =>
+          str + expansionChar.repeat(maxWidths[colIndex] - str.length),
+      );
+      return `| ${line.join(' | ')} |`;
+    })
+    .join('\n');
+
+  await copyToClipboard(text);
 }
