@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daecafce_023c8a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-17T15:59:01Z",
+      "side": 1,
+      "message": "Please take a look.\n\nThe failures are due to screenshot diff tests. I\u0027ll upload new screenshots if you\u0027re happy with the new UI.",
+      "revId": "40abfb6e03f53e84343cd58e75e13a38d2cfb6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
