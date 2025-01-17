@@ -66,7 +66,13 @@ class BreakpadParser {
   // relative offset from the start of the binary.
   std::optional<std::string> GetSymbol(uint64_t address) const;
 
+  // As same as GetSymbol, but retrieve from the PUBLIC records.
+  std::optional<std::string> GetPublicSymbol(uint64_t address) const;
+
   const std::vector<Symbol>& symbols_for_testing() const { return symbols_; }
+  const std::vector<Symbol>& public_symbols_for_testing() const {
+    return public_symbols_;
+  }
 
  private:
   // Parses the given string and creates a new Symbol object if it is a FUNC
@@ -75,7 +81,14 @@ class BreakpadParser {
   // parsing errors on FUNC record.
   base::Status ParseIfFuncRecord(base::StringView current_line);
 
+  // Parses the given string and creates a new Symbol object if it is a
+  // PUBLIC record. Returns an ok status if it was successfully able to add to
+  // the |public_symbols_| or if the string is not a PUBLIC record. Return a
+  // fail status on parsing errors on PUBLIC record.
+  base::Status ParseIfPublicRecord(base::StringView current_line);
+
   std::vector<Symbol> symbols_;
+  std::vector<Symbol> public_symbols_;
   const std::string file_path_;
 };
 

@@ -106,6 +106,12 @@ bool BreakpadParser::ParseFromString(const std::string& file_contents) {
       PERFETTO_ELOG("%s", parse_record_status.message().c_str());
       return false;
     }
+
+    parse_record_status = ParseIfPublicRecord(lines.cur_token());
+    if (!parse_record_status.ok()) {
+      PERFETTO_ELOG("%s", parse_record_status.message().c_str());
+      return false;
+    }
   }
 
   return true;
@@ -207,6 +213,96 @@ base::Status BreakpadParser::ParseIfFuncRecord(base::StringView current_line) {
   new_symbol.symbol_name = func_name_writer.GetStringView().ToStdString();
 
   symbols_.push_back(std::move(new_symbol));
+
+  return base::OkStatus();
+}
+
+std::optional<std::string> BreakpadParser::GetPublicSymbol(
+    uint64_t address) const {
+  // Returns an iterator pointing to the first element where the symbol's start
+  // address is greater than |address|.
+  auto it = std::upper_bound(public_symbols_.begin(), public_symbols_.end(),
+                             address, &SymbolComparator);
+  // If the first symbol's address is greater than |address| then |address| is
+  // too low to appear in |public_symbols_|.
+  if (it == public_symbols_.begin() || it == public_symbols_.end()) {
+    return std::nullopt;
+  }
+  it--;
+  // Check to see if the address is in the function's range, since the PUBLIC
+  // record only store the parameter size, but not the function size. we use
+  // 0xffff to do the sanity check.
+  if (address >= it->start_address && address < it->start_address + 0xFFFF) {
+    return it->symbol_name;
+  }
+  return std::nullopt;
+}
+
+base::Status BreakpadParser::ParseIfPublicRecord(
+    base::StringView current_line) {
+  // Parses a PUBLIC record from a file. Structure of a PUBLIC record:
+  // PUBLIC [m] address parameter_size name
+  // m: The m field is optional. If present it indicates that multiple symbols
+  //   reference this function's instructions. (In which case, only one symbol
+  //   name is mentioned within the breakpad file.)
+  // address: The start address of the function relative to the module's load
+  // address.
+  // parameter_size: A hexadecimal number indicating the size, in bytes, of the
+  // arguments pushed on the stack for this function.
+  // name: The function name. This field may contain spaces.
+  // More info at
+  // https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/symbol_files.md#records-6
+
+  const char kPublicLabel[] = "PUBLIC";
+  base::StringSplitter words(current_line.ToStdString(), ' ');
+  // Check to see if the first word indicates a PUBLIC record. If it is, create
+  // a Symbol struct and add tokens from words. If it isn't the function can
+  // just return true and resume parsing file.
+  if (!words.Next() || strcmp(words.cur_token(), kPublicLabel) != 0) {
+    return base::OkStatus();
+  }
+
+  Symbol new_symbol;
+  // There can be either 3 or 4 PUBLIC record tokens. The second token, 'm' is
+  // optional.
+  const char kOptionalArg[] = "m";
+  // Get the first argument on the line.
+  words.Next();
+
+  // If the optional argument is present, skip to the next token.
+  if (strcmp(words.cur_token(), kOptionalArg) == 0) {
+    words.Next();
+  }
+
+  // Get the start address.
+  std::optional<uint64_t> optional_address =
+      base::CStringToUInt64(words.cur_token(), 16);
+  if (!optional_address) {
+    return base::Status("Address should be hexadecimal.");
+  }
+  new_symbol.start_address = *optional_address;
+
+  // Skip the parameter size.
+  words.Next();
+
+  // Get the function name. Function names can have spaces, so any token is now
+  // considered a part of the function name and will be appended to the buffer
+  // in |func_name_writer|.
+  std::unique_ptr<char[]> joined_string(new char[current_line.size()]);
+  base::StringWriter func_name_writer(joined_string.get(), current_line.size());
+  bool first_token = true;
+  while (words.Next()) {
+    if (!first_token) {
+      func_name_writer.AppendChar(' ');
+    } else {
+      first_token = false;
+    }
+    func_name_writer.AppendString(words.cur_token(), strlen(words.cur_token()));
+  }
+
+  new_symbol.symbol_name = func_name_writer.GetStringView().ToStdString();
+
+  public_symbols_.push_back(std::move(new_symbol));
 
   return base::OkStatus();
 }
