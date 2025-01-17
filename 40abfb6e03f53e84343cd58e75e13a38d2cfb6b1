@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e10c1fc_4240d8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-17T16:40:37Z",
+      "side": 1,
+      "message": "(marking as resolved)",
+      "parentUuid": "daecafce_023c8a0c",
+      "revId": "40abfb6e03f53e84343cd58e75e13a38d2cfb6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5c8d07_1e0c5da9",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "I quite like the icon personally. Moving the other buttons makes a lot of sense though.",
       "parentUuid": "db5c8d07_1e0c5da9",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "40abfb6e03f53e84343cd58e75e13a38d2cfb6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cb0732_9ecb0df8",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-01-17T16:40:37Z",
+      "side": 1,
+      "message": "Thank you both for your feedback! I kept the icon but moved all buttons into the context menu.",
+      "parentUuid": "4e651b9f_700e1afc",
       "range": {
         "startLine": 265,
         "startChar": 0,
