@@ -13,112 +13,70 @@
 // limitations under the License.
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
+import {assertFalse} from '../../base/logging';
 import {clamp} from '../../base/math_utils';
-import {
-  NAMED_ROW,
-  NamedSliceTrack,
-} from '../../components/tracks/named_slice_track';
-import {SLICE_LAYOUT_FIT_CONTENT_DEFAULTS} from '../../components/tracks/slice_layout';
+import {DatasetSliceTrack} from '../../components/tracks/dataset_slice_track';
+import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {Trace} from '../../public/trace';
-import {Slice} from '../../public/track';
-import {SourceDataset, Dataset} from '../../trace_processor/dataset';
-import {
-  LONG,
-  LONG_NULL,
-  NUM,
-  NUM_NULL,
-  STR,
-} from '../../trace_processor/query_result';
+import {SourceDataset} from '../../trace_processor/dataset';
+import {LONG, LONG_NULL, NUM, STR} from '../../trace_processor/query_result';
 
-export const THREAD_SLICE_ROW = {
-  // Base columns (tsq, ts, dur, id, depth).
-  ...NAMED_ROW,
-
-  // Thread-specific columns.
-  threadDur: LONG_NULL,
+const baseSchema = {
+  id: NUM,
+  ts: LONG,
+  dur: LONG,
+  name: STR,
+  thread_dur: LONG_NULL,
 };
-export type ThreadSliceRow = typeof THREAD_SLICE_ROW;
 
-export class TraceProcessorSliceTrack extends NamedSliceTrack<
-  Slice,
-  ThreadSliceRow
-> {
-  readonly rootTableName = 'slice';
+export function createTraceProcessorSliceTrack(
+  trace: Trace,
+  uri: string,
+  maxDepth: number | undefined,
+  trackIds: ReadonlyArray<number>,
+  detailsPanel?: (row: {id: number}) => TrackEventDetailsPanel,
+) {
+  function getDataset() {
+    assertFalse(trackIds.length === 0);
 
-  constructor(
-    trace: Trace,
-    uri: string,
-    maxDepth: number | undefined,
-    private readonly trackIds: number[],
-  ) {
-    super(trace, uri, THREAD_SLICE_ROW);
-    this.sliceLayout = {
-      ...SLICE_LAYOUT_FIT_CONTENT_DEFAULTS,
-      depthGuess: maxDepth,
-    };
-  }
-
-  rowToSlice(row: ThreadSliceRow): Slice {
-    const namedSlice = this.rowToSliceBase(row);
-
-    if (row.dur > 0n && row.threadDur !== null) {
-      const fillRatio = clamp(BIMath.ratio(row.threadDur, row.dur), 0, 1);
-      return {...namedSlice, fillRatio};
+    if (trackIds.length === 1) {
+      return new SourceDataset({
+        schema: {
+          ...baseSchema,
+          depth: NUM,
+        },
+        src: `SELECT *, ifnull(name, '[null]') as name FROM slice`,
+        filter: {
+          col: 'track_id',
+          eq: trackIds[0],
+        },
+      });
     } else {
-      return namedSlice;
+      // If we have multiple track ids, calculate the depth automatically
+      return new SourceDataset({
+        schema: baseSchema,
+        src: `SELECT *, ifnull(name, '[null]') as name FROM slice`,
+        filter: {
+          col: 'track_id',
+          in: trackIds,
+        },
+      });
     }
   }
 
-  getSqlSource(): string {
-    // If we only have one track ID we can avoid the overhead of
-    // experimental_slice_layout, and just go straight to the slice table.
-    if (this.trackIds.length === 1) {
-      return `
-        select
-          ts,
-          dur,
-          id,
-          depth,
-          ifnull(name, '[null]') as name,
-          thread_dur as threadDur
-        from slice
-        where track_id = ${this.trackIds[0]}
-      `;
-    } else {
-      return `
-        select
-          id,
-          ts,
-          dur,
-          layout_depth as depth,
-          ifnull(name, '[null]') as name,
-          thread_dur as threadDur
-        from experimental_slice_layout
-        where filter_track_ids = '${this.trackIds.join(',')}'
-      `;
-    }
-  }
-
-  onUpdatedSlices(slices: Slice[]) {
-    for (const slice of slices) {
-      slice.isHighlighted = slice === this.hoveredSlice;
-    }
-  }
-
-  override getDataset(): Dataset {
-    return new SourceDataset({
-      src: `slice`,
-      filter: {
-        col: 'track_id',
-        in: this.trackIds,
-      },
-      schema: {
-        id: NUM,
-        name: STR,
-        ts: LONG,
-        dur: LONG,
-        parent_id: NUM_NULL,
-      },
-    });
-  }
+  return new DatasetSliceTrack<typeof baseSchema>({
+    trace,
+    uri,
+    initialMaxDepth: maxDepth,
+    dataset: getDataset(),
+    rootTableName: 'slice',
+    fillRatio: (row) => {
+      if (row.dur > 0n && row.thread_dur !== null) {
+        return clamp(BIMath.ratio(row.thread_dur, row.dur), 0, 1);
+      } else {
+        return 1;
+      }
+    },
+    detailsPanel,
+  });
 }
