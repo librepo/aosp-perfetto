@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88ec8880_737ec546",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T01:24:35Z",
+      "side": 1,
+      "message": "Honestly I really don\u0027t like how much duplication there is between this and the func codepaths. Can we merge them somehow, this will surely be a maintenance nightmare.",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 67
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7a63f3_70f00bdc",
         "filename": "src/profiling/symbolizer/breakpad_parser.h",
         "patchSetId": 1
