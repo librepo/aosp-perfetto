@@ -19,7 +19,6 @@ import {Slice} from '../../public/track';
 import {sqlNameSafe} from '../../base/string_utils';
 import {Trace} from '../../public/trace';
 import {
-  Dataset,
   DatasetSchema,
   filterToQuery,
   SourceDataset,
@@ -201,7 +200,7 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
     return this.sqlSource;
   }
 
-  getDataset(): Dataset {
+  getDataset() {
     return this.attrs.dataset;
   }
 

@@ -39,6 +39,7 @@ export function createExpectedFramesTrack(
         dur: LONG,
         name: STR,
         id: NUM,
+        track_id: NUM,
       },
       filter: {
         col: 'track_id',

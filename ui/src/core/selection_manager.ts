@@ -19,12 +19,11 @@ import {
   SelectionOpts,
   SelectionManager,
   AreaSelectionAggregator,
-  SqlSelectionResolver,
   TrackEventSelection,
 } from '../public/selection';
 import {TimeSpan} from '../base/time';
 import {raf} from './raf_scheduler';
-import {exists} from '../base/utils';
+import {exists, getOrCreate} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
 import {Engine} from '../trace_processor/engine';
 import {ScrollHelper} from './scroll_helper';
@@ -35,6 +34,9 @@ import {AsyncLimiter} from '../base/async_limiter';
 import m from 'mithril';
 import {SerializedSelection} from './state_serialization_schema';
 import {showModal} from '../widgets/modal';
+import {NUM, SqlValue} from '../trace_processor/query_result';
+import {SourceDataset, UnionDataset} from '../trace_processor/dataset';
+import {TrackDescriptor} from '../public/track';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -57,15 +59,13 @@ export class SelectionManagerImpl implements SelectionManager {
   private readonly detailsPanelLimiter = new AsyncLimiter();
   private _selection: Selection = {kind: 'empty'};
   private _aggregationManager: SelectionAggregationManager;
-  // Incremented every time _selection changes.
-  private readonly selectionResolvers = new Array<SqlSelectionResolver>();
   private readonly detailsPanels = new WeakMap<
     Selection,
     SelectionDetailsPanel
   >();
 
   constructor(
-    engine: Engine,
+    private readonly engine: Engine,
     private trackManager: TrackManagerImpl,
     private noteManager: NoteManagerImpl,
     private scrollHelper: ScrollHelper,
@@ -235,23 +235,54 @@ export class SelectionManagerImpl implements SelectionManager {
     return this.detailsPanels.get(this._selection);
   }
 
-  registerSqlSelectionResolver(resolver: SqlSelectionResolver): void {
-    this.selectionResolvers.push(resolver);
-  }
-
   async resolveSqlEvent(
     sqlTableName: string,
     id: number,
   ): Promise<{eventId: number; trackUri: string} | undefined> {
-    const matchingResolvers = this.selectionResolvers.filter(
-      (r) => r.sqlTableName === sqlTableName,
-    );
+    const groups = new Map<string, [SourceDataset, TrackDescriptor][]>();
 
-    for (const resolver of matchingResolvers) {
-      const result = await resolver.callback(id, sqlTableName);
-      if (result) {
-        // If we have multiple resolvers for the same table, just return the first one.
-        return result;
+    this.trackManager
+      .getAllTracks()
+      .filter((track) => track.track.rootTableName === sqlTableName)
+      .map((track) => {
+        const dataset = track.track.getDataset?.();
+        if (!dataset) return undefined;
+        return [dataset, track] as const;
+      })
+      .filter(exists)
+      .filter(([dataset]) => dataset.implements({id: NUM}))
+      .forEach(([dataset, track]) => {
+        const col = dataset.filter?.col;
+        if (col) {
+          const existingGroup = getOrCreate(groups, col, () => []);
+          existingGroup.push([dataset, track]);
+        }
+        // TODO(stevegolton): Support 'no filter' case
+      });
+
+    for (const [colName, values] of groups) {
+      // Build a map of the values -> track uri
+      const map = new Map<SqlValue, string>();
+      values.forEach(([dataset, track]) => {
+        const filter = dataset.filter;
+        if (filter) {
+          if ('eq' in filter) map.set(filter.eq, track.uri);
+          if ('in' in filter) filter.in.forEach((v) => map.set(v, track.uri));
+        }
+      });
+
+      const datasets = values.map(([dataset]) => dataset);
+      const union = new UnionDataset(datasets).optimize();
+
+      const query = `select * from (${union.query()}) where id = ${id}`;
+      const result = await this.engine.query(query);
+
+      const row = result.iter(union.schema);
+      const value = row.get(colName);
+      const trackUri = map.get(value);
+
+      if (trackUri) {
+        return {eventId: id, trackUri};
       }
     }
 

@@ -50,6 +50,7 @@ export function createThreadStateTrack(
         eq: utid,
       },
     }),
+    rootTableName: 'thread_state',
     colorizer: (row) => {
       const ioWait = row.io_wait === null ? undefined : Boolean(row.io_wait);
       const title = translateState(row.state, ioWait);
