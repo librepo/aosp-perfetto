@@ -168,7 +168,10 @@ export function colorForState(state: string): ColorScheme {
   } else if (state.includes('Dead')) {
     return GRAY;
   } else if (state.includes('Sleeping') || state.includes('Idle')) {
-    return TRANSPARENT_WHITE;
+    return {
+      ...TRANSPARENT_WHITE,
+      textBase: new HSLColor({h: 0, s: 0, l: 75}),
+    };
   }
   return INDIGO;
 }

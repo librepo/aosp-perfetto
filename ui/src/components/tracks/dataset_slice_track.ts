@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 import {generateSqlWithInternalLayout} from '../sql_utils/layout';
-import {NAMED_ROW, NamedRow, NamedSliceTrack} from './named_slice_track';
 import {createView} from '../../trace_processor/sql_utils';
 import {Slice} from '../../public/track';
 import {sqlNameSafe} from '../../base/string_utils';
@@ -25,13 +24,25 @@ import {
   filterToQuery,
   SourceDataset,
 } from '../../trace_processor/dataset';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
-import {assertTrue} from '../../base/logging';
+import {LONG, NUM} from '../../trace_processor/query_result';
+import {assertIsInstance, assertTrue} from '../../base/logging';
 import {ColorScheme} from '../../base/color_scheme';
 import {TrackEventDetails, TrackEventSelection} from '../../public/selection';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {Time} from '../../base/time';
 import {SLICE_LAYOUT_FIT_CONTENT_DEFAULTS} from './slice_layout';
+import {
+  BASE_ROW,
+  BaseRow,
+  BaseSliceTrack,
+  OnSliceOverArgs,
+  SLICE_FLAGS_INCOMPLETE,
+  SLICE_FLAGS_INSTANT,
+} from './base_slice_track';
+import {ThreadSliceDetailsPanel} from '../details/thread_slice_details_tab';
+import {TraceImpl} from '../../core/trace_impl';
+import {getColorForSlice} from '../colorizer';
+import {formatDuration} from '../time_utils';
 
 /**
  * This track implementation is defined using a dataset, with optional automatic
@@ -52,6 +63,10 @@ import {SLICE_LAYOUT_FIT_CONTENT_DEFAULTS} from './slice_layout';
 export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   readonly trace: Trace;
   readonly uri: string;
+
+  // This dataset provides the source of the slices to be displayed on this
+  // track. One might expect to pass a list of slice-like javascript objects
+  // into a track.
   readonly dataset: SourceDataset<T>;
 
   // Optional: An initial estimate for the maximum `depth` value, which defines
@@ -80,6 +95,9 @@ export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   // used instead.
   colorizer?(row: T): ColorScheme;
 
+  // Optional: Mapping from row to title.
+  title?(row: T): string;
+
   // Optional: A callback used to customize the details panel displayed when an
   // event on this track is selected. The callback function is called every time
   // an event on this track is selected.
@@ -100,21 +118,20 @@ const rowSchema = {
   id: NUM,
   ts: LONG,
   dur: LONG,
-  name: STR,
 };
 
 type ROW_SCHEMA = typeof rowSchema;
 
-export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
+export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
   Slice,
-  NamedRow & T
+  BaseRow & T
 > {
   protected readonly sqlSource: string;
   private readonly createTableOnInit: boolean;
   readonly rootTableName?: string;
 
   constructor(private readonly attrs: DatasetSliceTrackAttrs<T>) {
-    super(attrs.trace, attrs.uri, {...NAMED_ROW, ...attrs.dataset.schema});
+    super(attrs.trace, attrs.uri, {...BASE_ROW, ...attrs.dataset.schema});
 
     // This is the minimum viable implementation that the source dataset must
     // implement for the track to work properly. Typescript should enforce this
@@ -144,11 +161,18 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
     };
   }
 
-  rowToSlice(row: NamedRow & T): Slice {
+  rowToSlice(row: BaseRow & T): Slice {
     const slice = this.rowToSliceBase(row);
+
+    // If we have a name, use it, otherwise just don't name the slices
+    const title =
+      this.attrs.title?.(row) ??
+      ('name' in row && typeof row.name === 'string' ? row.name : '');
+
     return {
       ...slice,
-      colorScheme: this.attrs.colorizer?.(row) ?? slice.colorScheme,
+      title: this.attrs.title?.(row) ?? title,
+      colorScheme: this.attrs.colorizer?.(row) ?? getColorForSlice(title),
       fillRatio: this.attrs.fillRatio?.(row) ?? slice.fillRatio,
     };
   }
@@ -186,9 +210,17 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
     // is safe as we know we just returned the entire row from from
     // getSelectionDetails() so we know it must at least implement the row's
     // type `T`.
-    return (
-      this.attrs.detailsPanel?.(sel as unknown as T) ?? super.detailsPanel(sel)
-    );
+
+    if (this.attrs.detailsPanel) {
+      return this.attrs.detailsPanel(sel as unknown as T);
+    } else {
+      // Rationale for the assertIsInstance: ThreadSliceDetailsPanel requires a
+      // TraceImpl (because of flows) but here we must take a Trace interface,
+      // because this class is exposed to plugins (which see only Trace).
+      return new ThreadSliceDetailsPanel(
+        assertIsInstance(this.trace, TraceImpl),
+      );
+    }
   }
 
   override async getSelectionDetails(
@@ -217,5 +249,18 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
 
   getTrackShellButtons() {
     return this.attrs.shellButtons?.();
+  }
+
+  onSliceOver(args: OnSliceOverArgs<Slice>) {
+    const {title, dur, flags} = args.slice;
+    let duration;
+    if (flags & SLICE_FLAGS_INCOMPLETE) {
+      duration = 'Incomplete';
+    } else if (flags & SLICE_FLAGS_INSTANT) {
+      duration = 'Instant';
+    } else {
+      duration = formatDuration(this.trace, dur);
+    }
+    args.tooltip = [`${title} - [${duration}]`];
   }
 }
