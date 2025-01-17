@@ -30,6 +30,7 @@ import {ColorScheme} from '../../base/color_scheme';
 import {TrackEventDetails, TrackEventSelection} from '../../public/selection';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {Time} from '../../base/time';
+import {SLICE_LAYOUT_FIT_CONTENT_DEFAULTS} from './slice_layout';
 
 /**
  * This track implementation is defined using a dataset, with optional automatic
@@ -51,6 +52,27 @@ export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   readonly trace: Trace;
   readonly uri: string;
   readonly dataset: SourceDataset<T>;
+
+  // Optional: An initial estimate for the maximum `depth` value, which defines
+  // the height of the track. Providing this upfront can improve stability and
+  // minimize flickering while scrolling through the timeline. The track height
+  // will still adjust dynamically as slices are loaded.
+  readonly initialMaxDepth?: number;
+
+  // Optional: Defines the root table from which this track retrieves its data.
+  // This serves as the root `id` namespace for the track, typically a
+  // well-known table name.
+  //
+  // For example, many tables are merely contain a subset of the rows in the
+  // `slice` table but with a few extra columns. However, the `id`s are
+  // unchanged.
+  //
+  // This field is used primarily by the SQL selection resolving subsystem
+  // (deeplinks et al) so folks coming from outside perfetto can locate slices
+  // on tracks using this root table name.
+  //
+  // TODO(stevegolton): Consider moving this to `Dataset`.
+  readonly rootTableName?: string;
 
   // Optional: Define a function which can override the color scheme for each
   // slice in the dataset. If omitted, the default slice colour scheme will be
@@ -79,6 +101,7 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
 > {
   protected readonly sqlSource: string;
   private readonly createTableOnInit: boolean;
+  readonly rootTableName?: string;
 
   constructor(private readonly attrs: DatasetSliceTrackAttrs<T>) {
     super(attrs.trace, attrs.uri, {...NAMED_ROW, ...attrs.dataset.schema});
@@ -102,6 +125,13 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
       this.createTableOnInit = true;
       this.sqlSource = `__dataset_slice_track_${sqlNameSafe(attrs.uri)}`;
     }
+
+    this.rootTableName = attrs.rootTableName;
+
+    this.sliceLayout = {
+      ...SLICE_LAYOUT_FIT_CONTENT_DEFAULTS,
+      depthGuess: attrs.initialMaxDepth,
+    };
   }
 
   rowToSlice(row: NamedRow & T): Slice {
