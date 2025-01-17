@@ -156,8 +156,9 @@ export class SourceDataset<T extends DatasetSchema = DatasetSchema>
   query(schema?: DatasetSchema) {
     schema = schema ?? this.schema;
     const cols = Object.keys(schema);
-    const whereClause = this.filter ? filterToQuery(this.filter) : '';
-    return `select ${cols.join(', ')} from (${this.src}) ${whereClause}`.trim();
+    const query = `select ${cols.join(', ')} from (${this.src})`;
+    const whereClause = this.filter ? filterToQuery(this.filter) : undefined;
+    return whereClause !== undefined ? `${query} where ${whereClause}` : query;
   }
 
   optimize() {
@@ -175,9 +176,9 @@ export class SourceDataset<T extends DatasetSchema = DatasetSchema>
 // Convert a 'Filter' to a where clause.
 export function filterToQuery(filter: Filter) {
   if ('eq' in filter) {
-    return `where ${filter.col} = ${filter.eq}`;
+    return `${filter.col} = ${filter.eq}`;
   } else if ('in' in filter) {
-    return `where ${filter.col} in (${filter.in.join(',')})`;
+    return `${filter.col} in (${filter.in.join(',')})`;
   } else {
     assertUnreachable(filter);
   }
