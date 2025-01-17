@@ -2365,6 +2365,8 @@ cc_test {
         ":perfetto_protos_perfetto_ipc_cpp_gen",
         ":perfetto_protos_perfetto_ipc_ipc_gen",
         ":perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen",
+        ":perfetto_protos_perfetto_perfetto_sql_zero_gen",
+        ":perfetto_protos_perfetto_summary_zero_gen",
         ":perfetto_protos_perfetto_trace_android_cpp_gen",
         ":perfetto_protos_perfetto_trace_android_lite_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_common_cpp_gen",
@@ -2521,6 +2523,7 @@ cc_test {
         ":perfetto_src_trace_processor_metatrace",
         ":perfetto_src_trace_processor_metrics_metrics",
         ":perfetto_src_trace_processor_perfetto_sql_engine_engine",
+        ":perfetto_src_trace_processor_perfetto_sql_generator_generator",
         ":perfetto_src_trace_processor_perfetto_sql_grammar_grammar",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -2676,6 +2679,8 @@ cc_test {
         "perfetto_protos_perfetto_ipc_cpp_gen_headers",
         "perfetto_protos_perfetto_ipc_ipc_gen_headers",
         "perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen_headers",
+        "perfetto_protos_perfetto_perfetto_sql_zero_gen_headers",
+        "perfetto_protos_perfetto_summary_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_cpp_gen_headers",
         "perfetto_protos_perfetto_trace_android_lite_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_common_cpp_gen_headers",
@@ -2846,6 +2851,7 @@ python_library_host {
         "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     proto: {
         canonical_path_from_root: false,
@@ -5533,6 +5539,7 @@ genrule {
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/custom_options.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",
@@ -5614,6 +5621,7 @@ genrule {
         "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",
@@ -5698,6 +5706,7 @@ genrule {
         "protos/perfetto/metrics/metrics.proto",
         "protos/perfetto/metrics/webview/all_webview_metrics.proto",
         "protos/perfetto/metrics/webview/webview_jank_approximation.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",
@@ -5705,6 +5714,97 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --proto_path=external/protobuf/src --descriptor_set_out=$(out) $(in)",
     out: [
         "perfetto_protos_perfetto_metrics_webview_descriptor.bin",
+    ],
+}
+
+// GN: //protos/perfetto/perfetto_sql:zero
+filegroup {
+    name: "perfetto_protos_perfetto_perfetto_sql_zero",
+    srcs: [
+        "protos/perfetto/perfetto_sql/structured_query.proto",
+    ],
+}
+
+// GN: //protos/perfetto/perfetto_sql:zero
+genrule {
+    name: "perfetto_protos_perfetto_perfetto_sql_zero_gen",
+    srcs: [
+        ":perfetto_protos_perfetto_perfetto_sql_zero",
+    ],
+    tools: [
+        "aprotoc",
+        "protozero_plugin",
+    ],
+    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(locations :perfetto_protos_perfetto_perfetto_sql_zero)",
+    out: [
+        "external/perfetto/protos/perfetto/perfetto_sql/structured_query.pbzero.cc",
+    ],
+}
+
+// GN: //protos/perfetto/perfetto_sql:zero
+genrule {
+    name: "perfetto_protos_perfetto_perfetto_sql_zero_gen_headers",
+    srcs: [
+        ":perfetto_protos_perfetto_perfetto_sql_zero",
+    ],
+    tools: [
+        "aprotoc",
+        "protozero_plugin",
+    ],
+    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(locations :perfetto_protos_perfetto_perfetto_sql_zero)",
+    out: [
+        "external/perfetto/protos/perfetto/perfetto_sql/structured_query.pbzero.h",
+    ],
+    export_include_dirs: [
+        ".",
+        "protos",
+    ],
+}
+
+// GN: //protos/perfetto/summary:zero
+filegroup {
+    name: "perfetto_protos_perfetto_summary_zero",
+    srcs: [
+        "protos/perfetto/summary/file.proto",
+        "protos/perfetto/summary/v2_metric.proto",
+    ],
+}
+
+// GN: //protos/perfetto/summary:zero
+genrule {
+    name: "perfetto_protos_perfetto_summary_zero_gen",
+    srcs: [
+        ":perfetto_protos_perfetto_summary_zero",
+    ],
+    tools: [
+        "aprotoc",
+        "protozero_plugin",
+    ],
+    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(locations :perfetto_protos_perfetto_summary_zero)",
+    out: [
+        "external/perfetto/protos/perfetto/summary/file.pbzero.cc",
+        "external/perfetto/protos/perfetto/summary/v2_metric.pbzero.cc",
+    ],
+}
+
+// GN: //protos/perfetto/summary:zero
+genrule {
+    name: "perfetto_protos_perfetto_summary_zero_gen_headers",
+    srcs: [
+        ":perfetto_protos_perfetto_summary_zero",
+    ],
+    tools: [
+        "aprotoc",
+        "protozero_plugin",
+    ],
+    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(locations :perfetto_protos_perfetto_summary_zero)",
+    out: [
+        "external/perfetto/protos/perfetto/summary/file.pbzero.h",
+        "external/perfetto/protos/perfetto/summary/v2_metric.pbzero.h",
+    ],
+    export_include_dirs: [
+        ".",
+        "protos",
     ],
 }
 
@@ -13403,6 +13503,14 @@ filegroup {
     ],
 }
 
+// GN: //src/trace_processor/perfetto_sql/generator:generator
+filegroup {
+    name: "perfetto_src_trace_processor_perfetto_sql_generator_generator",
+    srcs: [
+        "src/trace_processor/perfetto_sql/generator/structured_query_sql_generator.cc",
+    ],
+}
+
 // GN: //src/trace_processor/perfetto_sql/grammar:grammar
 filegroup {
     name: "perfetto_src_trace_processor_perfetto_sql_grammar_grammar",
@@ -15602,6 +15710,8 @@ cc_test {
         ":perfetto_protos_perfetto_ipc_cpp_gen",
         ":perfetto_protos_perfetto_ipc_ipc_gen",
         ":perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen",
+        ":perfetto_protos_perfetto_perfetto_sql_zero_gen",
+        ":perfetto_protos_perfetto_summary_zero_gen",
         ":perfetto_protos_perfetto_trace_android_cpp_gen",
         ":perfetto_protos_perfetto_trace_android_lite_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_common_cpp_gen",
@@ -15811,6 +15921,7 @@ cc_test {
         ":perfetto_src_trace_processor_metrics_unittests",
         ":perfetto_src_trace_processor_perfetto_sql_engine_engine",
         ":perfetto_src_trace_processor_perfetto_sql_engine_unittests",
+        ":perfetto_src_trace_processor_perfetto_sql_generator_generator",
         ":perfetto_src_trace_processor_perfetto_sql_grammar_grammar",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -15999,6 +16110,8 @@ cc_test {
         "perfetto_protos_perfetto_ipc_cpp_gen_headers",
         "perfetto_protos_perfetto_ipc_ipc_gen_headers",
         "perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen_headers",
+        "perfetto_protos_perfetto_perfetto_sql_zero_gen_headers",
+        "perfetto_protos_perfetto_summary_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_cpp_gen_headers",
         "perfetto_protos_perfetto_trace_android_lite_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_common_cpp_gen_headers",
@@ -16800,6 +16913,8 @@ cc_binary {
         ":perfetto_protos_perfetto_config_system_info_zero_gen",
         ":perfetto_protos_perfetto_config_track_event_zero_gen",
         ":perfetto_protos_perfetto_config_zero_gen",
+        ":perfetto_protos_perfetto_perfetto_sql_zero_gen",
+        ":perfetto_protos_perfetto_summary_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_common_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_extensions_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_regular_zero_gen",
@@ -16884,6 +16999,7 @@ cc_binary {
         ":perfetto_src_trace_processor_metatrace",
         ":perfetto_src_trace_processor_metrics_metrics",
         ":perfetto_src_trace_processor_perfetto_sql_engine_engine",
+        ":perfetto_src_trace_processor_perfetto_sql_generator_generator",
         ":perfetto_src_trace_processor_perfetto_sql_grammar_grammar",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -16948,6 +17064,8 @@ cc_binary {
         "perfetto_protos_perfetto_config_system_info_zero_gen_headers",
         "perfetto_protos_perfetto_config_track_event_zero_gen_headers",
         "perfetto_protos_perfetto_config_zero_gen_headers",
+        "perfetto_protos_perfetto_perfetto_sql_zero_gen_headers",
+        "perfetto_protos_perfetto_summary_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_common_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_extensions_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_regular_zero_gen_headers",
@@ -17233,6 +17351,8 @@ cc_binary_host {
         ":perfetto_protos_perfetto_config_system_info_zero_gen",
         ":perfetto_protos_perfetto_config_track_event_zero_gen",
         ":perfetto_protos_perfetto_config_zero_gen",
+        ":perfetto_protos_perfetto_perfetto_sql_zero_gen",
+        ":perfetto_protos_perfetto_summary_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_common_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_extensions_zero_gen",
         ":perfetto_protos_perfetto_trace_android_winscope_regular_zero_gen",
@@ -17315,6 +17435,7 @@ cc_binary_host {
         ":perfetto_src_trace_processor_metatrace",
         ":perfetto_src_trace_processor_metrics_metrics",
         ":perfetto_src_trace_processor_perfetto_sql_engine_engine",
+        ":perfetto_src_trace_processor_perfetto_sql_generator_generator",
         ":perfetto_src_trace_processor_perfetto_sql_grammar_grammar",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":perfetto_src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -17382,6 +17503,8 @@ cc_binary_host {
         "perfetto_protos_perfetto_config_system_info_zero_gen_headers",
         "perfetto_protos_perfetto_config_track_event_zero_gen_headers",
         "perfetto_protos_perfetto_config_zero_gen_headers",
+        "perfetto_protos_perfetto_perfetto_sql_zero_gen_headers",
+        "perfetto_protos_perfetto_summary_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_common_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_extensions_zero_gen_headers",
         "perfetto_protos_perfetto_trace_android_winscope_regular_zero_gen_headers",
