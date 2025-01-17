@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd8eb7f9_64d21cc1",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-01-17T18:07:48Z",
+      "side": 1,
+      "message": "I thought about all of these options. Having `vsock` isn\u0027t great because the connection could be TCP. And having `vm` isn\u0027t necessarily true because via TCP it could be a real machine on the other end sending the data. Should I still rename to `vm`?",
+      "parentUuid": "ccb52b43_31e9da5e",
+      "range": {
+        "startLine": 141,
+        "startChar": 43,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "419b9b151086881f30892bc068ef6d201270e0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f04fb2e3_d5b6959e",
         "filename": "src/traced/service/service.cc",
         "patchSetId": 10
