@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {generateSqlWithInternalLayout} from '../sql_utils/layout';
 import {NAMED_ROW, NamedRow, NamedSliceTrack} from './named_slice_track';
 import {createView} from '../../trace_processor/sql_utils';
@@ -83,6 +84,15 @@ export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   // event on this track is selected. The callback function is called every time
   // an event on this track is selected.
   detailsPanel?(row: T): TrackEventDetailsPanel;
+
+  // Optional: A callback used to define the fill ratio for each slice on the
+  // track based on the row. The fill ratio is an optional bit of information
+  // that can be rendered on each slice. This feature shows a little horizontal
+  // bar on each slice which can indicate all sorts of values.
+  fillRatio?(row: T): number;
+
+  // Optional: Define a set of buttons to show on in the track shell.
+  shellButtons?(): m.Children;
 }
 
 // This is the minimum viable schema that all datasets must implement.
@@ -136,10 +146,10 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
 
   rowToSlice(row: NamedRow & T): Slice {
     const slice = this.rowToSliceBase(row);
-    // Use the colorizer if we have been passed one.
     return {
       ...slice,
       colorScheme: this.attrs.colorizer?.(row) ?? slice.colorScheme,
+      fillRatio: this.attrs.fillRatio?.(row) ?? slice.fillRatio,
     };
   }
 
@@ -197,5 +207,15 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends NamedSliceTrack<
       ts: Time.fromRaw(row.ts),
       dur: row.dur,
     };
+  }
+
+  override onUpdatedSlices(slices: Slice[]) {
+    for (const slice of slices) {
+      slice.isHighlighted = slice === this.hoveredSlice;
+    }
+  }
+
+  getTrackShellButtons() {
+    return this.attrs.shellButtons?.();
   }
 }
