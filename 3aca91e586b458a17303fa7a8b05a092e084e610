@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ddb29b_cf647e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2025-01-17T09:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf43499_ed15a833",
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ef3d4a_93a71880",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5532d72_e3bf8e0e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2025-01-17T09:33:01Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "95ef3d4a_93a71880",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a54b0d2_6bd92d83",
@@ -113,6 +155,30 @@
       "side": 1,
       "message": "+1 we should mrk this as deprecated and suggest people use one of the below.",
       "parentUuid": "8a54b0d2_6bd92d83",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6381d7b4_04cf93ea",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2025-01-17T09:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1abc3a_aea1780a",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -176,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ff588c2_07f04760",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2025-01-17T09:33:01Z",
+      "side": 1,
+      "message": "but it is user id, so uid \u003d user_id * 100K + app_id, so for example if process with app id 1001 is running on user 10 then it wil have:\nuser_id \u003d 10\napp_id \u003d 1001\nuid \u003d 1001001",
+      "parentUuid": "8524a6d5_859e8499",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a280064c_5bbb0adf",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
         "patchSetId": 1
@@ -221,6 +311,30 @@
           ]
         }
       ],
+      "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f53ece_9d147fd8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2025-01-17T09:33:01Z",
+      "side": 1,
+      "message": "android_appid is missing information about user id.",
+      "parentUuid": "a280064c_5bbb0adf",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 38
+      },
       "revId": "3aca91e586b458a17303fa7a8b05a092e084e610",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
