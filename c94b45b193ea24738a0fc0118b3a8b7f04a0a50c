@@ -16,6 +16,41 @@
       "message": "I don\u0027t think this is the cause - the selection is serialized by URI. It\u0027s more than likely the crash is caused because a URI changed. Or the selection details could not be resolved for some other reason (maybe the event id changed between TP versions, or some other change on the UI side).\n\nI\u0027m busy removing the whole track selection resolution fiasco. This should be less error prone once that\u0027s gone.",
       "revId": "c94b45b193ea24738a0fc0118b3a8b7f04a0a50c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443f241b_64774f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T12:52:46Z",
+      "side": 1,
+      "message": "U",
+      "revId": "c94b45b193ea24738a0fc0118b3a8b7f04a0a50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d849f471_ad6fc28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T12:52:46Z",
+      "side": 1,
+      "message": "Yup I\u0027m going to abandon this. Found the actual cause.",
+      "parentUuid": "4bd5caf1_37cc78a9",
+      "revId": "c94b45b193ea24738a0fc0118b3a8b7f04a0a50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
