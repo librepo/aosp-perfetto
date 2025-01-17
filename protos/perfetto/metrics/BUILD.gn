@@ -18,10 +18,13 @@ import("../../../gn/proto_library.gni")
 perfetto_proto_library("@TYPE@") {
   proto_generators = [ "lite" ]
   deps = [
+    "../perfetto_sql:@TYPE@",
     "android:@TYPE@",
     "common:@TYPE@",
   ]
-  sources = [ "metrics.proto" ]
+  sources = [
+    "metrics.proto",
+  ]
   generate_descriptor = "metrics.descriptor"
   descriptor_root_source = "metrics.proto"
 }

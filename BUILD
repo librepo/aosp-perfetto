@@ -371,6 +371,7 @@ perfetto_cc_library(
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
         ":src_trace_processor_perfetto_sql_engine_engine",
+        ":src_trace_processor_perfetto_sql_generator_generator",
         ":src_trace_processor_perfetto_sql_grammar_grammar",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -461,6 +462,8 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_perfetto_sql_zero",
+               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -2784,6 +2787,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/perfetto_sql/generator:generator
+perfetto_filegroup(
+    name = "src_trace_processor_perfetto_sql_generator_generator",
+    srcs = [
+        "src/trace_processor/perfetto_sql/generator/structured_query_sql_generator.cc",
+        "src/trace_processor/perfetto_sql/generator/structured_query_sql_generator.h",
+    ],
+)
+
 # GN target: //src/trace_processor/perfetto_sql/grammar:grammar
 perfetto_filegroup(
     name = "src_trace_processor_perfetto_sql_grammar_grammar",
@@ -4515,6 +4527,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -4618,6 +4631,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -5406,6 +5420,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
@@ -5456,6 +5471,7 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -5484,7 +5500,47 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+)
+
+# GN target: //protos/perfetto/perfetto_sql:source_set
+perfetto_proto_library(
+    name = "protos_perfetto_perfetto_sql_protos",
+    srcs = [
+        "protos/perfetto/perfetto_sql/structured_query.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
+# GN target: //protos/perfetto/perfetto_sql:zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_perfetto_sql_zero",
+    deps = [
+        ":protos_perfetto_perfetto_sql_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/summary:source_set
+perfetto_proto_library(
+    name = "protos_perfetto_summary_protos",
+    srcs = [
+        "protos/perfetto/summary/file.proto",
+        "protos/perfetto/summary/v2_metric.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
+# GN target: //protos/perfetto/summary:zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_summary_zero",
+    deps = [
+        ":protos_perfetto_summary_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/android:android_track_event_descriptor
@@ -6779,6 +6835,7 @@ perfetto_cc_library(
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
         ":src_trace_processor_perfetto_sql_engine_engine",
+        ":src_trace_processor_perfetto_sql_generator_generator",
         ":src_trace_processor_perfetto_sql_grammar_grammar",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -6869,6 +6926,8 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_perfetto_sql_zero",
+               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -6995,6 +7054,7 @@ perfetto_cc_binary(
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
         ":src_trace_processor_perfetto_sql_engine_engine",
+        ":src_trace_processor_perfetto_sql_generator_generator",
         ":src_trace_processor_perfetto_sql_grammar_grammar",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -7071,6 +7131,8 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_perfetto_sql_zero",
+               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -7200,6 +7262,7 @@ perfetto_cc_binary(
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
         ":src_trace_processor_perfetto_sql_engine_engine",
+        ":src_trace_processor_perfetto_sql_generator_generator",
         ":src_trace_processor_perfetto_sql_grammar_grammar",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_functions",
         ":src_trace_processor_perfetto_sql_intrinsics_functions_interface",
@@ -7276,6 +7339,8 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_perfetto_sql_zero",
+               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
