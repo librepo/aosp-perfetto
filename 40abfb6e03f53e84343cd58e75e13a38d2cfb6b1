@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc58a440_6e174eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-17T16:15:43Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "40abfb6e03f53e84343cd58e75e13a38d2cfb6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5c8d07_1e0c5da9",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-01-17T16:03:52Z",
       "side": 1,
       "message": "I would skip the icon in this case — I think that it just adds visual noise.\n\nAnother alternative is would be to move \"copy query\" and \"copy result\" both into a menu, given that they are both not that frequently used (similar to how table viewer does it).",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "40abfb6e03f53e84343cd58e75e13a38d2cfb6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e651b9f_700e1afc",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-17T16:15:43Z",
+      "side": 1,
+      "message": "I quite like the icon personally. Moving the other buttons makes a lot of sense though.",
+      "parentUuid": "db5c8d07_1e0c5da9",
       "range": {
         "startLine": 265,
         "startChar": 0,
