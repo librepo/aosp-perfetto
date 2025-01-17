@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d85195_d4b43486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T00:28:44Z",
+      "side": 1,
+      "message": "No objection from me but I want John to comment on this really.",
+      "revId": "3779aff6a92ab76fecb33ef583a6e60dedfcc5a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
