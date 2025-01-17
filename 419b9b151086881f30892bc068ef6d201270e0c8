@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a411545c_e969eb5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-17T18:02:47Z",
+      "side": 1,
+      "message": "LG with a minor comment.",
+      "revId": "419b9b151086881f30892bc068ef6d201270e0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb52b43_31e9da5e",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-17T18:02:47Z",
+      "side": 1,
+      "message": "can we call this producer_vsock or vm_producer_port or something that make it explicit this is about VM?",
+      "range": {
+        "startLine": 141,
+        "startChar": 43,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "986db337_99ba0902",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/service/service.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "      base::GetAndroidProp(\"persist.traced.vm_producer_port\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419b9b151086881f30892bc068ef6d201270e0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04fb2e3_d5b6959e",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-17T18:02:47Z",
+      "side": 1,
+      "message": "rather than an else, this code is a bit less duplicated if ou do\n\n// Putting this outside of the #if, allows to avoid the #if below on the emplace_back\nstd::string guest_producer_socket;  \n#if ...ANDROID\nguest_producer_socket \u003d getprop...\nif (guest_producer_socket!\u003dempty())\n   init_opts.enable_relay_endpoint \u003d true;\n#endif\n  if (enable_relay_endpoint)\n    init_opts.enable_relay_endpoint \u003d true;",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "84a1a827_4e7b3449",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/service/service.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/service/service.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "  const std::string guest_producer_socket \u003d\n      base::GetAndroidProp(\"persist.traced.guest_producer_port\");\n  if (!guest_producer_socket.empty())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419b9b151086881f30892bc068ef6d201270e0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
