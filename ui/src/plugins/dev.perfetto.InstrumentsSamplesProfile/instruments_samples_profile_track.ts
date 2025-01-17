@@ -213,6 +213,9 @@ export function createThreadInstrumentsSamplesProfileTrack(
   });
 }
 
+// TODO(stevegolton): Do we need to set the selection profile type? How does
+// this work?? profileType: ProfileType.INSTRUMENTS_SAMPLE,
+
 function renderDetailsPanel(flamegraph: QueryFlamegraph, ts: time) {
   return m(
     '.flamegraph-profile',

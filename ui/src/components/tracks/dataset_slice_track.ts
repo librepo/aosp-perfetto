@@ -98,6 +98,9 @@ export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   // Optional: Mapping from row to title.
   title?(row: T): string;
 
+  // Optional: Return a tooltip.
+  tooltip?(row: T): string[];
+
   // Optional: A callback used to customize the details panel displayed when an
   // event on this track is selected. The callback function is called every time
   // an event on this track is selected.
@@ -262,5 +265,10 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
       duration = formatDuration(this.trace, dur);
     }
     args.tooltip = [`${title} - [${duration}]`];
+
+    // TODO(stevegolton): Use attrs.tooltip.
+    // if (this.attrs.tooltip) {
+    //   args.tooltip = this.attrs.tooltip(row);
+    // }
   }
 }
