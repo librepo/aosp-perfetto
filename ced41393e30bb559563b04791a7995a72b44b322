@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9c3739_27aac964",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8439fdbb_7dda4748",
+      "range": {
+        "startLine": 3210,
+        "startChar": 0,
+        "endLine": 3218,
+        "endChar": 43
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fb22243_6f4dfc7f",
@@ -447,6 +471,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da512a72_e0bf424f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40d6c979_be6b7182",
+      "range": {
+        "startLine": 3252,
+        "startChar": 9,
+        "endLine": 3252,
+        "endChar": 17
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "744aaa9e_b3815298",
@@ -578,6 +626,30 @@
       "side": 1,
       "message": "Yes that\u0027s what will happen but it\u0027s good hygine to leave unspecified as the first entry.",
       "parentUuid": "22a50ec5_5f4ae09c",
+      "range": {
+        "startLine": 3280,
+        "startChar": 0,
+        "endLine": 3280,
+        "endChar": 20
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a65b86_48359bd0",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "231edfcf_f4f41b76",
       "range": {
         "startLine": 3280,
         "startChar": 0,

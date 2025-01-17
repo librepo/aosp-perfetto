@@ -1,0 +1,546 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1658b95a_f692d4de",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "I would add an example (slice, track). People don\u0027t know what prelude is really.",
+      "range": {
+        "startLine": 54,
+        "startChar": 60,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341a595e_9f81d609",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "columns of this table. Not all of the columns that will be used by this query and it can (wrongly) be read this way",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d9ba1b_748459b0",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0fe1bc_89ce360d",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but it\u0027s difficult for me to understand, just from reading this, what is this message exactly. Is this going to result in filtering the slice table to those rules?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14f0a22_2b7e766d",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 28,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57e96e8_f0c796b1",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe4171b_edb328ac",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this phrasing. Can I use union all or not?",
+      "range": {
+        "startLine": 91,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc34903_dcb5d177",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "query containing. No need for the word structured. Here and below",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6569ddd8_0a6c6a15",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b124c04_f48de239",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "memory usage of the process",
+      "range": {
+        "startLine": 110,
+        "startChar": 65,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72887275_e286b97d",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 129,
+        "startChar": 10,
+        "endLine": 129,
+        "endChar": 19
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09b2fb1_05b4105d",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "I belive that it\u0027s a good place to add some UNIX art to explain interval intersect. Not a lot of it. Similar to what we have in tests.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 26
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b2b1d9_10eb5e88",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Maybe add a comment that it makes sense only for string columns?",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 15
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b219ab79_3c0f07d5",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "And here it\u0027s AND, not OR? I would mention it.",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 22
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cce004_4323b2ae",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Aggregator?",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 21
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7515b6f_0a06c361",
+        "filename": "protos/perfetto/summary/file.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34ed4336_9c1ad4b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/summary/file.proto",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// concatenated together trivially without any loss of information.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5d3393_e2f7d91f",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "nope",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068ae9a0_ef670f26",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e995731c_1836e95a",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "\"to the\" i think",
+      "range": {
+        "startLine": 26,
+        "startChar": 53,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ea508_924af0eb",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "space missing",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4227ab9b_15d8dadb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/summary/v2_metric.proto",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "// Finally, the `query` field specified how trace processor should compute the\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c6cc48_92739a94",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "Is it a good example? It\u0027s doing A LOT for the user so it\u0027s not a good showcase. Maybe we can add other that requires aggregation and intervals?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3e177e_f5258443",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-17T14:55:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 61
+      },
+      "revId": "abd9a796e9e1d84b64abdc2148b2193afc5602f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
