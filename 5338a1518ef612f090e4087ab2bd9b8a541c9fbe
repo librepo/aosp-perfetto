@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c38af39_6be00990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T01:08:07Z",
+      "side": 1,
+      "message": "Not sure I understand the motivation for keeping func and public records separate: it\u0027s causing a bunch of duplication of code and in the end you are looking at both anyway.\n\nCan we just merge them?",
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7a63f3_70f00bdc",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T01:08:07Z",
+      "side": 1,
+      "message": "Is there a reason we need to seaprate these? Why not just have one map and one function?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
