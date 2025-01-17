@@ -27,6 +27,7 @@ const baseSchema = {
   dur: LONG,
   name: STR,
   thread_dur: LONG_NULL,
+  track_id: NUM,
 };
 
 export function createTraceProcessorSliceTrack(
