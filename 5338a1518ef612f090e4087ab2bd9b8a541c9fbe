@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1f9c8c7_a1333682",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2025-01-17T04:51:46Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I quickly published the CL to gather feedback from you all. Apologies for the draft version of the code. V2 reduces the duplicated part.",
+      "parentUuid": "88ec8880_737ec546",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 67
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7a63f3_70f00bdc",
         "filename": "src/profiling/symbolizer/breakpad_parser.h",
         "patchSetId": 1
