@@ -16,6 +16,24 @@
       "message": "This is failing on the Perfetto CI. Seems like div is not the way to do division in SQLite: you need to use / instead.",
       "revId": "9da5bd33d9b47933b0b273840d470b62dc87fac3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cb2bae_96e351a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T13:23:47Z",
+      "side": 1,
+      "message": "Oh also, this needs some tests. Forgot to mention that before but yeah we need at least one test covering this.",
+      "parentUuid": "1c016ebe_9af3ad39",
+      "revId": "9da5bd33d9b47933b0b273840d470b62dc87fac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
