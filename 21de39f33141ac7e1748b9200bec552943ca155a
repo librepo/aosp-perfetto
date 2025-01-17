@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c895fec3_122988b4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T16:49:40Z",
+      "side": 1,
+      "message": "The normal way to do this would be to have a global constexpr char array. You can see us do this in a bunch of places in TP. Suiggest following that for consistency.",
+      "range": {
+        "startLine": 242,
+        "startChar": 37,
+        "endLine": 243,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "653c0bbd_80270e9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "constexpr base::StringView kDeinternError \u003d \"STRING DE-INTERNING ERROR\";\n\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "                protozero::ConstChars{kDeinternError.data(), kDeinternError.size()});\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "21de39f33141ac7e1748b9200bec552943ca155a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
