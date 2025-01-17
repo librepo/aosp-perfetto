@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fb2cd6_ca2b2f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T12:56:37Z",
+      "side": 1,
+      "message": "Latest patch seems reasonable to me. Leaving to Ryan and Daniele to comment on rest.",
+      "revId": "fbaf65950b51bd3ba2e1362bd12a44cb37fb25f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442dce7a_f939fe37",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-17T12:56:37Z",
+      "side": 1,
+      "message": "A comment here explaining why we don\u0027t do this for public would be good.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64801078_f958c246",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/symbolizer/breakpad_parser.cc",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "  // The function size is only stored in the FUNC record, so only parse it if\n  // the record type is FUNC.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fbaf65950b51bd3ba2e1362bd12a44cb37fb25f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
