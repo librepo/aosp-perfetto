@@ -73,7 +73,6 @@
 #include "src/trace_processor/importers/perf_text/perf_text_trace_parser_impl.h"
 #include "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.h"
 #include "src/trace_processor/importers/proto/additional_modules.h"
-#include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/metrics/all_chrome_metrics.descriptor.h"
@@ -83,6 +82,7 @@
 #include "src/trace_processor/metrics/sql/amalgamated_sql_metrics.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/perfetto_sql/engine/table_pointer_module.h"
+#include "src/trace_processor/perfetto_sql/generator/structured_query_sql_generator.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/base64.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/clock_functions.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/counter_intervals.h"
@@ -137,6 +137,9 @@
 #include "src/trace_processor/util/status_macros.h"
 #include "src/trace_processor/util/trace_type.h"
 
+#include "protos/perfetto/perfetto_sql/structured_query.pbzero.h"
+#include "protos/perfetto/summary/file.pbzero.h"
+#include "protos/perfetto/summary/v2_metric.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
@@ -627,6 +630,65 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule module) {
   package.modules = std::move(module.files);
   package.allow_override = module.allow_module_override;
   return RegisterSqlPackage(package);
+}
+
+// =================================================================
+// |  Trace-based metrics (v2) related functionality starts here   |
+// =================================================================
+
+base::Status TraceProcessorImpl::ComputeV2Metrics(
+    const std::vector<TraceSummarySpecBytes>& specs,
+    std::vector<uint8_t>* output,
+    TraceSummaryOutputFormat output_format,
+    const std::vector<std::string>& metric_ids) {
+  base::FlatHashMap<std::string, std::string> queries_per_metric;
+  for (const auto& id : metric_ids) {
+    queries_per_metric.Insert(id, "");
+  }
+
+  perfetto_sql::generator::StructuredQueryGenerator generator;
+  for (const auto& sbytes : specs) {
+    protos::pbzero::TraceSummarySpec::Decoder spec(sbytes.ptr, sbytes.size);
+    for (auto it = spec.shared_query(); it; ++it) {
+      RETURN_IF_ERROR(generator.AddSharedQuery(it->data(), it->size()));
+    }
+  }
+
+  for (const auto& sbytes : specs) {
+    protos::pbzero::TraceSummarySpec::Decoder spec(sbytes.ptr, sbytes.size);
+    for (auto it = spec.metric_spec(); it; ++it) {
+      protos::pbzero::TraceMetricV2Spec::Decoder m(it->data(), it->size());
+      std::string id = m.id().ToStdString();
+      if (id.empty()) {
+        return base::ErrStatus(
+            "Metric with empty id field: this is not allowed");
+      }
+
+      // If metric ids is empty, we need to compute all metrics.
+      std::string* query;
+      if (metric_ids.empty()) {
+        query = queries_per_metric.Insert(id, "").first;
+      } else {
+        query = queries_per_metric.Find(id);
+        if (!query) {
+          continue;
+        }
+      }
+      if (!query->empty()) {
+        return base::ErrStatus(
+            "Duplicate definitions for metric %s received: this is not allowed",
+            id.c_str());
+      }
+      base::StatusOr<std::string> query_or =
+          generator.Generate(m.query().data, m.query().size);
+      if (!query_or.ok()) {
+        return base::ErrStatus("Unable to build query for metric %s: %s",
+                               id.c_str(), query_or.status().c_message());
+      }
+      *query = *query_or;
+    }
+  }
+  return base::OkStatus();
 }
 
 // =================================================================
