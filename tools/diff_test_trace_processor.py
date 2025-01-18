@@ -56,10 +56,6 @@ def main():
       action='store_true',
       help='Save the (generated) input pb file for debugging')
   parser.add_argument(
-      '--rebase',
-      action='store_true',
-      help='Update the expected output file with the actual result')
-  parser.add_argument(
       '--quiet', action='store_true', help='Only print if the test failed.')
   parser.add_argument(
       '--no-colors', action='store_true', help='Print without coloring')
@@ -89,12 +85,8 @@ def main():
   results = test_runner.run_all_tests(args.metrics_descriptor,
                                       args.chrome_track_event_descriptor,
                                       args.test_extensions,
-                                      args.winscope_extensions, args.keep_input,
-                                      args.rebase)
+                                      args.winscope_extensions, args.keep_input)
   sys.stderr.write(results.str(args.no_colors, len(test_runner.tests)))
-
-  if args.rebase:
-    sys.stderr.write(results.rebase_str())
 
   if len(results.test_failures) > 0:
     return 1
