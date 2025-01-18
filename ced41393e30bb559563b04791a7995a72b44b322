@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662fd22c_9a4bd174",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-18T00:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a4a5af_b54222fb",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479e291f_5880808a",
@@ -283,6 +307,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb3c944_5a3674dd",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-18T00:58:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3b8c3c4b_52969534",
+      "range": {
+        "startLine": 3223,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 21
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe4f0ca_c4fab1f9",
@@ -532,6 +580,30 @@
       "side": 1,
       "message": "But the execution engine will take care of that for people. It\u0027ll be hard error and people can use aliasing to deal with it.",
       "parentUuid": "744aaa9e_b3815298",
+      "range": {
+        "startLine": 3271,
+        "startChar": 20,
+        "endLine": 3271,
+        "endChar": 34
+      },
+      "revId": "ced41393e30bb559563b04791a7995a72b44b322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf382601_3a57f779",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 3271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-18T00:58:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3243043a_1f1af41f",
       "range": {
         "startLine": 3271,
         "startChar": 20,

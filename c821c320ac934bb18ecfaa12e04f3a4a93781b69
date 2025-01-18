@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89c495c_49fe6430",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-18T00:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c245ab_d3ebd631",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "c821c320ac934bb18ecfaa12e04f3a4a93781b69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e416e0e_f8d0a02b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-14T15:42:09Z",
       "side": 1,
       "message": "metric_spec?",
+      "range": {
+        "startLine": 275,
+        "startChar": 29,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "c821c320ac934bb18ecfaa12e04f3a4a93781b69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7e0b14_b265d794",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-18T00:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e416e0e_f8d0a02b",
       "range": {
         "startLine": 275,
         "startChar": 29,
