@@ -101,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecfcb90_9fba43f1",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-19T02:34:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f1f9c8c7_a1333682",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 67
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7a63f3_70f00bdc",
@@ -138,6 +162,30 @@
       "side": 1,
       "message": "FUNC records are prefered over PUBLIC, as they contain line number info and ININLINE records. however INLINE support has not been implemented yet.",
       "parentUuid": "cb7a63f3_70f00bdc",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "5338a1518ef612f090e4087ab2bd9b8a541c9fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96cd360_31f6ac43",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-19T02:34:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "21e675c6_90ae594f",
       "range": {
         "startLine": 63,
         "startChar": 0,
