@@ -2855,6 +2855,7 @@ python_library_host {
         "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     proto: {
         canonical_path_from_root: false,
@@ -5542,6 +5543,7 @@ genrule {
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/custom_options.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",
@@ -5623,6 +5625,7 @@ genrule {
         "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
         "protos/perfetto/metrics/common/clone_duration.proto",
         "protos/perfetto/metrics/metrics.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",
@@ -5707,6 +5710,7 @@ genrule {
         "protos/perfetto/metrics/metrics.proto",
         "protos/perfetto/metrics/webview/all_webview_metrics.proto",
         "protos/perfetto/metrics/webview/webview_jank_approximation.proto",
+        "protos/perfetto/perfetto_sql/structured_query.proto",
     ],
     tools: [
         "aprotoc",

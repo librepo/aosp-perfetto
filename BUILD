@@ -4561,6 +4561,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -4664,6 +4665,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -5452,6 +5454,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
@@ -5502,6 +5505,7 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ],
 )
 
@@ -5530,6 +5534,7 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_protos",
+        ":protos_perfetto_perfetto_sql_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
