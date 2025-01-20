@@ -259,7 +259,11 @@ class TestSuite:
       test_data_dir: str = os.path.abspath(
           os.path.join(__file__, '../../../../test/data'))
   ) -> None:
-    self.dir_name = '/'.join(self.__class__.__module__.split('.')[1:-1])
+    # The last path in the module is the module name itself, which is not a part
+    # of the directory. The first part is "diff_tests.", but it is not present
+    # when running difftests from Chrome, so we strip it conditionally.
+    self.dir_name = '/'.join(
+        self.__class__.__module__.removeprefix('diff_tests.').split('.')[:-1])
     self.index_dir = os.path.join(include_index_dir, self.dir_name)
     self.class_name = self.__class__.__name__
     self.test_data_dir = test_data_dir
