@@ -21,6 +21,10 @@
 #include <cstdint>
 #include <vector>
 
+#if (defined(__cpp_lib_bitops) && __cpp_lib_bitops >= 201907L)
+#include <bit>
+#endif
+
 #include "perfetto/base/logging.h"
 
 namespace perfetto::trace_processor {
@@ -98,7 +102,7 @@ class ImplicitSegmentForest {
     values_.emplace_back(std::move(v));
 
     size_t len = values_.size();
-    auto levels_to_index = static_cast<uint32_t>(__builtin_ctzl(
+    auto levels_to_index = static_cast<uint32_t>(CountTrailingZeroBitsLong(
                                static_cast<unsigned long>(~len))) -
                            1;
 
@@ -122,13 +126,45 @@ class ImplicitSegmentForest {
  private:
   static uint32_t Lsp(uint32_t x) { return x & ~(x - 1); }
   static uint32_t Msp(uint32_t x) {
-    return (1u << (sizeof(x) * 8 - 1)) >> __builtin_clz(x);
+    return (1u << (sizeof(x) * 8 - 1)) >> CountLeadingZeroBits32(x);
   }
   static uint32_t LargestPrefixInsideSkip(uint32_t min, uint32_t max) {
     return Lsp(min | Msp(max - min));
   }
   static uint32_t AggNode(uint32_t i, uint32_t offset) {
     return i + (offset >> 1) - 1;
+  }
+
+  static int CountLeadingZeroBits32(uint32_t value) {
+#if (defined(__cpp_lib_bitops) && __cpp_lib_bitops >= 201907L)
+    return std::countl_zero(value);
+#elif defined(__GNUC__) || defined(__clang__)
+    return value == 0 ? 32 : __builtin_clz(value);
+#elif defined(_MSC_VER)
+    unsigned long result = 0;
+    if (_BitScanReverse(&result, value)) {
+      return 31 - result;
+    }
+    return 32;
+#else
+#error "Unsupported"
+#endif
+  }
+
+  static int CountTrailingZeroBitsLong(unsigned long value) {
+#if (defined(__cpp_lib_bitops) && __cpp_lib_bitops >= 201907L)
+    return std::countr_zero(value);
+#elif defined(__GNUC__) || defined(__clang__)
+    return value ? std::numeric_limits<unsigned long>::digits
+                 : __builtin_ctzl(value);
+#elif defined(_MSC_VER)
+    unsigned long out;
+    return _BitScanForward64(&out, value)
+               ? static_cast<int>(out)
+               : std::numeric_limits<unsigned long>::digits;
+#else
+#error "Unsupported"
+#endif
   }
 
   std::vector<T> values_;
