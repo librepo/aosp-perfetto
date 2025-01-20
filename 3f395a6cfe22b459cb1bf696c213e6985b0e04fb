@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49321c7c_9ee00e1f",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-20T16:34:03Z",
+      "side": 1,
+      "message": "Can you add some tests to it?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 71
+      },
+      "revId": "3f395a6cfe22b459cb1bf696c213e6985b0e04fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
