@@ -22,6 +22,30 @@
       },
       "revId": "9080bbaa3b1b0f07e83acf9762ac415b9c20c2d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ff49d8_4b01bc2a",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T11:40:43Z",
+      "side": 1,
+      "message": "Being very pragmatic here, it lives in the perfetto_sql folder and namespace, it\u0027s very much an internal impleemntation detail of TP and I doubt anyone other than a TP maintainer would ever touch or look at this code.\n\nGiven this, I would not focus too much on making the name perfect. IMO, the current name communicates the intent well enough.",
+      "parentUuid": "0d76ad3e_9862828b",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "9080bbaa3b1b0f07e83acf9762ac415b9c20c2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
