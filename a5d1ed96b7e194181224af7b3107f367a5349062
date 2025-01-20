@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4030ba_55c12d0a",
+        "filename": "src/protozero/text_to_proto/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T11:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d1e71f_1a0e941a",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a5d1ed96b7e194181224af7b3107f367a5349062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83637691_8fba6e16",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-20T08:42:22Z",
       "side": 1,
       "message": "Please add a comment",
+      "revId": "a5d1ed96b7e194181224af7b3107f367a5349062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c478b81_4aa19973",
+        "filename": "src/protozero/text_to_proto/text_to_proto.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T11:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83637691_8fba6e16",
       "revId": "a5d1ed96b7e194181224af7b3107f367a5349062",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
