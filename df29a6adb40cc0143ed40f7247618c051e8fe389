@@ -50,6 +50,30 @@
       ],
       "revId": "df29a6adb40cc0143ed40f7247618c051e8fe389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b36866_faade13c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/doze.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-20T14:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb8a2c89_bd3575ef",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "df29a6adb40cc0143ed40f7247618c051e8fe389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
