@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8a2c89_bd3575ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/doze.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:45:13Z",
+      "side": 1,
+      "message": "A short description of what \"light idle state\" is would help provide some context here 😊",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "084c3bf0_0db7c71d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/battery/doze.sql",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "-- Light idle states. These are the states that the device can enter when it is\n-- not actively used.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/battery/doze.sql",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "-- Deep idle states. These are the states that the device can enter when it is\n-- not actively used and is not in light idle mode.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "df29a6adb40cc0143ed40f7247618c051e8fe389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
