@@ -15,7 +15,6 @@
 import {STR, STR_NULL} from '../../trace_processor/query_result';
 import {Engine} from '../../trace_processor/engine';
 import {escapeQuery} from '../../trace_processor/query_utils';
-import {generateSqlWithInternalLayout} from '../../components/sql_utils/layout';
 import {rows} from './utils';
 
 /** A model of the scroll timeline. */
@@ -169,19 +168,188 @@ async function createTable(
             MIN(ts) AS ts,
             MAX(ts) - MIN(ts) AS dur
           FROM scroll_steps
+          WHERE ts IS NOT NULL
           GROUP BY scroll_update_id
         ),
         -- Now that we know the ts+dur of all scroll updates, we can lay them
-        -- out efficiently (i.e. assign depths to them to avoid overlaps).
+        -- out efficiently (i.e. assign depths to them to avoid slice overlaps).
+        -- We use a custom layout algorithm which aims to lay the scroll updates
+        -- out in a sequence of "diagonal stacks" like this:
+        --
+        --   <--1--> <--3-->
+        --      <--2--> <--4-->
+        --                 <--5-->
+        --
+        -- The majority of the layout logic is about calculating the maximum
+        -- depths of the stacks. To do this, we first need to find, for each
+        -- scroll update U, how many other scroll updates start during U. We'll
+        -- call these "forward overlaps of U". Note that U's forward overlaps
+        -- don't include U itself. We could do this by comparing every scroll
+        -- update with every other scroll update but this would have O(N^2)
+        -- complexity. Instead, we transform the scroll updates into a table
+        -- containing both endpoints (start and end timestamps) so that we could
+        -- then use window functions to reduce the time complexity to
+        -- O(N log N).
+        scroll_update_endpoints AS (
+          SELECT
+            scroll_update_id,
+            ts,
+            dur,
+            1 AS is_start
+          FROM scroll_update_bounds
+          UNION ALL
+          SELECT
+            scroll_update_id,
+            ts + dur AS ts,
+            dur,
+            0 AS is_start
+          FROM scroll_update_bounds
+        ),
+        -- For each endpoint T, we find how many scroll updates start at T or
+        -- earlier.
+        scroll_updates_starting_until_endpoint AS (
+          SELECT
+            scroll_update_id,
+            is_start,
+            -- To break ties, we make sure that, if scroll_update_endpoints
+            -- contains multiple rows with the same timestamp:
+            --   1. all start timestamps come before all end timestamps
+            --      (to handle zero-duration scroll updates correctly).
+            --   2. start timestamps associated with shorter scroll updates come
+            --      before start timestamps associated with longer scroll
+            --      updates (to ensure a resulting diagonal layout). Similarly
+            --      for end timestamps.
+            SUM(is_start) OVER (ORDER BY ts ASC, is_start DESC, dur ASC)
+              AS count
+          FROM
+            scroll_update_endpoints
+        ),
+        -- Find the number of forward overlaps of each scroll update and sort
+        -- the scroll updates in the order we'd like to lay them out.
+        ordered_scroll_updates AS (
+          SELECT
+            bounds.scroll_update_id,
+            bounds.ts,
+            bounds.dur,
+            ROW_NUMBER() OVER (ORDER BY bounds.ts ASC, bounds.dur ASC)
+              AS order_id,
+            end.count - start.count AS forward_overlaps
+          FROM scroll_update_bounds AS bounds
+          JOIN scroll_updates_starting_until_endpoint AS start
+            ON start.scroll_update_id = bounds.scroll_update_id
+            AND start.is_start = 1
+          JOIN scroll_updates_starting_until_endpoint AS end
+            ON end.scroll_update_id = bounds.scroll_update_id
+            AND end.is_start = 0
+        ),
         scroll_update_layouts AS (
-          ${generateSqlWithInternalLayout({
-            columns: ['scroll_update_id', 'ts', 'dur'],
-            source: 'scroll_update_bounds',
-            ts: 'ts',
-            dur: 'dur',
-            // Filter out scroll updates with no timestamps. See b/388756942.
-            whereClause: 'ts IS NOT NULL AND dur IS NOT NULL',
-          })}
+          -- We're now ready to start laying out the scroll update slices in
+          -- diagonal stacks. The high-level idea here is that we want to
+          -- partition ordered_scroll_updates into diagonal stacks such that the
+          -- maximum depth of each stack is equal to the maximum number of
+          -- forward overlaps of scroll updates within the stack. Note that
+          -- depth is 0-based so a stack containing N scroll updates will have a
+          -- maximum depth N - 1. For example, given scroll updates with the
+          -- following start and end timestamps:
+          --
+          --               0 1 2 3 4 5 6 7 8 9
+          --   U1: [0, 1]  <->
+          --   U2: [2, 5]      <----->
+          --   U3: [3, 6]        <----->
+          --   U4: [4, 8]          <------->
+          --   U5: [7, 8]                <->
+          --   U6: [7, 9]                <--->
+          --
+          -- Their respective forward overlaps are:
+          --
+          --   U1: 0 (no other scroll updates start during U1)
+          --   U2: 2 (U3 and U4 start during U2)
+          --   U3: 1 (U4 starts during U3)
+          --   U4: 2 (U5 and U6 start during U4)
+          --   U5: 1 (U6 starts during U5)
+          --   U6: 0 (no other scroll updates start during U6)
+          --
+          -- So they should be partitioned into the following three stacks:
+          --
+          --  {U1} (maximum depth = max(0) = 0)
+          --  {U2, U3, U4} (maximum depth = max(2, 1, 2) = 2)
+          --  {U5, U6} (maximum depth = max(1, 0) = 1)
+          --
+          -- We take a recursive approach where we iterate over the scroll
+          -- updates one-by-one. We always add the current scroll update to the
+          -- current stack and then decide if it's time to start a new stack for
+          -- the next scroll update. Each row of the resulting table represents
+          -- one iteration step:
+          --
+          --   order_id: The ID of the current scroll update in
+          --     ordered_scroll_updates.
+          --   depth: The calculated depth of the current scroll update.
+          --   required_stack_depth: The required maximum depth of the current
+          --     stack based on the forward overlaps of all previous scroll
+          --     updates in the current stack. Note: it doesn't take into
+          --     account the forward overlaps of the current scroll update.
+          --
+          -- The example above yields the following iteration sequence:
+          --
+          --   | order_id | depth | required_stack_depth |
+          --   |----------|-------|----------------------|
+          --   |        1 |     0 |                    0 |
+          --   |        2 |     0 |                    0 |
+          --   |        3 |     1 |                    2 |
+          --   |        4 |     2 |                    2 |
+          --   |        5 |     0 |                    1 |
+          --   |        6 |     1 |                    1 |
+          --
+          -- which corresponds to the following layout of the scroll updates:
+          --
+          --   0 1 2 3 4 5 6 7 8 9
+          --   <1> <--2-->   <5>
+          --         <--3--> <-6->
+          --           <---4--->
+          --
+          -- It remains an open question whether this algorithm can be
+          -- implemented efficiently without recursion.
+          WITH RECURSIVE iteration AS (
+            -- Base case: the first scroll update in the trace, which we know
+            -- will be placed at depth=0.
+            SELECT
+              1 AS order_id,
+              0 AS depth,
+              0 AS required_stack_depth
+            UNION ALL
+            -- Recursive case: it has already been decuded that the current
+            -- scroll update (order_id) should be included in the current stack.
+            -- The CASE statements below are deciding whether the next scroll
+            -- update (order_id + 1) should also be included in the current
+            -- stack or start a new stack.
+            SELECT
+              order_id + 1 AS order_id,
+              CASE
+                -- As mentioned above, required_stack_depth doesn't take into
+                -- account the forward overlaps of the current scroll update.
+                -- That's why we're using MAX(required_stack_depth,
+                -- forward_overlaps) everywhere. If the maximum depth of the
+                -- current stack (i.e. current scroll update's depth) is already
+                -- equal to the maximum forward overlaps of all scroll updates
+                -- in the stack, add the next scroll update to a new stack.
+                WHEN depth >= MAX(required_stack_depth, forward_overlaps)
+                  THEN 0
+                -- Otherwise, continue piling on top of the current stack.
+                ELSE depth + 1
+              END AS depth,
+              CASE
+                WHEN depth >= MAX(required_stack_depth, forward_overlaps)
+                  THEN 0
+                ELSE MAX(required_stack_depth, forward_overlaps)
+              END AS previous_group_max
+            FROM ordered_scroll_updates JOIN iteration USING(order_id)
+          )
+          SELECT
+            scroll_update_id,
+            ts,
+            dur,
+            depth
+          FROM ordered_scroll_updates JOIN iteration USING(order_id)
         ),
         -- We interleave the top-level scroll update slices (at even depths) and
         -- their constituent step slices (at odd depths).
