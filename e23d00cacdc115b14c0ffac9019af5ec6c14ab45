@@ -87,6 +87,30 @@
       },
       "revId": "e23d00cacdc115b14c0ffac9019af5ec6c14ab45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30df13a3_c7960ae4",
+        "filename": "test/trace_processor/diff_tests/summary/metrics_v2_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-20T14:04:44Z",
+      "side": 1,
+      "message": "We are checking if the SQL is being generated, we never run the SQL being generated. It would make sense to do so, as Structured Query makes sense even without the concept of metrics.",
+      "parentUuid": "0d7597c9_87c90478",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "e23d00cacdc115b14c0ffac9019af5ec6c14ab45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
