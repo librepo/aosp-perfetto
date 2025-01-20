@@ -69,8 +69,15 @@ CREATE PERFETTO TABLE android_process_metadata(
   pid LONG,
   -- Process name.
   process_name STRING,
-  -- Android app UID.
+  -- @deprecated use android_appid instead
+  -- Android app id, miscalled as UID, which is user app id.
   uid LONG,
+  -- Android application id without user id.
+  android_appid LONG,
+  -- Linux UID = user id * 100000 + app id.
+  linux_uid LONG,
+  -- Id of user that owns the process.
+  user_id LONG,
   -- Whether the UID is shared by multiple packages.
   shared_uid BOOL,
   -- Name of the packages running in this process.
@@ -95,6 +102,9 @@ SELECT
     ELSE process.name
   END AS process_name,
   process.android_appid AS uid,
+  process.android_appid AS android_appid,
+  process.uid AS linux_uid,
+  cast_int(process.uid/100000) AS user_id,
   CASE WHEN _uid_package_count.cnt > 1 THEN TRUE ELSE NULL END AS shared_uid,
   plist.package_name,
   plist.version_code,
