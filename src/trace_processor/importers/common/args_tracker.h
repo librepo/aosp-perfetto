@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/common/global_args_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
+#include "src/trace_processor/tables/winscope_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/types/variadic.h"
 
@@ -162,6 +163,10 @@ class ArgsTracker {
 
   BoundInserter AddArgsTo(tables::ViewCaptureTable::Id id) {
     return AddArgsTo(context_->storage->mutable_viewcapture_table(), id);
+  }
+
+  BoundInserter AddArgsTo(tables::ViewCaptureViewTable::Id id) {
+    return AddArgsTo(context_->storage->mutable_viewcapture_view_table(), id);
   }
 
   BoundInserter AddArgsTo(tables::WindowManagerTable::Id id) {
