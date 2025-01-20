@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536769ae_9b59440f",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d326432_57261038",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f04e45_89cc443c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "Please change the name to StructuredQueryGeneratorImpl",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b224d68_05e3d093",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "This is an internal class. I value brevity to avoid horrible line wrapping rather than anythign else.",
+      "parentUuid": "52f04e45_89cc443c",
       "range": {
         "startLine": 72,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ab1504_e669be1c",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e77955_0d34a699",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 75
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03dc0d1_a577f85f",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "Can you please typedef it? Having this in this format lowers readability.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 61
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4022a1c_f131e2bf",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03dc0d1_a577f85f",
       "range": {
         "startLine": 96,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2082c2f4_8e4dca46",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89dab037_3555c629",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 62
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07859566_1b2a8c01",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "Can we use enums rather than ints for operations?",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cac25f6_c3ec5cd7",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07859566_1b2a8c01",
       "range": {
         "startLine": 106,
         "startChar": 52,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31cfec2e_897087f8",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f8aa3b_13eeca86",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 52
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8d6a5e1_830dbba0",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "Can you please change to a better name or add a comment about what it is",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 21
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3313042f_09ed61ed",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d6a5e1_830dbba0",
       "range": {
         "startLine": 111,
         "startChar": 9,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6c50f7_8c1f4818",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Counterexample: see table which does not need brackets. So yes we need to put these functions here.",
+      "parentUuid": "2b83cbf9_70428d2f",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 25
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43dc90e_3c816840",
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "227a275f_597016c7",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43dc90e_3c816840",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38eab99c_c3fb6200",
@@ -244,6 +484,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "wrap strings in quotes for better messages",
+      "range": {
+        "startLine": 285,
+        "startChar": 49,
+        "endLine": 285,
+        "endChar": 52
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d63f4e_907e6c94",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38eab99c_c3fb6200",
       "range": {
         "startLine": 285,
         "startChar": 49,
@@ -279,6 +543,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ef3334_ec5607b9",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "I don\u0027t want to create the SQL until it is necessary as it\u0027s a bunch of unnecessary processing and I expect this, in the long run, to become a warm path.",
+      "parentUuid": "d2c03941_819b5717",
+      "range": {
+        "startLine": 71,
+        "startChar": 51,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3f35671_b93b470a",
         "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.h",
         "patchSetId": 4
@@ -290,6 +578,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "please add a comment explaining why do you use FlatHashMap here",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fe154b_ae2b29be",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f35671_b93b470a",
       "range": {
         "startLine": 73,
         "startChar": 33,
@@ -323,6 +635,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562a6d7c_bd7e078c",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "See next CL.",
+      "parentUuid": "792fab41_a084a90e",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80877d34_b985fce0",
@@ -336,6 +672,30 @@
       "writtenOn": "2025-01-20T12:43:18Z",
       "side": 1,
       "message": "Hmm... It requires an exclamation mark. And there should be a way to automatically run the code that is being generated to filter out this kind of bugs.",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 44
+      },
+      "revId": "a2944a6b2cc0c614821b20beb1f730dbc55ea278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa08b54f_0d901573",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T13:03:28Z",
+      "side": 1,
+      "message": "See next CL.",
+      "parentUuid": "80877d34_b985fce0",
       "range": {
         "startLine": 147,
         "startChar": 25,
