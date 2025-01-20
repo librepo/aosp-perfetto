@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e4a281_6c698d2b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-20T14:02:36Z",
+      "side": 1,
+      "message": "Please move to be the last column.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "09dda8c4c02d11783f18169c0463b814c754f285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
