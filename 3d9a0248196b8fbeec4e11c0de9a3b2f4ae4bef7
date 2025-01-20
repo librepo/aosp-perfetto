@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f168652b_48a935d7",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T16:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0272ab69_11c521d8",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "3d9a0248196b8fbeec4e11c0de9a3b2f4ae4bef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8d75d5_7b92c01a",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-01-20T13:36:35Z",
       "side": 1,
       "message": "Please also add a result of a metric that has more than one dimension.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 18
+      },
+      "revId": "3d9a0248196b8fbeec4e11c0de9a3b2f4ae4bef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4a7ed3_b1c4f72d",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T16:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da8d75d5_7b92c01a",
       "range": {
         "startLine": 132,
         "startChar": 0,
