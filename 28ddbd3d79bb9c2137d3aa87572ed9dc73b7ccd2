@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0003320a_6cb3c26f",
+        "filename": "src/trace_processor/db/column/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T18:44:29Z",
+      "side": 0,
+      "message": "I did this to avoid binary size bloat in Chrome. I think this will cause a regression.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 37
+      },
+      "revId": "28ddbd3d79bb9c2137d3aa87572ed9dc73b7ccd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
