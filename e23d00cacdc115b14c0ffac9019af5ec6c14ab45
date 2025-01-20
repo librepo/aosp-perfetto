@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "022aa488_010f5376",
+        "filename": "test/trace_processor/diff_tests/summary/metrics_v2_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T16:50:42Z",
+      "side": 1,
+      "message": "Not doing this to avoid reupload.",
+      "parentUuid": "406642ea_2dad15a4",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e23d00cacdc115b14c0ffac9019af5ec6c14ab45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cff21e0_419b856d",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "We are checking if the SQL is being generated, we never run the SQL being generated. It would make sense to do so, as Structured Query makes sense even without the concept of metrics.",
       "parentUuid": "0d7597c9_87c90478",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "e23d00cacdc115b14c0ffac9019af5ec6c14ab45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f44abd_c55f2dac",
+        "filename": "test/trace_processor/diff_tests/summary/metrics_v2_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T16:50:42Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "30df13a3_c7960ae4",
       "range": {
         "startLine": 10,
         "startChar": 17,
