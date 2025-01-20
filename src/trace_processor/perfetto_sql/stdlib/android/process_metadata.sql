@@ -68,8 +68,12 @@ CREATE PERFETTO TABLE android_process_metadata(
   pid LONG,
   -- Process name.
   process_name STRING,
-  -- Android app UID.
-  uid LONG,
+  -- Android application id without user id.
+  android_appid LONG,
+  -- Linux UID = user id * 100000 + app id.
+  linux_uid LONG,
+  -- Id of user that owns the process.
+  user_id LONG,
   -- Whether the UID is shared by multiple packages.
   shared_uid BOOL,
   -- Android user id for multi-user devices
@@ -79,7 +83,10 @@ CREATE PERFETTO TABLE android_process_metadata(
   -- Package version code.
   version_code LONG,
   -- Whether package is debuggable.
-  debuggable LONG
+  debuggable LONG,
+  -- @deprecated use android_appid instead
+  -- Android app id, miscalled as UID, which is user app id.
+  uid LONG
 ) AS
 SELECT
   process.upid,
@@ -95,14 +102,23 @@ SELECT
       THEN process.cmdline
     ELSE process.name
   END AS process_name,
+<<<<<<< PATCH SET (ddb8a4 [stdlib] Support querying for multi-user processes)
+  process.android_appid AS android_appid,
+  process.uid AS linux_uid,
+  cast_int(process.uid/100000) AS user_id,
+||||||| BASE
+  process.android_appid AS uid,
+=======
   process.android_appid AS uid,
   process.android_user_id AS user_id,
+>>>>>>> BASE      (25c2a6 ui: Roll canary)
   CASE WHEN _uid_package_count.cnt > 1 THEN TRUE ELSE NULL END AS shared_uid,
   plist.package_name,
   plist.version_code,
-  plist.debuggable
+  plist.debuggable,
+  process.android_appid AS uid
 FROM process
-LEFT JOIN _uid_package_count ON process.android_appid = _uid_package_count.uid
+LEFT JOIN _uid_package_count ON process.android_appid = _uid_package_count.android_appid
 LEFT JOIN _android_package_for_process(
   process.android_appid, _uid_package_count.cnt, process.name
 ) AS plist
