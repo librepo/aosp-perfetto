@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d1e71f_1a0e941a",
+        "filename": "src/protozero/text_to_proto/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-20T08:42:22Z",
+      "side": 1,
+      "message": "2025. Here and below, if we decide to make new files always the current year.",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a5d1ed96b7e194181224af7b3107f367a5349062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83637691_8fba6e16",
+        "filename": "src/protozero/text_to_proto/text_to_proto.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-20T08:42:22Z",
+      "side": 1,
+      "message": "Please add a comment",
+      "revId": "a5d1ed96b7e194181224af7b3107f367a5349062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
