@@ -15,7 +15,6 @@
 import {STR, STR_NULL} from '../../trace_processor/query_result';
 import {Engine} from '../../trace_processor/engine';
 import {escapeQuery} from '../../trace_processor/query_utils';
-import {generateSqlWithInternalLayout} from '../../components/sql_utils/layout';
 import {rows} from './utils';
 
 /** A model of the scroll timeline. */
@@ -172,16 +171,86 @@ async function createTable(
           GROUP BY scroll_update_id
         ),
         -- Now that we know the ts+dur of all scroll updates, we can lay them
-        -- out efficiently (i.e. assign depths to them to avoid overlaps).
+        -- out efficiently (i.e. assign depths to them to avoid slice overlaps).
+        -- We use a custom layout algorithm which aims to lay the scroll updates
+        -- out in a sequence of "diagonal stacks" like this:
+        --
+        --   <--1-->  <--4-->
+        --      <--2-->  <--5-->
+        --         <--3-->  <--6-->
+        --
+        -- The majority of the layout logic is about calculating the height of
+        -- the stacks. To do this, we first need to find, for each scroll
+        -- update U, how many other scroll updates start during U. We'll call
+        -- these "forward overlaps of U". Note that U's forward overlaps don't
+        -- include U itself. We could do this by comparing every scroll update
+        -- with every other scroll update but this would have O(N^2) complexity.
+        -- Instead, we transform the scroll updates into a table containing both
+        -- endpoints (start and end timestamps) so that we could then use window
+        -- functions to reduce the time complexity to O(N log N).
+        scroll_update_endpoints AS (
+          SELECT
+            scroll_update_id,
+            ts,
+            dur,
+            1 AS is_start
+          FROM scroll_update_bounds
+          UNION ALL
+          SELECT
+            scroll_update_id,
+            ts + dur AS ts,
+            dur,
+            0 AS is_start
+          FROM scroll_update_bounds
+        ),
+        -- For each endpoint T, we find how many scroll updates start at T or
+        -- earlier.
+        scroll_updates_starting_until_endpoint AS (
+          SELECT
+            scroll_update_id,
+            is_start,
+            -- To break ties, we make sure that, if scroll_update_endpoints
+            -- contains multiple rows with the same timestamp:
+            --   1. all start timestamps come before all end timestamps
+            --      (to handle zero-duration scroll updates correctly).
+            --   2. start timestamps associated with shorter scroll updates come
+            --      before start timestamps associated with longer scroll
+            --      updates (to ensure a resulting diagonal layout). Similarly
+            --      for end timestamps.
+            SUM(is_start) OVER (ORDER BY ts ASC, is_start DESC, dur ASC)
+              AS count
+          FROM
+            scroll_update_endpoints
+        ),
+        -- For each scroll update, find the number of forward overlaps.
+        scroll_update_forward_overlaps AS (
+          SELECT
+            end.count - start.count AS count
+          FROM scroll_updates_starting_until_endpoint AS start
+          JOIN scroll_updates_starting_until_endpoint AS end
+          USING(scroll_update_id)
+          WHERE start.is_start = 1 AND end.is_start = 0
+        ),
+        scroll_update_max_forward_overlaps AS (
+          SELECT
+            MAX(count) AS count
+          FROM scroll_update_forward_overlaps
+        ),
+        -- Finally, we can lay out the scroll updates in diagonal stacks whose
+        -- height is equal to the maximum number of forward overlaps M plus one.
+        -- The resulting scroll update slices are guaranteed not to overlap
+        -- because, for each scroll update slice, the next M scroll updates will
+        -- be laid out at different depths.
         scroll_update_layouts AS (
-          ${generateSqlWithInternalLayout({
-            columns: ['scroll_update_id', 'ts', 'dur'],
-            source: 'scroll_update_bounds',
-            ts: 'ts',
-            dur: 'dur',
-            // Filter out scroll updates with no timestamps. See b/388756942.
-            whereClause: 'ts IS NOT NULL AND dur IS NOT NULL',
-          })}
+          SELECT
+            scroll_update_id,
+            ts,
+            dur,
+            (ROW_NUMBER() OVER (ORDER BY ts ASC, dur ASC) - 1)
+              % (scroll_update_max_forward_overlaps.count + 1)
+              AS depth
+          FROM scroll_update_bounds
+          JOIN scroll_update_max_forward_overlaps
         ),
         -- We interleave the top-level scroll update slices (at even depths) and
         -- their constituent step slices (at odd depths).
