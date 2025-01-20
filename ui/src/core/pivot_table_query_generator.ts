@@ -20,7 +20,6 @@ import {
   TableColumn,
 } from './pivot_table_types';
 import {AreaSelection} from '../public/selection';
-import {SLICE_TRACK_KIND} from '../public/track_kinds';
 
 interface Table {
   name: string;
@@ -173,9 +172,11 @@ export function generateQueryFromState(
 
 function getSelectedTrackSqlIds(area: AreaSelection): number[] {
   const selectedTrackKeys: number[] = [];
+  // TODO(stevegolton): Either remove pivot table or make it work with dataset
+  // like the other aggregations.
   for (const trackInfo of area.tracks) {
-    if (trackInfo?.tags?.kind === SLICE_TRACK_KIND) {
-      trackInfo.tags.trackIds &&
+    if (trackInfo.track.rootTableName === 'slice') {
+      trackInfo.tags?.trackIds &&
         selectedTrackKeys.push(...trackInfo.tags.trackIds);
     }
   }
