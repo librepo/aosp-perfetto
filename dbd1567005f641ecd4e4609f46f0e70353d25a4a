@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d541c1_0f3c943b",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-20T18:43:05Z",
+      "side": 1,
+      "message": "Please steal the impl from BitVector which has ctz defined (clz should be just the inverse).",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92476e9b_9c4ec56c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/bit_vector.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    auto levels_to_index \u003d static_cast\u003cuint32_t\u003e(BitVector::CountTrailingZeroBits(\n                               static_cast\u003cuint64_t\u003e(~len))) - 1;\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "    return (1u \u003c\u003c (sizeof(x) * 8 - 1)) \u003e\u003e BitVector::CountLeadingZeroBits(x);\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dbd1567005f641ecd4e4609f46f0e70353d25a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
