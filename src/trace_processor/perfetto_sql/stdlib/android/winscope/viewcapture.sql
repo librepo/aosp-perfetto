@@ -27,3 +27,15 @@ SELECT
   ts,
   arg_set_id
 FROM __intrinsic_viewcapture;
+
+-- Android viewcapture view (from android.viewcapture data source).
+CREATE PERFETTO VIEW android_viewcapture_view(
+  -- Snapshot id
+  snapshot_id LONG,
+  -- Timestamp when the snapshot was triggered
+  arg_set_id ARGSETID
+) AS
+SELECT
+  snapshot_id,
+  arg_set_id
+FROM __intrinsic_viewcapture_view;
