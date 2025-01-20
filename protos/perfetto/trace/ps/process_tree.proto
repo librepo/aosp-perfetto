@@ -68,6 +68,13 @@ message ProcessTree {
     // Resolution of "clock ticks", usually 10ms.
     optional uint64 process_start_from_boot = 7;
 
+    // The android app id for the process, as per /proc/pid/status.
+    optional int32 android_appid uid = 8;
+    // Linux Process uid = user id * 100000 + app id.
+    optional int32 linux_uid = 9;
+    // User id under which the process is running.
+    optional int32 user_id = 10;
+
     // threads_deprecated
     reserved 4;
   }
