@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0023bafe_a2dd61ee",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_viewcapture.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2025-01-21T14:28:54Z",
+      "side": 1,
+      "message": "updated binaries and tests still pass so this isn\u0027t a breaking change",
+      "parentUuid": "e77999de_502fe260",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "af6fe358c3c5b441c8186dcb9297e40e29e66e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4626dbcf_bef46bdc",
