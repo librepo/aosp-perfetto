@@ -22,6 +22,30 @@
       },
       "revId": "28ddbd3d79bb9c2137d3aa87572ed9dc73b7ccd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa64a83e_3dad60f7",
+        "filename": "src/trace_processor/db/column/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-21T17:07:14Z",
+      "side": 0,
+      "message": "This didn\u0027t appear to have a binary size regression: https://crrev.com/c/6187081\n\nI think just having the lines above is enough.",
+      "parentUuid": "0003320a_6cb3c26f",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 37
+      },
+      "revId": "28ddbd3d79bb9c2137d3aa87572ed9dc73b7ccd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
