@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267240d7_f30dee3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-21T17:52:35Z",
+      "side": 1,
+      "message": "Makes sense, done thanks!",
+      "parentUuid": "c682e18c_d2c692b7",
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46cce121_44eae06d",
@@ -109,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23c56ff_12fedc77",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-21T17:52:35Z",
+      "side": 1,
+      "message": "clang complains:\n\n```\nalways_inline function \u0027_l\nzcnt_u32\u0027 requires target feature \u0027lzcnt\u0027, but would be inlined into function \u0027Lzcnt32\u0027 that is compiled\n without support for \u0027lzcnt\u0027\n```\n\nSo I removed the X64_OPT ifdef branch",
+      "parentUuid": "46cce121_44eae06d",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69379adc_3e4bb2ca",
@@ -196,6 +238,30 @@
           ]
         }
       ],
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859be1c9_68b724bc",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-01-21T17:52:35Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "69379adc_3e4bb2ca",
+      "range": {
+        "startLine": 154,
+        "startChar": 61,
+        "endLine": 167,
+        "endChar": 6
+      },
       "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
