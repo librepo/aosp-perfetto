@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18b6f5a_0cc48e85",
+        "filename": "ui/src/base/popup.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-21T20:05:17Z",
+      "side": 1,
+      "message": "Yeah makes perfect sense. done.",
+      "parentUuid": "ea9fec6f_250d8289",
+      "revId": "32f2654ca0d6216c7c9a0d64b7a6e8e62c22d487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45763133_e83f3360",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-01-21T09:56:22Z",
       "side": 1,
       "message": "No zod? 😮",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "32f2654ca0d6216c7c9a0d64b7a6e8e62c22d487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e55d98_6ba09c3d",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/web_device_proxy/wdp_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-21T20:05:17Z",
+      "side": 1,
+      "message": "Why didn\u0027t I think about it? D\u0027oh. Fixed",
+      "parentUuid": "45763133_e83f3360",
       "range": {
         "startLine": 16,
         "startChar": 0,
