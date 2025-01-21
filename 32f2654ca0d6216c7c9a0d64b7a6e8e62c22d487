@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dda768_d954b486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-21T09:56:22Z",
+      "side": 1,
+      "message": "Looks great! I\u0027m impressed that this could just slot in so easily to your recording V2 infra!",
+      "revId": "32f2654ca0d6216c7c9a0d64b7a6e8e62c22d487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9fec6f_250d8289",
+        "filename": "ui/src/base/popup.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-21T09:56:22Z",
+      "side": 1,
+      "message": "Could we possibly rename this to popup_window.ts or something? popup.ts sounds a bit too close to the popup widget.",
+      "revId": "32f2654ca0d6216c7c9a0d64b7a6e8e62c22d487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45763133_e83f3360",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTraceV2/adb/web_device_proxy/wdp_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-21T09:56:22Z",
+      "side": 1,
+      "message": "No zod? 😮",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "32f2654ca0d6216c7c9a0d64b7a6e8e62c22d487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
