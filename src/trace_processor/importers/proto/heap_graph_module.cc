@@ -104,6 +104,11 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
     }
     obj.self_size = object.self_size();
     obj.type_id = object.type_id();
+    obj.heap_type = object.has_heap_type_delta()
+                        ? obj.heap_type =
+                              protos::pbzero::HeapGraphObject::HeapType(
+                                  object.heap_type_delta())
+                        : heap_graph_tracker->GetLastObjectHeapType(seq_id);
 
     // Even though the field is named reference_field_id_base, it has always
     // been used as a base for reference_object_id.
