@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a4aca4_6d9f0e59",
+        "filename": "src/java_sdk/main/cpp/example.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-21T14:06:28Z",
+      "side": 1,
+      "message": "I know this is example code, but to the extent that folks might copy/paste this for their own usage, maybe we should pass this string by const reference, instead of making a copy of it.  i.e.\n\n```\nconst std::string\u0026 output_file_path) {\n```\n\nwith the `\u0026` added.",
+      "revId": "4aa8b421f38ef89a22b9919f461725f92254feaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5c1534_b092f9df",
+        "filename": "src/java_sdk/main/cpp/example.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-21T14:06:28Z",
+      "side": 1,
+      "message": "Same comment about passing the string by const reference instead of copying.",
+      "revId": "4aa8b421f38ef89a22b9919f461725f92254feaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
