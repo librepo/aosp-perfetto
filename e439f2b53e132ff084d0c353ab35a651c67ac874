@@ -40,6 +40,30 @@
       ],
       "revId": "e439f2b53e132ff084d0c353ab35a651c67ac874",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcf2fb7_c0a6fe2d",
+        "filename": "src/trace_processor/importers/proto/winscope/viewcapture_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2025-01-21T14:26:38Z",
+      "side": 1,
+      "message": "yes we still use them in Winscope to parse all traces - haven\u0027t removed the need for them yet (b/382008065)",
+      "parentUuid": "60a331e6_e294a29a",
+      "range": {
+        "startLine": 80,
+        "startChar": 42,
+        "endLine": 85,
+        "endChar": 72
+      },
+      "revId": "e439f2b53e132ff084d0c353ab35a651c67ac874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
