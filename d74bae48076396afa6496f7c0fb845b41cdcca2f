@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8157969e_8d90d7ad",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-21T14:26:43Z",
+      "side": 1,
+      "message": "Do we need this anymore?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 50
+      },
+      "revId": "d74bae48076396afa6496f7c0fb845b41cdcca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
