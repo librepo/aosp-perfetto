@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c682e18c_d2c692b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-21T14:26:12Z",
+      "side": 1,
+      "message": "Honestly I wouldn\u0027t bother with the C++20 logic. It\u0027s a bunch of boilerplate and I don\u0027t think we\u0027ll be moving to 20 any time soon.",
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cce121_44eae06d",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-21T14:26:12Z",
+      "side": 1,
+      "message": "This should be:\n```\n\nPERFETTO_ALWAYS_INLINE uint32_t Lzcnt32(uint32_t value) {\n#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)\n  return static_cast\u003cuint32_t\u003e(_lzcnt_u32(value));\n#elif defined(__GNUC__) || defined(__clang__)\n  return value ? static_cast\u003cuint32_t\u003e(__builtin_clz(value)) : 32u;\n#else\n  unsigned long out;\n  return _BitScanReverse(\u0026out, value) ? 31 - out : 32u;\n#endif\n}\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6155f635_db8fc8d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/build_config.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    auto levels_to_index \u003d static_cast\u003cuint32_t\u003e(Lzcnt64(~len)) - 1;\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "    return (1u \u003c\u003c (sizeof(x) * 8 - 1)) \u003e\u003e Lzcnt32(x);\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_ALWAYS_INLINE static uint32_t Lzcnt32(uint32_t value) {\n#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)\n    return static_cast\u003cuint32_t\u003e(_lzcnt_u32(value));\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_ALWAYS_INLINE static uint32_t Lzcnt64(unsigned long value) {\n#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)\n    return static_cast\u003cuint32_t\u003e(_lzcnt_u64(value));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69379adc_3e4bb2ca",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-21T14:26:12Z",
+      "side": 1,
+      "message": "This should just be:\n```\nPERFETTO_ALWAYS_INLINE uint32_t Tzcnt(uint64_t value) {\n#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)\n  return static_cast\u003cuint32_t\u003e(_tzcnt_u64(value));\n#elif defined(__GNUC__) || defined(__clang__)\n  return value ? static_cast\u003cuint32_t\u003e(__builtin_ctzll(value)) : 64u;\n#else\n  unsigned long out;\n  return _BitScanForward64(\u0026out, value) ? static_cast\u003cuint32_t\u003e(out) : 64u;\n#endif\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 61,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "320bc152_627f0f14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/build_config.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    auto levels_to_index \u003d static_cast\u003cuint32_t\u003e(Tzcnt(~len)) - 1;\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_ALWAYS_INLINE static uint32_t Tzcnt(uint64_t value) {\n#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)\n    return static_cast\u003cuint32_t\u003e(_tzcnt_u64(value));\n#elif defined(__GNUC__) || defined(__clang__)\n    return value ? std::numeric_limits\u003cunsigned long\u003e::digits\n                 : __builtin_ctzl(value);\n#elif defined(_MSC_VER)\n    unsigned long out;\n    return _BitScanForward64(\u0026out, value)\n               ? static_cast\u003cint\u003e(out)\n               : std::numeric_limits\u003cunsigned long\u003e::digits;\n#else\n#error \"Unsupported\"\n#endif\n  }\n\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/containers/implicit_segment_forest.h",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "23341c4171e91aada39f76e022dbec5e1fc37f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
