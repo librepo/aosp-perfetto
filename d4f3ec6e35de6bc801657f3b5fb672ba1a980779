@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ecd251_24551bdc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-01-21T23:42:49Z",
+      "side": 0,
+      "message": "Unused cpu field. We count the total from `cpu` table",
+      "revId": "d4f3ec6e35de6bc801657f3b5fb672ba1a980779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
