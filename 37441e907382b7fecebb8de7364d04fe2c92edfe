@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a81e37_8f6013f7",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-21T16:36:20Z",
+      "side": 1,
+      "message": "just `return (pfd.revents \u0026 POLLOUT) !\u003d 0;`\nkeeps it abit more compact",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "034873a4_5250eaa5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 478,
+                "startChar": 0,
+                "endLine": 481,
+                "endChar": 0
+              },
+              "replacement": "    return (pfd.revents \u0026 POLLOUT) !\u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37441e907382b7fecebb8de7364d04fe2c92edfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
