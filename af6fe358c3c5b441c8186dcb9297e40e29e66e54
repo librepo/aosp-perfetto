@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77999de_502fe260",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_viewcapture.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2025-01-21T08:23:53Z",
+      "side": 1,
+      "message": "I think the flickerlib tests won\u0027t break with this changes. Let\u0027s just make sure it is actually the case before merging ;)",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "af6fe358c3c5b441c8186dcb9297e40e29e66e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4626dbcf_bef46bdc",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_viewcapture.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2025-01-21T08:23:53Z",
+      "side": 1,
+      "message": "why multiple snapshots with the same snapshot_id?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "af6fe358c3c5b441c8186dcb9297e40e29e66e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
