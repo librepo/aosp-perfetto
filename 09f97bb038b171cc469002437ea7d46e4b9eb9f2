@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb17429_fbde3051",
+        "filename": "ui/src/components/tracks/dataset_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T13:50:54Z",
+      "side": 1,
+      "message": "Can you add a todo here matching the one in the other place?",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e09f35e_d0751f6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/tracks/dataset_slice_track.ts",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "   *\n   * TODO(stevegolton): Merge `TrackDescriptor` and `Track` into one entity to\n   * avoid duplication.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09f97bb038b171cc469002437ea7d46e4b9eb9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
