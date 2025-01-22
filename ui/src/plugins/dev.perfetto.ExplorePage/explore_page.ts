@@ -24,10 +24,12 @@ import {QueryBuilder} from './query_builder/builder';
 import {QueryNode} from './query_state';
 import {Button} from '../../widgets/button';
 import {Intent} from '../../widgets/common';
+import protos from '../../protos';
 
 export interface ExploreTableState {
   sqlTableViewState?: SqlTableViewState;
   queryNode?: QueryNode;
+  x?: protos.perfetto.protos.PerfettoSqlStructuredQuery;
 }
 
 interface ExplorePageAttrs extends PageWithTraceAttrs {
