@@ -142,6 +142,30 @@
       },
       "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c395b3_f28f6285",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2025-01-22T05:22:32Z",
+      "side": 1,
+      "message": "to confirm, should we move all the ones listed above (irqs, counters, clock, ..) also under `FIRMWARE` or are there any specific ones you would prefer?",
+      "parentUuid": "04abe11c_5771449a",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
