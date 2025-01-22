@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca958db8_96a66134",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T14:34:30Z",
+      "side": 1,
+      "message": "Please revert the formatting changes in file.",
+      "range": {
+        "startLine": 113,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 28
+      },
+      "revId": "98449eaf751f6d88bc8de34b9a2620f84720db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
