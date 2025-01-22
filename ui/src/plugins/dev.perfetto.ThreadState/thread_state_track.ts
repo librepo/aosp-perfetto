@@ -67,7 +67,7 @@ export function createThreadStateTrack(
       const title = getState(row);
       return colorForState(title);
     },
-    title: (row) => {
+    sliceName: (row) => {
       // Don't show titles for sleeping/idle slices - this keeps these tracks
       // clean, but still allows the these slices to be clickable / selectable.
       if (['S', 'I'].includes(row.state)) return '';
