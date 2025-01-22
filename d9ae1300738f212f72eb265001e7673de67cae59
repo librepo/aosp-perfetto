@@ -228,6 +228,30 @@
       },
       "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc094dd0_d290cc7f",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-22T09:47:04Z",
+      "side": 1,
+      "message": "Update: I use 0 as null to avoid the nullity/undefinedness checks.",
+      "parentUuid": "a26c2c70_0ac7f172",
+      "range": {
+        "startLine": 121,
+        "startChar": 39,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
