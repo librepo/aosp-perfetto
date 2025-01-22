@@ -40,6 +40,30 @@
       ],
       "revId": "09f97bb038b171cc469002437ea7d46e4b9eb9f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6862940a_ee0da47c",
+        "filename": "ui/src/components/tracks/dataset_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-22T13:54:33Z",
+      "side": 1,
+      "message": "SG, done!",
+      "parentUuid": "2eb17429_fbde3051",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "09f97bb038b171cc469002437ea7d46e4b9eb9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
