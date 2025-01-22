@@ -40,6 +40,7 @@
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
+#include "protos/perfetto/perfetto_sql/structured_query.pbzero.h"
 #include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 
@@ -334,6 +335,29 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       auto* res = resp->set_register_sql_package_result();
       if (!status.ok()) {
         res->set_error(status.message());
+      }
+      resp.Send(rpc_response_fn_);
+      break;
+    }
+    case RpcProto::TPM_ANALYZE_STRUCTURED_QUERY: {
+      Response resp(tx_seq_id_++, req_type);
+      protozero::ConstBytes args = req.analyze_structured_query_args();
+      protos::pbzero::AnalyzeStructuredQueryArgs::Decoder decoder(args.data,
+                                                                  args.size);
+      std::vector<StructuredQueryBytes> queries;
+      for (auto it = decoder.queries(); it; ++it) {
+        protos::pbzero::PerfettoSqlStructuredQuery::Decoder q(*it);
+        StructuredQueryBytes n;
+        n.format = StructuredQueryBytes::Format::kBinaryProto;
+        n.ptr = q.begin();
+        n.size = q.bytes_left();
+        queries.push_back(n);
+      }
+      std::vector<std::string> analyzed_queries =
+          trace_processor_->AnalyzeStructuredQueries(queries);
+      auto* res = resp->set_analyze_structured_query_result();
+      for (const std::string& r : analyzed_queries) {
+        res->add_result(r);
       }
       resp.Send(rpc_response_fn_);
       break;

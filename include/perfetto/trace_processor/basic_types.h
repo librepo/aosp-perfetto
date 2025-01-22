@@ -334,6 +334,26 @@ struct TraceSummarySpecBytes {
   Format format;
 };
 
+// A struct wrapping the bytes of a `StructuredQuery` instance.
+struct StructuredQueryBytes {
+  // The pointer to the contents of `StructuredQuery`
+  const uint8_t* ptr;
+
+  // The number of bytes of the `StructuredQuery.
+  size_t size;
+
+  // The format of the data located at the pointer above.
+  enum class Format : uint8_t {
+    // Indicates that the spec is `StructuredQuery` encoded as a binary
+    // protobuf.
+    kBinaryProto,
+    // Indicates that the spec is `StructuredQuery` encoded as a text
+    // protobuf.
+    kTextProto,
+  };
+  Format format;
+};
+
 // Deprecated. Please use `RegisterSqlPackage` and `SqlPackage` instead.
 struct SqlModule {
   std::string name;

@@ -649,6 +649,15 @@ void TraceProcessorImpl::EnableMetatrace(MetatraceConfig config) {
   metatrace::Enable(config);
 }
 
+// =================================================================
+// |                      Experimental                             |
+// =================================================================
+
+std::vector<std::string> TraceProcessorImpl::AnalyzeStructuredQueries(
+    const std::vector<StructuredQueryBytes>&) {
+  return std::vector<std::string>{"cheese", "cheese"};
+}
+
 namespace {
 
 class StringInterner {
