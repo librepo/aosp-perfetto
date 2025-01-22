@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1af5eb_df77c574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2025-01-22T03:40:45Z",
+      "side": 1,
+      "message": "the use case of this trace point has slightly broadened as couple of perf counters are also part of it. (Have updated the commit message to avoid the confusion.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "0f265a8c7f19bfb4540eb2b3086b8d294c468be0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
