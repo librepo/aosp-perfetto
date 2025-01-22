@@ -260,6 +260,7 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
           source: dataset.query(),
           ts: 'ts',
           dur: 'dur',
+          orderByClause: 'ts',
         });
       default:
         assertUnreachable(depthSource);
