@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1176efc3_f2b14c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-01-22T16:26:43Z",
+      "side": 1,
+      "message": "Hey, I know you said you were concerned about changing span_join because of complexity -- I tried it out anyway just to see how surgical a change it could be, and it feels reasonably low-risk despite the complexity of the surrounding code, since it \"pretends\" to have a duration of 0 same as if we\u0027d had an actual zero-valued column.\n\nBut, I absolutely respect if you want to not risk touching this code at all, even surgically like this, so I of course wouldn\u0027t be insulted by a -1 review.",
+      "revId": "b2e311b94f30652bb56a89204a5d00ade4a666fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
