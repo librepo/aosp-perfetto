@@ -182,8 +182,10 @@ export function flatDepthProvider(dataset: SourceDataset) {
 
 export type ROW_SCHEMA = typeof rowSchema;
 
+type MySlice<T> = Slice & {row: T};
+
 export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
-  Slice,
+  MySlice<T>,
   BaseRow & T
 > {
   protected readonly sqlSource: string;
@@ -213,16 +215,22 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
     };
   }
 
-  rowToSlice(row: BaseRow & T): Slice {
+  rowToSlice(row: BaseRow & T): MySlice<T> {
     const slice = this.rowToSliceBase(row);
     const title = this.getTitle(row);
     const color = this.getColor(row, title);
+
+    const cols = Object.keys(this.attrs.dataset.schema);
+    const cloneOrRow = Object.fromEntries(
+      Object.entries(row).filter(([key]) => cols.includes(key)),
+    ) as T;
 
     return {
       ...slice,
       title,
       colorScheme: color,
       fillRatio: this.attrs.fillRatio?.(row) ?? slice.fillRatio,
+      row: cloneOrRow,
     };
   }
 
@@ -312,7 +320,7 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
     return this.attrs.shellButtons?.();
   }
 
-  onSliceOver(args: OnSliceOverArgs<Slice>) {
+  onSliceOver(args: OnSliceOverArgs<MySlice<T>>) {
     const {title, dur, flags} = args.slice;
     let duration;
     if (flags & SLICE_FLAGS_INCOMPLETE) {
@@ -328,9 +336,6 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
       args.tooltip = [`[${duration}]`];
     }
 
-    // TODO(stevegolton): Use attrs.tooltip to implement the tooltip. Requires
-    // access to the underlying row, not just the slice....
-    //
-    // if (this.attrs.tooltip) { args.tooltip = this.attrs.tooltip(row) }
+    args.tooltip = this.attrs.tooltip?.(args.slice.row) ?? args.tooltip;
   }
 }
