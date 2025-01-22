@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d353c01_12304fbe",
+        "filename": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3848792
+      },
+      "writtenOn": "2025-01-22T14:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c283fcc_c36e8ddb",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc258cec_91c13d2b",
