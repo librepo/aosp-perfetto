@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd9d9217_5d349349",
+        "filename": "src/java_sdk/main/cpp/example.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-22T15:28:32Z",
+      "side": 1,
+      "message": "I agre const string makes little sense (feels like there is a missing \u0026 here).\nAs per the general topic, there are two options really:\n\n1) You take a std::string and std::move() it at the call site\n2) You take a const string\u0026\n\nTHere is no one rule fits all, usually I do that depending on whether I can actually move the thing at the call site or not. \nIf in doubt, const string\u0026 is a good default though.",
+      "parentUuid": "f3a4aca4_6d9f0e59",
+      "revId": "4aa8b421f38ef89a22b9919f461725f92254feaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b5c1534_b092f9df",
         "filename": "src/java_sdk/main/cpp/example.cc",
         "patchSetId": 10
