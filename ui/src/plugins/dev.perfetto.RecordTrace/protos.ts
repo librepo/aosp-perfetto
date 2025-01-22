@@ -64,9 +64,9 @@ import MeminfoCounters = protos.perfetto.protos.MeminfoCounters;
 import MetatraceCategories = protos.perfetto.protos.MetatraceCategories;
 import NativeContinuousDumpConfig = protos.perfetto.protos.HeapprofdConfig.ContinuousDumpConfig;
 import NetworkPacketTraceConfig = protos.perfetto.protos.NetworkPacketTraceConfig;
+import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 import PerfEventConfig = protos.perfetto.protos.PerfEventConfig;
 import PerfEvents = protos.perfetto.protos.PerfEvents;
-import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 import ProcessStatsConfig = protos.perfetto.protos.ProcessStatsConfig;
 import QueryArgs = protos.perfetto.protos.QueryArgs;
 import QueryResult = protos.perfetto.protos.QueryResult;
@@ -81,6 +81,7 @@ import StatCounters = protos.perfetto.protos.SysStatsConfig.StatCounters;
 import StatsdPullAtomConfig = protos.perfetto.protos.StatsdPullAtomConfig;
 import StatsdTracingConfig = protos.perfetto.protos.StatsdTracingConfig;
 import StatusResult = protos.perfetto.protos.StatusResult;
+import StructuredQuery = protos.perfetto.protos.StructuredQuery;
 import SysStatsConfig = protos.perfetto.protos.SysStatsConfig;
 import TraceConfig = protos.perfetto.protos.TraceConfig;
 import TraceProcessorApiVersion = protos.perfetto.protos.TraceProcessorApiVersion;
@@ -153,6 +154,7 @@ export {
   StatsdPullAtomConfig,
   StatsdTracingConfig,
   StatusResult,
+  StructuredQuery,
   SysStatsConfig,
   TraceConfig,
   TraceProcessorApiVersion,
