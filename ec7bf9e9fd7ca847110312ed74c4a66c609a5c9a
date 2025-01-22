@@ -52,6 +52,24 @@
       "parentUuid": "fff496ed_b17d3651",
       "revId": "ec7bf9e9fd7ca847110312ed74c4a66c609a5c9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86049c03_6a3c1808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-01-22T00:24:23Z",
+      "side": 1,
+      "message": "Thanks for the tip!\nhttps://r.android.com/3461066",
+      "parentUuid": "c6915229_5e17be65",
+      "revId": "ec7bf9e9fd7ca847110312ed74c4a66c609a5c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
