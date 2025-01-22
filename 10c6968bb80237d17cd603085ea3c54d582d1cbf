@@ -90,6 +90,30 @@
       ],
       "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a94d3d_29c6966f",
+        "filename": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 3848792
+      },
+      "writtenOn": "2025-01-22T12:36:01Z",
+      "side": 1,
+      "message": "@lalitm@google.com\nThe function still extracts a uint64_t from the char size[12], handling both octal and base-256 formats. I believe the name remains accurate, no?",
+      "parentUuid": "fc258cec_91c13d2b",
+      "range": {
+        "startLine": 256,
+        "startChar": 14,
+        "endLine": 256,
+        "endChar": 27
+      },
+      "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
