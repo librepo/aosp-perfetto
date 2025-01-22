@@ -46,6 +46,30 @@
       },
       "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d898ceac_145c5ca3",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T03:46:31Z",
+      "side": 1,
+      "message": "There is no process, it\u0027s a judgement call we make in the Perfetto team as stewards of the UX on Android trace.\n\nI find it difficult to believe CPM events can be more widely used than many other counters which do live in sub-groups (e.g. vmstat, ion, meminfo) which are all universal and all live in the top level namespace.\n\nIf you want a view of the Perfetto trace which only contains the data you care about, please make use of plugins + workspaces: you can do whatever you want in your own workspace, you don\u0027t need our opinions.",
+      "parentUuid": "accf347c_bab090ab",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
