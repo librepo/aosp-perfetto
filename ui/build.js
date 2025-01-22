@@ -114,16 +114,16 @@ const cfg = {
 };
 
 const RULES = [
-  {r: /ui\/src\/assets\/index.html/, f: copyIndexHtml},
-  {r: /ui\/src\/assets\/bigtrace.html/, f: copyBigtraceHtml},
-  {r: /ui\/src\/open_perfetto_trace\/index.html/, f: copyOpenPerfettoTraceHtml},
-  {r: /ui\/src\/assets\/((.*)[.]png)/, f: copyAssets},
-  {r: /buildtools\/typefaces\/(.+[.]woff2)/, f: copyAssets},
-  {r: /buildtools\/catapult_trace_viewer\/(.+(js|html))/, f: copyAssets},
-  {r: /ui\/src\/assets\/.+[.]scss|ui\/src\/(?:plugins|core_plugins)\/.+\/styles[.]scss/, f: compileScss},
-  {r: /ui\/src\/chrome_extension\/.*/, f: copyExtensionAssets},
-  {r: /.*\/dist\/.+\/(?!manifest\.json).*/, f: genServiceWorkerManifestJson},
-  {r: /.*\/dist\/.*[.](js|html|css|wasm)$/, f: notifyLiveServer},
+  { r: /ui\/src\/assets\/index.html/, f: copyIndexHtml },
+  { r: /ui\/src\/assets\/bigtrace.html/, f: copyBigtraceHtml },
+  { r: /ui\/src\/open_perfetto_trace\/index.html/, f: copyOpenPerfettoTraceHtml },
+  { r: /ui\/src\/assets\/((.*)[.]png)/, f: copyAssets },
+  { r: /buildtools\/typefaces\/(.+[.]woff2)/, f: copyAssets },
+  { r: /buildtools\/catapult_trace_viewer\/(.+(js|html))/, f: copyAssets },
+  { r: /ui\/src\/assets\/.+[.]scss|ui\/src\/(?:plugins|core_plugins)\/.+\/styles[.]scss/, f: compileScss },
+  { r: /ui\/src\/chrome_extension\/.*/, f: copyExtensionAssets },
+  { r: /.*\/dist\/.+\/(?!manifest\.json).*/, f: genServiceWorkerManifestJson },
+  { r: /.*\/dist\/.*[.](js|html|css|wasm)$/, f: notifyLiveServer },
 ];
 
 const tasks = [];
@@ -135,30 +135,30 @@ const subprocesses = [];
 
 async function main() {
   const parser = new argparse.ArgumentParser();
-  parser.add_argument('--out', {help: 'Output directory'});
+  parser.add_argument('--out', { help: 'Output directory' });
   parser.add_argument('--minify-js', {
     help: 'Minify js files',
     choices: ['preserve_comments', 'all'],
   });
-  parser.add_argument('--watch', '-w', {action: 'store_true'});
-  parser.add_argument('--serve', '-s', {action: 'store_true'});
-  parser.add_argument('--serve-host', {help: '--serve bind host'});
-  parser.add_argument('--serve-port', {help: '--serve bind port', type: 'int'});
-  parser.add_argument('--verbose', '-v', {action: 'store_true'});
-  parser.add_argument('--no-build', '-n', {action: 'store_true'});
-  parser.add_argument('--no-wasm', '-W', {action: 'store_true'});
-  parser.add_argument('--run-unittests', '-t', {action: 'store_true'});
-  parser.add_argument('--debug', '-d', {action: 'store_true'});
-  parser.add_argument('--bigtrace', {action: 'store_true'});
-  parser.add_argument('--open-perfetto-trace', {action: 'store_true'});
-  parser.add_argument('--interactive', '-i', {action: 'store_true'});
-  parser.add_argument('--rebaseline', '-r', {action: 'store_true'});
-  parser.add_argument('--no-depscheck', {action: 'store_true'});
-  parser.add_argument('--cross-origin-isolation', {action: 'store_true'});
+  parser.add_argument('--watch', '-w', { action: 'store_true' });
+  parser.add_argument('--serve', '-s', { action: 'store_true' });
+  parser.add_argument('--serve-host', { help: '--serve bind host' });
+  parser.add_argument('--serve-port', { help: '--serve bind port', type: 'int' });
+  parser.add_argument('--verbose', '-v', { action: 'store_true' });
+  parser.add_argument('--no-build', '-n', { action: 'store_true' });
+  parser.add_argument('--no-wasm', '-W', { action: 'store_true' });
+  parser.add_argument('--run-unittests', '-t', { action: 'store_true' });
+  parser.add_argument('--debug', '-d', { action: 'store_true' });
+  parser.add_argument('--bigtrace', { action: 'store_true' });
+  parser.add_argument('--open-perfetto-trace', { action: 'store_true' });
+  parser.add_argument('--interactive', '-i', { action: 'store_true' });
+  parser.add_argument('--rebaseline', '-r', { action: 'store_true' });
+  parser.add_argument('--no-depscheck', { action: 'store_true' });
+  parser.add_argument('--cross-origin-isolation', { action: 'store_true' });
   parser.add_argument('--test-filter', '-f', {
     help: 'filter Jest tests by regex, e.g. \'chrome_render\'',
   });
-  parser.add_argument('--no-override-gn-args', {action: 'store_true'});
+  parser.add_argument('--no-override-gn-args', { action: 'store_true' });
 
   const args = parser.parse_args();
   const clean = !args.no_build;
@@ -167,7 +167,7 @@ async function main() {
   cfg.outUiTestArtifactsDir = ensureDir(pjoin(cfg.outDir, 'ui-test-artifacts'));
   cfg.outExtDir = ensureDir(pjoin(cfg.outUiDir, 'chrome_extension'));
   cfg.outDistRootDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
-  const proc = exec('python3', [VERSION_SCRIPT, '--stdout'], {stdout: 'pipe'});
+  const proc = exec('python3', [VERSION_SCRIPT, '--stdout'], { stdout: 'pipe' });
   cfg.version = proc.stdout.toString().trim();
   cfg.outDistDir = ensureDir(pjoin(cfg.outDistRootDir, cfg.version));
   cfg.outTscDir = ensureDir(pjoin(cfg.outUiDir, 'tsc'));
@@ -188,7 +188,7 @@ async function main() {
   }
   if (cfg.openPerfettoTrace) {
     cfg.outOpenPerfettoTraceDistDir = ensureDir(pjoin(cfg.outDistRootDir,
-                                                      'open_perfetto_trace'));
+      'open_perfetto_trace'));
   }
   if (args.serve_host) {
     cfg.httpServerListenHost = args.serve_host;
@@ -243,7 +243,7 @@ async function main() {
   // Enqueue empty task. This is needed only for --no-build --serve. The HTTP
   // server is started when the task queue reaches quiescence, but it takes at
   // least one task for that.
-  addTask(() => {});
+  addTask(() => { });
 
   if (!args.no_build) {
     updateSymlinks();  // Links //ui/out -> //out/xxx/ui/
@@ -278,7 +278,7 @@ async function main() {
 
     if (cfg.watch) {
       for (const prj of tsProjects) {
-        transpileTsProject(prj, {watch: cfg.watch});
+        transpileTsProject(prj, { watch: cfg.watch });
       }
     }
 
@@ -302,7 +302,7 @@ async function main() {
     while (!isDistComplete()) {
       const secs = Math.ceil((Date.now() - tStart) / 1000);
       process.stdout.write(
-          `\t\tWaiting for first build to complete... ${secs} s\r`);
+        `\t\tWaiting for first build to complete... ${secs} s\r`);
       await new Promise((r) => setTimeout(r, 500));
     }
   }
@@ -336,7 +336,7 @@ function runTests(cfgFile) {
   }
   if (cfg.watch) {
     args.push('--watchAll');
-    addTask(execModule, ['jest', args, {async: true}]);
+    addTask(execModule, ['jest', args, { async: true }]);
   } else {
     addTask(execModule, ['jest', args]);
   }
@@ -352,7 +352,7 @@ function cpHtml(src, filename) {
   // Then copy it into the dist/ root by patching the version code.
   // TODO(primiano): in next CLs, this script should take a
   // --release_map=xxx.json argument, to populate this with multiple channels.
-  const versionMap = JSON.stringify({'stable': cfg.version});
+  const versionMap = JSON.stringify({ 'stable': cfg.version });
   const bodyRegex = /data-perfetto_version='[^']*'/;
   html = html.replace(bodyRegex, `data-perfetto_version='${versionMap}'`);
   fs.writeFileSync(pjoin(cfg.outDistRootDir, filename), html);
@@ -395,7 +395,7 @@ function compileScss() {
   if (!cfg.verbose) {
     args.unshift('--quiet');
   }
-  addTask(execModule, ['sass', args, {noErrCheck}]);
+  addTask(execModule, ['sass', args, { noErrCheck }]);
   if (cfg.bigtrace) {
     addTask(cp, [dst, pjoin(cfg.outBigtraceDistDir, 'perfetto.css')]);
   }
@@ -408,6 +408,7 @@ function compileProtos() {
     'protos/perfetto/ipc/consumer_port.proto',
     'protos/perfetto/ipc/wire_protocol.proto',
     'protos/perfetto/trace/perfetto/perfetto_metatrace.proto',
+    'protos/perfetto/perfetto_sql/structured_query.proto',
     'protos/perfetto/trace_processor/trace_processor.proto',
   ];
   // Can't put --no-comments here - The comments are load bearing for
@@ -453,7 +454,7 @@ function generateImports(dir, name) {
 function genVersion() {
   const cmd = 'python3';
   const args =
-      [VERSION_SCRIPT, '--ts_out', pjoin(cfg.outGenDir, 'perfetto_version.ts')];
+    [VERSION_SCRIPT, '--ts_out', pjoin(cfg.outGenDir, 'perfetto_version.ts')];
   addTask(exec, [cmd, args]);
 }
 
@@ -463,7 +464,7 @@ function generateStdlibDocs() {
 
   const stdlibFiles =
     listFilesRecursive(stdlibDir)
-    .filter((filePath) => path.extname(filePath) === '.sql');
+      .filter((filePath) => path.extname(filePath) === '.sql');
 
   addTask(exec, [
     cmd,
@@ -485,17 +486,17 @@ function updateSymlinks() {
 
   // /out/ui/test/data -> /test/data (For UI tests).
   mklink(
-      pjoin(ROOT_DIR, 'test/data'),
-      pjoin(ensureDir(pjoin(cfg.outDir, 'test')), 'data'));
+    pjoin(ROOT_DIR, 'test/data'),
+    pjoin(ensureDir(pjoin(cfg.outDir, 'test')), 'data'));
 
   // Creates a out/dist_version -> out/dist/v1.2.3 symlink, so rollup config
   // can point to that without having to know the current version number.
   mklink(
-      path.relative(cfg.outUiDir, cfg.outDistDir),
-      pjoin(cfg.outUiDir, 'dist_version'));
+    path.relative(cfg.outUiDir, cfg.outDistDir),
+    pjoin(cfg.outUiDir, 'dist_version'));
 
   mklink(
-      pjoin(ROOT_DIR, 'ui/node_modules'), pjoin(cfg.outTscDir, 'node_modules'));
+    pjoin(ROOT_DIR, 'ui/node_modules'), pjoin(cfg.outTscDir, 'node_modules'));
 }
 
 // Invokes ninja for building the {trace_processor, traceconv} Wasm modules.
@@ -539,7 +540,7 @@ function transpileTsProject(project, options) {
 
   if (options !== undefined && options.watch) {
     args.push('--watch', '--preserveWatchOutput');
-    addTask(execModule, ['tsc', args, {async: true}]);
+    addTask(execModule, ['tsc', args, { async: true }]);
   } else {
     addTask(execModule, ['tsc', args]);
   }
@@ -563,7 +564,7 @@ function bundleJs(cfgName) {
     // --waitForBundleInput is sadly quite busted so it is required ts
     // has build at least once before invoking this.
     args.push('--watch', '--no-watch.clearScreen');
-    addTask(execModule, ['rollup', args, {async: true}]);
+    addTask(execModule, ['rollup', args, { async: true }]);
   } else {
     addTask(execModule, ['rollup', args]);
   }
@@ -571,7 +572,7 @@ function bundleJs(cfgName) {
 
 function genServiceWorkerManifestJson() {
   function makeManifest() {
-    const manifest = {resources: {}};
+    const manifest = { resources: {} };
     // When building the subresource manifest skip source maps, the manifest
     // itself and the copy of the index.html which is copied under /v1.2.3/.
     // The root /index.html will be fetched by service_worker.js separately.
@@ -591,78 +592,78 @@ function genServiceWorkerManifestJson() {
 function startServer() {
   const host = cfg.httpServerListenHost == '127.0.0.1' ? 'localhost' : cfg.httpServerListenHost;
   console.log(
-      'Starting HTTP server on',
-      `http://${host}:${cfg.httpServerListenPort}`);
-  http.createServer(function(req, res) {
-        console.debug(req.method, req.url);
-        let uri = req.url.split('?', 1)[0];
-        if (uri.endsWith('/')) {
-          uri += 'index.html';
-        }
+    'Starting HTTP server on',
+    `http://${host}:${cfg.httpServerListenPort}`);
+  http.createServer(function (req, res) {
+    console.debug(req.method, req.url);
+    let uri = req.url.split('?', 1)[0];
+    if (uri.endsWith('/')) {
+      uri += 'index.html';
+    }
 
-        if (uri === '/live_reload') {
-          // Implements the Server-Side-Events protocol.
-          const head = {
-            'Content-Type': 'text/event-stream',
-            'Connection': 'keep-alive',
-            'Cache-Control': 'no-cache',
-          };
-          res.writeHead(200, head);
-          const arrayIdx = httpWatches.length;
-          // We never remove from the array, the delete leaves an undefined item
-          // around. It makes keeping track of the index easier at the cost of a
-          // small leak.
-          httpWatches.push(res);
-          req.on('close', () => delete httpWatches[arrayIdx]);
-          return;
-        }
+    if (uri === '/live_reload') {
+      // Implements the Server-Side-Events protocol.
+      const head = {
+        'Content-Type': 'text/event-stream',
+        'Connection': 'keep-alive',
+        'Cache-Control': 'no-cache',
+      };
+      res.writeHead(200, head);
+      const arrayIdx = httpWatches.length;
+      // We never remove from the array, the delete leaves an undefined item
+      // around. It makes keeping track of the index easier at the cost of a
+      // small leak.
+      httpWatches.push(res);
+      req.on('close', () => delete httpWatches[arrayIdx]);
+      return;
+    }
 
-        let absPath = path.normalize(path.join(cfg.outDistRootDir, uri));
-        // We want to be able to use the data in '/test/' for e2e tests.
-        // However, we don't want do create a symlink into the 'dist/' dir,
-        // because 'dist/' gets shipped on the production server.
-        if (uri.startsWith('/test/')) {
-          absPath = pjoin(ROOT_DIR, uri);
-        }
+    let absPath = path.normalize(path.join(cfg.outDistRootDir, uri));
+    // We want to be able to use the data in '/test/' for e2e tests.
+    // However, we don't want do create a symlink into the 'dist/' dir,
+    // because 'dist/' gets shipped on the production server.
+    if (uri.startsWith('/test/')) {
+      absPath = pjoin(ROOT_DIR, uri);
+    }
 
-        // Don't serve contents outside of the project root (b/221101533).
-        if (path.relative(ROOT_DIR, absPath).startsWith('..')) {
-          res.writeHead(403);
-          res.end('403 Forbidden - Request path outside of the repo root');
-          return;
-        }
+    // Don't serve contents outside of the project root (b/221101533).
+    if (path.relative(ROOT_DIR, absPath).startsWith('..')) {
+      res.writeHead(403);
+      res.end('403 Forbidden - Request path outside of the repo root');
+      return;
+    }
 
-        fs.readFile(absPath, function(err, data) {
-          if (err) {
-            res.writeHead(404);
-            res.end(JSON.stringify(err));
-            return;
-          }
+    fs.readFile(absPath, function (err, data) {
+      if (err) {
+        res.writeHead(404);
+        res.end(JSON.stringify(err));
+        return;
+      }
 
-          const mimeMap = {
-            'html': 'text/html',
-            'css': 'text/css',
-            'js': 'application/javascript',
-            'wasm': 'application/wasm',
-          };
-          const ext = uri.split('.').pop();
-          const cType = mimeMap[ext] || 'octect/stream';
-          const head = {
-            'Content-Type': cType,
-            'Content-Length': data.length,
-            'Last-Modified': fs.statSync(absPath).mtime.toUTCString(),
-            'Cache-Control': 'no-cache',
-          };
-          if (cfg.crossOriginIsolation) {
-            head['Cross-Origin-Opener-Policy'] = 'same-origin';
-            head['Cross-Origin-Embedder-Policy'] = 'require-corp';
-          }
-          res.writeHead(200, head);
-          res.write(data);
-          res.end();
-        });
-      })
-      .listen(cfg.httpServerListenPort, cfg.httpServerListenHost);
+      const mimeMap = {
+        'html': 'text/html',
+        'css': 'text/css',
+        'js': 'application/javascript',
+        'wasm': 'application/wasm',
+      };
+      const ext = uri.split('.').pop();
+      const cType = mimeMap[ext] || 'octect/stream';
+      const head = {
+        'Content-Type': cType,
+        'Content-Length': data.length,
+        'Last-Modified': fs.statSync(absPath).mtime.toUTCString(),
+        'Cache-Control': 'no-cache',
+      };
+      if (cfg.crossOriginIsolation) {
+        head['Cross-Origin-Opener-Policy'] = 'same-origin';
+        head['Cross-Origin-Embedder-Policy'] = 'require-corp';
+      }
+      res.writeHead(200, head);
+      res.write(data);
+      res.end();
+    });
+  })
+    .listen(cfg.httpServerListenPort, cfg.httpServerListenHost);
 }
 
 function isDistComplete() {
@@ -689,7 +690,7 @@ function notifyLiveServer(changedFile) {
   for (const cli of httpWatches) {
     if (cli === undefined) continue;
     cli.write(
-        'data: ' + path.relative(cfg.outDistRootDir, changedFile) + '\n\n');
+      'data: ' + path.relative(cfg.outDistRootDir, changedFile) + '\n\n');
   }
 }
 
@@ -755,7 +756,7 @@ function scanDir(dir, regex) {
   const absDir = path.isAbsolute(dir) ? dir : pjoin(ROOT_DIR, dir);
   // Add a fs watch if in watch mode.
   if (cfg.watch) {
-    fs.watch(absDir, {recursive: true}, (_eventType, relFilePath) => {
+    fs.watch(absDir, { recursive: true }, (_eventType, relFilePath) => {
       const filePath = pjoin(absDir, relFilePath);
       if (!filterFn(filePath)) return;
       if (cfg.verbose) {
@@ -775,7 +776,7 @@ function exec(cmd, args, opts) {
   opts = opts || {};
   opts.stdout = opts.stdout || 'inherit';
   if (cfg.verbose) console.log(`${cmd} ${args.join(' ')}\n`);
-  const spwOpts = {cwd: cfg.outDir, stdio: ['ignore', opts.stdout, 'inherit']};
+  const spwOpts = { cwd: cfg.outDir, stdio: ['ignore', opts.stdout, 'inherit'] };
   const checkExitCode = (code, signal) => {
     if (signal === 'SIGINT' || signal === 'SIGTERM') return;
     if (code !== 0 && !opts.noErrCheck) {
@@ -862,9 +863,9 @@ function ensureDir(dirPath, clean) {
   const exists = fs.existsSync(dirPath);
   if (exists && clean) {
     console.log('rm', dirPath);
-    fs.rmSync(dirPath, {recursive: true});
+    fs.rmSync(dirPath, { recursive: true });
   }
-  if (!exists || clean) fs.mkdirSync(dirPath, {recursive: true});
+  if (!exists || clean) fs.mkdirSync(dirPath, { recursive: true });
   return dirPath;
 }
 
@@ -872,7 +873,7 @@ function cp(src, dst) {
   ensureDir(path.dirname(dst));
   if (cfg.verbose) {
     console.log(
-        'cp', path.relative(ROOT_DIR, src), '->', path.relative(ROOT_DIR, dst));
+      'cp', path.relative(ROOT_DIR, src), '->', path.relative(ROOT_DIR, dst));
   }
   fs.copyFileSync(src, dst);
 }
