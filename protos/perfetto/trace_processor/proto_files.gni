@@ -19,4 +19,5 @@ trace_processor_protos = [
   "serialization",
   "stack",
   "trace_processor",
+  "../perfetto_sql/structured_query"
 ]

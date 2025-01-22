@@ -498,6 +498,12 @@ export abstract class EngineBase implements Engine, Disposable {
     return result;
   }
 
+  analyzeStructuredQuery(
+    _structuredQueries: protos.StructuredQuery[],
+  ): string[] {
+    return ['cheese', 'bla'];
+  }
+
   // Marshals the TraceProcessorRpc request arguments and sends the request
   // to the concrete Engine (Wasm or HTTP).
   private rpcSendRequest(rpc: protos.TraceProcessorRpc) {

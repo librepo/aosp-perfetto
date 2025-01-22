@@ -62,6 +62,7 @@ import JavaContinuousDumpConfig = protos.perfetto.protos.JavaHprofConfig.Continu
 import JavaHprofConfig = protos.perfetto.protos.JavaHprofConfig;
 import MeminfoCounters = protos.perfetto.protos.MeminfoCounters;
 import MetatraceCategories = protos.perfetto.protos.MetatraceCategories;
+import StructuredQuery = protos.perfetto.protos.StructuredQuery;
 import NativeContinuousDumpConfig = protos.perfetto.protos.HeapprofdConfig.ContinuousDumpConfig;
 import NetworkPacketTraceConfig = protos.perfetto.protos.NetworkPacketTraceConfig;
 import PerfEventConfig = protos.perfetto.protos.PerfEventConfig;
@@ -134,6 +135,7 @@ export {
   JavaHprofConfig,
   MeminfoCounters,
   MetatraceCategories,
+  StructuredQuery,
   NativeContinuousDumpConfig,
   NetworkPacketTraceConfig,
   PerfettoMetatrace,

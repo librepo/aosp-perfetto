@@ -14,9 +14,3 @@
 
 import("../../../gn/perfetto.gni")
 import("../../../gn/proto_library.gni")
-
-perfetto_proto_library("@TYPE@") {
-  sources = [ "structured_query.proto" ]
-  generate_descriptor = "perfettosql.descriptor"
-  descriptor_root_source = "structured_query.proto"
-}
