@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f7c024_75f262c7",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T03:30:39Z",
+      "side": 1,
+      "message": "Please revert this: from what I understand, CPM *are* thermal counters and belong in this category. We intentionally added these top level groups to avoid bloat of the top level of traces: you can see here that there are now hundreds of track types and they cannot all be \"important\" and appear at the top level.",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
