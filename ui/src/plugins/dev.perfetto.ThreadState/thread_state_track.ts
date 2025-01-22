@@ -63,6 +63,7 @@ export function createThreadStateTrack(
       },
     }),
     depthProvider: flatDepthProvider,
+    rootTableName: 'thread_state',
     colorizer: (row) => {
       const title = getState(row);
       return colorForState(title);
