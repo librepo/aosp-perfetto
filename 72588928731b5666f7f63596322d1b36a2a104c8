@@ -118,6 +118,30 @@
       },
       "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04abe11c_5771449a",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1438165
+      },
+      "writtenOn": "2025-01-22T04:57:18Z",
+      "side": 1,
+      "message": "Would a `FIRMWARE` top level category be workable?",
+      "parentUuid": "5498d748_f2841d3b",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
