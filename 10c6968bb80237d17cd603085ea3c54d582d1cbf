@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f71051_96b98bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T12:13:33Z",
+      "side": 1,
+      "message": "LGTM % nits, thank you for the contribution!",
+      "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c283fcc_c36e8ddb",
+        "filename": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T12:13:33Z",
+      "side": 1,
+      "message": "null byte",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc258cec_91c13d2b",
+        "filename": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T12:13:33Z",
+      "side": 1,
+      "message": "nit: this should be called ExtractSize as it is no longer just extracting uint64s.",
+      "range": {
+        "startLine": 256,
+        "startChar": 14,
+        "endLine": 256,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40a7a2c4_446340d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cuint64_t\u003e ExtractSize(const char (\u0026ptr)[Size]) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/archive/tar_trace_reader.cc",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 257,
+                "endChar": 0
+              },
+              "replacement": "  auto size \u003d ExtractSize(header.size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "10c6968bb80237d17cd603085ea3c54d582d1cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
