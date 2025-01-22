@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bba6d6_56734a55",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-22T00:27:59Z",
+      "side": 1,
+      "message": "Please use FnNameBlueprint. It\u0027s far more efficient and easier for us to deal with.",
+      "range": {
+        "startLine": 567,
+        "startChar": 77,
+        "endLine": 569,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b1cc24b_7fb3f929",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "      tracks::FnNameBlueprint([](base::StringView device_name) {\n        return base::StackString\u003c1024\u003e(\"%.*s\", int(device_name.size()),\n                                       device_name.data());\n      }));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "      tracks::FnNameBlueprint([](uint32_t cpu, base::StringView state) {\n        return base::StackString\u003c1024\u003e(\"cpu%u.%.*s\", cpu, int(state.size()),\n                                       state.data());\n      }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b3a0b8817272cd9ae8419247f97c5c88050cc90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
