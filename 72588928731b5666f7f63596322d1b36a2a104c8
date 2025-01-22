@@ -166,6 +166,30 @@
       },
       "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514fea83_74669522",
+        "filename": "ui/src/plugins/dev.perfetto.TraceProcessorTrack/counter_tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2025-01-22T08:06:28Z",
+      "side": 1,
+      "message": "sorry for now moved pixel_cpm_counters to \u0027HARDWARE\u0027 category to unblock testing and considering LNY holidays. Will take up the rearranging task as part of b/391514815",
+      "parentUuid": "c8c395b3_f28f6285",
+      "range": {
+        "startLine": 299,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "72588928731b5666f7f63596322d1b36a2a104c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
