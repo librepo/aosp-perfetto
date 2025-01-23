@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe492e5b_5f5e31b8",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "I think this could just be `select distinct(ucpu) from sched`. There\u0027s no need to rename the col or order the results",
+      "range": {
+        "startLine": 506,
+        "startChar": 6,
+        "endLine": 506,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff9e9730_7bedc266",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/load_trace.ts",
+              "range": {
+                "startLine": 506,
+                "startChar": 0,
+                "endLine": 507,
+                "endChar": 0
+              },
+              "replacement": "     (select distinct(ucpu) from sched);`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d6581376e472912d44336778cca0cbe1af8a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c628f0b_03018b9b",
+        "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "Nit: imports should be packed together with no whitespace",
+      "fixSuggestions": [
+        {
+          "fixId": "a5cfbfb9_48f0097c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2d6581376e472912d44336778cca0cbe1af8a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

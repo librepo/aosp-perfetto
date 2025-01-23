@@ -16,6 +16,303 @@
       "message": "Steve, would you please take a look? Thanks.",
       "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befc53e7_e0f3054b",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "Nit: You can avoid some boilerplate using constructor parameter properties: See suggestion",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08446482_284110a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/multi_machine_trace.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  constructor(readonly ucpu: number, readonly cpu: number, readonly machine: number) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fc6f86_8b179dbc",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "Is this function used anywhere else other than this file? You can probably lose the export if so.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b36da498_2adde7fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/multi_machine_trace.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "function getMachineLabel(machine: number): string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad184a1d_7f372d03",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "I\u0027m a bit supicious about this leading space - maybe it should be up to whoever is formatting it to include the whitespace manually?\n\nOr if everyone does the same formatting, maybe just have a toString() function on the CPU class that formats the whole thing inlcuding the cpu number - something like this:\n\n```\ntoString() {\n  return `${this.cpu} (machine ${this.machine})`;\n}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4d423e_3da32f21",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "Can you help my understand: under which circumstances might the `cpu` table not exist / be populated?\n\nMy concern is that this query now depends on both the cpu table and the sched table. So if either of them are not populated we\u0027re not getting any cpu data.\n\nI think Lalit suggested to try one then the other in a previous comment?",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ce118e_4fafa803",
+        "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "AFAICT it\u0027s only used for the color of the track. So it depends on whether you want the colors of each machin\u0027s CPU to be the same or not. That said, the cpu num is internally modulo\u0027ed by 256 so seeing as ucpu increments at mutliples of 4096 with machine id then you\u0027d get the same colors anyway.",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f06581_6dd940a5",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "This currently crashes when area selecting ftrace events because ucpu is not in this select statement.\n\nIn fact, it might make more sense to just remove the dur \u003d 0 and use the table directly - there\u0027s not a lot of point in allowing ftrace events to be aggregated as if they were slices.\n\n```suggestion\n  getDataset(): Dataset {\n    return new SourceDataset({\n      src: \u0027ftrace_event\u0027,\n      schema: {\n        id: NUM,\n        name: STR,\n        ts: LONG,\n      },\n      filter: {\n        col: \u0027ucpu\u0027,\n        eq: this.ucpu,\n      },\n    });\n  }\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ab0f3b_e51fbe59",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "This formatting is very wonky! Could you reformat to something more like this:\n```\nconst query \u003d `\n  select\n    c.ucpu,\n    ...\n  from cpu c\n  where ...\n  order by ...\n`;\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffc6f569_050d77c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Ftrace/index.ts",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "    const query \u003d `\n      SELECT\n        c.ucpu,\n        ifnull(c.machine_id, 0) AS machine,\n        c.cpu\n      FROM cpu c\n      WHERE\n        c.ucpu IN (\n          SELECT DISTINCT ucpu FROM ftrace_event\n        )\n      ORDER BY c.ucpu;\n    `;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f40f93_2c445b6c",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "I assume we\u0027d probably want to show N tracks where N is the number of CPUs of the machine that this process is actually running on?\n\nIIUC this code finds the max cpus of either machine. So if we have 8 cpus on one machine and 2 on another, we\u0027d always end up with 8 levels on this track.",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9514ee91_1fe71020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    const cpuCount \u003d ctx.traceInfo.cpus.length;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8328c768_a3d8063e",
+        "filename": "ui/src/test/arcvm_trace.test.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-23T11:24:24Z",
+      "side": 1,
+      "message": "Typo - ftrace tracks",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "227e8d1f_34268ac5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/test/arcvm_trace.test.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  // Tests CPU number and machine labels of ftrace tracks.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
