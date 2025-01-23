@@ -64,6 +64,30 @@
       },
       "revId": "33aae69d486e47b8440fadbd4530e69b033539ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47520fb_98e1ae14",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-23T00:42:17Z",
+      "side": 1,
+      "message": "Right but a very common thing for people do is do a GLOB on the track name table to find all tracks matching a pattern. Having some indication that this is cpuidle really helps make thos unique.\n\nAs it stands right now, doing that with these tracks is ~impossible becuase there is nothing unique about them at all.",
+      "parentUuid": "76662b54_f904c15d",
+      "range": {
+        "startLine": 569,
+        "startChar": 40,
+        "endLine": 569,
+        "endChar": 43
+      },
+      "revId": "33aae69d486e47b8440fadbd4530e69b033539ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
