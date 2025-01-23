@@ -28,16 +28,24 @@ export function createCpuProfileTrack(trace: Trace, uri: string, utid: number) {
       schema: {
         id: NUM,
         ts: LONG,
-        callsite_id: NUM,
+        callsiteId: NUM,
       },
-      src: `cpu_profile_stack_sample`,
+      src: `
+        SELECT
+          id,
+          ts,
+          callsite_id as callsiteId,
+          utid
+        FROM cpu_profile_stack_sample
+        ORDER BY ts
+      `,
       filter: {
         col: 'utid',
         eq: utid,
       },
     }),
-    sliceName: () => 'CPU Sample',
-    colorizer: (row) => getColorForSample(row.callsite_id),
+    title: () => 'CPU Sample',
+    colorizer: (row) => getColorForSample(row.callsiteId),
     detailsPanel: (row) => {
       return new CpuProfileSampleFlamegraphDetailsPanel(
         trace,

@@ -26,6 +26,7 @@ import {
   TrackEventDetailsPanel,
   TrackEventDetailsPanelSerializeArgs,
 } from '../../public/details_panel';
+import {ProfileType, TrackEventSelection} from '../../public/selection';
 import {Trace} from '../../public/trace';
 import {NUM} from '../../trace_processor/query_result';
 import {Button} from '../../widgets/button';
@@ -39,29 +40,6 @@ import {
   FLAMEGRAPH_STATE_SCHEMA,
   FlamegraphState,
 } from '../../widgets/flamegraph';
-
-export enum ProfileType {
-  HEAP_PROFILE = 'heap_profile',
-  MIXED_HEAP_PROFILE = 'heap_profile:com.android.art,libc.malloc',
-  NATIVE_HEAP_PROFILE = 'heap_profile:libc.malloc',
-  JAVA_HEAP_SAMPLES = 'heap_profile:com.android.art',
-  JAVA_HEAP_GRAPH = 'graph',
-  PERF_SAMPLE = 'perf',
-  INSTRUMENTS_SAMPLE = 'instruments',
-}
-
-export function profileType(s: string): ProfileType {
-  if (s === 'heap_profile:libc.malloc,com.android.art') {
-    s = 'heap_profile:com.android.art,libc.malloc';
-  }
-  if (Object.values(ProfileType).includes(s as ProfileType)) {
-    return s as ProfileType;
-  }
-  if (s.startsWith('heap_profile')) {
-    return ProfileType.HEAP_PROFILE;
-  }
-  throw new Error('Unknown type ${s}');
-}
 
 interface Props {
   ts: time;
@@ -81,16 +59,16 @@ export class HeapProfileFlamegraphDetailsPanel
     private trace: Trace,
     private heapGraphIncomplete: boolean,
     private upid: number,
-    profileType: ProfileType,
-    ts: time,
+    sel: TrackEventSelection,
   ) {
-    const metrics = flamegraphMetrics(profileType, ts, upid);
+    const {profileType, ts} = sel;
+    const metrics = flamegraphMetrics(assertExists(profileType), ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
     };
     this.flamegraph = new QueryFlamegraph(trace, metrics, this.serialization);
-    this.props = {ts, type: profileType};
+    this.props = {ts, type: assertExists(profileType)};
   }
 
   render() {
