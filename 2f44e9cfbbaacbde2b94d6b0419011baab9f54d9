@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63aa3b86_77e92dd1",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-23T14:13:37Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9738704b_20d0b441",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "-- Copyright 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f44e9cfbbaacbde2b94d6b0419011baab9f54d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
