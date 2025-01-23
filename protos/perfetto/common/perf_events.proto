@@ -39,6 +39,12 @@ message PerfEvents {
       // Prefer |frequency| by default, as it's easier to oversample with a
       // fixed period.
       uint64 period = 1;
+
+      // Instead of sampling, poll the counter (as well as any followers) at
+      // this period.
+      // If set, only PerfEventConfig.followers option is supported in addition
+      // to this timebase, as other options require the sampling interface.
+      uint64 poll_ms = 3;
     }
 
     // Counting event to use as a timebase for the sampling.

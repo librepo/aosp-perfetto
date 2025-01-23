@@ -20,23 +20,49 @@ import "protos/perfetto/common/perf_events.proto";
 
 package perfetto.protos;
 
-// Configuration for the traced_perf profiler.
+
+// Example of counter group sampling:
 //
-// Example config for basic cpu profiling:
-//   perf_event_config {
-//     timebase {
-//       frequency: 80
-//     }
-//     callstack_sampling {
-//       scope {
-//         target_cmdline: "surfaceflinger"
-//         target_cmdline: "system_server"
+// data_sources: {
+//   config {
+//     name: "linux.perf"
+//     perf_event_config {
+//       timebase {
+//         frequency: 100
+//         counter: SW_CPU_CLOCK
+//         timestamp_clock: PERF_CLOCK_MONOTONIC
 //       }
-//       kernel_frames: true
+//       followers {
+//         counter: HW_CPU_CYCLES
+//       }
+//       followers {
+//         counter: HW_INSTRUCTIONS
+//       }
 //     }
 //   }
+// }
+
+// Hypothetical example of counter group polling:
 //
-// Next id: 20
+// data_sources: {
+//   config {
+//     name: "linux.perf"
+//     perf_event_config {
+//       timebase {
+//         poll_ms: 100
+//         counter: SW_CPU_CLOCK
+//         timestamp_clock: PERF_CLOCK_MONOTONIC
+//       }
+//       followers {
+//         counter: HW_CPU_CYCLES
+//       }
+//       followers {
+//         counter: HW_INSTRUCTIONS
+//       }
+//     }
+//   }
+// }
+
 message PerfEventConfig {
   // What event to sample on, and how often.
   // Defined in common/perf_events.proto.
@@ -44,6 +70,12 @@ message PerfEventConfig {
 
   // Other events associated with the leader described in the timebase.
   repeated FollowerEvent followers = 19;
+
+  // DISCUSSION: one option would be to add a `uint64 poll_period_ms` at this
+  // top-level, and document that it switches the data source into a polling
+  // mode, ignoring CallstackSampling, timebase.{frequency,period}, and parts
+  // of Scope. This patch instead proposes a new field in the Timebase proto at
+  // ../../common/perf_events.proto.
 
   // If set, the profiler will sample userspace processes' callstacks at the
   // interval specified by the |timebase|.
@@ -150,6 +182,13 @@ message PerfEventConfig {
   }
 
   message Scope {
+    // DISCUSSION: cpu masking can go here, even if at first it's only
+    // supported for polled counters. Unsure of exact type, `repeated int32
+    // cpu` is easy to implement but if we want to simplify hand-written
+    // configs, then the common way to express cpu masks are comma-separated
+    // ranges, e.g.  "0,1,3-8", in which case this would have to be a string
+    // field.
+
     // Process ID (TGID) allowlist. If this list is not empty, only matching
     // samples will be retained. If multiple allow/deny-lists are
     // specified by the config, then all of them are evaluated for each sampled
