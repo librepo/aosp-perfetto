@@ -22,6 +22,30 @@
       },
       "revId": "c78fc82847fd3d6b48b7cec6dc6f74aec8909264",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966e860f_4087f724",
+        "filename": "protos/perfetto/perfetto_sql/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-23T12:00:14Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "4ffea590_a5f314d8",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "c78fc82847fd3d6b48b7cec6dc6f74aec8909264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
