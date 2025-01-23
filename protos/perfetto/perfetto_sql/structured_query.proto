@@ -268,7 +268,7 @@ message PerfettoSqlStructuredQuery {
     // The existing name of the column from the source. Required.
     optional string column_name = 1;
 
-    // The new name of the column. Required.
+    // The new name of the column. Optional.
     optional string alias = 2;
   }
   repeated SelectColumn select_columns = 10;
