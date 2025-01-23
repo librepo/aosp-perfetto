@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a9bf7dd_659132e4",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-23T13:45:52Z",
+      "side": 1,
+      "message": "These days, the CPU table should always be populated afaik. Please just use that without resorting to sched.",
+      "parentUuid": "6f4d423e_3da32f21",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50ce118e_4fafa803",
         "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
         "patchSetId": 37
