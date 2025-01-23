@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b919f7_69d4aafe",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-23T13:43:54Z",
+      "side": 1,
+      "message": "Please return a vector of structs, one of the fields being a string of the SQL.",
+      "range": {
+        "startLine": 224,
+        "startChar": 22,
+        "endLine": 224,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d96fb4f_76cfd25f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/trace_processor.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/trace_processor/structured_query_result.h\"\n"
+            },
+            {
+              "path": "include/perfetto/trace_processor/trace_processor.h",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "  virtual std::vector\u003cStructuredQueryResult\u003e AnalyzeStructuredQueries(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28379563b96e0e0d6caab89fe5a579f23d53afbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
