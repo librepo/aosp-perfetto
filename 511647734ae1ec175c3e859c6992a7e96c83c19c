@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b38fa97_ebf9811f",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-23T16:29:15Z",
+      "side": 1,
+      "message": "Please mention what happens if not specified.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 44
+      },
+      "revId": "511647734ae1ec175c3e859c6992a7e96c83c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
