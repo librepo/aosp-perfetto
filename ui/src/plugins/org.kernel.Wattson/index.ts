@@ -40,16 +40,16 @@ export default class implements PerfettoPlugin {
     // CPUs estimate as part of CPU subsystem
     const cpus = ctx.traceInfo.cpus;
     for (const cpu of cpus) {
-      const queryKey = `cpu${cpu}_mw`;
-      const uri = `/wattson/cpu_subsystem_estimate_cpu${cpu}`;
-      const title = `Cpu${cpu} Estimate`;
+      const queryKey = `cpu${cpu.ucpu}_mw`;
+      const uri = `/wattson/cpu_subsystem_estimate_cpu${cpu.ucpu}`;
+      const title = `Cpu${cpu.cpu}${cpu.machineLabel()} Estimate`;
       ctx.tracks.registerTrack({
         uri,
         title,
         track: new CpuSubsystemEstimateTrack(ctx, uri, queryKey),
         tags: {
           kind: CPUSS_ESTIMATE_TRACK_KIND,
-          wattson: `CPU${cpu}`,
+          wattson: `CPU${cpu.ucpu}`,
           groupName: `Wattson`,
         },
       });

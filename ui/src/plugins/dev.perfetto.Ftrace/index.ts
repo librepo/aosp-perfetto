@@ -13,14 +13,17 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
-import {Engine} from '../../trace_processor/engine';
-import {Trace} from '../../public/trace';
+
+import {Cpu} from '../../base/multi_machine_trace';
 import {PerfettoPlugin} from '../../public/plugin';
-import {NUM} from '../../trace_processor/query_result';
-import {FtraceFilter, FtracePluginState} from './common';
-import {FtraceRawTrack} from './ftrace_track';
+import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
+import {Engine} from '../../trace_processor/engine';
+import {NUM} from '../../trace_processor/query_result';
+
+import {FtraceFilter, FtracePluginState} from './common';
+import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
+import {FtraceRawTrack} from './ftrace_track';
 
 const VERSION = 1;
 
@@ -61,18 +64,18 @@ export default class implements PerfettoPlugin {
       isSummary: true,
     });
 
-    for (const cpuNum of cpus) {
-      const uri = `/ftrace/cpu${cpuNum}`;
-      const title = `Ftrace Track for CPU ${cpuNum}`;
+    for (const cpu of cpus) {
+      const uri = `/ftrace/cpu${cpu.ucpu}`;
+      const title = `Ftrace Track for CPU ${cpu.cpu}${cpu.machineLabel()}`;
 
       ctx.tracks.registerTrack({
         uri,
         title,
         tags: {
-          cpu: cpuNum,
+          cpu: cpu.cpu,
           groupName: 'Ftrace Events',
         },
-        track: new FtraceRawTrack(ctx.engine, cpuNum, filterStore),
+        track: new FtraceRawTrack(ctx.engine, cpu.ucpu, filterStore),
       });
 
       const track = new TrackNode({uri, title});
@@ -113,16 +116,22 @@ export default class implements PerfettoPlugin {
     });
   }
 
-  private async lookupCpuCores(engine: Engine): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event order by cpu';
+  private async lookupCpuCores(engine: Engine): Promise<Cpu[]> {
+    const query = `select c.ucpu, ifnull(c.machine_id, 0) as machine, c.cpu
+                   from cpu c
+                   where c.ucpu in
+(
+  select distinct ucpu from ftrace_event
+)
+                   order by c.ucpu;`;
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({ucpu: NUM, machine: NUM, cpu: NUM});
 
-    const cpuCores: number[] = [];
+    const cpuCores: Cpu[] = [];
 
     for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
+      cpuCores.push(new Cpu(it.ucpu, it.cpu, it.machine));
     }
 
     return cpuCores;
