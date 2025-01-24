@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbd8c16_b559db46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-24T19:28:59Z",
+      "side": 1,
+      "message": "Actually is this a float or int64 division? if the latter you\u0027ll lose accuracy",
+      "revId": "d70adbcbcdfb9c34a5747f364e886f1baca96c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
