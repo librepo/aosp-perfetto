@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a07faf_0acbb5b6",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befc53e7_e0f3054b",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8fc6f86_8b179dbc",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b2669d_648152d4",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "The same optional label will also be applied to process tracks for remote machines (will be in next CL). I should add this in the next CL.",
+      "parentUuid": "f8fc6f86_8b179dbc",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad184a1d_7f372d03",
@@ -113,6 +161,30 @@
       "writtenOn": "2025-01-23T11:24:24Z",
       "side": 1,
       "message": "I\u0027m a bit supicious about this leading space - maybe it should be up to whoever is formatting it to include the whitespace manually?\n\nOr if everyone does the same formatting, maybe just have a toString() function on the CPU class that formats the whole thing inlcuding the cpu number - something like this:\n\n```\ntoString() {\n  return `${this.cpu} (machine ${this.machine})`;\n}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4be673_545648e5",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "As this will be used as a suffix, when we need to output it we will need a space. The space is added so that the user can unconditionally call it in string templates. Rename to maybeMachineLabel() to denote that this is optional and can return empty. WDYT?",
+      "parentUuid": "ad184a1d_7f372d03",
       "range": {
         "startLine": 32,
         "startChar": 24,
@@ -172,6 +244,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24648ef_726fb22e",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Yes, the cpu table is populated whenever a proto message has cpu number in tp. The source can be from multiple tables: sched, ftrace_event from tracefs, and /proc/cpuinfo from procfs, polling cpu frequencies from sysfs on X64 platforms. It\u0027ll be the union of cpu numbers of these sources.\n\nThat\u0027s why we need a query from sched table here: we want to render a sched track only if the cpu is seen in the sched track. This is same for ftrace_event. If want to eliminate this nested query, we can record the usage in args. I can have this as a followup improvement.",
+      "parentUuid": "3a9bf7dd_659132e4",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50ce118e_4fafa803",
         "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
         "patchSetId": 37
@@ -183,6 +279,30 @@
       "writtenOn": "2025-01-23T11:24:24Z",
       "side": 1,
       "message": "AFAICT it\u0027s only used for the color of the track. So it depends on whether you want the colors of each machin\u0027s CPU to be the same or not. That said, the cpu num is internally modulo\u0027ed by 256 so seeing as ucpu increments at mutliples of 4096 with machine id then you\u0027d get the same colors anyway.",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5c988c_0dbefa29",
+        "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Used cpu as it\u0027s no different than using ucpu.",
+      "parentUuid": "50ce118e_4fafa803",
       "range": {
         "startLine": 88,
         "startChar": 28,
@@ -206,6 +326,30 @@
       "writtenOn": "2025-01-23T11:24:24Z",
       "side": 1,
       "message": "This currently crashes when area selecting ftrace events because ucpu is not in this select statement.\n\nIn fact, it might make more sense to just remove the dur \u003d 0 and use the table directly - there\u0027s not a lot of point in allowing ftrace events to be aggregated as if they were slices.\n\n```suggestion\n  getDataset(): Dataset {\n    return new SourceDataset({\n      src: \u0027ftrace_event\u0027,\n      schema: {\n        id: NUM,\n        name: STR,\n        ts: LONG,\n      },\n      filter: {\n        col: \u0027ucpu\u0027,\n        eq: this.ucpu,\n      },\n    });\n  }\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b432381_01379ca3",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "ucpu: right, I need to add ucpu to the query.\ndur: removing it makes the UI unable to select a set of ftrace_events and count the occurrences. Even if the durations are all 0, the aggregation still provide some value like counting how many ftrace events a selection has (e.g. 100 sche_wakeup events).",
+      "parentUuid": "84f06581_6dd940a5",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -257,6 +401,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b00509_1ff22259",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ab0f3b_e51fbe59",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f40f93_2c445b6c",
@@ -298,6 +466,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbaf997_95ae25be",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Added a query that gets the CPU count by upid.",
+      "parentUuid": "10f40f93_2c445b6c",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8328c768_a3d8063e",
@@ -335,6 +527,30 @@
           ]
         }
       ],
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49ef2c8_b646361f",
+        "filename": "ui/src/test/arcvm_trace.test.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8328c768_a3d8063e",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 49
+      },
       "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4437d1_1866d5e3",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44541ec7_082b741d",
+      "range": {
+        "startLine": 506,
+        "startChar": 6,
+        "endLine": 506,
+        "endChar": 60
+      },
+      "revId": "2d6581376e472912d44336778cca0cbe1af8a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c628f0b_03018b9b",
@@ -97,6 +121,24 @@
           ]
         }
       ],
+      "revId": "2d6581376e472912d44336778cca0cbe1af8a6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efeece8_68112b96",
+        "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T07:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c628f0b_03018b9b",
       "revId": "2d6581376e472912d44336778cca0cbe1af8a6bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
