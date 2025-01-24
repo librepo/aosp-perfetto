@@ -17,6 +17,7 @@ import("../../../../gn/test.gni")
 source_set("system_info") {
   public_deps = [ "../../../tracing/core" ]
   deps = [
+    ":cpu_info_features_allowlist",
     "..:data_source",
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/traced",
@@ -29,6 +30,11 @@ source_set("system_info") {
     "system_info_data_source.cc",
     "system_info_data_source.h",
   ]
+}
+
+source_set("cpu_info_features_allowlist") {
+  deps = [ "../../../../gn:default_deps" ]
+  sources = [ "cpu_info_features_allowlist.h" ]
 }
 
 perfetto_unittest_source_set("unittests") {
