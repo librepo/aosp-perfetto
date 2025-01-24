@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0d40b9_41f9e74d",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-24T17:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76dfba6c_491193f0",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "876122da_1e2657c5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-24T11:40:41Z",
       "side": 1,
       "message": "Remove the indentation",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9659dcd_d402c4e0",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-24T17:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876122da_1e2657c5",
       "range": {
         "startLine": 175,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9784548e_5cff9b29",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-24T17:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a9e1cf_254c681c",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 58
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed5f21d_e76b4564",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfd3380_042248d3",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-24T17:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed5f21d_e76b4564",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 34
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ad96d0_2d0f7e40",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-01-24T11:40:41Z",
       "side": 1,
       "message": "you can use coalesce function. Here and below",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 59
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03d3aff_7c100067",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-24T17:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ad96d0_2d0f7e40",
       "range": {
         "startLine": 241,
         "startChar": 0,
