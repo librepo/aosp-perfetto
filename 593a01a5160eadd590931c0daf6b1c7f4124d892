@@ -316,6 +316,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66b888d2_ce599a4d",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-01-24T09:07:05Z",
+      "side": 1,
+      "message": "So we do\n1. Select CPUs from all sources and cache in the UI (e.g. traceInfo.allCpus)\n2. Selsect distinct ucpu from sched in this file.\n3. Slice allCpus using the result of 2.\n\nThis sounds good to me.",
+      "parentUuid": "de81f30a_06ce425f",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50ce118e_4fafa803",
         "filename": "ui/src/plugins/dev.perfetto.CpuFreq/index.ts",
         "patchSetId": 37
