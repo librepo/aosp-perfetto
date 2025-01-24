@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a04b873_488ddb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2025-01-24T19:28:41Z",
+      "side": 1,
+      "message": "LGTM. Out of interest, why no enum? This is easier?",
+      "revId": "2fecbb0ecf1e3adde1562972cf820b440f82655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
