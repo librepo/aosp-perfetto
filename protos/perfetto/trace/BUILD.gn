@@ -100,6 +100,7 @@ perfetto_proto_library("non_minimal_@TYPE@") {
   ]
   sources = proto_sources_non_minimal
   public_deps = [ "track_event:@TYPE@" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
 perfetto_proto_library("minimal_@TYPE@") {
@@ -125,6 +126,7 @@ static_library("perfetto_trace_protos") {
 perfetto_proto_library("test_extensions_@TYPE@") {
   proto_generators = []
   deps = [ "track_event:@TYPE@" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
   sources = [ "test_extensions.proto" ]
   generate_descriptor = "test_extensions.descriptor"
   descriptor_root_source = "test_extensions.proto"

@@ -14,6 +14,12 @@
 
 import("../../../../gn/proto_library.gni")
 
+perfetto_proto_library("options_@TYPE@") {
+  proto_generators = [ "zero" ]
+  sources = [ "options.proto" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
+}
+
 perfetto_proto_library("@TYPE@") {
   sources = [
     "chrome_active_processes.proto",
@@ -44,6 +50,14 @@ perfetto_proto_library("@TYPE@") {
     "track_descriptor.proto",
     "track_event.proto",
   ]
+
+  if ("@TYPE@" == "zero") {
+    public_deps = [ ":options_zero" ]
+  } else {
+    public_deps = [ ":options_source_set" ]
+  }
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
+
   generate_descriptor = "track_event.descriptor"
   descriptor_root_source = "track_event.proto"
 }

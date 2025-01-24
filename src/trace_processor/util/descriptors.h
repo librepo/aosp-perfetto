@@ -55,6 +55,10 @@ class FieldDescriptor {
   bool is_repeated() const { return is_repeated_; }
   bool is_packed() const { return is_packed_; }
   bool is_extension() const { return is_extension_; }
+  // See PerfettoTrackEventArgsOptions.id_namespace proto.
+  std::optional<std::string> option_id_namespace() const {
+    return option_id_namespace_;
+  }
 
   const std::vector<uint8_t>& options() const { return options_; }
   std::vector<uint8_t>* mutable_options() { return &options_; }
@@ -77,6 +81,7 @@ class FieldDescriptor {
   bool is_repeated_;
   bool is_packed_;
   bool is_extension_;
+  std::optional<std::string> option_id_namespace_;
 };
 
 class ProtoDescriptor {

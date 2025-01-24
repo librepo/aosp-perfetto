@@ -24,6 +24,7 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/options.pbzero.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/status_macros.h"
 
@@ -32,6 +33,9 @@ namespace trace_processor {
 namespace util {
 
 namespace {
+
+// See https://github.com/protocolbuffers/protobuf/blob/main/docs/options.md.
+constexpr uint32_t kPerfettoOptionsFieldId = 1156;
 
 template <protozero::proto_utils::ProtoWireType wire_type, typename cpp_type>
 using PRFI = protozero::PackedRepeatedFieldIterator<wire_type, cpp_type>;
@@ -87,6 +91,25 @@ void ProtoToArgsParser::ScopedNestedKeyContext::RemoveFieldSuffix() {
 }
 
 ProtoToArgsParser::Delegate::~Delegate() = default;
+
+ProtoToArgsParser::FieldOptions::FieldOptions(
+    const std::vector<uint8_t>& options_data) {
+  protos::pbzero::FieldOptions::Decoder opt(options_data.data(),
+                                            options_data.size());
+
+  opt.Reset();
+  for (protozero::Field f = opt.ReadField(); f.valid(); f = opt.ReadField()) {
+    if (f.id() != kPerfettoOptionsFieldId)
+      continue;
+
+    protos::pbzero::PerfettoTrackEventArgsOptions::Decoder track_event_options(
+        f.data(), f.size());
+
+    if (track_event_options.has_id_namespace()) {
+      id_namespace = track_event_options.id_namespace().ToStdString();
+    }
+  }
+}
 
 ProtoToArgsParser::ProtoToArgsParser(const DescriptorPool& pool) : pool_(pool) {
   constexpr int kDefaultSize = 64;
@@ -229,7 +252,9 @@ base::Status ProtoToArgsParser::ParseField(
                                 field_descriptor.resolved_type_name(), nullptr,
                                 delegate, unknown_extensions, add_defaults);
   }
-  return ParseSimpleField(field_descriptor, field, delegate);
+  return ParseSimpleField(field_descriptor,
+                          FieldOptions(field_descriptor.options()), field,
+                          delegate);
 }
 
 base::Status ProtoToArgsParser::ParsePackedField(
@@ -325,32 +350,27 @@ std::optional<base::Status> ProtoToArgsParser::MaybeApplyOverrideForType(
 
 base::Status ProtoToArgsParser::ParseSimpleField(
     const FieldDescriptor& descriptor,
+    const FieldOptions& options,
     const protozero::Field& field,
     Delegate& delegate) {
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   switch (descriptor.type()) {
     case FieldDescriptorProto::TYPE_INT32:
     case FieldDescriptorProto::TYPE_SFIXED32:
-      delegate.AddInteger(key_prefix_, field.as_int32());
-      return base::OkStatus();
+      return ParseIntField(field.as_int32(), options, delegate);
     case FieldDescriptorProto::TYPE_SINT32:
-      delegate.AddInteger(key_prefix_, field.as_sint32());
-      return base::OkStatus();
+      return ParseIntField(field.as_sint32(), options, delegate);
     case FieldDescriptorProto::TYPE_INT64:
     case FieldDescriptorProto::TYPE_SFIXED64:
-      delegate.AddInteger(key_prefix_, field.as_int64());
-      return base::OkStatus();
+      return ParseIntField(field.as_int64(), options, delegate);
     case FieldDescriptorProto::TYPE_SINT64:
-      delegate.AddInteger(key_prefix_, field.as_sint64());
-      return base::OkStatus();
+      return ParseIntField(field.as_sint64(), options, delegate);
     case FieldDescriptorProto::TYPE_UINT32:
     case FieldDescriptorProto::TYPE_FIXED32:
-      delegate.AddUnsignedInteger(key_prefix_, field.as_uint32());
-      return base::OkStatus();
+      return ParseUnsignedIntField(field.as_uint32(), options, delegate);
     case FieldDescriptorProto::TYPE_UINT64:
     case FieldDescriptorProto::TYPE_FIXED64:
-      delegate.AddUnsignedInteger(key_prefix_, field.as_uint64());
-      return base::OkStatus();
+      return ParseUnsignedIntField(field.as_uint64(), options, delegate);
     case FieldDescriptorProto::TYPE_BOOL:
       delegate.AddBoolean(key_prefix_, field.as_bool());
       return base::OkStatus();
@@ -377,6 +397,30 @@ base::Status ProtoToArgsParser::ParseSimpleField(
   }
 }
 
+base::Status ProtoToArgsParser::ParseIntField(int64_t value,
+                                              const FieldOptions& options,
+                                              Delegate& delegate) {
+  if (auto id_namespace = options.id_namespace) {
+    delegate.AddInteger(key_prefix_, TranslateId(*id_namespace, value));
+    return base::OkStatus();
+  }
+  delegate.AddInteger(key_prefix_, value);
+  return base::OkStatus();
+}
+
+base::Status ProtoToArgsParser::ParseUnsignedIntField(
+    uint64_t value,
+    const FieldOptions& options,
+    Delegate& delegate) {
+  if (auto id_namespace = options.id_namespace) {
+    delegate.AddInteger(
+        key_prefix_, TranslateId(*id_namespace, static_cast<int64_t>(value)));
+    return base::OkStatus();
+  }
+  delegate.AddUnsignedInteger(key_prefix_, value);
+  return base::OkStatus();
+}
+
 ProtoToArgsParser::ScopedNestedKeyContext ProtoToArgsParser::EnterArray(
     size_t index) {
   ScopedNestedKeyContext context(key_prefix_);
@@ -390,6 +434,18 @@ ProtoToArgsParser::ScopedNestedKeyContext ProtoToArgsParser::EnterDictionary(
   AppendProtoType(key_prefix_.key, name);
   AppendProtoType(key_prefix_.flat_key, name);
   return context;
+}
+
+uint32_t ProtoToArgsParser::TranslateId(const std::string& id_namespace,
+                                        int64_t id) {
+  auto& map = namespaced_id_translations_[id_namespace];
+  uint32_t* value = map.Find(id);
+  if (!value) {
+    uint32_t new_id = static_cast<uint32_t>(map.size());
+    map.Insert(id, new_id);
+    return new_id;
+  }
+  return *value;
 }
 
 base::Status ProtoToArgsParser::AddDefault(const FieldDescriptor& descriptor,

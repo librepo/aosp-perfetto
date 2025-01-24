@@ -195,6 +195,14 @@ bool CppObjGenerator::Generate(const google::protobuf::FileDescriptor* file,
     const FileDescriptor* cur = imports_to_visit.back();
     imports_to_visit.pop_back();
     imports_visited.insert(cur);
+
+    // Do not generate includes for internal protobuf imports.
+    // They are needed for the definitions of custom options, but don't have
+    // any generated code.
+    if (cur->package() == "google.protobuf") {
+      continue;
+    }
+
     std::string base_name = StripSuffix(std::string(cur->name()), ".proto");
     cc_printer.Print("#include \"$f$.gen.h\"\n", "f", base_name);
     for (int i = 0; i < cur->dependency_count(); i++) {

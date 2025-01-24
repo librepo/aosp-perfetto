@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from python.generators.diff_tests.testing import Path, DataPath, Metric
+from python.generators.diff_tests.testing import InputTextProto, Path, DataPath, Metric
 from python.generators.diff_tests.testing import Csv, Json, TextProto
 from python.generators.diff_tests.testing import DiffTestBlueprint, TraceInjector
 from python.generators.diff_tests.testing import TestSuite
@@ -920,4 +920,83 @@ class TrackEvent(TestSuite):
         "thread_time",1
         "thread_time",1
         "thread_instruction_count",1
+        """))
+
+  # Tests thread_counter_track.machine_id is not null.
+  def test_track_event_args_option_namespace_id(self):
+    return DiffTestBlueprint(
+        trace=InputTextProto(
+            prepend_extension_descriptors=True,
+            contents="""
+          packet {
+            trusted_packet_sequence_id: 1
+            timestamp: 0
+            incremental_state_cleared: true
+            track_descriptor {
+              uuid: 1
+              thread {
+                pid: 5
+                tid: 1
+                thread_name: "t1"
+              }
+            }
+          }
+          packet {
+            trusted_packet_sequence_id: 1
+            timestamp: 1000
+            track_event {
+              categories: "cat"
+              name: "name1"
+              [perfetto.protos.TestExtension.id_extension_for_testing]: 100000003
+              legacy_event {
+                phase: 73 # 'I'
+              }
+            }
+          }
+          packet {
+            trusted_packet_sequence_id: 1
+            timestamp: 2000
+            track_event {
+              categories: "cat"
+              name: "name2"
+              [perfetto.protos.TestExtension.id_extension_for_testing]: 100000001
+              legacy_event {
+                phase: 73 # 'I'
+              }
+            }
+          }
+          packet {
+            trusted_packet_sequence_id: 1
+            timestamp: 3000
+            track_event {
+              categories: "cat"
+              name: "name3"
+              [perfetto.protos.TestExtension.nested_message_extension_for_testing] {
+                id: 100000001
+                repeated_id: 100000001
+                repeated_id: 100000005
+                repeated_id: 100000003
+              }
+              legacy_event {
+                phase: 73 # 'I'
+              }
+            }
+        }"""),
+        query="""
+        SELECT
+          slice.name as slice_name,
+          arg.key as arg_key,
+          arg.int_value as arg_value
+        FROM slice
+        JOIN args arg USING (arg_set_id)
+        ORDER BY slice_name, arg_key;
+        """,
+        out=Csv("""
+        "slice_name","arg_key","arg_value"
+        "name1","id_extension_for_testing",0
+        "name2","id_extension_for_testing",1
+        "name3","nested_message_extension_for_testing.id",1
+        "name3","nested_message_extension_for_testing.repeated_id[0]",1
+        "name3","nested_message_extension_for_testing.repeated_id[1]",2
+        "name3","nested_message_extension_for_testing.repeated_id[2]",0
         """))
