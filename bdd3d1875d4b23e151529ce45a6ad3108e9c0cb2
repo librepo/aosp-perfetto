@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "bdd3d1875d4b23e151529ce45a6ad3108e9c0cb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a804b310_2b57ce0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3519459
+      },
+      "writtenOn": "2025-01-24T09:08:24Z",
+      "side": 1,
+      "message": "I should note, Chromium still uses a 32-bit PlatformThreadId on Mac, based on mach ports, which is the bug linked -- Perfetto already changed its base::PlatformThreadId on Mac to uint64_t, so this is silently truncating on Mac already.",
+      "parentUuid": "96be3a63_1f76df62",
+      "revId": "bdd3d1875d4b23e151529ce45a6ad3108e9c0cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
