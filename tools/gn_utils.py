@@ -385,13 +385,15 @@ class GnParser(object):
           (type(self).__name__, type(other).__name__))
 
     def __repr__(self):
-      return json.dumps(
-          {
-              k: (list(sorted(v)) if isinstance(v, set) else v)
-              for (k, v) in iteritems(self.__dict__)
-          },
-          indent=4,
-          sort_keys=True)
+      fixed_dict = dict()
+      for (k, v) in iteritems(self.__dict__):
+        vv = v
+        if k == "deps" or k == "transitive_deps":
+          vv = sorted([target.name for target in v])
+        if isinstance(vv, set):
+          vv = sorted(vv)
+        fixed_dict[k] = vv
+      return json.dumps(fixed_dict, indent=4, sort_keys=True)
 
     def update(self, other):
       for key in ('cflags', 'data', 'defines', 'deps', 'include_dirs',
