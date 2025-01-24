@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362cbd22_f9cf6a40",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-24T14:40:15Z",
+      "side": 1,
+      "message": "If we\u0027re adding the linux prefix, can we also add it here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0416489a_36e540dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE linux_cpu_idle_time_in_state_counters(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "253594bdc4a70ef7673d554eb3932e7456d8d689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
