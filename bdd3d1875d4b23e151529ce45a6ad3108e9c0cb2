@@ -51,6 +51,47 @@
       "message": "Look reasonable to me but I\u0027d like @lalitm@google.com to take a look",
       "revId": "bdd3d1875d4b23e151529ce45a6ad3108e9c0cb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c049a15a_5f0a81c0",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-24T14:39:15Z",
+      "side": 1,
+      "message": "Before doing this, I would like to see the CL where trace processor is changed. There is a bunch of places throughout TP which currently assume tids are int32. You will need to change all of them.",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11fbeaf6_83aa085d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  optional int32 tid \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdd3d1875d4b23e151529ce45a6ad3108e9c0cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
