@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dfba6c_491193f0",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-24T11:40:41Z",
+      "side": 1,
+      "message": "In general you can do whatever you want here, but I find it kinda difficult to understand why would you want to rename a very crutial Perfetto concept (slice table) into slices.",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876122da_1e2657c5",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-24T11:40:41Z",
+      "side": 1,
+      "message": "Remove the indentation",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a9e1cf_254c681c",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-24T11:40:41Z",
+      "side": 1,
+      "message": "Maybe IIF (most commontly used) would make it nicer?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 58
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5f21d_e76b4564",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-24T11:40:41Z",
+      "side": 1,
+      "message": "Fix indentation",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 34
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ad96d0_2d0f7e40",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-24T11:40:41Z",
+      "side": 1,
+      "message": "you can use coalesce function. Here and below",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 59
+      },
+      "revId": "027239fa4b2832e8eda9d06ee386a30252b6f65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
