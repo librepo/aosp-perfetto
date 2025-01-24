@@ -195,6 +195,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503e0926_1290aebe",
+        "filename": "ui/src/base/multi_machine_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-24T08:47:29Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t realise you were using it in upcoming CLs. Don\u0027t worry about changing it now, I\u0027ll wait until I can see the bigger picture before jumping to conclusions.",
+      "parentUuid": "fe4be673_545648e5",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f4d423e_3da32f21",
@@ -256,6 +280,30 @@
       "side": 1,
       "message": "Yes, the cpu table is populated whenever a proto message has cpu number in tp. The source can be from multiple tables: sched, ftrace_event from tracefs, and /proc/cpuinfo from procfs, polling cpu frequencies from sysfs on X64 platforms. It\u0027ll be the union of cpu numbers of these sources.\n\nThat\u0027s why we need a query from sched table here: we want to render a sched track only if the cpu is seen in the sched track. This is same for ftrace_event. If want to eliminate this nested query, we can record the usage in args. I can have this as a followup improvement.",
       "parentUuid": "3a9bf7dd_659132e4",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de81f30a_06ce425f",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-24T08:47:29Z",
+      "side": 1,
+      "message": "Perhaps we should just load the cpu information there directly from the cpu table only. Then in the sched slice and ftrace plugins, we search for distinct cpu in the sched_slice and ftrace_event respectively?\n\nIt would involve more queries and take longer on startup, but would definitely produce the correct results.\n\nWhat do you think @lalitm@google.com, does that make sense?",
+      "parentUuid": "f24648ef_726fb22e",
       "range": {
         "startLine": 505,
         "startChar": 5,
@@ -350,6 +398,30 @@
       "side": 1,
       "message": "ucpu: right, I need to add ucpu to the query.\ndur: removing it makes the UI unable to select a set of ftrace_events and count the occurrences. Even if the durations are all 0, the aggregation still provide some value like counting how many ftrace events a selection has (e.g. 100 sche_wakeup events).",
       "parentUuid": "84f06581_6dd940a5",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8187ef_b3903a6b",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-24T08:47:29Z",
+      "side": 1,
+      "message": "I was actually thinking that the aggregation on ftrace events was a little pointless. But I agree let\u0027s just add the ucpu column because, regardless, changing this behaviour is outside the scope of this CL.",
+      "parentUuid": "8b432381_01379ca3",
       "range": {
         "startLine": 61,
         "startChar": 4,
