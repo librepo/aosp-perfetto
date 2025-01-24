@@ -88,7 +88,7 @@ protos::gen::TrackDescriptor ThreadTrack::Serialize() const {
   auto desc = Track::Serialize();
   auto td = desc.mutable_thread();
   td->set_pid(static_cast<int32_t>(pid));
-  td->set_tid(static_cast<int32_t>(tid));
+  td->set_tid(static_cast<int64_t>(tid));
   if (disallow_merging_with_system_tracks) {
     desc.set_disallow_merging_with_system_tracks(true);
   }

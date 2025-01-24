@@ -2051,7 +2051,7 @@ TEST_P(PerfettoApiTest, CustomTrackDescriptor) {
   auto desc = track.Serialize();
   desc.mutable_process()->set_process_name("testing.exe");
   desc.mutable_thread()->set_tid(
-      static_cast<int32_t>(perfetto::base::GetThreadId()));
+      static_cast<int64_t>(perfetto::base::GetThreadId()));
   desc.mutable_chrome_process()->set_process_priority(123);
   perfetto::TrackEvent::SetTrackDescriptor(track, std::move(desc));
 

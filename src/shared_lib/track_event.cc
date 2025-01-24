@@ -610,7 +610,7 @@ void ResetIncrementalStateIfRequired(
     auto* td = track->set_thread();
 
     td->set_pid(static_cast<int32_t>(pid));
-    td->set_tid(static_cast<int32_t>(tid));
+    td->set_tid(static_cast<int64_t>(tid));
     std::string thread_name;
     if (perfetto::base::GetThreadName(thread_name))
       td->set_thread_name(thread_name);
