@@ -43,18 +43,19 @@ export default class implements PerfettoPlugin {
     const cpuToClusterType = await this.getAndroidCpuClusterTypes(ctx.engine);
 
     for (const cpu of cpus) {
-      const size = cpuToClusterType.get(cpu);
-      const uri = uriForSchedTrack(cpu);
+      const uri = uriForSchedTrack(cpu.ucpu);
+      const size = cpuToClusterType.get(cpu.cpu);
+      const sizeStr = size === undefined ? `` : ` (${size})`;
+      const name = `Cpu ${cpu.cpu}${sizeStr}${cpu.maybeMachineLabel()}`;
 
       const threads = ctx.plugins.getPlugin(ThreadPlugin).getThreadMap();
 
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
       ctx.tracks.registerTrack({
         uri,
         title: name,
         tags: {
           kind: CPU_SLICE_TRACK_KIND,
-          cpu,
+          cpu: cpu.ucpu,
         },
         track: new CpuSliceTrack(ctx, uri, cpu, threads),
       });
