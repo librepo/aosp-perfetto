@@ -16,6 +16,24 @@
       "message": "LGTM. Out of interest, why no enum? This is easier?",
       "revId": "2fecbb0ecf1e3adde1562972cf820b440f82655b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6ed341_b4f2e135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-24T19:30:59Z",
+      "side": 1,
+      "message": "Because it\u0027s easier to add new things and automatically keep in sync with trace processor. Otherwise every time is\n\n1. Add a new enum value\n2. add a new else if strctmp statement in the traced_probes_code\n3. add some new code in TP that converts the enum back into a string",
+      "parentUuid": "3a04b873_488ddb42",
+      "revId": "2fecbb0ecf1e3adde1562972cf820b440f82655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
