@@ -170,6 +170,7 @@ export class TracingProtocol {
         argsProto,
       }),
     });
+    console.warn('Invoke ', methodName, methodId, requestId);
     TracingProtocol.sendFrame(this.stream, frame);
     this.pendingInvokes.set(requestId, pendingInvoke);
   }
@@ -192,6 +193,10 @@ export class TracingProtocol {
       // We process messages without a `replyProto` field (for instance
       // `FreeBuffers` does not have `replyProto`). However, we ignore messages
       // without a valid 'success' field.
+      if (!reply.success) {
+        console.error('REPLY FAILE ', frame.requestId);
+
+      }
       assertTrue(Boolean(reply.success));
 
       const pendInvoke = assertExists(this.pendingInvokes.get(frame.requestId));
