@@ -18,9 +18,20 @@ import {ChartAttrs} from '../../../components/widgets/charts/chart';
 import {Trace} from '../../../public/trace';
 import {Row} from '../../../trace_processor/query_result';
 import {QueryNode} from '../query_state';
-import {buildFilterSqlClause, VisFilter} from './filters';
+import {
+  buildFilterSqlClause,
+  VisFilter,
+  VisFilterOptions,
+  VisFilterOp,
+  filterToSql,
+} from './filters';
 import {SqlTableState} from '../../../components/widgets/sql/legacy_table/state';
 import {FromSimpleColumn} from '../../../components/widgets/sql/legacy_table/column';
+import {
+  VegaLiteFieldType,
+  VegaLiteSelectionTypes,
+} from '../../../components/widgets/vega_view';
+import {Item, SignalValue} from 'vega';
 
 export interface VisViewAttrs {
   charts: Set<ChartAttrs>;
@@ -33,12 +44,12 @@ export class VisViewSource {
 
   private asyncLimiter = new AsyncLimiter();
 
-  private _baseQuery: string; // Holds original data source query only
+  private _baseQuery?: string; // Holds original data source query only
   private _fullQuery: string = ''; // Holds query with filter clauses
 
   private _data?: Row[];
   private _visViews?: VisViewAttrs;
-  private _filters?: Set<VisFilter>;
+  private _filters: Set<VisFilter> = new Set();
   private _columns?: string[];
 
   constructor(trace: Trace, queryNode: QueryNode, filters?: Set<VisFilter>) {
@@ -49,8 +60,14 @@ export class VisViewSource {
       this.filters = filters;
     }
 
+    const structuredQuery = this.queryNode.getStructuredQuery();
+
+    if (structuredQuery === undefined) return;
+
+    // TODO: handle when there is no table using ctes
     this._baseQuery = `${this.queryNode.imports?.map((i) => `INCLUDE PERFETTO MODULE ${i};`).join('\n')}
-      SELECT * FROM (${this.queryNode.getSourceSql()})
+      SELECT ${structuredQuery.selectColumns.map((col) => col.columnName).join(', ')}
+      FROM (${structuredQuery.table?.tableName})
     `;
 
     this.loadData();
@@ -80,13 +97,42 @@ export class VisViewSource {
     this._visViews?.charts.delete(vis);
   }
 
+  addFilterFromChart(
+    selectionType: VegaLiteSelectionTypes,
+    fieldName: string,
+    fieldType: VegaLiteFieldType,
+    filterVal: Item | SignalValue,
+  ) {
+    let filterOption: VisFilterOp = VisFilterOptions.glob;
+
+    if (selectionType === 'interval') {
+      if (fieldType === 'nominal') {
+        filterOption = VisFilterOptions.in;
+      } else if (fieldType === 'quantitative') {
+        filterOption = VisFilterOptions.between;
+      }
+    } else if (selectionType === 'point') {
+      filterOption = VisFilterOptions.equals_to;
+    }
+
+    this.addFilter({
+      columnName: fieldName,
+      value: filterVal,
+      filterOption, // Change filter option types to be a record instead
+    });
+  }
+
   addFilter(filter: VisFilter) {
-    this.filters?.add(filter);
+    this._filters.add(filter);
     this.loadData();
   }
 
   removeFilter(filter: VisFilter) {
-    this.filters?.delete(filter);
+    this._filters.forEach((visFilter) => {
+      if (filterToSql(filter) === filterToSql(visFilter)) {
+        this._filters.delete(visFilter);
+      }
+    });
     this.loadData();
   }
 
@@ -95,8 +141,8 @@ export class VisViewSource {
 
     if (query === undefined) return;
 
-    if (this._filters !== undefined) {
-      query += ' ' + buildFilterSqlClause(Array.from(this._filters.values()));
+    if (this._filters.size > 0) {
+      query += `WHERE ${buildFilterSqlClause(Array.from(this._filters.values()))}`;
     }
 
     if (query === this._fullQuery) return;
@@ -135,7 +181,6 @@ export class VisViewSource {
           };
 
           newChartAttr.data = data;
-          newChartAttr.columns = columns;
 
           return newChartAttr;
         },
