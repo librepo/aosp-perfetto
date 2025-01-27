@@ -22,6 +22,30 @@
       },
       "revId": "08100a4f8c2d960470dc7d884cdbd37ade29e937",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4ff29d_df224844",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/kernel_wakelocks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-01-27T13:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03181825_dfb7fd4f",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "08100a4f8c2d960470dc7d884cdbd37ade29e937",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
