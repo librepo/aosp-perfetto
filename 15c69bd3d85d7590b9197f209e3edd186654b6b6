@@ -16,6 +16,29 @@
       "message": "PTAL?",
       "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5dfd68_66ca7616",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-27T15:38:31Z",
+      "side": 1,
+      "message": "please use PERFETTO_UNLIKELY and measure the performance of this change",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
