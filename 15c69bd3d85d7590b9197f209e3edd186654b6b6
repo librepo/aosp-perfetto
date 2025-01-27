@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cd35b9_9b0de33b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-01-27T18:35:20Z",
+      "side": 1,
+      "message": "Because this logic is used for every track in the UI, including the ones which are created by a plugin. Plugins can try to pass int64 as ids, and it would be much better to provide them with a meaningful error instead of silently not showing any data.",
+      "parentUuid": "ebdffec1_9b336aac",
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5dfd68_66ca7616",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-01-27T15:38:31Z",
       "side": 1,
       "message": "please use PERFETTO_UNLIKELY and measure the performance of this change",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e6195e_b8268431",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-01-27T18:35:20Z",
+      "side": 1,
+      "message": "Done\n\nThis has no measurable difference on performance: in both cases it\u0027s 135+-2ms for creating a mipmap from 1.5kk rows.",
+      "parentUuid": "0d5dfd68_66ca7616",
       "range": {
         "startLine": 102,
         "startChar": 9,
