@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "92a6608df684287b803cda0610c248a97d64843a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ffcc25_efeaf7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-27T19:59:18Z",
+      "side": 1,
+      "message": "out of curiosity how many traces use DST? My only fear is that over time this will lead to more memory usage, especially on long traces",
+      "revId": "92a6608df684287b803cda0610c248a97d64843a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
