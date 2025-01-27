@@ -12,16 +12,15 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 INCLUDE PERFETTO MODULE counters.intervals;
 
 -- Gets devfreq frequency counter based on device queried. These counters will
 -- only be available if the "devfreq/devfreq_frequency" ftrace event is enabled.
 CREATE PERFETTO FUNCTION _get_devfreq_counters(
-  -- Devfreq name to query for.
-  device_name STRING
+    -- Devfreq name to query for.
+    device_name STRING
 )
-RETURNS TABLE(
+RETURNS TABLE (
   -- Unique identifier for this counter.
   id LONG,
   -- Starting timestamp of the counter.
@@ -35,19 +34,24 @@ SELECT
   count_w_dur.id,
   count_w_dur.ts,
   count_w_dur.dur,
-  cast_int!(count_w_dur.value) as freq
-FROM counter_leading_intervals!((
-  SELECT c.*
-  FROM counter c
-  JOIN track t ON t.id = c.track_id
-  WHERE t.type = 'linux_device_frequency'
-    AND EXTRACT_ARG(t.dimension_arg_set_id, 'linux_device') GLOB $device_name
-)) AS count_w_dur;
+  cast_int!(count_w_dur.value) AS freq
+FROM counter_leading_intervals!(
+  (
+    SELECT
+      c.*
+    FROM counter AS c
+    JOIN track AS t
+      ON t.id = c.track_id
+    WHERE
+      t.type = 'linux_device_frequency'
+      AND extract_arg(t.dimension_arg_set_id, 'linux_device') GLOB $device_name
+  )
+) AS count_w_dur;
 
 -- ARM DSU device frequency counters. This table will only be populated on
 -- traces collected with "devfreq/devfreq_frequency" ftrace event enabled,
 -- and from ARM devices with the DSU (DynamIQ Shared Unit) hardware.
-CREATE PERFETTO TABLE linux_devfreq_dsu_counter(
+CREATE PERFETTO TABLE linux_devfreq_dsu_counter (
   -- Unique identifier for this counter.
   id LONG,
   -- Starting timestamp of the counter.
@@ -58,5 +62,8 @@ CREATE PERFETTO TABLE linux_devfreq_dsu_counter(
   dsu_freq LONG
 ) AS
 SELECT
-  id, ts, dur, freq as dsu_freq
+  id,
+  ts,
+  dur,
+  freq AS dsu_freq
 FROM _get_devfreq_counters("*devfreq_dsu");

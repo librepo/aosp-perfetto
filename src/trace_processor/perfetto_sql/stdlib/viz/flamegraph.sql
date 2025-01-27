@@ -12,38 +12,38 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 INCLUDE PERFETTO MODULE graphs.scan;
 
-CREATE PERFETTO MACRO _viz_flamegraph_hash_coalesce(col ColumnName)
-RETURNS _SqlFragment AS IFNULL($col, 0);
+CREATE PERFETTO MACRO _viz_flamegraph_hash_coalesce(
+    col ColumnName
+)
+RETURNS Expr AS
+coalesce($col, 0);
 
 -- For each frame in |tab|, returns a row containing the result of running
 -- all the filtering operations over that frame's name.
 CREATE PERFETTO MACRO _viz_flamegraph_prepare_filter(
-  tab TableOrSubquery,
-  show_stack Expr,
-  hide_stack Expr,
-  show_from_frame Expr,
-  hide_frame Expr,
-  pivot Expr,
-  impossible_stack_bits Expr,
-  grouping _ColumnNameList
+    tab TableOrSubquery,
+    show_stack Expr,
+    hide_stack Expr,
+    show_from_frame Expr,
+    hide_frame Expr,
+    pivot Expr,
+    impossible_stack_bits Expr,
+    grouping _ColumnNameList
 )
-RETURNS TableOrSubquery
-AS (
+RETURNS TableOrSubquery AS
+(
   SELECT
     *,
-    IIF($hide_stack, $impossible_stack_bits, $show_stack) AS stackBits,
-    $show_from_frame As showFromFrameBits,
-    $hide_frame = 0 AS showFrame,
-    $pivot AS isPivot,
-    HASH(
-      name,
-      __intrinsic_token_apply!(_viz_flamegraph_hash_coalesce, $grouping)
-    ) AS groupingHash
+    iif($hide_stack, $impossible_stack_bits, $show_stack) AS stackbits,
+    $show_from_frame AS showfromframebits,
+    $hide_frame = 0 AS showframe,
+    $pivot AS ispivot,
+    hash(name, __intrinsic_token_apply!(_viz_flamegraph_hash_coalesce, $grouping)) AS groupinghash
   FROM $tab
-  ORDER BY id
+  ORDER BY
+    id
 );
 
 -- Walks the forest from root to leaf and performs the following operations:
@@ -51,85 +51,101 @@ AS (
 --  2) make any pivot nodes become the roots
 --  3) computes whether the stack as a whole should be retained or not
 CREATE PERFETTO MACRO _viz_flamegraph_filter_frames(
-  source TableOrSubquery,
-  show_from_frame_bits Expr
+    source TableOrSubquery,
+    show_from_frame_bits Expr
 )
-RETURNS TableOrSubquery
-AS (
-  WITH edges AS (
-    SELECT parentId AS source_node_id, id AS dest_node_id
-    FROM $source
-    WHERE parentId IS NOT NULL
-  ),
-  inits AS (
-    SELECT
-      id,
-      IIF(
-        showFrame AND showFromFrameBits = $show_from_frame_bits,
+RETURNS TableOrSubquery AS
+(
+  WITH
+    edges AS (
+      SELECT
+        parentid AS source_node_id,
+        id AS dest_node_id
+      FROM $source
+      WHERE
+        parentid IS NOT NULL
+    ),
+    inits AS (
+      SELECT
         id,
-        NULL
-      ) AS filteredId,
-      NULL AS filteredParentId,
-      NULL AS filteredUnpivotedParentId,
-      IIF(
-        showFrame,
-        showFromFrameBits,
-        0
-      ) AS showFromFrameBits,
-      IIF(
-        showFrame AND showFromFrameBits = $show_from_frame_bits,
-        stackBits,
-        0
-      ) AS stackBits
-    FROM $source
-    WHERE parentId IS NULL
-  )
+        iif(showframe AND showfromframebits = $show_from_frame_bits, id, NULL) AS filteredid,
+        NULL AS filteredparentid,
+        NULL AS filteredunpivotedparentid,
+        iif(showframe, showfromframebits, 0) AS showfromframebits,
+        iif(showframe AND showfromframebits = $show_from_frame_bits, stackbits, 0) AS stackbits
+      FROM $source
+      WHERE
+        parentid IS NULL
+    )
   SELECT
-    g.filteredId AS id,
-    g.filteredParentId AS parentId,
-    g.filteredUnpivotedParentId AS unpivotedParentId,
-    g.stackBits,
-    SUM(t.value) AS value
+    g.filteredid AS id,
+    g.filteredparentid AS parentid,
+    g.filteredunpivotedparentid AS unpivotedparentid,
+    g.stackbits,
+    sum(t.value) AS value
   FROM _graph_scan!(
     edges,
     inits,
-    (filteredId, filteredParentId, filteredUnpivotedParentId, showFromFrameBits, stackBits),
+    (
+      filteredid,
+      filteredparentid,
+      filteredunpivotedparentid,
+      showfromframebits,
+      stackbits
+    ),
     (
       SELECT
         t.id,
-        IIF(
-          x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
+        iif(
+          x.showframe
+          AND (
+            t.showfromframebits | x.showfromframebits
+          ) = $show_from_frame_bits,
           t.id,
-          t.filteredId
-        ) AS filteredId,
-        IIF(
-          x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
-          IIF(x.isPivot, NULL, t.filteredId),
-          t.filteredParentId
-        ) AS filteredParentId,
-        IIF(
-          x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
-          t.filteredId,
-          t.filteredParentId
-        ) AS filteredUnpivotedParentId,
-        IIF(
-          x.showFrame,
-          (t.showFromFrameBits | x.showFromFrameBits),
-          t.showFromFrameBits
-        ) AS showFromFrameBits,
-        IIF(
-          x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
-          (t.stackBits | x.stackBits),
-          t.stackBits
-        ) AS stackBits
-      FROM $table t
-      JOIN $source x USING (id)
+          t.filteredid
+        ) AS filteredid,
+        iif(
+          x.showframe
+          AND (
+            t.showfromframebits | x.showfromframebits
+          ) = $show_from_frame_bits,
+          iif(x.ispivot, NULL, t.filteredid),
+          t.filteredparentid
+        ) AS filteredparentid,
+        iif(
+          x.showframe
+          AND (
+            t.showfromframebits | x.showfromframebits
+          ) = $show_from_frame_bits,
+          t.filteredid,
+          t.filteredparentid
+        ) AS filteredunpivotedparentid,
+        iif(x.showframe, (
+          t.showfromframebits | x.showfromframebits
+        ), t.showfromframebits) AS showfromframebits,
+        iif(
+          x.showframe
+          AND (
+            t.showfromframebits | x.showfromframebits
+          ) = $show_from_frame_bits,
+          (
+            t.stackbits | x.stackbits
+          ),
+          t.stackbits
+        ) AS stackbits
+      FROM $table AS t
+      JOIN $source AS x
+        USING (id)
     )
-  ) g
-  JOIN $source t USING (id)
-  WHERE filteredId IS NOT NULL
-  GROUP BY filteredId
-  ORDER BY filteredId
+  ) AS g
+  JOIN $source AS t
+    USING (id)
+  WHERE
+    filteredid IS NOT NULL
+  GROUP BY
+    filteredid
+  ORDER BY
+    filteredid
 );
 
 -- Walks the forest from leaves to root and does the following:
@@ -137,183 +153,225 @@ AS (
 --   2) computes the cumulative value for each node (i.e. the sum of the self
 --      value of the node and all descendants).
 CREATE PERFETTO MACRO _viz_flamegraph_accumulate(
-  filtered TableOrSubquery,
-  showStackBits Expr
+    filtered TableOrSubquery,
+    showstackbits Expr
 )
-RETURNS TableOrSubquery
-AS (
-  WITH edges AS (
-    SELECT id AS source_node_id, parentId AS dest_node_id
-    FROM $filtered
-    WHERE parentId IS NOT NULL
-  ), inits AS (
-    SELECT f.id, f.value AS cumulativeValue
-    FROM $filtered f
-    LEFT JOIN $filtered c ON c.parentId = f.id
-    WHERE c.id IS NULL AND f.stackBits = $showStackBits
-  )
-  SELECT id, cumulativeValue
+RETURNS TableOrSubquery AS
+(
+  WITH
+    edges AS (
+      SELECT
+        id AS source_node_id,
+        parentid AS dest_node_id
+      FROM $filtered
+      WHERE
+        parentid IS NOT NULL
+    ),
+    inits AS (
+      SELECT
+        f.id,
+        f.value AS cumulativevalue
+      FROM $filtered AS f
+      LEFT JOIN $filtered AS c
+        ON c.parentid = f.id
+      WHERE
+        c.id IS NULL AND f.stackbits = $showstackbits
+    )
+  SELECT
+    id,
+    cumulativevalue
   FROM _graph_aggregating_scan!(
     edges,
     inits,
-    (cumulativeValue),
+    (
+      cumulativevalue
+    ),
     (
       SELECT
         x.id,
-        x.childValue + IIF(
-          t.stackBits = $showStackBits,
-          t.value,
-          0
-        ) AS cumulativeValue
+        x.childvalue + iif(t.stackbits = $showstackbits, t.value, 0) AS cumulativevalue
       FROM (
-        SELECT id, SUM(cumulativeValue) AS childValue
+        SELECT
+          id,
+          sum(cumulativevalue) AS childvalue
         FROM $table
-        GROUP BY id
-      ) x
-      JOIN $filtered t USING (id)
+        GROUP BY
+          id
+      ) AS x
+      JOIN $filtered AS t
+        USING (id)
     )
   )
-  ORDER BY id
+  ORDER BY
+    id
 );
 
-CREATE PERFETTO MACRO _viz_flamegraph_s_prefix(col ColumnName)
-RETURNS _SqlFragment AS s.$col;
+CREATE PERFETTO MACRO _viz_flamegraph_s_prefix(
+    col ColumnName
+)
+RETURNS Expr AS
+s.$col;
 
 -- Propogates the cumulative value of the pivot nodes to the roots
 -- and computes the "fingerprint" of the path.
 CREATE PERFETTO MACRO _viz_flamegraph_upwards_hash(
-  source TableOrSubquery,
-  filtered TableOrSubquery,
-  accumulated TableOrSubquery,
-  grouping _ColumnNameList,
-  grouped _ColumnNameList
+    source TableOrSubquery,
+    filtered TableOrSubquery,
+    accumulated TableOrSubquery,
+    grouping _ColumnNameList,
+    grouped _ColumnNameList
 )
-RETURNS TableOrSubquery
-AS (
-  WITH edges AS (
-    SELECT id AS source_node_id, unpivotedParentId AS dest_node_id
-    FROM $filtered
-    WHERE unpivotedParentId IS NOT NULL
-  ),
-  inits AS (
-    SELECT
-      f.id,
-      HASH(-1, s.groupingHash) AS hash,
-      NULL AS parentHash,
-      -1 AS depth,
-      a.cumulativeValue
-    FROM $filtered f
-    JOIN $source s USING (id)
-    JOIN $accumulated a USING (id)
-    WHERE s.isPivot AND a.cumulativeValue > 0
-  )
+RETURNS TableOrSubquery AS
+(
+  WITH
+    edges AS (
+      SELECT
+        id AS source_node_id,
+        unpivotedparentid AS dest_node_id
+      FROM $filtered
+      WHERE
+        unpivotedparentid IS NOT NULL
+    ),
+    inits AS (
+      SELECT
+        f.id,
+        hash(-1, s.groupinghash) AS hash,
+        NULL AS parenthash,
+        -1 AS depth,
+        a.cumulativevalue
+      FROM $filtered AS f
+      JOIN $source AS s
+        USING (id)
+      JOIN $accumulated AS a
+        USING (id)
+      WHERE
+        s.ispivot AND a.cumulativevalue > 0
+    )
   SELECT
     g.id,
     g.hash,
-    g.parentHash,
+    g.parenthash,
     g.depth,
     s.name,
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouping),
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouped),
     f.value,
-    g.cumulativeValue
+    g.cumulativevalue
   FROM _graph_scan!(
     edges,
     inits,
-    (hash, parentHash, depth, cumulativeValue),
+    (hash, parenthash, depth, cumulativevalue),
     (
       SELECT
         t.id,
-        HASH(t.hash, x.groupingHash) AS hash,
-        t.hash AS parentHash,
+        hash(t.hash, x.groupinghash) AS hash,
+        t.hash AS parenthash,
         t.depth - 1 AS depth,
-        t.cumulativeValue
-      FROM $table t
-      JOIN $source x USING (id)
+        t.cumulativevalue
+      FROM $table AS t
+      JOIN $source AS x
+        USING (id)
     )
-  ) g
-  JOIN $source s USING (id)
-  JOIN $filtered f USING (id)
+  ) AS g
+  JOIN $source AS s
+    USING (id)
+  JOIN $filtered AS f
+    USING (id)
 );
 
 -- Computes the "fingerprint" of the path by walking from the laves
 -- to the root.
 CREATE PERFETTO MACRO _viz_flamegraph_downwards_hash(
-  source TableOrSubquery,
-  filtered TableOrSubquery,
-  accumulated TableOrSubquery,
-  grouping _ColumnNameList,
-  grouped _ColumnNameList,
-  showDownward Expr
+    source TableOrSubquery,
+    filtered TableOrSubquery,
+    accumulated TableOrSubquery,
+    grouping _ColumnNameList,
+    grouped _ColumnNameList,
+    showdownward Expr
 )
-RETURNS TableOrSubquery
-AS (
+RETURNS TableOrSubquery AS
+(
   WITH
     edges AS (
-      SELECT parentId AS source_node_id, id AS dest_node_id
+      SELECT
+        parentid AS source_node_id,
+        id AS dest_node_id
       FROM $filtered
-      WHERE parentId IS NOT NULL
+      WHERE
+        parentid IS NOT NULL
     ),
     inits AS (
       SELECT
         f.id,
-        HASH(1, s.groupingHash) AS hash,
-        NULL AS parentHash,
+        hash(1, s.groupinghash) AS hash,
+        NULL AS parenthash,
         1 AS depth
-      FROM $filtered f
-      JOIN $source s USING (id)
-      WHERE f.parentId IS NULL AND $showDownward
+      FROM $filtered AS f
+      JOIN $source AS s
+        USING (id)
+      WHERE
+        f.parentid IS NULL AND $showdownward
     )
   SELECT
     g.id,
     g.hash,
-    g.parentHash,
+    g.parenthash,
     g.depth,
     s.name,
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouping),
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouped),
     f.value,
-    a.cumulativeValue
+    a.cumulativevalue
   FROM _graph_scan!(
     edges,
     inits,
-    (hash, parentHash, depth),
+    (hash, parenthash, depth),
     (
       SELECT
         t.id,
-        HASH(t.hash, x.groupingHash) AS hash,
-        t.hash AS parentHash,
+        hash(t.hash, x.groupinghash) AS hash,
+        t.hash AS parenthash,
         t.depth + 1 AS depth
-      FROM $table t
-      JOIN $source x USING (id)
+      FROM $table AS t
+      JOIN $source AS x
+        USING (id)
     )
-  ) g
-  JOIN $source s USING (id)
-  JOIN $filtered f USING (id)
-  JOIN $accumulated a USING (id)
-  ORDER BY hash
+  ) AS g
+  JOIN $source AS s
+    USING (id)
+  JOIN $filtered AS f
+    USING (id)
+  JOIN $accumulated AS a
+    USING (id)
+  ORDER BY
+    hash
 );
 
-CREATE PERFETTO MACRO _col_list_id(a ColumnName)
-RETURNS _SqlFragment AS $a;
+CREATE PERFETTO MACRO _col_list_id(
+    a ColumnName
+)
+RETURNS ColumnName AS
+$a;
 
 -- Converts a table of hashes and paretn hashes into ids and parent
 -- ids, grouping all hashes together.
 CREATE PERFETTO MACRO _viz_flamegraph_merge_hashes(
-  hashed TableOrSubquery,
-  grouping _ColumnNameList,
-  grouped_agged_exprs _ColumnNameList
+    hashed TableOrSubquery,
+    grouping _ColumnNameList,
+    grouped_agged_exprs _ColumnNameList
 )
-RETURNS TableOrSubquery
-AS (
+RETURNS TableOrSubquery AS
+(
   SELECT
     _auto_id AS id,
     (
-      SELECT p._auto_id
-      FROM $hashed p
-      WHERE p.hash = c.parentHash
+      SELECT
+        p._auto_id
+      FROM $hashed AS p
+      WHERE
+        p.hash = c.parenthash
       LIMIT 1
-    ) AS parentId,
+    ) AS parentid,
     depth,
     name,
     -- The grouping columns should be passed through as-is because the
@@ -321,85 +379,103 @@ AS (
     -- the grouping columns were different.
     __intrinsic_token_apply!(_col_list_id, $grouping),
     __intrinsic_token_apply!(_col_list_id, $grouped_agged_exprs),
-    SUM(value) AS value,
-    SUM(cumulativeValue) AS cumulativeValue
-  FROM $hashed c
-  GROUP BY hash
+    sum(value) AS value,
+    sum(cumulativevalue) AS cumulativevalue
+  FROM $hashed AS c
+  GROUP BY
+    hash
 );
 
 -- Performs a "layout" of nodes in the flamegraph relative to their
 -- siblings.
 CREATE PERFETTO MACRO _viz_flamegraph_local_layout(
-  merged TableOrSubquery
+    merged TableOrSubquery
 )
-RETURNS TableOrSubquery
-AS (
-  WITH partial_layout AS (
-    SELECT
-      id,
-      cumulativeValue,
-      SUM(cumulativeValue) OVER win AS xEnd
-    FROM $merged
-    WHERE cumulativeValue > 0
-    WINDOW win AS (
-      PARTITION BY parentId, depth
-      ORDER BY cumulativeValue DESC
-      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+RETURNS TableOrSubquery AS
+(
+  WITH
+    partial_layout AS (
+      SELECT
+        id,
+        cumulativevalue,
+        sum(cumulativevalue) OVER win AS xend
+      FROM $merged
+      WHERE
+        cumulativevalue > 0
+      WINDOW win AS (PARTITION BY parentid, depth ORDER BY cumulativevalue DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
     )
-  )
-  SELECT id, xEnd - cumulativeValue as xStart, xEnd
+  SELECT
+    id,
+    xend - cumulativevalue AS xstart,
+    xend
   FROM partial_layout
-  ORDER BY id
+  ORDER BY
+    id
 );
 
 -- Walks the graph from root to leaf, propogating the layout of
 -- parents to their children.
 CREATE PERFETTO MACRO _viz_flamegraph_global_layout(
-  merged TableOrSubquery,
-  layout TableOrSubquery,
-  grouping _ColumnNameList,
-  grouped _ColumnNameList
+    merged TableOrSubquery,
+    layout TableOrSubquery,
+    grouping _ColumnNameList,
+    grouped _ColumnNameList
 )
-RETURNS TableOrSubquery
-AS (
-  WITH edges AS (
-    SELECT parentId AS source_node_id, id AS dest_node_id
-    FROM $merged
-    WHERE parentId IS NOT NULL
-  ),
-  inits AS (
-    SELECT h.id, 1 AS rootDistance, l.xStart, l.xEnd
-    FROM $merged h
-    JOIN $layout l USING (id)
-    WHERE h.parentId IS NULL
-  )
+RETURNS TableOrSubquery AS
+(
+  WITH
+    edges AS (
+      SELECT
+        parentid AS source_node_id,
+        id AS dest_node_id
+      FROM $merged
+      WHERE
+        parentid IS NOT NULL
+    ),
+    inits AS (
+      SELECT
+        h.id,
+        1 AS rootdistance,
+        l.xstart,
+        l.xend
+      FROM $merged AS h
+      JOIN $layout AS l
+        USING (id)
+      WHERE
+        h.parentid IS NULL
+    )
   SELECT
     s.id,
-    IFNULL(s.parentId, -1) AS parentId,
-    IIF(s.name = '', 'unknown', s.name) AS name,
+    coalesce(s.parentid, -1) AS parentid,
+    iif(s.name = '', 'unknown', s.name) AS name,
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouping),
     __intrinsic_token_apply!(_viz_flamegraph_s_prefix, $grouped),
-    s.value AS selfValue,
-    s.cumulativeValue,
-    p.cumulativeValue AS parentCumulativeValue,
+    s.value AS selfvalue,
+    s.cumulativevalue,
+    p.cumulativevalue AS parentcumulativevalue,
     s.depth,
-    g.xStart,
-    g.xEnd
+    g.xstart,
+    g.xend
   FROM _graph_scan!(
     edges,
     inits,
-    (rootDistance, xStart, xEnd),
+    (rootdistance, xstart, xend),
     (
       SELECT
         t.id,
-        t.rootDistance + 1 as rootDistance,
-        t.xStart + w.xStart AS xStart,
-        t.xStart + w.xEnd AS xEnd
-      FROM $table t
-      JOIN $layout w USING (id)
+        t.rootdistance + 1 AS rootdistance,
+        t.xstart + w.xstart AS xstart,
+        t.xstart + w.xend AS xend
+      FROM $table AS t
+      JOIN $layout AS w
+        USING (id)
     )
-  ) g
-  JOIN $merged s USING (id)
-  LEFT JOIN $merged p ON s.parentId = p.id
-  ORDER BY rootDistance, xStart
+  ) AS g
+  JOIN $merged AS s
+    USING (id)
+  LEFT JOIN $merged AS p
+    ON s.parentid = p.id
+  ORDER BY
+    rootdistance,
+    xstart
 );

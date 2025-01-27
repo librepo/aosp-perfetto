@@ -12,14 +12,13 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-
-include perfetto module android.suspend;
+INCLUDE PERFETTO MODULE android.suspend;
 
 -- Table of kernel (or native) wakelocks with held duration.
 --
 -- Subtracts suspended time from each period to calculate the
 -- fraction of awake time for which the wakelock was held.
-CREATE PERFETTO TABLE android_kernel_wakelocks(
+CREATE PERFETTO TABLE android_kernel_wakelocks (
   -- Timestamp.
   ts TIMESTAMP,
   -- Duration.
@@ -31,38 +30,52 @@ CREATE PERFETTO TABLE android_kernel_wakelocks(
   -- Time the wakelock was held.
   held_dur DURATION,
   -- Fraction of awake (not suspended) time the wakelock was held.
-  held_ratio DOUBLE) AS
-with raw as (
-  select
-    -- Move back by one period here since our ts represents wakelock counts up
-    -- to that point, but counters project forward from their ts.
-    lag(ts) over (partition by track_id order by ts) as ts,
-    ts - lag(ts) over (partition by track_id order by ts) as dur,
-    name,
-    extract_arg(dimension_arg_set_id, 'wakelock_type') as type,
-    value - lag(value) over (partition by track_id order by ts) as held_dur
-  from track t join counter c on t.id = c.track_id
-  where t.type = 'android_kernel_wakelock'
-),
-suspended as (
-  select
-    ts,
-    dur,
-    name,
-    type,
-    ifnull((select sum(dur) from android_suspend_state s
-        where power_state = 'suspended'
-          and s.ts > raw.ts - dur
-          and s.ts < raw.ts), 0) as suspended_dur,
-    held_dur
-  from raw
-  where dur is not null
-)
-select
+  held_ratio DOUBLE
+) AS
+WITH
+  raw AS (
+    SELECT
+      -- Move back by one period here since our ts represents wakelock counts up
+      -- to that point, but counters project forward from their ts.
+      lag(ts) OVER (PARTITION BY track_id ORDER BY ts) AS ts,
+      ts - lag(ts) OVER (PARTITION BY track_id ORDER BY ts) AS dur,
+      name,
+      extract_arg(dimension_arg_set_id, 'wakelock_type') AS type,
+      value - lag(value) OVER (PARTITION BY track_id ORDER BY ts) AS held_dur
+    FROM track AS t
+    JOIN counter AS c
+      ON t.id = c.track_id
+    WHERE
+      t.type = 'android_kernel_wakelock'
+  ),
+  suspended AS (
+    SELECT
+      ts,
+      dur,
+      name,
+      type,
+      coalesce(
+        (
+          SELECT
+            sum(dur)
+          FROM android_suspend_state AS s
+          WHERE
+            power_state = 'suspended' AND s.ts > raw.ts - dur AND s.ts < raw.ts
+        ),
+        0
+      ) AS suspended_dur,
+      held_dur
+    FROM raw
+    WHERE
+      dur IS NOT NULL
+  )
+SELECT
   ts,
   dur,
   name,
   type,
-  cast_int!(held_dur) as held_dur,
-  min(held_dur / (dur - suspended_dur), 1.0) as held_ratio
-from suspended;
+  cast_int!(held_dur) AS held_dur,
+  min(held_dur / (
+    dur - suspended_dur
+  ), 1.0) AS held_ratio
+FROM suspended;

@@ -13,8 +13,10 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+-- sqlformat file off
+
 CREATE PERFETTO MACRO _graph_scan_df_agg(x Expr, y Expr)
-RETURNS Expr AS __intrinsic_stringify!($x), init_table.$y;
+RETURNS _ProjectionFragment AS __intrinsic_stringify!($x), init_table.$y;
 
 CREATE PERFETTO MACRO _graph_scan_bind(x Expr, y Expr)
 RETURNS Expr AS __intrinsic_table_ptr_bind(result.$x, __intrinsic_stringify!($y));

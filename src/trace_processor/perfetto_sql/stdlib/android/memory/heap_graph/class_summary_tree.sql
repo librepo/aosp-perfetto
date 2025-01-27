@@ -12,53 +12,63 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.memory.heap_graph.class_tree;
+
 INCLUDE PERFETTO MODULE graphs.scan;
 
 CREATE PERFETTO TABLE _heap_graph_class_tree_cumulatives AS
-SELECT *
+SELECT
+  *
 FROM _graph_aggregating_scan!(
   (
-    SELECT id AS source_node_id, parent_id AS dest_node_id
+    SELECT
+      id AS source_node_id,
+      parent_id AS dest_node_id
     FROM _heap_graph_class_tree
-    WHERE parent_id IS NOT NULL
+    WHERE
+      parent_id IS NOT NULL
   ),
   (
     SELECT
       p.id,
       p.self_count AS cumulative_count,
       p.self_size AS cumulative_size
-    FROM _heap_graph_class_tree p
-    LEFT JOIN _heap_graph_class_tree c ON c.parent_id = p.id
-    WHERE c.id IS NULL
+    FROM _heap_graph_class_tree AS p
+    LEFT JOIN _heap_graph_class_tree AS c
+      ON c.parent_id = p.id
+    WHERE
+      c.id IS NULL
   ),
   (cumulative_count, cumulative_size),
   (
-    WITH agg AS (
-      SELECT
-        t.id,
-        SUM(t.cumulative_count) AS child_count,
-        SUM(t.cumulative_size) AS child_size
-      FROM $table t
-      GROUP BY t.id
-    )
+    WITH
+      agg AS (
+        SELECT
+          t.id,
+          sum(t.cumulative_count) AS child_count,
+          sum(t.cumulative_size) AS child_size
+        FROM $table AS t
+        GROUP BY
+          t.id
+      )
     SELECT
       a.id,
-      a.child_count + r.self_count as cumulative_count,
-      a.child_size + r.self_size as cumulative_size
-    FROM agg a
-    JOIN _heap_graph_class_tree r USING (id)
+      a.child_count + r.self_count AS cumulative_count,
+      a.child_size + r.self_size AS cumulative_size
+    FROM agg AS a
+    JOIN _heap_graph_class_tree AS r
+      USING (id)
   )
-) a
-ORDER BY id;
+) AS a
+ORDER BY
+  id;
 
 -- Table containing all the Android heap graphs in the trace converted to a
 -- shortest-path tree and then aggregated by class name.
 --
 -- This table contains a "flamegraph-like" representation of the contents of the
 -- heap graph.
-CREATE PERFETTO TABLE android_heap_graph_class_summary_tree(
+CREATE PERFETTO TABLE android_heap_graph_class_summary_tree (
   -- The timestamp the heap graph was dumped at.
   graph_sample_ts TIMESTAMP,
   -- The upid of the process.
@@ -94,5 +104,6 @@ SELECT
   t.self_size,
   c.cumulative_count,
   c.cumulative_size
-FROM _heap_graph_class_tree t
-JOIN _heap_graph_class_tree_cumulatives c USING (id);
+FROM _heap_graph_class_tree AS t
+JOIN _heap_graph_class_tree_cumulatives AS c
+  USING (id);

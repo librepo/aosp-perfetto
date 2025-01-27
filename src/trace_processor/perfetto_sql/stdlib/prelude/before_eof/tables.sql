@@ -12,12 +12,11 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Lists all metrics built-into trace processor.
-CREATE TABLE _trace_metrics(
+CREATE TABLE _trace_metrics (
   -- The name of the metric.
   name STRING
 );
 
 -- Helper table to generate a time-interval.
-CREATE VIRTUAL TABLE window USING window();
+CREATE TABLE window;

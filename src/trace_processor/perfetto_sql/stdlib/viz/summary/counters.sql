@@ -12,7 +12,7 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 CREATE PERFETTO TABLE _counter_track_summary AS
-SELECT DISTINCT track_id as id
+SELECT DISTINCT
+  track_id AS id
 FROM counter;

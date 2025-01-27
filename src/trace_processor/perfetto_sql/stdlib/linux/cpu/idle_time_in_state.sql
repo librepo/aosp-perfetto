@@ -18,7 +18,7 @@ INCLUDE PERFETTO MODULE time.conversion;
 -- Tracks the percentage of time spent in each state between two timestamps, by
 -- dividing the incremental time spent in one state, by time all CPUS spent in
 -- any state.
-CREATE PERFETTO TABLE cpu_idle_time_in_state_counters(
+CREATE PERFETTO TABLE cpu_idle_time_in_state_counters (
   -- Timestamp.
   ts TIMESTAMP,
   -- The machine this residency is calculated for.
@@ -32,67 +32,84 @@ CREATE PERFETTO TABLE cpu_idle_time_in_state_counters(
   -- Time all CPUS spent in any state, in microseconds.
   time_slice LONG
 ) AS
-WITH cpu_counts_per_machine AS (
-  SELECT machine_id, count(1) AS cpu_count
-  FROM cpu
-  GROUP BY machine_id
-),
-idle_states AS (
-  SELECT
-    c.ts,
-    c.value,
-    c.track_id,
-    t.machine_id,
-    EXTRACT_ARG(t.dimension_arg_set_id, 'state') as state
-  FROM counter c
-  JOIN track t on c.track_id = t.id
-  WHERE t.type = 'cpu_idle_state'
-),
-residency_deltas AS (
-  SELECT
-    ts,
-    state,
-    machine_id,
-    value - (LAG(value) OVER (PARTITION BY track_id ORDER BY ts)) as delta
-  FROM idle_states
-),
-total_residency_calc AS (
-  SELECT
-    ts,
-    residency_deltas.machine_id,
-    state AS state_name,
-    SUM(delta) as total_residency,
-    -- Perfetto timestamp is in nanoseconds whereas sysfs cpuidle time
-    -- is in microseconds.
-    (
-      cpu_counts_per_machine.cpu_count *
-      (time_to_us(ts - LAG(ts, 1) over (PARTITION BY state ORDER BY ts)))
-    )  as time_slice
-  FROM residency_deltas
-  -- The use of `IS` instead of `=` is intentional because machine_id can be
-  -- null and we still want this join to work in that case.
-  JOIN cpu_counts_per_machine
-    ON residency_deltas.machine_id IS cpu_counts_per_machine.machine_id
-  GROUP BY ts, residency_deltas.machine_id, state
-)
+WITH
+  cpu_counts_per_machine AS (
+    SELECT
+      machine_id,
+      count(1) AS cpu_count
+    FROM cpu
+    GROUP BY
+      machine_id
+  ),
+  idle_states AS (
+    SELECT
+      c.ts,
+      c.value,
+      c.track_id,
+      t.machine_id,
+      extract_arg(t.dimension_arg_set_id, 'state') AS state
+    FROM counter AS c
+    JOIN track AS t
+      ON c.track_id = t.id
+    WHERE
+      t.type = 'cpu_idle_state'
+  ),
+  residency_deltas AS (
+    SELECT
+      ts,
+      state,
+      machine_id,
+      value - (
+        lag(value) OVER (PARTITION BY track_id ORDER BY ts)
+      ) AS delta
+    FROM idle_states
+  ),
+  total_residency_calc AS (
+    SELECT
+      ts,
+      residency_deltas.machine_id,
+      state AS state_name,
+      sum(delta) AS total_residency,
+      -- Perfetto timestamp is in nanoseconds whereas sysfs cpuidle time
+      -- is in microseconds.
+      (
+        cpu_counts_per_machine.cpu_count * (
+          time_to_us(ts - lag(ts, 1) OVER (PARTITION BY state ORDER BY ts))
+        )
+      ) AS time_slice
+    FROM residency_deltas
+    JOIN cpu_counts_per_machine
+      ON residency_deltas.machine_id IS cpu_counts_per_machine.machine_id
+    GROUP BY
+      ts,
+      residency_deltas.machine_id,
+      state
+  )
 SELECT
   ts,
   machine_id,
   state_name,
-  MIN(100, (total_residency / time_slice) * 100) as idle_percentage,
+  min(100, (
+    total_residency / time_slice
+  ) * 100) AS idle_percentage,
   total_residency,
   time_slice
 FROM total_residency_calc
-WHERE time_slice IS NOT NULL
+WHERE
+  time_slice IS NOT NULL
 UNION ALL
 -- Calculate c0 state by subtracting all other states from total time.
 SELECT
   ts,
   machine_id,
-  'C0' as state_name,
-  (MAX(0,time_slice - SUM(total_residency)) / time_slice) * 100 AS idle_percentage,
-  time_slice - SUM(total_residency),
+  'C0' AS state_name,
+  (
+    max(0, time_slice - sum(total_residency)) / time_slice
+  ) * 100 AS idle_percentage,
+  time_slice - sum(total_residency),
   time_slice
 FROM total_residency_calc
-WHERE time_slice IS NOT NULL
-GROUP BY ts;
+WHERE
+  time_slice IS NOT NULL
+GROUP BY
+  ts;

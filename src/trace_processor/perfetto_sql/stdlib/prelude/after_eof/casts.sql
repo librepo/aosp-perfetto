@@ -12,24 +12,26 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Casts |value| to INT.
 CREATE PERFETTO MACRO cast_int(
     -- Query or subquery that will be cast.
     value Expr
-) RETURNS Expr AS
-CAST($value AS INT);
+)
+RETURNS Expr AS
+CAST($value AS INTEGER);
 
 -- Casts |value| to DOUBLE.
 CREATE PERFETTO MACRO cast_double(
     -- Query or subquery that will be cast.
     value Expr
-) RETURNS Expr AS
+)
+RETURNS Expr AS
 CAST($value AS REAL);
 
 -- Casts |value| to STRING.
 CREATE PERFETTO MACRO cast_string(
     -- Query or subquery that will be cast.
     value Expr
-) RETURNS Expr AS
-CAST($value AS TEXT);
+)
+RETURNS Expr AS
+CAST($value AS STRING);

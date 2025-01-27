@@ -12,9 +12,10 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 CREATE PERFETTO FUNCTION _android_sdk_version()
 RETURNS LONG AS
-SELECT int_value AS sdk_version
+SELECT
+  int_value AS sdk_version
 FROM metadata
-WHERE name = 'android_sdk_version';
+WHERE
+  name = 'android_sdk_version';

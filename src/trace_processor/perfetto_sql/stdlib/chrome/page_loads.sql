@@ -1,26 +1,27 @@
 -- Copyright 2023 The Chromium Authors
 -- Use of this source code is governed by a BSD-style license that can be
 -- found in the LICENSE file.
-
 -- TODO(b/306300843): The recorded navigation ids are not guaranteed to be
 -- unique within a trace; they are only guaranteed to be unique within a single
 -- chrome instance. Chrome instance id needs to be recorded, and used here in
 -- combination with navigation id to uniquely identify page load metrics.
-
 INCLUDE PERFETTO MODULE slices.with_context;
 
 CREATE PERFETTO VIEW _fcp_metrics AS
 SELECT
   ts,
   dur,
-  EXTRACT_ARG(arg_set_id, 'page_load.navigation_id') AS navigation_id,
-  EXTRACT_ARG(arg_set_id, 'page_load.url') AS url,
+  extract_arg(arg_set_id, 'page_load.navigation_id') AS navigation_id,
+  extract_arg(arg_set_id, 'page_load.url') AS url,
   upid AS browser_upid
 FROM process_slice
-WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
+WHERE
+  name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
 
-CREATE PERFETTO FUNCTION _page_load_metrics(event_name STRING)
-RETURNS TABLE(
+CREATE PERFETTO FUNCTION _page_load_metrics(
+    event_name STRING
+)
+RETURNS TABLE (
   ts TIMESTAMP,
   dur DURATION,
   navigation_id LONG,
@@ -29,14 +30,14 @@ RETURNS TABLE(
 SELECT
   ts,
   dur,
-  EXTRACT_ARG(arg_set_id, 'page_load.navigation_id')
-    AS navigation_id,
+  extract_arg(arg_set_id, 'page_load.navigation_id') AS navigation_id,
   upid AS browser_upid
 FROM process_slice
-WHERE name = $event_name;
+WHERE
+  name = $event_name;
 
 -- Chrome page loads, including associated high-level metrics and properties.
-CREATE PERFETTO TABLE chrome_page_loads(
+CREATE PERFETTO TABLE chrome_page_loads (
   -- ID of the navigation and Chrome browser process; this combination is
   -- unique to every individual navigation.
   id LONG,
@@ -78,7 +79,7 @@ CREATE PERFETTO TABLE chrome_page_loads(
   browser_upid LONG
 ) AS
 SELECT
-  ROW_NUMBER() OVER(ORDER BY fcp.ts) AS id,
+  row_number() OVER (ORDER BY fcp.ts) AS id,
   fcp.navigation_id,
   fcp.ts AS navigation_start_ts,
   fcp.dur AS fcp,
@@ -92,22 +93,16 @@ SELECT
   timing_interactive.ts AS mark_interactive_ts,
   fcp.url,
   fcp.browser_upid
-FROM _fcp_metrics fcp
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.NavigationToLargestContentfulPaint') lcp
-    USING (navigation_id, browser_upid)
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.NavigationToDOMContentLoadedEventFired') load_fired
-    USING (navigation_id, browser_upid)
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.NavigationToMainFrameOnLoad') start_load
-    USING (navigation_id, browser_upid)
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.UserTimingMarkFullyLoaded') timing_loaded
-    USING (navigation_id, browser_upid)
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.UserTimingMarkFullyVisible') timing_visible
-    USING (navigation_id, browser_upid)
-LEFT JOIN
-  _page_load_metrics('PageLoadMetrics.UserTimingMarkInteractive') timing_interactive
-    USING (navigation_id, browser_upid);
+FROM _fcp_metrics AS fcp
+LEFT JOIN _page_load_metrics('PageLoadMetrics.NavigationToLargestContentfulPaint') AS lcp
+  USING (navigation_id, browser_upid)
+LEFT JOIN _page_load_metrics('PageLoadMetrics.NavigationToDOMContentLoadedEventFired') AS load_fired
+  USING (navigation_id, browser_upid)
+LEFT JOIN _page_load_metrics('PageLoadMetrics.NavigationToMainFrameOnLoad') AS start_load
+  USING (navigation_id, browser_upid)
+LEFT JOIN _page_load_metrics('PageLoadMetrics.UserTimingMarkFullyLoaded') AS timing_loaded
+  USING (navigation_id, browser_upid)
+LEFT JOIN _page_load_metrics('PageLoadMetrics.UserTimingMarkFullyVisible') AS timing_visible
+  USING (navigation_id, browser_upid)
+LEFT JOIN _page_load_metrics('PageLoadMetrics.UserTimingMarkInteractive') AS timing_interactive
+  USING (navigation_id, browser_upid);
