@@ -12,11 +12,10 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 INCLUDE PERFETTO MODULE counters.intervals;
 
 -- Device charging states.
-CREATE PERFETTO TABLE android_charging_states(
+CREATE PERFETTO TABLE android_charging_states (
   -- Alias of counter.id if a slice with charging state exists otherwise
   -- there will be a single row where id = 1.
   id LONG,
@@ -31,38 +30,52 @@ CREATE PERFETTO TABLE android_charging_states(
   -- Full, Unknown
   charging_state STRING
 ) AS
+-- Either the above select statement is populated or the
+-- select statement after the union is populated but not both.
 WITH
   _counter AS (
-    SELECT counter.id, ts, 0 AS track_id, value
+    SELECT
+      counter.id,
+      ts,
+      0 AS track_id,
+      value
     FROM counter
     JOIN counter_track
       ON counter_track.id = counter.track_id
-    WHERE counter_track.name = 'BatteryStatus'
+    WHERE
+      counter_track.name = 'BatteryStatus'
   )
 SELECT
   id,
   ts,
   dur,
-  CASE
-    value
-    WHEN 2 THEN 'charging'
-    WHEN 3 THEN 'discharging'
-    WHEN 4 THEN 'not_charging'
-    WHEN 5 THEN 'full'
+  CASE value
+    WHEN 2
+    THEN 'charging'
+    WHEN 3
+    THEN 'discharging'
+    WHEN 4
+    THEN 'not_charging'
+    WHEN 5
+    THEN 'full'
     ELSE 'unknown'
-    END AS short_charging_state,
-  CASE
-    value
+  END AS short_charging_state,
+  CASE value
     -- 0 and 1 are both 'Unknown'
-    WHEN 2 THEN 'Charging'
-    WHEN 3 THEN 'Discharging'
+    WHEN 2
+    THEN 'Charging'
+    WHEN 3
+    THEN 'Discharging'
     -- special case when charger is present but battery isn't charging
-    WHEN 4 THEN 'Not charging'
-    WHEN 5 THEN 'Full'
+    WHEN 4
+    THEN 'Not charging'
+    WHEN 5
+    THEN 'Full'
     ELSE 'Unknown'
-    END AS charging_state
-FROM counter_leading_intervals !(_counter)
-WHERE dur > 0
+  END AS charging_state
+FROM counter_leading_intervals!(_counter)
+WHERE
+  dur > 0
 -- Either the above select statement is populated or the
 -- select statement after the union is populated but not both.
 UNION
@@ -70,7 +83,15 @@ UNION
 -- we will assume that the charging state for the entire trace is Unknown.
 -- This ensures that we still have job data even if the charging state is
 -- not known. The following statement will only ever return a single row.
-SELECT 1, TRACE_START(), TRACE_DUR(), 'unknown', 'Unknown'
-WHERE NOT EXISTS (
-  SELECT * FROM _counter
-) AND TRACE_DUR() > 0;
+SELECT
+  1,
+  trace_start(),
+  trace_dur(),
+  'unknown',
+  'Unknown'
+WHERE
+  NOT EXISTS(
+    SELECT
+      *
+    FROM _counter
+  ) AND trace_dur() > 0;

@@ -12,7 +12,6 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Tracks for GPU work period events originating from the
 -- `power/gpu_work_period` Linux ftrace tracepoint.
 --
@@ -30,7 +29,8 @@ CREATE PERFETTO TABLE android_gpu_work_period_track (
 SELECT
   id,
   machine_id,
-  extract_arg(dimension_arg_set_id, 'uid') as uid,
-  extract_arg(dimension_arg_set_id, 'gpu') as gpu_id
+  extract_arg(dimension_arg_set_id, 'uid') AS uid,
+  extract_arg(dimension_arg_set_id, 'gpu') AS gpu_id
 FROM track
-WHERE type = 'android_gpu_work_period';
+WHERE
+  type = 'android_gpu_work_period';

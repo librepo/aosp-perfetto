@@ -12,9 +12,8 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Android network packet events (from android.network_packets data source).
-CREATE PERFETTO VIEW android_network_packets(
+CREATE PERFETTO VIEW android_network_packets (
   -- Timestamp.
   ts TIMESTAMP,
   -- Duration (non-zero only in aggregate events)

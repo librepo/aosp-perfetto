@@ -12,9 +12,8 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Android WindowManager (from android.windowmanager data source).
-CREATE PERFETTO VIEW android_windowmanager(
+CREATE PERFETTO VIEW android_windowmanager (
   -- Snapshot id
   id LONG,
   -- Timestamp when the snapshot was triggered

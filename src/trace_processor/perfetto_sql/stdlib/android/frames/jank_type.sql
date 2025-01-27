@@ -12,27 +12,26 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Categorizes whether the jank was caused by Surface Flinger
 CREATE PERFETTO FUNCTION android_is_sf_jank_type(
-  -- the jank type
-  -- from args.display_value with key = "Jank type"
-  jank_type STRING)
--- True when the jank type represents sf jank
+    -- the jank type
+    -- from args.display_value with key = "Jank type"
+    jank_type STRING
+)
 RETURNS BOOL AS
 SELECT
-       $jank_type GLOB '*SurfaceFlinger CPU Deadline Missed*'
-    OR $jank_type GLOB '*SurfaceFlinger GPU Deadline Missed*'
-    OR $jank_type GLOB '*SurfaceFlinger Scheduling*'
-    OR $jank_type GLOB '*Prediction Error*'
-    OR $jank_type GLOB '*Display HAL*';
-
+  $jank_type GLOB '*SurfaceFlinger CPU Deadline Missed*'
+  OR $jank_type GLOB '*SurfaceFlinger GPU Deadline Missed*'
+  OR $jank_type GLOB '*SurfaceFlinger Scheduling*'
+  OR $jank_type GLOB '*Prediction Error*'
+  OR $jank_type GLOB '*Display HAL*';
 
 -- Categorizes whether the jank was caused by the app
 CREATE PERFETTO FUNCTION android_is_app_jank_type(
-  -- the jank type
-  -- from args.display_value with key = "Jank type"
-  jank_type STRING)
--- True when the jank type represents app jank
+    -- the jank type
+    -- from args.display_value with key = "Jank type"
+    jank_type STRING
+)
 RETURNS BOOL AS
-SELECT $jank_type GLOB '*App Deadline Missed*';
+SELECT
+  $jank_type GLOB '*App Deadline Missed*';

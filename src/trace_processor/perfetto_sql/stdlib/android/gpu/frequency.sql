@@ -13,11 +13,10 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-
 INCLUDE PERFETTO MODULE counters.intervals;
 
 -- GPU frequency counter per GPU.
-CREATE PERFETTO TABLE android_gpu_frequency(
+CREATE PERFETTO TABLE android_gpu_frequency (
   -- Timestamp
   ts TIMESTAMP,
   -- Duration
@@ -32,11 +31,16 @@ SELECT
   dur,
   gpu_id,
   cast_int!(value) AS gpu_freq
-FROM counter_leading_intervals!((
-    SELECT c.*
-    FROM counter c
-    JOIN gpu_counter_track t
-    ON t.id = c.track_id AND t.name = 'gpufreq'
-    WHERE gpu_id IS NOT NULL
-))
-JOIN gpu_counter_track t ON t.id = track_id;
+FROM counter_leading_intervals!(
+  (
+    SELECT
+      c.*
+    FROM counter AS c
+    JOIN gpu_counter_track AS t
+      ON t.id = c.track_id AND t.name = 'gpufreq'
+    WHERE
+      gpu_id IS NOT NULL
+  )
+)
+JOIN gpu_counter_track AS t
+  ON t.id = track_id;
