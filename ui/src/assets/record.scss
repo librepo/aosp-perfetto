@@ -1482,17 +1482,14 @@ a.inline-chip:visited {
     }
     .error {
       color: hsl(-10, 50%, 50%);
-      &::before {
-        content: "❌";
-        margin-right: 5px;
-      }
     }
     .ok {
       color: hsl(131, 50%, 50%);
-      &::before {
-        content: "✅";
-        margin-right: 5px;
-      }
+    }
+    .error .pf-icon,
+    .ok .pf-icon {
+      margin-right: 5px;
+      font-size: 1rem;
     }
   }
 

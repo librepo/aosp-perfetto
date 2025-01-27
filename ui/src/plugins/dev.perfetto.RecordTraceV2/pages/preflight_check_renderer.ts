@@ -71,8 +71,16 @@ export class PreflightCheckRenderer {
             res.result === undefined
               ? m(Spinner)
               : res.result.ok
-                ? m('span.ok', res.result.value)
-                : m('span.error', res.result.error),
+                ? m(
+                    'span.ok',
+                    m(Icon, {icon: 'check_box', filled: true}),
+                    res.result.value,
+                  )
+                : m(
+                    'span.error',
+                    m(Icon, {icon: 'report', filled: true}),
+                    res.result.error,
+                  ),
             res.remediation && m('div', m(res.remediation)),
           ),
         ),
