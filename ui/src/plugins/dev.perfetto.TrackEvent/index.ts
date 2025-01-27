@@ -184,7 +184,7 @@ function findParentTrackNode(
   utid: number | undefined,
   hasChildren: number,
 ): TrackNode {
-  if (parentId !== undefined) {
+  if (parentId !== undefined && parentId !== 0) {
     return assertExists(trackIdToTrackNode.get(parentId));
   }
   if (utid !== undefined) {
