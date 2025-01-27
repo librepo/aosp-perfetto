@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879a7c14_bd8e2234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-01-27T19:16:01Z",
+      "side": 1,
+      "message": "Notice the curious case of using \"\" instead of \u0027\u0027 in the IFNULL statement. This is actually done on purpose, there is a parsing / tokenization bug (not sure whether it is perfetto or sqlite) that actually truncates the input",
+      "revId": "438938d6e6d2f359676053d291fca116e80ca48a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
