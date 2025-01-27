@@ -16,6 +16,24 @@
       "message": "Not sure what the problem you are facing is but this is definitely not the right fix. A trackid of zero in trace processor does not have any special semantic so you will break how Perfetto traces work in the general case. I\u0027d suggest filing a bug about this so we can discuss the proper fix..",
       "revId": "482d77c51741a8386dfd914e08b2a349a4e917fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c03a09_ed10987c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-01-27T21:45:08Z",
+      "side": 1,
+      "message": "Yes, I realize this is not the right fix. Opened https://github.com/google/perfetto/issues/998 with more details and instructions for how to reproduce the problem.",
+      "parentUuid": "98dd82fb_136c7c8f",
+      "revId": "482d77c51741a8386dfd914e08b2a349a4e917fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
