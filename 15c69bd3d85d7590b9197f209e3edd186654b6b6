@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebdffec1_9b336aac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-27T16:27:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand why the slice Ids would be over 32?",
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d5dfd68_66ca7616",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
         "patchSetId": 1
