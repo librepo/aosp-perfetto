@@ -16,6 +16,29 @@
       "message": "Letting presubmit find any tests that need updating.. 😊",
       "revId": "919d9b4c32ed83ba77587f7812195b83308cb43b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92646f9_0783341b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/power_rails.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-27T16:20:36Z",
+      "side": 1,
+      "message": "Why do we need this now?",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "919d9b4c32ed83ba77587f7812195b83308cb43b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
