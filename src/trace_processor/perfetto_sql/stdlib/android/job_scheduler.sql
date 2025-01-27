@@ -13,7 +13,6 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-
 -- All scheduled jobs and their latencies.
 --
 -- The table is populated by ATrace using the system server ATrace category
@@ -44,18 +43,17 @@ CREATE PERFETTO TABLE android_job_scheduler_events (
   ts TIMESTAMP,
   -- Duration of the scheduled job.
   dur DURATION
-  ) AS
+) AS
 SELECT
-  cast_int!(STR_SPLIT(slice.name, '#', 1)) AS job_id,
-  cast_int!(STR_SPLIT(STR_SPLIT(slice.name, '<', 1), '>', 0)) AS uid,
-  STR_SPLIT(STR_SPLIT(slice.name, '>', 1), '/', 0) AS package_name,
-  STR_SPLIT(STR_SPLIT(slice.name, '/', 1), '#', 0) AS job_service_name,
+  cast_int!(str_split(slice.name, '#', 1)) AS job_id,
+  cast_int!(str_split(str_split(slice.name, '<', 1), '>', 0)) AS uid,
+  str_split(str_split(slice.name, '>', 1), '/', 0) AS package_name,
+  str_split(str_split(slice.name, '/', 1), '#', 0) AS job_service_name,
   track_id,
   slice.id,
   slice.ts,
-  IIF(slice.dur = -1, trace_end() - slice.ts, slice.dur) AS dur
-FROM
-  slice
+  iif(slice.dur = -1, trace_end() - slice.ts, slice.dur) AS dur
+FROM slice
 JOIN process_track
   ON slice.track_id = process_track.id
 JOIN process

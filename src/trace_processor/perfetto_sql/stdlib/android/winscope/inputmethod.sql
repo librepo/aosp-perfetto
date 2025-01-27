@@ -12,9 +12,8 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
 -- Android inputmethod clients state dumps (from android.inputmethod data source).
-CREATE PERFETTO VIEW android_inputmethod_clients(
+CREATE PERFETTO VIEW android_inputmethod_clients (
   -- Dump id
   id LONG,
   -- Timestamp when the dump was triggered
@@ -29,7 +28,7 @@ SELECT
 FROM __intrinsic_inputmethod_clients;
 
 -- Android inputmethod manager service state dumps (from android.inputmethod data source).
-CREATE PERFETTO VIEW android_inputmethod_manager_service(
+CREATE PERFETTO VIEW android_inputmethod_manager_service (
   -- Dump id
   id LONG,
   -- Timestamp when the dump was triggered
@@ -44,7 +43,7 @@ SELECT
 FROM __intrinsic_inputmethod_manager_service;
 
 -- Android inputmethod service state dumps (from android.inputmethod data source).
-CREATE PERFETTO VIEW android_inputmethod_service(
+CREATE PERFETTO VIEW android_inputmethod_service (
   -- Dump id
   id LONG,
   -- Timestamp when the dump was triggered
