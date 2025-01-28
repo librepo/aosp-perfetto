@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89304b90_36fbdd52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-28T11:11:55Z",
+      "side": 1,
+      "message": "After talking to Lalit, he managed to convince me that adding this check is sensible.",
+      "parentUuid": "485cebc5_6b6ee267",
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5dfd68_66ca7616",
