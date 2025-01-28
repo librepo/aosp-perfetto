@@ -339,12 +339,90 @@ PerfCounter PerfCounter::RawEvent(std::string name,
   return ret;
 }
 
+std::optional<EventConfig> EventConfig::CreateCountingModeConfig(
+    const protos::gen::PerfEventConfig& pb_config,
+    const DataSourceConfig& raw_ds_config,
+    tracepoint_id_fn_t tracepoint_id_lookup) {
+  // Leader event.
+  PerfCounter timebase_event;
+  std::string timebase_name = pb_config.timebase().name();
+  // Build timebase.
+  auto maybe_perf_counter = MakePerfCounter(tracepoint_id_lookup, timebase_name,
+                                            pb_config.timebase());
+  if (!maybe_perf_counter) {
+    return std::nullopt;
+  }
+  timebase_event = std::move(*maybe_perf_counter);
+
+  // Build the followers.
+  std::vector<PerfCounter> followers;
+  for (const auto& event : pb_config.followers()) {
+    const auto& name = event.name();
+    auto maybe_follower_counter =
+        MakePerfCounter(tracepoint_id_lookup, name, event);
+    if (!maybe_follower_counter) {
+      return std::nullopt;
+    }
+    followers.push_back(std::move(*maybe_follower_counter));
+  }
+
+  // Build the underlying syscall config struct.
+  perf_event_attr pe = {};
+  pe.size = sizeof(perf_event_attr);
+  pe.disabled = 1;  // will be activated via ioctl
+  pe.type = timebase_event.attr_type;
+  pe.config = timebase_event.attr_config;
+  pe.config1 = timebase_event.attr_config1;
+  pe.config2 = timebase_event.attr_config2;
+
+  std::vector<perf_event_attr> pe_followers;
+  if (!followers.empty()) {
+    pe.read_format = PERF_FORMAT_GROUP;
+    pe_followers.reserve(followers.size());
+  }
+
+  for (const auto& e : followers) {
+    perf_event_attr pe_follower = {};
+    pe_follower.size = sizeof(perf_event_attr);
+    pe_follower.disabled = 0;  // activated when the timebase is activated
+    pe_follower.type = e.attr_type;
+    pe_follower.config = e.attr_config;
+    pe_follower.config1 = e.attr_config1;
+    pe_follower.config2 = e.attr_config2;
+    pe_followers.push_back(pe_follower);
+  }
+  uint32_t read_tick_period_ms = pb_config.timebase().counting_period_ms()
+                                     ? pb_config.timebase().counting_period_ms()
+                                     : kDefaultReadTickPeriodMs;
+
+  // Optional footprint controls.
+  uint64_t max_enqueued_footprint_bytes =
+      pb_config.max_enqueued_footprint_kb() * 1024;
+
+  // Counting mode should only read once per tick.
+  uint64_t samples_per_tick_limit = 1;
+
+  return EventConfig(
+      raw_ds_config, pe, std::move(pe_followers), timebase_event, followers,
+      false /* kernel_frames */, protos::gen::PerfEventConfig::UNWIND_SKIP,
+      {} /*target_filter=*/, 0 /*ring_buffer_pages=*/, read_tick_period_ms,
+      samples_per_tick_limit, 0 /*remote_descriptor_timeout_ms*/,
+      pb_config.unwind_state_clear_period_ms(), max_enqueued_footprint_bytes,
+      pb_config.target_installed_by(), true);
+}
+
 // static
 std::optional<EventConfig> EventConfig::Create(
     const protos::gen::PerfEventConfig& pb_config,
     const DataSourceConfig& raw_ds_config,
     std::optional<ProcessSharding> process_sharding,
     tracepoint_id_fn_t tracepoint_id_lookup) {
+  // Start counting mode
+  if (pb_config.has_timebase() && pb_config.timebase().counting_period_ms()) {
+    return CreateCountingModeConfig(pb_config, raw_ds_config,
+                                    tracepoint_id_lookup);
+  }
+  // Polling mode
   // Timebase: sampling interval.
   uint64_t sampling_frequency = 0;
   uint64_t sampling_period = 0;
@@ -422,10 +500,9 @@ std::optional<EventConfig> EventConfig::Create(
   uint32_t read_tick_period_ms = pb_config.ring_buffer_read_period_ms()
                                      ? pb_config.ring_buffer_read_period_ms()
                                      : kDefaultReadTickPeriodMs;
-
   // Calculate a rough upper limit for the amount of samples the producer
-  // should read per read tick, as a safeguard against getting stuck chasing the
-  // ring buffer head indefinitely.
+  // should read per read tick, as a safeguard against getting stuck chasing
+  // the ring buffer head indefinitely.
   uint64_t samples_per_tick_limit = 0;
   if (sampling_frequency) {
     // expected = rate * period, with a conversion of period from ms to s:
@@ -435,10 +512,10 @@ std::optional<EventConfig> EventConfig::Create(
     // well as any other factors:
     samples_per_tick_limit = 2 * expected_samples_per_tick;
   } else {  // sampling_period
-    // We don't know the sample rate that a fixed period would cause, but we can
-    // still estimate how many samples will fit in one pass of the ring buffer
-    // (with the assumption that we don't want to read more than one buffer's
-    // capacity within a tick).
+    // We don't know the sample rate that a fixed period would cause, but we
+    // can still estimate how many samples will fit in one pass of the ring
+    // buffer (with the assumption that we don't want to read more than one
+    // buffer's capacity within a tick).
     // TODO(rsavitski): for now, make an extremely conservative guess of an 8
     // byte sample (stack sampling samples can be up to 64KB). This is most
     // likely as good as no limit in practice.
@@ -486,8 +563,8 @@ std::optional<EventConfig> EventConfig::Create(
     pe.sample_type |= PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER;
     // PERF_SAMPLE_STACK_USER:
     // Needs to be < ((u16)(~0u)), and have bottom 8 bits clear.
-    // Note that the kernel still needs to make space for the other parts of the
-    // sample (up to the max record size of 64k), so the effective maximum
+    // Note that the kernel still needs to make space for the other parts of
+    // the sample (up to the max record size of 64k), so the effective maximum
     // can be lower than this.
     pe.sample_stack_user = (1u << 16) - 256;
     // PERF_SAMPLE_REGS_USER:
@@ -532,7 +609,7 @@ std::optional<EventConfig> EventConfig::Create(
       kernel_frames, unwind_mode, std::move(target_filter),
       ring_buffer_pages.value(), read_tick_period_ms, samples_per_tick_limit,
       remote_descriptor_timeout_ms, pb_config.unwind_state_clear_period_ms(),
-      max_enqueued_footprint_bytes, pb_config.target_installed_by());
+      max_enqueued_footprint_bytes, pb_config.target_installed_by(), false);
 }
 
 // static
@@ -565,7 +642,8 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
                          uint32_t remote_descriptor_timeout_ms,
                          uint32_t unwind_state_clear_period_ms,
                          uint64_t max_enqueued_footprint_bytes,
-                         std::vector<std::string> target_installed_by)
+                         std::vector<std::string> target_installed_by,
+                         bool counting_mode)
     : perf_event_attr_(pe_timebase),
       perf_event_followers_(std::move(pe_followers)),
       timebase_event_(timebase_event),
@@ -580,6 +658,7 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
       unwind_state_clear_period_ms_(unwind_state_clear_period_ms),
       max_enqueued_footprint_bytes_(max_enqueued_footprint_bytes),
       target_installed_by_(std::move(target_installed_by)),
+      counting_mode_(counting_mode),
       raw_ds_config_(raw_ds_config) /* full copy */ {}
 
 }  // namespace profiling
