@@ -360,7 +360,10 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       }
 
       for (const auto& r : results) {
-        res->add_sql(r.sql);
+        res->add_results()->set_sql(r.sql);
+        for (const std::string& i : r.modules) {
+          res->add_results()->add_modules(i);
+        }
       }
       resp.Send(rpc_response_fn_);
       break;

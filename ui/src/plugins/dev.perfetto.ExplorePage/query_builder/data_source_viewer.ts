@@ -40,7 +40,7 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
   private prevSqString?: string;
   private curSqString?: string;
 
-  private currentSql?: string;
+  private currentSql?: Query;
 
   view({attrs}: m.CVnode<DataSourceAttrs>) {
     function renderPickColumns(node: QueryNode): m.Child {
@@ -77,7 +77,7 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
         this.currentSql &&
         m(QueryTable, {
           trace: attrs.trace,
-          query: this.currentSql,
+          query: queryToRun(this.currentSql),
           resp: this.queryResult,
           fillParent: false,
         })
@@ -109,11 +109,14 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
 
     if (this.curSqString !== this.prevSqString) {
       this.tableAsyncLimiter.schedule(async () => {
-        this.currentSql = await sqlToRun(lastNode, attrs.trace.engine);
+        this.currentSql = await analyzeNode(lastNode, attrs.trace.engine);
         if (this.currentSql === undefined) {
           return;
         }
-        this.queryResult = await runQuery(this.currentSql, attrs.trace.engine);
+        this.queryResult = await runQuery(
+          queryToRun(this.currentSql),
+          attrs.trace.engine,
+        );
         this.prevSqString = this.curSqString;
       });
     }
@@ -131,7 +134,7 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
           renderButtons(),
           this.showDataSourceInfoPanel === 0 &&
             m(TextParagraph, {
-              text: this.currentSql,
+              text: queryToRun(this.currentSql),
               compressSpace: false,
             }),
           this.showDataSourceInfoPanel === 1 && renderPickColumns(lastNode),
@@ -170,21 +173,43 @@ function getStructuredQueries(
   return revStructuredQueries.reverse();
 }
 
-async function sqlToRun(
+export interface Query {
+  sql: string;
+  modules: string[];
+}
+
+export function queryToRun(sql: Query): string {
+  const includes = sql.modules.map((c) => `INCLUDE PERFETTO MODULE ${c};\n`);
+  return includes + sql.sql;
+}
+
+async function analyzeNode(
   node: QueryNode,
   engine: Engine,
-): Promise<string | undefined> {
+): Promise<Query | undefined> {
   const structuredQueries = getStructuredQueries(node);
   if (structuredQueries === undefined) return;
 
   const res = await engine.analyzeStructuredQuery(structuredQueries);
   if (
     res.error ||
-    res.sql.length === 0 ||
-    res.sql.length !== structuredQueries.length
+    res.results.length === 0 ||
+    res.results.length !== structuredQueries.length
   ) {
     return;
   }
 
-  return res.sql[res.sql.length - 1];
+  const lastRes = res.results[-1];
+  if (lastRes.sql === null || lastRes.sql === undefined) {
+    return;
+  }
+
+  const modules: string[] =
+    lastRes.modules && lastRes.modules !== undefined ? lastRes.modules : [];
+
+  const sql: Query = {
+    sql: lastRes.sql,
+    modules,
+  };
+  return sql;
 }
