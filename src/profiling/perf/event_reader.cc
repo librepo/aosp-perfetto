@@ -186,10 +186,8 @@ char* PerfRingBuffer::ReadRecordNonconsuming() {
     memcpy(&reconstructed_record_[0] + prefix_sz, data_buf_,
            evt_size - prefix_sz);
     return &reconstructed_record_[0];
-  } else {
-    // usual case - contiguous sample
-    return data_buf_ + read_pos;
-  }
+  }  // usual case - contiguous sample
+  return data_buf_ + read_pos;
 }
 
 void PerfRingBuffer::Consume(size_t bytes) {
@@ -209,7 +207,7 @@ EventReader::EventReader(uint32_t cpu,
                          perf_event_attr event_attr,
                          base::ScopedFile perf_fd,
                          std::vector<base::ScopedFile> followers_fds,
-                         PerfRingBuffer ring_buffer)
+                         std::optional<PerfRingBuffer> ring_buffer)
     : cpu_(cpu),
       event_attr_(event_attr),
       perf_fd_(std::move(perf_fd)),
@@ -261,19 +259,78 @@ std::optional<EventReader> EventReader::ConfigureEvents(
       return std::nullopt;
   }
 
+  // Counting mode, no ring buffer.
+  if (event_cfg.counting_mode()) {
+    return EventReader(cpu, *event_cfg.perf_attr(), std::move(timebase_fd),
+                       std::move(follower_fds), std::nullopt);
+  }
+  // Sampling mode.
   auto ring_buffer = PerfRingBuffer::Allocate(timebase_fd.get(),
                                               event_cfg.ring_buffer_pages());
   if (!ring_buffer.has_value()) {
     return std::nullopt;
   }
   return EventReader(cpu, *event_cfg.perf_attr(), std::move(timebase_fd),
-                     std::move(follower_fds), std::move(ring_buffer.value()));
+                     std::move(follower_fds), std::move(ring_buffer));
+}
+
+std::optional<ParsedSample> EventReader::ReadCounters() {
+  if (!perf_fd_) {
+    // Data source was stopped.
+    return std::nullopt;
+  }
+
+  ParsedSample sample = {};
+  sample.common.cpu = cpu_;
+  sample.common.timestamp =
+      static_cast<uint64_t>(base::GetBootTimeNs().count());
+
+  if (event_attr_.read_format & PERF_FORMAT_GROUP) {
+    struct read_format_header {
+      uint64_t nr;
+    };
+
+    struct read_format {
+      uint64_t value;
+    };
+
+    auto num_events = 1 + follower_fds_.size();  // Add the leader
+    auto expected_bytes =
+        sizeof(read_format_header) + num_events * sizeof(read_format);
+
+    std::vector<char> buffer(expected_bytes);
+    auto bytes_read = read(perf_fd_.get(), buffer.data(), expected_bytes);
+
+    if (bytes_read <= 0) {
+      return std::nullopt;
+    }
+    const char* parse_pos = buffer.data();
+    uint64_t nr = 0;
+    parse_pos = ReadValue(&nr, parse_pos);
+    PERFETTO_CHECK(nr != 0);
+    parse_pos = ReadValue(&sample.common.timebase_count, parse_pos);
+    sample.common.follower_counts.resize(nr - 1);
+    for (size_t i = 0; i < nr - 1; ++i) {
+      parse_pos = ReadValue(&sample.common.follower_counts[i], parse_pos);
+    }
+    return sample;
+  }
+  uint64_t val;
+  read(perf_fd_.get(), &val, sizeof(val));
+  if (!val) {
+    return std::nullopt;
+  }
+  sample.common.timebase_count = val;
+  return sample;
 }
 
 std::optional<ParsedSample> EventReader::ReadUntilSample(
     std::function<void(uint64_t)> records_lost_callback) {
   for (;;) {
-    char* event = ring_buffer_.ReadRecordNonconsuming();
+    if (!ring_buffer_.has_value()) {
+      return std::nullopt;
+    }
+    char* event = (*ring_buffer_).ReadRecordNonconsuming();
     if (!event)
       return std::nullopt;  // caught up with the writer
 
@@ -281,7 +338,7 @@ std::optional<ParsedSample> EventReader::ReadUntilSample(
 
     if (event_hdr->type == PERF_RECORD_SAMPLE) {
       ParsedSample sample = ParseSampleRecord(cpu_, event);
-      ring_buffer_.Consume(event_hdr->size);
+      (*ring_buffer_).Consume(event_hdr->size);
       return std::make_optional(std::move(sample));
     }
 
@@ -298,20 +355,20 @@ std::optional<ParsedSample> EventReader::ReadUntilSample(
           event + sizeof(perf_event_header) + sizeof(uint64_t));
 
       records_lost_callback(records_lost);
-      ring_buffer_.Consume(event_hdr->size);
+      (*ring_buffer_).Consume(event_hdr->size);
       continue;  // keep looking for a sample
     }
 
     // Kernel had to throttle irqs.
     if (event_hdr->type == PERF_RECORD_THROTTLE ||
         event_hdr->type == PERF_RECORD_UNTHROTTLE) {
-      ring_buffer_.Consume(event_hdr->size);
+      (*ring_buffer_).Consume(event_hdr->size);
       continue;  // keep looking for a sample
     }
 
     PERFETTO_DFATAL_OR_ELOG("Unsupported event type [%zu]",
                             static_cast<size_t>(event_hdr->type));
-    ring_buffer_.Consume(event_hdr->size);
+    (*ring_buffer_).Consume(event_hdr->size);
   }
 }
 
@@ -428,6 +485,11 @@ void EventReader::EnableEvents() {
 void EventReader::DisableEvents() {
   int ret = ioctl(perf_fd_.get(), PERF_EVENT_IOC_DISABLE);
   PERFETTO_CHECK(ret == 0);
+
+  // Stop ReadCounters by closing the perf file descriptor.
+  if (!ring_buffer_.has_value()) {
+    perf_fd_.reset();
+  }
 }
 
 }  // namespace profiling

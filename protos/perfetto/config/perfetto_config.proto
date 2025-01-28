@@ -1689,6 +1689,12 @@ message PerfEvents {
       // Prefer |frequency| by default, as it's easier to oversample with a
       // fixed period.
       uint64 period = 1;
+
+      // How often counting events should be read.
+      // If set, the data source will start counting mode and any sampling
+      // related fields will be ignored. Read methods will use a char-buffer
+      // with a read2() call, instead of using the ring buffer.
+      uint32 counting_period_ms = 6;
     }
 
     // Counting event to use as a timebase for the sampling.
