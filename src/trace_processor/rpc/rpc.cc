@@ -351,18 +351,19 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
         n.size = it->size();
         queries.push_back(n);
       }
-      auto* res = resp->set_analyze_structured_query_result();
       std::vector<AnalyzedStructuredQuery> results;
       base::Status status =
           trace_processor_->AnalyzeStructuredQueries(queries, &results);
+      auto* res = resp->set_analyze_structured_query_result();
       if (!status.ok()) {
         res->set_error(status.message());
       }
 
       for (const auto& r : results) {
-        res->add_results()->set_sql(r.sql);
+        auto* newRes = res->add_results();
+        newRes->set_sql(r.sql);
         for (const std::string& i : r.modules) {
-          res->add_results()->add_modules(i);
+          newRes->add_modules(i);
         }
       }
       resp.Send(rpc_response_fn_);
