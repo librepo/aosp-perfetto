@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "485cebc5_6b6ee267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-28T10:55:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I agree here. I believe that slices having property of `id \u003c numeric_limits\u003cuint32_t\u003e::max()` is an invariant. Slice is something that has `int32_t id, int64_t ts, int64_t dur` and both ts and dur maps to time in nanos. Changing this here feels to me like changing the API.",
+      "parentUuid": "a3cd35b9_9b0de33b",
+      "revId": "15c69bd3d85d7590b9197f209e3edd186654b6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d5dfd68_66ca7616",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
         "patchSetId": 1
