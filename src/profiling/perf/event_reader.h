@@ -24,7 +24,6 @@
 #include <optional>
 
 #include "perfetto/ext/base/scoped_file.h"
-#include "perfetto/ext/tracing/core/basic_types.h"
 #include "src/profiling/perf/common_types.h"
 #include "src/profiling/perf/event_config.h"
 
@@ -81,6 +80,9 @@ class EventReader {
   std::optional<ParsedSample> ReadUntilSample(
       std::function<void(uint64_t)> lost_events_callback);
 
+  // Use char buffer in counting mode.
+  std::optional<ParsedSample> ReadCounters();
+
   void EnableEvents();
   // Pauses the event counting, without invalidating existing samples.
   void DisableEvents();
@@ -100,7 +102,7 @@ class EventReader {
               perf_event_attr event_attr,
               base::ScopedFile perf_fd,
               std::vector<base::ScopedFile> followers_fds,
-              PerfRingBuffer ring_buffer);
+              std::optional<PerfRingBuffer> ring_buffer);
 
   ParsedSample ParseSampleRecord(uint32_t cpu, const char* record_start);
 
@@ -109,7 +111,7 @@ class EventReader {
   const perf_event_attr event_attr_;
   base::ScopedFile perf_fd_;
   std::vector<base::ScopedFile> follower_fds_;
-  PerfRingBuffer ring_buffer_;
+  std::optional<PerfRingBuffer> ring_buffer_;
 };
 
 }  // namespace profiling
