@@ -39,6 +39,29 @@
       },
       "revId": "3ea4754094fe7f47dade164d5a9b4b655100e8e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fde4ae_006accb3",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-28T19:06:58Z",
+      "side": 1,
+      "message": "nit: sibling for consistency with what we use below.",
+      "range": {
+        "startLine": 67,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "3ea4754094fe7f47dade164d5a9b4b655100e8e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
