@@ -39,6 +39,9 @@ message PerfEvents {
       // Prefer |frequency| by default, as it's easier to oversample with a
       // fixed period.
       uint64 period = 1;
+
+      // FIXME:
+      uint64 counting_period_ms = 6;
     }
 
     // Counting event to use as a timebase for the sampling.

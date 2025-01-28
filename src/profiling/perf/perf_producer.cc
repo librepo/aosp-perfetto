@@ -703,16 +703,23 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
   };
 
   for (uint64_t i = 0; i < max_samples; i++) {
-    std::optional<ParsedSample> sample =
-        reader->ReadUntilSample(records_lost_callback);
+    const EventConfig& event_config = ds->event_config;
+    std::optional<ParsedSample> sample;
+    if (event_config.counting_mode()) {
+      // FIXME: Unfortunately this never stops, unless we close the fd.
+      sample = reader->ReadCounters();
+    } else {
+      sample = reader->ReadUntilSample(records_lost_callback);
+    }
+
     if (!sample) {
       return false;  // caught up to the writer
     }
 
+    // FIXME: Both for counting mode and polling counters
     // Counter-only mode: skip the unwinding stage, serialise the sample
     // immediately.
-    const EventConfig& event_config = ds->event_config;
-    if (!event_config.sample_callstacks()) {
+    if (event_config.counting_mode() || !event_config.sample_callstacks()) {
       CompletedSample output;
       output.common = sample->common;
       EmitSample(ds_id, std::move(output));
