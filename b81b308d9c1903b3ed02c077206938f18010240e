@@ -26,6 +26,141 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca6c8c67_62f12ebf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-28T18:23:32Z",
+      "side": 1,
+      "message": "+1 plz. this wins the prize for the most cryptical commit message of the year 😊",
+      "parentUuid": "463f3a9c_5d39af84",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a94fc5c_b4488aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-28T18:23:32Z",
+      "side": 1,
+      "message": "lg with few minor comments",
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7fe84d_b1175d21",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-28T18:23:32Z",
+      "side": 1,
+      "message": "what does this do (can you comment?)",
+      "range": {
+        "startLine": 361,
+        "startChar": 27,
+        "endLine": 361,
+        "endChar": 34
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc52a24_de7b5a40",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-28T18:23:32Z",
+      "side": 1,
+      "message": "nit, casing in c++ is lower_with_under not camelCase, that\u0027s typescript\nalso c\u0027mon... naming. now you have `res`, `resp` and `new_res`. \nFeels like https://www.youtube.com/watch?v\u003dyP-OvorryAU  :D",
+      "range": {
+        "startLine": 363,
+        "startChar": 14,
+        "endLine": 363,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac046e56_87dfd781",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "      auto* result \u003d resp-\u003eset_analyze_structured_query_result();\n"
+            },
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 359,
+                "startChar": 0,
+                "endLine": 360,
+                "endChar": 0
+              },
+              "replacement": "        result-\u003eset_error(status.message());\n"
+            },
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 363,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "        auto* new_result \u003d result-\u003eadd_results();\n        new_result-\u003eset_sql(r.sql);\n"
+            },
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 367,
+                "endChar": 0
+              },
+              "replacement": "          new_result-\u003eadd_modules(i);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77ccd9de_3107be1b",
         "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
         "patchSetId": 3
@@ -61,6 +196,30 @@
           ]
         }
       ],
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3264b3e_d75187ea",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-28T18:23:32Z",
+      "side": 1,
+      "message": "I think this can be just `lastRes.modules ?? []`",
+      "parentUuid": "77ccd9de_3107be1b",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 52
+      },
       "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
