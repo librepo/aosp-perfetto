@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e52a56_7a12dc57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-01-28T02:45:56Z",
+      "side": 1,
+      "message": "Adding another reviewer since Lalit is marked OOO until mid Feb",
+      "revId": "e1d6c7c7c60bcb78c080ba639148c7730269ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
