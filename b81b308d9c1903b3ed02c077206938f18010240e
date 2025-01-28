@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463f3a9c_5d39af84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-28T16:25:13Z",
+      "side": 1,
+      "message": "Could you expand on this commit message a little?",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ccd9de_3107be1b",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-28T16:25:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this check is required. The previous `lastRes.modules` will check it\u0027s not null or undefined",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6d484b5_9ee153fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "  const modules: string[] \u003d lastRes.modules || [];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
