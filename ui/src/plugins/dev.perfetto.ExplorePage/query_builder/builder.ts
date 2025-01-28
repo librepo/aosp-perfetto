@@ -18,7 +18,7 @@ import {PageWithTraceAttrs} from '../../../public/page';
 import {Button} from '../../../widgets/button';
 import {SqlModules, SqlTable} from '../../dev.perfetto.SqlModules/sql_modules';
 import {ColumnControllerRows} from './column_controller';
-import {QueryNode, StdlibTableState} from '../query_state';
+import {QueryNode} from '../query_state';
 import {JoinState, QueryBuilderJoin} from './operations/join';
 import {Intent} from '../../../widgets/common';
 import {showModal} from '../../../widgets/modal';
@@ -27,6 +27,12 @@ import {MenuItem, PopupMenu} from '../../../widgets/menu';
 import {getLastFinishedNode} from '../query_state';
 import protos from '../../../protos';
 import {AsyncLimiter} from '../../../base/async_limiter';
+import {TextInput} from '../../../widgets/text_input';
+import {
+  StdlibTableState,
+  SimpleSlicesAttrs,
+  SimpleSlicesState,
+} from './source_nodes';
 
 export interface QueryBuilderTable {
   name: string;
@@ -38,7 +44,7 @@ export interface QueryBuilderTable {
 export interface QueryBuilderAttrs extends PageWithTraceAttrs {
   readonly sqlModules: SqlModules;
   readonly rootNode?: QueryNode;
-  readonly onQueryNodeCreated: (node: QueryNode) => void;
+  readonly onRootNodeCreated: (node: QueryNode) => void;
 }
 
 export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
@@ -79,12 +85,23 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
             if (sqlTable === undefined) {
               return;
             }
-            attrs.onQueryNodeCreated(new StdlibTableState(sqlTable));
+            attrs.onRootNodeCreated(new StdlibTableState(sqlTable));
           },
         }),
-        m(MenuItem, {label: 'Slices', disabled: true}),
-        m(MenuItem, {label: 'SQL', disabled: true}),
+        m(MenuItem, {
+          label: 'Slices',
+          onclick: () => {
+            const sliceAttrs: SimpleSlicesAttrs = {};
+            simpleSlicesModal(sliceAttrs, () => {
+              const newSlices = new SimpleSlicesState(sliceAttrs);
+              if (newSlices.validate()) {
+                attrs.onRootNodeCreated(new SimpleSlicesState(sliceAttrs));
+              }
+            });
+          },
+        }),
         m(MenuItem, {label: 'Interval intersect', disabled: true}),
+        m(MenuItem, {label: 'SQL', disabled: true}),
       );
     }
 
@@ -136,6 +153,37 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
 
       showModal({
         title: `JOIN`,
+        buttons: [
+          {
+            text: 'Add node',
+            action: f,
+          },
+        ],
+        content,
+      });
+    }
+
+    function simpleSlicesModal(slicesAttrs: SimpleSlicesAttrs, f: () => void) {
+      function Operations() {
+        return {
+          view: () => {
+            return m(TextInput, {
+              type: 'string',
+              oninput: (e: KeyboardEvent) => {
+                if (!e.target) return;
+                slicesAttrs.slice_name = (
+                  e.target as HTMLInputElement
+                ).value.trim();
+              },
+            });
+          },
+        };
+      }
+
+      const content = () => m(Operations);
+
+      showModal({
+        title: `Slices source`,
         buttons: [
           {
             text: 'Add node',
