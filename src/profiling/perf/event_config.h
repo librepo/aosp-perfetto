@@ -125,6 +125,11 @@ class EventConfig {
       std::optional<ProcessSharding> process_sharding,
       tracepoint_id_fn_t tracepoint_id_lookup);
 
+  static std::optional<EventConfig> CreateCountingModeConfig(
+      const protos::gen::PerfEventConfig& pb_config,
+      const DataSourceConfig& raw_ds_config,
+      tracepoint_id_fn_t tracepoint_id_lookup);
+
   uint32_t ring_buffer_pages() const { return ring_buffer_pages_; }
   uint32_t read_tick_period_ms() const { return read_tick_period_ms_; }
   uint64_t samples_per_tick_limit() const { return samples_per_tick_limit_; }
@@ -159,6 +164,9 @@ class EventConfig {
   const std::vector<std::string>& target_installed_by() const {
     return target_installed_by_;
   }
+
+  bool counting_mode() const { return counting_mode_; }
+
   const DataSourceConfig& raw_ds_config() const { return raw_ds_config_; }
 
  private:
@@ -179,7 +187,9 @@ class EventConfig {
               uint32_t remote_descriptor_timeout_ms,
               uint32_t unwind_state_clear_period_ms,
               uint64_t max_enqueued_footprint_bytes,
-              std::vector<std::string> target_installed_by);
+              std::vector<std::string> target_installed_by,
+              // TODO:
+              bool counting_mode);
 
   // Parameter struct for the timebase perf_event_open syscall.
   perf_event_attr perf_event_attr_ = {};
@@ -228,6 +238,9 @@ class EventConfig {
   // * "@product": installed on the product partition
   // * "@null": sideloaded
   const std::vector<std::string> target_installed_by_;
+
+  // TODO: description
+  const bool counting_mode_;
 
   // The raw data source config, as a pbzero-generated C++ class.
   const DataSourceConfig raw_ds_config_;
