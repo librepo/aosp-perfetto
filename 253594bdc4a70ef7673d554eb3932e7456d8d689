@@ -40,6 +40,30 @@
       ],
       "revId": "253594bdc4a70ef7673d554eb3932e7456d8d689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf8cbd5_2fc535f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-01-28T02:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362cbd22_f9cf6a40",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "253594bdc4a70ef7673d554eb3932e7456d8d689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
