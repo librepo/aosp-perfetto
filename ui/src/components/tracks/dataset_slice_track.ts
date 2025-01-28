@@ -36,6 +36,8 @@ import {
   SLICE_FLAGS_INSTANT,
   SliceLayout,
 } from './base_slice_track';
+import {createPerfettoTable} from '../../trace_processor/sql_utils';
+import {uuidv4Sql} from '../../base/uuid';
 
 export interface DatasetSliceTrackAttrs<T extends DatasetSchema> {
   /**
@@ -177,8 +179,10 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
   SliceWithRow<T>,
   BaseRow & T
 > {
-  protected readonly sqlSource: string;
   readonly rootTableName?: string;
+
+  private readonly sqlSource: string;
+  private readonly renderableEventsTableName = `renderable_events_${uuidv4Sql()}`;
 
   constructor(private readonly attrs: DatasetSliceTrackAttrs<T>) {
     super(
@@ -199,6 +203,16 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
     this.sqlSource =
       queryGenerator?.(dataset) ?? this.generateRenderQuery(dataset);
     this.rootTableName = attrs.rootTableName;
+  }
+
+  override async onInit() {
+    // Materialize the sqlSource query into a perfetto table to improve
+    // performance.
+    return await createPerfettoTable(
+      this.trace.engine,
+      this.renderableEventsTableName,
+      this.sqlSource,
+    );
   }
 
   rowToSlice(row: BaseRow & T): SliceWithRow<T> {
@@ -259,7 +273,7 @@ export class DatasetSliceTrack<T extends ROW_SCHEMA> extends BaseSliceTrack<
   }
 
   getSqlSource(): string {
-    return this.sqlSource;
+    return this.renderableEventsTableName;
   }
 
   getDataset() {
