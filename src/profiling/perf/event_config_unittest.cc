@@ -233,7 +233,7 @@ TEST(EventConfigTest, ParseTargetfilter) {
   }
 }
 
-TEST(EventConfigTest, CounterOnlyModeDetection) {
+TEST(EventConfigTest, CounterOnlySamplingModeDetection) {
   {  // hardware counter:
     protos::gen::PerfEventConfig cfg;
     auto* mutable_timebase = cfg.mutable_timebase();
@@ -248,6 +248,7 @@ TEST(EventConfigTest, CounterOnlyModeDetection) {
     EXPECT_EQ(event_config->perf_attr()->sample_type &
                   (PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER),
               0u);
+    EXPECT_EQ(event_config->counting_mode(), false);
   }
   {  // software counter:
     protos::gen::PerfEventConfig cfg;
@@ -263,6 +264,24 @@ TEST(EventConfigTest, CounterOnlyModeDetection) {
     EXPECT_EQ(event_config->perf_attr()->sample_type &
                   (PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER),
               0u);
+  }
+}
+
+TEST(EventConfigTest, CountingModeDetection) {
+  {
+    protos::gen::PerfEventConfig cfg;
+    auto* mutable_timebase = cfg.mutable_timebase();
+    mutable_timebase->set_counter(protos::gen::PerfEvents::HW_CPU_CYCLES);
+    mutable_timebase->set_counting_period_ms(200);
+
+    std::optional<EventConfig> event_config = CreateEventConfig(cfg);
+
+    ASSERT_TRUE(event_config.has_value());
+    EXPECT_TRUE(event_config->counting_mode());
+    EXPECT_EQ(event_config->read_tick_period_ms(), 200u);
+    EXPECT_EQ(event_config->samples_per_tick_limit(), 1u);
+    EXPECT_EQ(event_config->perf_attr()->type, PERF_TYPE_HARDWARE);
+    EXPECT_EQ(event_config->perf_attr()->config, PERF_COUNT_HW_CPU_CYCLES);
   }
 }
 
