@@ -16,6 +16,47 @@
       "message": "Is this even true or does it depend on the platform and user configuration?",
       "revId": "b857d2734f3c5a15525afce831d5cef956e850fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9c9fc7_f6b5d20d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-29T12:43:02Z",
+      "side": 1,
+      "message": "It depends not on platform but on TraceConfig.",
+      "parentUuid": "76074df6_448cf9bb",
+      "revId": "b857d2734f3c5a15525afce831d5cef956e850fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb28d01_9f09a68b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-29T12:43:02Z",
+      "side": 1,
+      "message": "this is not an accurate statement necessarily. It depends on the value of primary_trace_clock [1]. I would leave it just at \"This is often the value of a monotonic counter since device boot so is only meaningful in the context of this trace\".\n\n[1] https://perfetto.dev/docs/reference/trace-config-proto#TraceConfig.BuiltinDataSource",
+      "range": {
+        "startLine": 45,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "b857d2734f3c5a15525afce831d5cef956e850fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
