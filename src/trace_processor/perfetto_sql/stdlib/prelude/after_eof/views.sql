@@ -41,9 +41,12 @@ FROM __intrinsic_counter;
 CREATE PERFETTO VIEW slice(
   -- The id of the slice.
   id ID,
-  -- The timestamp at the start of the slice.
+  -- The timestamp at the start of the slice. The value and unit depend on the
+  -- `primary_trace_clock` selected in TraceConfig but should be in nanoseconds
+  -- by default for most platforms. This is often the value of a monotonic
+  -- counter since device boot so is only meaningful in the context of a trace.
   ts TIMESTAMP,
-  -- The duration of the slice.
+  -- The duration of the slice. See comment in `ts` about units.
   dur DURATION,
   -- The id of the track this slice is located on.
   track_id JOINID(track.id),
