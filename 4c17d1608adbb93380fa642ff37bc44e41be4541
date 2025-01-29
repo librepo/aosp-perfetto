@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d083cb81_0f8e6920",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-29T15:27:27Z",
+      "side": 1,
+      "message": "Meganit: ws",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "487f6736_78116958",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/generator/structured_query_generator_unittest.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "        SELECT id, ts, dur\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c17d1608adbb93380fa642ff37bc44e41be4541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
