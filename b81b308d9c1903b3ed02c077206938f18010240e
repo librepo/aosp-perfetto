@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b45cba3_26e76cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T11:27:48Z",
+      "side": 1,
+      "message": "Uh, I didn\u0027t change the name of the commit. Ehh, sorry for that.",
+      "parentUuid": "ca6c8c67_62f12ebf",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a94fc5c_b4488aaa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -78,6 +102,30 @@
       "writtenOn": "2025-01-28T18:23:32Z",
       "side": 1,
       "message": "what does this do (can you comment?)",
+      "range": {
+        "startLine": 361,
+        "startChar": 27,
+        "endLine": 361,
+        "endChar": 34
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4e2dae_c9eb5056",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T11:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7fe84d_b1175d21",
       "range": {
         "startLine": 361,
         "startChar": 27,
@@ -159,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "612be271_131f665c",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T11:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc52a24_de7b5a40",
+      "range": {
+        "startLine": 363,
+        "startChar": 14,
+        "endLine": 363,
+        "endChar": 20
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77ccd9de_3107be1b",
@@ -214,6 +286,30 @@
       "side": 1,
       "message": "I think this can be just `lastRes.modules ?? []`",
       "parentUuid": "77ccd9de_3107be1b",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 52
+      },
+      "revId": "b81b308d9c1903b3ed02c077206938f18010240e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45474599_8cbea700",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T11:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3264b3e_d75187ea",
       "range": {
         "startLine": 208,
         "startChar": 23,
