@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d8e753_d644b03f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3528fc6_daf2adf3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 336
+      },
+      "revId": "d7cbc243ef1cd81eeb0c60383dff40b3104e439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c897c76_3b7ecd87",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "d7cbc243ef1cd81eeb0c60383dff40b3104e439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3248d66_9eed99c2",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-29T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c897c76_3b7ecd87",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 27
+      },
       "revId": "d7cbc243ef1cd81eeb0c60383dff40b3104e439a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
