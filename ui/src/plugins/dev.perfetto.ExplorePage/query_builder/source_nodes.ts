@@ -185,3 +185,111 @@ export class SimpleSlicesState implements QueryNode {
     this.columns = cols.map((c) => new ColumnControllerRows(c));
   }
 }
+
+export class SqlSourceState implements QueryNode {
+  type: NodeType = NodeType.kSqlSource;
+  prevNode = undefined;
+  nextNode?: QueryNode;
+  finished: boolean = true;
+
+  dataName: string = 'Simple slices';
+  columns: ColumnControllerRows[];
+
+  attrs: SimpleSlicesAttrs;
+
+  validate(): boolean {
+    return (
+      this.attrs.slice_name !== undefined ||
+      this.attrs.process_name !== undefined ||
+      this.attrs.thread_name !== undefined ||
+      this.attrs.track_name !== undefined
+    );
+  }
+  getTitle(): string {
+    return `Simple slices`;
+  }
+  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
+    if (!this.validate()) return;
+
+    const sq = new protos.PerfettoSqlStructuredQuery();
+    sq.id = `simple_slices_source`;
+    const ss = new protos.PerfettoSqlStructuredQuery.SimpleSlices();
+
+    if (this.attrs.slice_name) ss.sliceNameGlob = this.attrs.slice_name;
+    if (this.attrs.thread_name) ss.threadNameGlob = this.attrs.thread_name;
+    if (this.attrs.process_name) ss.processNameGlob = this.attrs.process_name;
+    if (this.attrs.track_name) ss.trackNameGlob = this.attrs.track_name;
+
+    sq.simpleSlices = ss;
+
+    const selectedColumns: protos.PerfettoSqlStructuredQuery.SelectColumn[] =
+      [];
+    for (const c of this.columns.filter((c) => c.checked)) {
+      const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
+      newC.columnName = c.column.name;
+      if (c.alias) {
+        newC.alias = c.alias;
+      }
+      selectedColumns.push(newC);
+    }
+    sq.selectColumns = selectedColumns;
+    return sq;
+  }
+
+  constructor(attrs: SimpleSlicesAttrs) {
+    this.attrs = attrs;
+    const cols: SqlColumn[] = [
+      {
+        name: 'id',
+        type: {
+          name: 'ID(slice.id)',
+          shortName: 'id',
+          tableAndColumn: new TableAndColumnImpl('string', 'id'),
+        },
+      },
+      {
+        name: 'ts',
+        type: {
+          name: 'TIMESTAMP',
+          shortName: 'TIMESTAMP',
+        },
+      },
+      {
+        name: 'dur',
+        type: {
+          name: 'DURATION',
+          shortName: 'DURATION',
+        },
+      },
+      {
+        name: 'slice_name',
+        type: {
+          name: 'STRING',
+          shortName: 'STRING',
+        },
+      },
+      {
+        name: 'thread_name',
+        type: {
+          name: 'STRING',
+          shortName: 'STRING',
+        },
+      },
+      {
+        name: 'process_name',
+        type: {
+          name: 'STRING',
+          shortName: 'STRING',
+        },
+      },
+      {
+        name: 'track_name',
+        type: {
+          name: 'STRING',
+          shortName: 'STRING',
+        },
+      },
+    ];
+    this.columns = cols.map((c) => new ColumnControllerRows(c));
+  }
+}

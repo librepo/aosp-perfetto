@@ -20,6 +20,7 @@ export enum NodeType {
   // Sources
   kStdlibTable,
   kSimpleSlices,
+  kSqlSource,
 
   // Operations
   kJoinOperator,

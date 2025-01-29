@@ -177,7 +177,7 @@ TEST(StructuredQueryGeneratorTest, SqlSource) {
   ASSERT_THAT(res, EqualsIgnoringWhitespace(R"(
     WITH sq_0 AS (
       SELECT * FROM (
-        SELECT id, ts, dur 
+        SELECT id, ts, dur
         FROM (SELECT id, ts, dur FROM slice)
       )
     )
@@ -201,7 +201,7 @@ TEST(StructuredQueryGeneratorTest, SqlSourceWithPreamble) {
   ASSERT_THAT(res, EqualsIgnoringWhitespace(R"(
     WITH sq_0 AS (
       SELECT * FROM (
-        SELECT id, ts, dur 
+        SELECT id, ts, dur
         FROM (SELECT id, ts, dur FROM slice)
       )
     )
