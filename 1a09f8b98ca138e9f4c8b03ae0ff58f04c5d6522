@@ -16,6 +16,47 @@
       "message": "Thanks!",
       "revId": "1a09f8b98ca138e9f4c8b03ae0ff58f04c5d6522",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d08c6d_eb2b2e79",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-01-29T13:09:27Z",
+      "side": 1,
+      "message": "It\u0027s just the value which depends on `primary_trace_clock`. The unit should always be ns regardless.",
+      "range": {
+        "startLine": 44,
+        "startChar": 56,
+        "endLine": 45,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a9cdfa4_dec9a1b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  -- The timestamp at the start of the slice. The value depends on the\n  -- `primary_trace_clock` selected in TraceConfig. This is often the value of a\n  -- monotonic counter since device boot so is only meaningful in the context of\n  -- a trace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1a09f8b98ca138e9f4c8b03ae0ff58f04c5d6522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
