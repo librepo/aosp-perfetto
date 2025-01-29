@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76074df6_448cf9bb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-01-29T12:35:22Z",
+      "side": 1,
+      "message": "Is this even true or does it depend on the platform and user configuration?",
+      "revId": "b857d2734f3c5a15525afce831d5cef956e850fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
