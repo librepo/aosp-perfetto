@@ -41,9 +41,11 @@ FROM __intrinsic_counter;
 CREATE PERFETTO VIEW slice(
   -- The id of the slice.
   id ID,
-  -- The timestamp at the start of the slice.
+  -- The timestamp at the start of the slice. This is a nanosecond counter that
+  -- can be used to compute time differences, but it cannot be converted to an
+  -- an actual date.
   ts TIMESTAMP,
-  -- The duration of the slice.
+  -- The duration of the slice, in nanoseconds.
   dur DURATION,
   -- The id of the track this slice is located on.
   track_id JOINID(track.id),

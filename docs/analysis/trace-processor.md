@@ -61,7 +61,8 @@ used in the rest of documentation.
 
 In the most general sense, a trace is simply a collection of timestamped
 "events". Events can have associated metadata and context which allows them to
-be interpreted and analyzed.
+be interpreted and analyzed. Timestamps are in nanoseconds unless stated
+otherwise.
 
 Events form the foundation of trace processor and are one of two types: slices
 and counters.
