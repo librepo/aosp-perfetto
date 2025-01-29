@@ -77,6 +77,30 @@
       ],
       "revId": "e1d6c7c7c60bcb78c080ba639148c7730269ff55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d4f0b9_79548f0e",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-01-29T23:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1859b25a_0677ec85",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "e1d6c7c7c60bcb78c080ba639148c7730269ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
