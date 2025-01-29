@@ -16,6 +16,67 @@
       "message": "Adding another reviewer since Lalit is marked OOO until mid Feb",
       "revId": "e1d6c7c7c60bcb78c080ba639148c7730269ff55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1859b25a_0677ec85",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-29T14:26:19Z",
+      "side": 1,
+      "message": "I think the CI is failing because you\u0027re getting this group regardless of whether you have any tracks to put in it. getting the group also adds it to the default workspace so it\u0027s getting added empty.\n\nI\u0027d create your group and perCpuGroup, and run this code if either of them have children.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d6c76b6_f9a9e972",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "      const cpuGroup \u003d ctx.plugins\n        .getPlugin(StandardGroupsPlugin)\n        .getOrCreateStandardGroup(ctx.workspace, \u0027CPU\u0027);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    // if (perCpuGroup.hasChildren) {\n    //   cpuGroup.addChildInOrder(perCpuGroup);\n    // }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1d6c7c7c60bcb78c080ba639148c7730269ff55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
