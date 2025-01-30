@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c73c7b_3dd5c0c6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/screen_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-30T12:01:37Z",
+      "side": 1,
+      "message": "Please use TRACE_START() to make it more similar to the below case",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "0f3cb976ed8df525b40da05c441a26691c4bc5a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
