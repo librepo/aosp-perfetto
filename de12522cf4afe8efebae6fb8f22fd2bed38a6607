@@ -1,0 +1,132 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f39a9e6_b4c1e6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T11:41:56Z",
+      "side": 1,
+      "message": "+2 with one comment (I don\u0027t feel super super strongly about it, use your judgement)",
+      "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4101d6d1_0cc4f875",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T11:41:56Z",
+      "side": 1,
+      "message": "is there any chance we could return a boolean or a Result() from addChild/Etc.\nI\u0027m not a huge fan of exceptions: \n1. in general (they are also discouraged by any Google style guide for any language I know)\n2. Specifically in typescript.\n\nThe problem of exceptions in TS is that they are a really hard to use properly.\nThey are not polymorphic (you cannot do `catch (e: SpecificType)`, so if somebody introduces a bug anywhere in workspace.ts this will swallow it silently.",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d70baa71_9ad38982",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "import {showModal} from \u0027../../widgets/modal\u0027;\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    function showTrackMoveErrorModal(message: string) {\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "        content: message,\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "        onMoveBefore: (nodeId: string, success: boolean) \u003d\u003e {\n          if (!success) {\n            showTrackMoveErrorModal(\n              `Failed to move track before ${nodeId}: ${nodeId} not found`,\n            );\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "        onMoveInside: (nodeId: string, success: boolean) \u003d\u003e {\n          if (!success) {\n            showTrackMoveErrorModal(\n              `Failed to move track inside ${nodeId}: ${nodeId} not found`,\n            );\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "        onMoveAfter: (nodeId: string, success: boolean) \u003d\u003e {\n          if (!success) {\n            showTrackMoveErrorModal(\n              `Failed to move track after ${nodeId}: ${nodeId} not found`,\n            );\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page/track_view.ts",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "        onMoveError: (message: string) \u003d\u003e {\n          showTrackMoveErrorModal(message);\n        },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
