@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e814d73_10afa760",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T18:44:19Z",
+      "side": 1,
+      "message": "2 things:\n\n1. I would probably wrap this in a  function with a static local initializer, so you pay the cost of looking up the property only once (precisely how AI suggested)\n\n\n2. Does this need to be a persist user-settable property? This feels a sys property that should be set in the system image via the build system? (if there are good reasons for this being changeable, fine)",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 231,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cdf521b5_9bcec09c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "\nbool IsQNXHypervisor() {\n  static bool is_qnx_hypervisor \u003d [] {\n    return base::GetAndroidProp(\"persist.traced.hypervisor\") \u003d\u003d \"qnx\";\n  }();\n  return is_qnx_hypervisor;\n}\n"
+            },
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "      if (IsQNXHypervisor()) {\n"
+            },
+            {
+              "path": "src/base/unix_socket.cc",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 490,
+                "endChar": 0
+              },
+              "replacement": "  bool is_blocking_call \u003d IsQNXHypervisor() \u0026\u0026 family_ \u003d\u003d SockFamily::kVsock;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca637b5b5f72d8f985156f6cb6c1b487abc63969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad2ea4a_e1c31e74",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T18:44:19Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 487,
+        "startChar": 3,
+        "endLine": 489,
+        "endChar": 28
+      },
+      "revId": "ca637b5b5f72d8f985156f6cb6c1b487abc63969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
