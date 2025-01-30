@@ -151,6 +151,30 @@
       },
       "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3ef250_876fb656",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-30T12:36:52Z",
+      "side": 1,
+      "message": "Done in the latest patch.",
+      "parentUuid": "dfc1bcd1_f00d3432",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 17
+      },
+      "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
