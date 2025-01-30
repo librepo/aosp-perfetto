@@ -29,8 +29,9 @@ class BlockingCallMetricHandler implements MetricHandler {
    * @returns {BlockingCallMetricData | undefined} Parsed data or undefined if no match.
    */
   public match(metricKey: string): BlockingCallMetricData | undefined {
+    // Regex matches blocking call pattern for both legacy and the new per-frame metric.
     const matcher =
-      /perfetto_android_blocking_call-cuj-name-(?<process>.*)-name-(?<cujName>.*)-blocking_calls-name-(?<blockingCallName>([^\-]*))-(?<aggregation>.*)/;
+      /perfetto_android_blocking_call(?:_per_frame)?-cuj-name-(?<process>.*)-name-(?<cujName>.*)-blocking_calls-name-(?<blockingCallName>([^\-]*))-(?<aggregation>.*)/;
     const match = matcher.exec(metricKey);
     if (!match?.groups) {
       return undefined;
