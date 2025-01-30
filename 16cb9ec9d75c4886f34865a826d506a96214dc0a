@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea09b05_ea369c04",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-30T14:57:42Z",
+      "side": 1,
+      "message": "Maybe show track query or sth. Track query doesn\u0027t tell me what will happen. Maybe I will query the track?",
+      "range": {
+        "startLine": 647,
+        "startChar": 17,
+        "endLine": 647,
+        "endChar": 28
+      },
+      "revId": "16cb9ec9d75c4886f34865a826d506a96214dc0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
