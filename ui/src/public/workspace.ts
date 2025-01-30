@@ -240,7 +240,6 @@ export class TrackNode {
    */
   expand(): void {
     this._collapsed = false;
-    this.fireOnChangeListener();
   }
 
   /**
@@ -249,7 +248,6 @@ export class TrackNode {
    */
   collapse(): void {
     this._collapsed = true;
-    this.fireOnChangeListener();
   }
 
   /**
@@ -257,7 +255,6 @@ export class TrackNode {
    */
   toggleCollapsed(): void {
     this._collapsed = !this._collapsed;
-    this.fireOnChangeListener();
   }
 
   /**
@@ -291,10 +288,6 @@ export class TrackNode {
       parent = parent.parent;
     }
     return fullPath;
-  }
-
-  protected fireOnChangeListener(): void {
-    this.workspace?.onchange(this.workspace);
   }
 
   /**
@@ -340,7 +333,6 @@ export class TrackNode {
   addChildLast(child: TrackNode): void {
     this.adopt(child);
     this._children.push(child);
-    this.fireOnChangeListener();
   }
 
   /**
@@ -351,7 +343,6 @@ export class TrackNode {
   addChildFirst(child: TrackNode): void {
     this.adopt(child);
     this._children.unshift(child);
-    this.fireOnChangeListener();
   }
 
   /**
@@ -370,7 +361,6 @@ export class TrackNode {
 
     const indexOfReference = this.children.indexOf(referenceNode);
     this._children.splice(indexOfReference, 0, child);
-    this.fireOnChangeListener();
   }
 
   /**
@@ -389,7 +379,6 @@ export class TrackNode {
 
     const indexOfReference = this.children.indexOf(referenceNode);
     this._children.splice(indexOfReference + 1, 0, child);
-    this.fireOnChangeListener();
   }
 
   /**
@@ -402,7 +391,6 @@ export class TrackNode {
     child._parent = undefined;
     this.removeFromIndex(child);
     this.propagateRemoval(child);
-    this.fireOnChangeListener();
   }
 
   /**
@@ -437,7 +425,6 @@ export class TrackNode {
   clear(): void {
     this._children = [];
     this.tracksById.clear();
-    this.fireOnChangeListener();
   }
 
   /**
@@ -481,6 +468,12 @@ export class TrackNode {
   }
 
   private adopt(child: TrackNode): void {
+    if (child === this || child.getTrackById(this.id)) {
+      throw new Error(
+        'Cannot move track into itself or one of its descendants',
+      );
+    }
+
     if (child.parent) {
       child.parent.removeChild(child);
     }
@@ -534,7 +527,7 @@ export class TrackNode {
 export class Workspace {
   public title = '<untitled-workspace>';
   public readonly id: string;
-  onchange: (w: Workspace) => void = () => {};
+  public userEditable: boolean = true;
 
   // Dummy node to contain the pinned tracks
   public readonly pinnedTracksNode = new TrackNode();
