@@ -106,7 +106,7 @@ static int RelayServiceMain(int argc, char** argv) {
     }
   }
 
-  if (!GetRelaySocket()) {
+  if (GetRelaySocket().empty()) {
     PrintUsage(argv[0]);
     return 1;
   }
@@ -131,7 +131,7 @@ static int RelayServiceMain(int argc, char** argv) {
     if (opt_fd.has_value())
       producer_fd.reset(*opt_fd);
 
-    svc->Start(std::move(producer_fd), GetRelaySocket());
+    svc->Start(std::move(producer_fd), std::move(GetRelaySocket()));
 #endif
   } else {
     auto listen_socket = GetProducerSocket();
@@ -146,7 +146,7 @@ static int RelayServiceMain(int argc, char** argv) {
       }
     }
 
-    svc->Start(listen_socket, GetRelaySocket());
+    svc->Start(listen_socket, std::move(GetRelaySocket()));
   }
 
   // Set the CPU limit and start the watchdog running. The memory limit will
@@ -158,7 +158,7 @@ static int RelayServiceMain(int argc, char** argv) {
   watchdog->Start();
 
   PERFETTO_ILOG("Started traced_relay, listening on %s, forwarding to %s",
-                GetProducerSocket(), GetRelaySocket());
+                GetProducerSocket(), GetRelaySocket().c_str());
 
   task_runner.Run();
   return 0;
