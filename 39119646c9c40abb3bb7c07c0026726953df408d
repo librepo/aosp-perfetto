@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aacc4a2_ad0c057f",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T17:39:28Z",
+      "side": 1,
+      "message": "you don\u0027t need std::move() on functions return values. \nIt\u0027s actually more harmful (yay c++)\nsee https://devblogs.microsoft.com/oldnewthing/20231124-00/?p\u003d109059#:~:text\u003dAdding%20a%20std%3A%3Amove,as%20the%20function%20return%20value.",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "894fcaa2_e275992a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced_relay/relay_service_main.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    svc-\u003eStart(std::move(producer_fd), GetRelaySocket());\n"
+            },
+            {
+              "path": "src/traced_relay/relay_service_main.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    svc-\u003eStart(listen_socket, GetRelaySocket());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f310d1c6_cb02f0f9",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T17:39:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 29,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fc6f66_6571b112",
+        "filename": "traced_relay.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T17:39:28Z",
+      "side": 1,
+      "message": "small nit: copyright header missing. I don\u0027t care because this is technically not code, but some bot might complain and prevent landing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71395fe_67f1f2f2",
+        "filename": "traced_relay.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T17:39:28Z",
+      "side": 1,
+      "message": "I would not use a persist property here, because this rule creates a race with the one in perfetto.rc that does\n\n```\non property:persist.traced.enable\u003d1\n    start traced\n    start traced_probes\n```\n\nIf you assume now both persist properties (traced.enable and traced_relay.enable) are \u003d 1, depending on the evluation order of init, you might get traced or traced_relay",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
