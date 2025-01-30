@@ -127,6 +127,30 @@
       ],
       "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc1bcd1_f00d3432",
+        "filename": "ui/src/frontend/viewer_page/track_view.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-30T12:09:06Z",
+      "side": 1,
+      "message": "Ah interesting, I was on the fence about using exceptions here.\n\nI agree in general exceptions aren\u0027t great in JS (especially TS), and in general I\u0027ve avoided using them.\n\nI actually started attempting to use Result\u003cT\u003e for this but it ended up being a bunch more code so I just gave up and reverting to using exceptions. I ended up with a bunch more boilerplate code to exit early in the error case in various TrackNode methods, so exceptions were actually worked quite well here.\n\nI\u0027d be happy to switch to it and just suffer the extra boilerplate code though, if we want to shift towards avoiding exceptions as much as possible in the UI codebase, which I\u0027m all for\n\nI think it would be nice to have a default value for T in Result\u003cT\u003e - something like undefined or void (though I don\u0027t think void works in this case). Just so we can use it for when we have nothing meaningful to return on success, we just want to convey success or error + reason.",
+      "parentUuid": "4101d6d1_0cc4f875",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 17
+      },
+      "revId": "de12522cf4afe8efebae6fb8f22fd2bed38a6607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
