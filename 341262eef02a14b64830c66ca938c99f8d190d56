@@ -1,5 +1,64 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e19514_5f53c782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T13:00:49Z",
+      "side": 1,
+      "message": "No need to change this as it\u0027s not a fastpath, but a note for the future.\nGenerally there are very few reasons why one would use push_back... mostly related to documenting an explicit copy. BUt in those cases I prefer a good old \"// copy happens here\", because push_back can look accidental (like in this case)",
+      "revId": "341262eef02a14b64830c66ca938c99f8d190d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6af81c_e83ad64e",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-01-30T13:00:49Z",
+      "side": 1,
+      "message": "emplace_back here would have avoided an unnecessary copy.",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3ca44cc_8b4c544e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "    cols.emplace_back(it-\u003eas_std_string());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "341262eef02a14b64830c66ca938c99f8d190d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
