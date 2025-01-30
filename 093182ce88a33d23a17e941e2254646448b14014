@@ -40,6 +40,30 @@
       ],
       "revId": "093182ce88a33d23a17e941e2254646448b14014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5209fa_27c794a4",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-01-30T20:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8f7fe9_d857e5f5",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 388,
+        "endChar": 16
+      },
+      "revId": "093182ce88a33d23a17e941e2254646448b14014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
