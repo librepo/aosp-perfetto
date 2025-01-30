@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b4c8b7_e4663ae2",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2025-01-30T13:43:07Z",
+      "side": 1,
+      "message": "nit : Wouldnt call the existing blocking call metric legacy, as I dont think there are plans to remove that metric. \n\nAnd instead of this comment, can update the function doc above as :\n\" Matches metric key for blocking call and per-frame blocking call metrics \u0026 ...\"\n\nand regex example for the BlockingCallMetricData struct in utils can be updated.",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 81
+      },
+      "revId": "fe9adec8bcfd43a46e60604a1319533282fdd742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
