@@ -22,6 +22,30 @@
       },
       "revId": "fe9adec8bcfd43a46e60604a1319533282fdd742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e70a0e8_c1e7a436",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2025-01-30T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b4c8b7_e4663ae2",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 81
+      },
+      "revId": "fe9adec8bcfd43a46e60604a1319533282fdd742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
