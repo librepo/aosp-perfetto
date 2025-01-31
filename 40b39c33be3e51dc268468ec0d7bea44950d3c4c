@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4e8b1a_01af5294",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-31T10:40:46Z",
+      "side": 1,
+      "message": "Nit: I think this needs formatting possibly? Please run `ui/format-sources`",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "40b39c33be3e51dc268468ec0d7bea44950d3c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
