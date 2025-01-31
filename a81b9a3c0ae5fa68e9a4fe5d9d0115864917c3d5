@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae5fa4a_874afbed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-31T19:14:25Z",
+      "side": 1,
+      "message": "LGTM and I can confirm it works 😊 Thanks a lot!",
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e8eb09_61ca6812",
+        "filename": "src/trace_processor/containers/interval_intersector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-31T19:14:25Z",
+      "side": 1,
+      "message": "Out of curiosity, why are you splitting these into two loops? Can\u0027t be done in one?",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d435178d_6d983cef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_intersector.h",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    for (const auto\u0026 interval : intervals_) {\n      if (interval.start \u003c\u003d e \u0026\u0026 interval.end \u003e\u003d s) {\n        UpdateResultVector(s, e, interval, res);\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_intersector.h",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9d0c36_bfbe7388",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-01-31T19:14:25Z",
+      "side": 1,
+      "message": "This looks like a noop, just renaming and comments, is that expected?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
