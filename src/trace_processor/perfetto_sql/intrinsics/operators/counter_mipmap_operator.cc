@@ -183,8 +183,9 @@ int CounterMipmapOperator::Filter(sqlite3_vtab_cursor* cursor,
   int64_t start_ts = sqlite3_value_int64(argv[0]);
   int64_t end_ts = sqlite3_value_int64(argv[1]);
   int64_t step_ts = sqlite3_value_int64(argv[2]);
-  if (start_ts == end_ts) {
-    return sqlite::utils::SetError(t, "counter_mipmap: empty range provided");
+
+  if (step_ts <= 0) {
+    return sqlite::utils::SetError(t, "counter_mipmap: step cannot be lte 0");
   }
 
   c->index = 0;
