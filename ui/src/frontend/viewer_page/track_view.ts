@@ -312,38 +312,41 @@ export class TrackView {
         ),
         m(MenuDivider),
         m(MenuItem, {
-          label: 'New workspace...',
+          label: 'New workspace',
           onclick: () => this.copyToWorkspace(),
         }),
       ),
       m(
         MenuItem,
-        {label: 'Copy & switch to workspace'},
+        {label: 'Take to workspace'},
         this.trace.workspaces.all.map((ws) =>
           m(MenuItem, {
             label: ws.title,
             onclick: async () => {
-              this.copyToWorkspace(ws);
+              await this.copyToWorkspace(ws);
               this.trace.workspaces.switchWorkspace(ws);
             },
           }),
         ),
         m(MenuDivider),
         m(MenuItem, {
-          label: 'New workspace...',
+          label: 'New workspace',
           onclick: async () => {
-            const ws = this.copyToWorkspace();
-            this.trace.workspaces.switchWorkspace(ws);
+            const ws = await this.copyToWorkspace();
+            ws && this.trace.workspaces.switchWorkspace(ws);
           },
         }),
       ),
     );
   }
 
-  private copyToWorkspace(ws?: Workspace) {
-    // If no workspace provided, create a new one.
+  private async copyToWorkspace(ws?: Workspace) {
     if (!ws) {
-      ws = this.trace.workspaces.createEmptyWorkspace('Untitled Workspace');
+      const name = await this.trace.omnibox.prompt(
+        'Enter a name for the new workspace...',
+      );
+      if (!name) return;
+      ws = this.trace.workspaces.createEmptyWorkspace(name);
     }
     const newNode = this.node.clone();
     newNode.removable = true;
