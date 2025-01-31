@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d9fca6_466c957b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-31T09:48:14Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "61e19514_5f53c782",
+      "revId": "341262eef02a14b64830c66ca938c99f8d190d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c6af81c_e83ad64e",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "341262eef02a14b64830c66ca938c99f8d190d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653ab707_1f26cf5d",
+        "filename": "src/trace_processor/perfetto_sql/generator/structured_query_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-01-31T09:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6af81c_e83ad64e",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 18
+      },
       "revId": "341262eef02a14b64830c66ca938c99f8d190d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
