@@ -53,6 +53,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd6e8f1_e9a3c0d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3519459
+      },
+      "writtenOn": "2025-01-31T13:04:26Z",
+      "side": 1,
+      "message": "Update: I\u0027m considering leaving this as-is, and letting 64-bit thread id values coming from Chromium truncate to int32, since truncating away any high bits is anyway unlikely and even when it happens it\u0027s not catastrophic for tracing.",
+      "revId": "bdd3d1875d4b23e151529ce45a6ad3108e9c0cb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c049a15a_5f0a81c0",
