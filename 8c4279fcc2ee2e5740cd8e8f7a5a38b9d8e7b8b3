@@ -57,6 +57,30 @@
       ],
       "revId": "8c4279fcc2ee2e5740cd8e8f7a5a38b9d8e7b8b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238f9ead_60eb8feb",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-01-31T17:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89e11c2_91180ac5",
+      "range": {
+        "startLine": 496,
+        "startChar": 26,
+        "endLine": 496,
+        "endChar": 77
+      },
+      "revId": "8c4279fcc2ee2e5740cd8e8f7a5a38b9d8e7b8b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
