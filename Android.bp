@@ -18039,6 +18039,9 @@ cc_binary {
         ":perfetto_src_tracing_ipc_producer_relay",
         "src/traced_relay/relay_service_main.cc",
     ],
+    init_rc: [
+        "traced_relay.rc",
+    ],
     shared_libs: [
         "liblog",
     ],

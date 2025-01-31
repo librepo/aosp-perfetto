@@ -1,0 +1,21 @@
+# traced_relay is the service that listens to the traced_producer socket and
+# relays the trace data to the host through VSOCK.
+#
+# Note:
+# * The relay socket name is specified by the |persist.traced_relay.relay_port|
+# * system property.
+service traced_relay /system/bin/traced_relay
+    class late_start
+    disabled
+    socket traced_producer stream 0666 root root
+    user nobody
+    group nobody
+    task_profiles ProcessCapacityHigh
+
+on property:persist.traced_relay.enable=1
+    stop traced
+    start traced_relay
+
+on property:persist.traced_relay.enable=0
+    stop traced_relay
+    start traced
