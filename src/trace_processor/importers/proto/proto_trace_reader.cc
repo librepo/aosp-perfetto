@@ -69,9 +69,20 @@ ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 base::Status ProtoTraceReader::Parse(TraceBlobView blob) {
-  return tokenizer_.Tokenize(std::move(blob), [this](TraceBlobView packet) {
-    return ParsePacket(std::move(packet));
-  });
+  auto status = tokenizer_.Tokenize(
+      std::move(blob),
+      [this](TraceBlobView packet) { return ParsePacket(std::move(packet)); });
+  if (!status.ok()) {
+    return status;
+  }
+  for (auto it = std::make_move_iterator(packets_for_sorter_.begin());
+       it != std::make_move_iterator(packets_for_sorter_.end()); ++it) {
+    status = TimestampTokenizeAndPushToSorter(std::move(*it));
+    if (!status.ok()) {
+      return status;
+    }
+  }
+  return base::OkStatus();
 }
 
 base::Status ProtoTraceReader::ParseExtensionDescriptor(ConstBytes descriptor) {
@@ -192,6 +203,26 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     }
   }
 
+  if (context_->content_analyzer && !decoder.has_track_event()) {
+    PacketAnalyzer::Get(context_)->ProcessPacket(packet, {});
+  }
+
+  if (decoder.has_trace_config()) {
+    ParseTraceConfig(decoder.trace_config());
+  }
+
+  // Packet is for sorter if we made it here.
+  packets_for_sorter_.push_back(std::move(packet));
+  return base::OkStatus();
+}
+
+base::Status ProtoTraceReader::TimestampTokenizeAndPushToSorter(
+    TraceBlobView packet) {
+  protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
+
+  uint32_t seq_id = decoder.trusted_packet_sequence_id();
+  auto* state = GetIncrementalStateForPacketSequence(seq_id);
+
   protos::pbzero::TracePacketDefaults::Decoder* defaults =
       state->current_generation()->GetTracePacketDefaults();
 
@@ -248,10 +279,6 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   }
   latest_timestamp_ = std::max(timestamp, latest_timestamp_);
 
-  if (context_->content_analyzer && !decoder.has_track_event()) {
-    PacketAnalyzer::Get(context_)->ProcessPacket(packet, {});
-  }
-
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
     if (!modules[field_id].empty() && decoder.Get(field_id).valid()) {
@@ -269,10 +296,6 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
           return res.ToStatus();
       }
     }
-  }
-
-  if (decoder.has_trace_config()) {
-    ParseTraceConfig(decoder.trace_config());
   }
 
   // Use parent data and length because we want to parse this again
