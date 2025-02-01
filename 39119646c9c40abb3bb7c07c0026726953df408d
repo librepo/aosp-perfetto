@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d3b668_c642306e",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-01T01:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aacc4a2_ad0c057f",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f310d1c6_cb02f0f9",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-01-30T17:39:28Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 29,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40dd00b_bc69ade9",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-01T01:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f310d1c6_cb02f0f9",
       "range": {
         "startLine": 149,
         "startChar": 29,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9802e2_36be83fe",
+        "filename": "traced_relay.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-01T01:13:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a2fc6f66_6571b112",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b71395fe_67f1f2f2",
@@ -111,6 +183,30 @@
       "writtenOn": "2025-01-30T17:39:28Z",
       "side": 1,
       "message": "I would not use a persist property here, because this rule creates a race with the one in perfetto.rc that does\n\n```\non property:persist.traced.enable\u003d1\n    start traced\n    start traced_probes\n```\n\nIf you assume now both persist properties (traced.enable and traced_relay.enable) are \u003d 1, depending on the evluation order of init, you might get traced or traced_relay",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "39119646c9c40abb3bb7c07c0026726953df408d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d24d20_fc8b9fb0",
+        "filename": "traced_relay.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-01T01:13:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b71395fe_67f1f2f2",
       "range": {
         "startLine": 14,
         "startChar": 0,

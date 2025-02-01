@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1cbd40_02a19687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-01T01:13:39Z",
+      "side": 1,
+      "message": "@primiano@google.com initrc is smart enough that if traced_relay isn\u0027t in the system image then it ignores any commands referencing the traced_relay service. So when traced_relay it isn\u0027t add to the build, everything still works fine.",
+      "revId": "9255d38f86b0e3a3cdaf7f30f9a210ed83e1e028",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
