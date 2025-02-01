@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a34bda7_a652fc7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2025-02-01T06:22:53Z",
+      "side": 1,
+      "message": "-1 in the strongest possible terms.  This will cause a full read of the trace into memory even for very long traces. We definitely do not want anything like this.",
+      "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
