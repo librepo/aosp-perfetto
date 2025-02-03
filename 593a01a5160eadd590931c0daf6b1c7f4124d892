@@ -362,6 +362,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d694910_82e13f96",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 37
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-03T08:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a298268_079685cd",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "593a01a5160eadd590931c0daf6b1c7f4124d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50ce118e_4fafa803",
