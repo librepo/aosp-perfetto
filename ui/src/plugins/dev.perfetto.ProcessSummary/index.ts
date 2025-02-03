@@ -41,6 +41,43 @@ export default class implements PerfettoPlugin {
     await this.addKernelThreadSummary(ctx);
   }
 
+  private async getCpuCountByUpid(ctx: Trace): Promise<Map<number, number>> {
+    // For each upid in the process table, get the CPU count of the machine that
+    // the process belongs to.
+    const cpuCountByUpid = new Map<number, number>();
+    const result = await ctx.engine.query(`
+      with cpus_per_machine as
+        (
+          select
+            count(*) as cpu_count,
+            ifnull(machine_id, 0) as machine
+            from cpu
+            group by machine_id
+        )
+      select
+        upid,
+        ifnull(
+          (
+            select cpu_count
+            from cpus_per_machine
+            where machine = ifnull(p.machine_id, 0)
+          ), 0) as cpu_count
+       from process p;
+    `);
+
+    const it = result.iter({
+      upid: NUM,
+      cpu_count: NUM,
+    });
+    for (; it.valid(); it.next()) {
+      const upid = it.upid;
+      const cpuCount = it.cpu_count;
+      cpuCountByUpid.set(upid, cpuCount);
+    }
+
+    return cpuCountByUpid;
+  }
+
   private async addProcessTrackGroups(ctx: Trace): Promise<void> {
     // Makes the queries in `ProcessSchedulingTrack` significantly faster.
     // TODO(lalitm): figure out a better way to do this without hardcoding this
@@ -60,7 +97,7 @@ export default class implements PerfettoPlugin {
     );
 
     const threads = ctx.plugins.getPlugin(ThreadPlugin).getThreadMap();
-    const cpuCount = Math.max(...ctx.traceInfo.cpus, -1) + 1;
+    const cpuCountByUpid = await this.getCpuCountByUpid(ctx);
     const result = await ctx.engine.query(`
       INCLUDE PERFETTO MODULE android.process_metadata;
 
@@ -137,6 +174,7 @@ export default class implements PerfettoPlugin {
           utid,
         };
 
+        const cpuCount = upid === null ? 0 : cpuCountByUpid.get(upid);
         ctx.tracks.registerTrack({
           uri,
           title: `${upid === null ? tid : pid} schedule`,
@@ -144,7 +182,12 @@ export default class implements PerfettoPlugin {
             kind: PROCESS_SCHEDULING_TRACK_KIND,
           },
           chips,
-          track: new ProcessSchedulingTrack(ctx, config, cpuCount, threads),
+          track: new ProcessSchedulingTrack(
+            ctx,
+            config,
+            cpuCount === undefined ? 0 : cpuCount,
+            threads,
+          ),
           subtitle,
         });
       } else {
