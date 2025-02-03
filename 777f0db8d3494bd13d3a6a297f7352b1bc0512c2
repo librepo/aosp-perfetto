@@ -16,6 +16,24 @@
       "message": "-1 in the strongest possible terms.  This will cause a full read of the trace into memory even for very long traces. We definitely do not want anything like this.",
       "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461274af_ca96c65f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-02-03T19:47:27Z",
+      "side": 1,
+      "message": "Thanks for taking a look. How are we avoiding a full read of the trace into memory today? Seems to me like I\u0027m just deferring some processing with this change but I guess that\u0027s not all?\n\nI created this issue to explain the use-case: https://github.com/google/perfetto/issues/1000\n\nHappy to explore alternatives if this is the wrong approach.",
+      "parentUuid": "0a34bda7_a652fc7a",
+      "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
