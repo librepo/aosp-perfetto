@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a12dcbf_29b157b5",
+        "filename": "src/trace_processor/containers/interval_intersector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-03T11:02:14Z",
+      "side": 1,
+      "message": "Ah ok, interesting!",
+      "parentUuid": "e5354dcf_b6d8ec59",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9d0c36_bfbe7388",
@@ -130,6 +154,30 @@
       "side": 1,
       "message": "Yes, absolutely. I noticed that debugging was significantly more difficult because of how undreadable this code was",
       "parentUuid": "8a9d0c36_bfbe7388",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b67d67_fd0f21cc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-03T11:02:14Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "5d7b1d0c_622ddc50",
       "range": {
         "startLine": 120,
         "startChar": 0,
