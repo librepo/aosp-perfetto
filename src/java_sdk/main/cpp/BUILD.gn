@@ -1,4 +1,6 @@
-assert(is_android)
+import("../../..//../gn/perfetto.gni")
+
+assert(perfetto_build_with_android || is_android)
 
 shared_library("perfetto_example_jni_lib") {
   sources = [
@@ -15,8 +17,8 @@ shared_library("perfetto_example_jni_lib") {
     "../../../shared_lib:libperfetto_c",
   ]
   metadata = {
-    perfetto_bazel_target_type = [ "perfetto_android_jni_library" ]
-    perfetto_bazel_argument_binary_name = [ "libperfetto_jni_wrapper_lib.so" ]
+    perfetto_custom_target_type = [ "perfetto_android_jni_library" ]
+    perfetto_argument_binary_name = [ "libperfetto_jni_wrapper_lib.so" ]
     perfetto_bazel_argument_linkopts = [ "-llog" ]
   }
 }
