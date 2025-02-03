@@ -1,6 +1,7 @@
+import("../../../gn/perfetto.gni")
 import("../../../gn/perfetto_android_sdk.gni")
 
-assert(is_android)
+assert(perfetto_build_with_android || is_android)
 
 perfetto_android_library("perfetto_lib") {
   sources = [ "java/com/google/perfetto/sdk/PerfettoExampleWrapper.java" ]
@@ -9,7 +10,7 @@ perfetto_android_library("perfetto_lib") {
   testonly = true
 }
 
-perfetto_android_binary("java_sdk_app") {
+perfetto_android_binary("perfetto_java_sdk_app") {
   sources = [ "java/com/google/perfetto/sdk/MainActivity.java" ]
   manifest = "src/java_sdk/main/AndroidManifest.xml"
   resource_files_glob = "src/java_sdk/main/res/**/*"
