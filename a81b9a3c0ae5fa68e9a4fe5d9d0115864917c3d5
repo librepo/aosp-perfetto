@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5354dcf_b6d8ec59",
+        "filename": "src/trace_processor/containers/interval_intersector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-03T11:00:19Z",
+      "side": 1,
+      "message": "It\u0027s one less comparison, which might make a difference",
+      "parentUuid": "61e8eb09_61ca6812",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9d0c36_bfbe7388",
@@ -82,6 +106,30 @@
       "writtenOn": "2025-01-31T19:14:25Z",
       "side": 1,
       "message": "This looks like a noop, just renaming and comments, is that expected?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7b1d0c_622ddc50",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-03T11:00:19Z",
+      "side": 1,
+      "message": "Yes, absolutely. I noticed that debugging was significantly more difficult because of how undreadable this code was",
+      "parentUuid": "8a9d0c36_bfbe7388",
       "range": {
         "startLine": 120,
         "startChar": 0,
