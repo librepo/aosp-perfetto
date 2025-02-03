@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "bed4ab2fd4dc87559e0666a09bd8e1e0a1dda2c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c559371d_31205913",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-03T11:58:48Z",
+      "side": 1,
+      "message": "please use don\u0027t abbreviate here. We care about error messages being very clear. Here and below",
+      "range": {
+        "startLine": 188,
+        "startChar": 70,
+        "endLine": 188,
+        "endChar": 73
+      },
+      "revId": "bed4ab2fd4dc87559e0666a09bd8e1e0a1dda2c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
