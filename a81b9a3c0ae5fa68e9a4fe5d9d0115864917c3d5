@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cdf56b3_040b4a30",
+        "filename": "src/trace_processor/containers/interval_intersector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-03T16:00:14Z",
+      "side": 1,
+      "message": "this feels wrong. you have the same condition above",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29b74544_654a2943",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_intersector.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "      for (; overlap !\u003d intervals_.end() \u0026\u0026 overlap-\u003estart \u003c e; ++overlap) {\n        UpdateResultVector(s, e, *overlap, res);\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_intersector.h",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "      return;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a81b9a3c0ae5fa68e9a4fe5d9d0115864917c3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61e8eb09_61ca6812",
         "filename": "src/trace_processor/containers/interval_intersector.h",
         "patchSetId": 3
