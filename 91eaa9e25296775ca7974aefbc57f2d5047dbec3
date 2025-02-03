@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9422a34_e19a5207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-02-03T14:41:47Z",
+      "side": 1,
+      "message": "Discussed via chat, I reverted the screenshot change now",
+      "revId": "91eaa9e25296775ca7974aefbc57f2d5047dbec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
