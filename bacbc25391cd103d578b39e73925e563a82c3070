@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2568ef2c_24f1cf48",
+        "filename": "ui/src/plugins/com.android.CvdVhostVcpuTimelineTrack/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-02-03T22:15:59Z",
+      "side": 1,
+      "message": "use:\n\n`include trusty:main:/OWNERS`",
+      "revId": "bacbc25391cd103d578b39e73925e563a82c3070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
