@@ -1,0 +1,22 @@
+assert(is_android)
+
+shared_library("perfetto_example_jni_lib") {
+  sources = [
+    "com_google_perfetto_sdk_PerfettoExampleWrapper.cc",
+    "com_google_perfetto_sdk_PerfettoExampleWrapper.h",
+    "example.cc",
+    "example.h",
+    "utils.cc",
+    "utils.h",
+  ]
+  testonly = true
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../shared_lib:libperfetto_c",
+  ]
+  metadata = {
+    perfetto_bazel_target_type = [ "perfetto_android_jni_library" ]
+    perfetto_bazel_argument_binary_name = [ "libperfetto_jni_wrapper_lib.so" ]
+    perfetto_bazel_argument_linkopts = [ "-llog" ]
+  }
+}
