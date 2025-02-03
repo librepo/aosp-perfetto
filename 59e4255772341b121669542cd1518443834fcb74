@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e71300d_ae040857",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-02-03T16:19:38Z",
+      "side": 1,
+      "message": "```suggestion\n                SELECT DISTINCT ${step.column} AS slice_id\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 47,
+        "endLine": 328,
+        "endChar": 49
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb422050_721e79a0",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-02-03T16:19:38Z",
+      "side": 1,
+      "message": "Should this explicitly filter out NULLs?",
+      "range": {
+        "startLine": 329,
+        "startChar": 16,
+        "endLine": 329,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66504f29_d1989472",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+              "range": {
+                "startLine": 330,
+                "startChar": 0,
+                "endLine": 330,
+                "endChar": 0
+              },
+              "replacement": "                WHERE ${step.column} IS NOT NULL\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edea47a6_17adc217",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-02-03T16:19:38Z",
+      "side": 1,
+      "message": "```suggestion\n                \u0027${step.name}\u0027 AS name\n```",
+      "range": {
+        "startLine": 335,
+        "startChar": 31,
+        "endLine": 335,
+        "endChar": 33
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cd7899_10b637a4",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1060050
+      },
+      "writtenOn": "2025-02-03T16:19:38Z",
+      "side": 1,
+      "message": "The following is safer:\n\n```suggestion\n                ${escapeQuery(step.name)} as name\n```\n\nNote that you also need to import the relevant function.",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
