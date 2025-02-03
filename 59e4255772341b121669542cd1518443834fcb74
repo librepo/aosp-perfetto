@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c146fa_1225f49a",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-03T16:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e71300d_ae040857",
+      "range": {
+        "startLine": 328,
+        "startChar": 47,
+        "endLine": 328,
+        "endChar": 49
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb422050_721e79a0",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a209cde9_65219205",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-03T16:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb422050_721e79a0",
+      "range": {
+        "startLine": 329,
+        "startChar": 16,
+        "endLine": 329,
+        "endChar": 46
+      },
       "revId": "59e4255772341b121669542cd1518443834fcb74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,54 @@
         "startChar": 16,
         "endLine": 335,
         "endChar": 30
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a99b15_53ad761c",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-03T16:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cd7899_10b637a4",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "59e4255772341b121669542cd1518443834fcb74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063ee97c_dcfce849",
+        "filename": "ui/src/plugins/org.chromium.ChromeScrollJank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-03T16:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edea47a6_17adc217",
+      "range": {
+        "startLine": 335,
+        "startChar": 31,
+        "endLine": 335,
+        "endChar": 33
       },
       "revId": "59e4255772341b121669542cd1518443834fcb74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
