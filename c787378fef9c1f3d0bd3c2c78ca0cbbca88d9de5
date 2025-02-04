@@ -16,6 +16,47 @@
       "message": "Apologies for the delay, LGTM",
       "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b8dc3a_857d0f37",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:24:30Z",
+      "side": 1,
+      "message": "We usually use `PERFETTO_FATAL(\"For GCC\")` in instances like this.",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "437ec5f3_238e960e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/symbolizer/breakpad_parser.cc",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_FATAL(\"For GCC\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
