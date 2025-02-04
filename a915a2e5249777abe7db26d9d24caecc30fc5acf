@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acf594b_5b0f309f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "Great work, only few comments",
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44575df0_25ed27f4",
+        "filename": "gn/perfetto_android_sdk.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "this is only for jni, right? should this be just perfetot_jni_library, and put here the metadata for bazel?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f017c0_8aeb670f",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "nit: missing copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fae4f5_2de5996b",
+        "filename": "src/java_sdk/main/cpp/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "ditto: copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bf2d30_098c6c63",
+        "filename": "src/java_sdk/main/cpp/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "why do we need these?\n\nCan we have instead a perfetto_jni_library template that does this stuff under the hoods?\nllog should go here as `libs \u003d [\u0027log\u0027]\" and we can do that translation in the template",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685f86f9_55109c08",
+        "filename": "src/java_sdk/main/cpp/com_google_perfetto_sdk_PerfettoExampleWrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:26:09Z",
+      "side": 1,
+      "message": "just `jobject /*thiz*/`, it\u0027s more compact and portable",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "045ebe23_8f245319",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/java_sdk/main/cpp/com_google_perfetto_sdk_PerfettoExampleWrapper.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    jobject /*thiz*/,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
