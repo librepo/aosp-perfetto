@@ -88,6 +88,30 @@
       },
       "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff45fd4_9870da2e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T13:10:00Z",
+      "side": 1,
+      "message": "Without the order by the id column will not be treated as if column of result, is it not true?",
+      "parentUuid": "588c09d1_5f1ef49f",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
