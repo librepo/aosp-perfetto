@@ -145,18 +145,25 @@ TEST(StructuredQueryGeneratorTest, TableSource) {
         result_column_name: "avg_rss_and_swap"
       }
     }
+    select_columns: {
+      column_name: "process_name"
+      alias: "name"
+    }
+    select_columns: { column_name: "avg_rss_and_swap" }
   )");
   auto ret = gen.Generate(proto.data(), proto.size());
   ASSERT_OK_AND_ASSIGN(std::string res, ret);
   ASSERT_THAT(res, EqualsIgnoringWhitespace(R"(
-                WITH sq_0 AS (
-                  SELECT
-                    process_name AS process_name,
-                    SUM(cast_double!(rss_and_swap * dur)) / cast_double!(SUM(dur)) AS avg_rss_and_swap
-                  FROM memory_rss_and_swap_per_process
-                  GROUP BY process_name
-                )
-                SELECT * FROM sq_0
+    WITH sq_0 AS (
+      SELECT
+        process_name AS name,
+        SUM(
+          cast_double!(rss_and_swap * dur)) 
+          / cast_double!(SUM(dur)
+        ) AS avg_rss_and_swap
+      FROM memory_rss_and_swap_per_process GROUP BY process_name
+    )
+    SELECT * FROM sq_0
               )"));
   ASSERT_THAT(gen.ComputeReferencedModules(),
               UnorderedElementsAre("linux.memory.process"));

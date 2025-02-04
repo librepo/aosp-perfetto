@@ -406,43 +406,52 @@ base::StatusOr<std::string> GeneratorImpl::GroupBy(
 }
 
 base::StatusOr<std::string> GeneratorImpl::SelectColumnsAggregates(
-    protozero::RepeatedFieldIterator<protozero::ConstChars> group_by,
+    protozero::RepeatedFieldIterator<protozero::ConstChars> gb_columns,
     protozero::RepeatedFieldIterator<protozero::ConstBytes> aggregates,
     protozero::RepeatedFieldIterator<protozero::ConstBytes> select_columns) {
-  base::FlatHashMap<std::string, std::string> output;
+  base::FlatHashMap</*original col name*/ std::string,
+                    /*new name*/ std::optional<std::string>>
+      output_cols;
   if (select_columns) {
     for (auto it = select_columns; it; ++it) {
       StructuredQuery::SelectColumn::Decoder select(*it);
-      output.Insert(select.column_name().ToStdString(),
-                    select.alias().ToStdString());
+      output_cols.Insert(select.column_name().ToStdString(),
+                         select.has_alias()
+                             ? std::make_optional(select.alias().ToStdString())
+                             : std::nullopt);
     }
   } else {
-    for (auto it = group_by; it; ++it) {
-      output.Insert((*it).ToStdString(), (*it).ToStdString());
+    for (auto it = gb_columns; it; ++it) {
+      output_cols.Insert((*it).ToStdString(), std::nullopt);
     }
     for (auto it = aggregates; it; ++it) {
       StructuredQuery::GroupBy::Aggregate::Decoder aggregate(*it);
-      output.Insert(aggregate.result_column_name().ToStdString(),
-                    aggregate.result_column_name().ToStdString());
+      output_cols.Insert(aggregate.result_column_name().ToStdString(),
+                         std::nullopt);
     }
   }
   std::string sql;
-  auto itg = group_by;
+  auto itg = gb_columns;
   for (; itg; ++itg) {
     std::string column_name = (*itg).ToStdString();
-    auto* o = output.Find(column_name);
+    auto* o = output_cols.Find(column_name);
     if (!o) {
       continue;
     }
     if (!sql.empty()) {
       sql += ", ";
     }
-    sql += (*itg).ToStdString() + " AS " + *o;
+
+    if (o->has_value()) {
+      sql += (*itg).ToStdString() + " AS " + o->value();
+    } else {
+      sql += (*itg).ToStdString();
+    }
   }
   for (auto ita = aggregates; ita; ++ita) {
     StructuredQuery::GroupBy::Aggregate::Decoder aggregate(*ita);
     std::string column_name = aggregate.result_column_name().ToStdString();
-    auto* o = output.Find(column_name);
+    auto* o = output_cols.Find(column_name);
     if (!o) {
       continue;
     }
