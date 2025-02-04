@@ -22,6 +22,30 @@
       },
       "revId": "1b9bd494599211eac45ae00d6aa5cd2af2783efc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f7820e_ab31e968",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T15:00:31Z",
+      "side": 1,
+      "message": "If thats the case I will have to pull select columns outside of the query and modify the last `SELECT * FROM {last_source}`",
+      "parentUuid": "ecb7190c_75911a45",
+      "range": {
+        "startLine": 279,
+        "startChar": 31,
+        "endLine": 282,
+        "endChar": 0
+      },
+      "revId": "1b9bd494599211eac45ae00d6aa5cd2af2783efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
