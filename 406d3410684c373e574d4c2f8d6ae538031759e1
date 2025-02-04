@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e7ebc7_f9f879ee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T13:38:45Z",
+      "side": 1,
+      "message": "+1 to what Lalit said\nsched_proc_thread limits us to adding data about process and thread \u0026 is very different from anything we ever did in stdlib. Most of our names are not abbreviated. My first idea was `sched_with_process_and_thread` but it\u0027s too long. I aggree that extended is not particularily clear, but I dont think `shed_proc_thread` is clearer too",
+      "parentUuid": "48e81238_b8e289d5",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b6325_b6f9b083",
         "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
         "patchSetId": 1
@@ -175,6 +199,30 @@
       "side": 1,
       "message": "Surely that is a property of the caller not of this? THis is a view remember, not a table.",
       "parentUuid": "dff45fd4_9870da2e",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6cb42f_28a25a20",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T13:38:45Z",
+      "side": 1,
+      "message": "Right, right",
+      "parentUuid": "f912ad2d_955fc3b9",
       "range": {
         "startLine": 66,
         "startChar": 0,
