@@ -40,6 +40,30 @@
       ],
       "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da83418_543413b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T11:28:53Z",
+      "side": 1,
+      "message": "Without this this table doesn\u0027t have an id. Which can be a problem",
+      "parentUuid": "b75b6325_b6f9b083",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
