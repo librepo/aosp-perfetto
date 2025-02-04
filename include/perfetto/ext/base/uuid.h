@@ -20,7 +20,6 @@
 #include <string.h>
 #include <array>
 #include <cstdint>
-#include <optional>
 #include <string>
 
 #include "perfetto/base/export.h"
@@ -64,6 +63,9 @@ class PERFETTO_EXPORT_COMPONENT Uuid {
 
   std::string ToString() const;
   std::string ToPrettyString() const;
+
+  // Exposed for testing.
+  static uint64_t GetRnd64ForTesting();
 
  private:
   std::array<uint8_t, 16> data_{};
