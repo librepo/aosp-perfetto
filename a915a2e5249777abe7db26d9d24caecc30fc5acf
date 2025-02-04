@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dbd2f3_f864b129",
+        "filename": "gn/perfetto_android_sdk.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T18:55:56Z",
+      "side": 1,
+      "message": "No, this target is used for Java files, together with \u0027perfetto_android_binary\u0027.",
+      "parentUuid": "44575df0_25ed27f4",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13f017c0_8aeb670f",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-04T16:26:09Z",
       "side": 1,
       "message": "nit: missing copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00a42a8_2e0cea44",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T18:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f017c0_8aeb670f",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8877c30e_d4108b13",
+        "filename": "src/java_sdk/main/cpp/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T18:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fae4f5_2de5996b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51bf2d30_098c6c63",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-04T16:26:09Z",
       "side": 1,
       "message": "why do we need these?\n\nCan we have instead a perfetto_jni_library template that does this stuff under the hoods?\nllog should go here as `libs \u003d [\u0027log\u0027]\" and we can do that translation in the template",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056474aa_35c81abc",
+        "filename": "src/java_sdk/main/cpp/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T18:55:56Z",
+      "side": 1,
+      "message": "\u003e Can we have instead a perfetto_jni_library template that does this stuff under the hoods?\nI\u0027ve add the template and moved the `medata` there.\n\n\u003e llog should go here as `libs \u003d [\u0027log\u0027]\" and we can do that translation in the template\nIdeally yes, but we don\u0027t support `libs` propagation for BUILD generator (it requires some complicated logic, similar to the source_sets).\nFor now this is the only place when we specify the linkopts, so I\u0027d rather keep this as.",
+      "parentUuid": "51bf2d30_098c6c63",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -147,6 +243,30 @@
           ]
         }
       ],
+      "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eef8427_c1b9e043",
+        "filename": "src/java_sdk/main/cpp/com_google_perfetto_sdk_PerfettoExampleWrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T18:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "685f86f9_55109c08",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 40
+      },
       "revId": "a915a2e5249777abe7db26d9d24caecc30fc5acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
