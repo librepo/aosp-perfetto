@@ -147,14 +147,11 @@ SqlSource RewriteToDummySql(const SqlSource& source) {
       SqlSource::FromTraceProcessorImplementation("SELECT 0 WHERE 0"));
 }
 
-constexpr std::array<const char*, 8> kTokensAllowedInMacro({
-    "_ArgumentList",
+constexpr std::array<const char*, 5> kTokensAllowedInMacro({
     "_ColumnNameList",
-    "_Macro",
-    "_SqlFragment",
     "_TableNameList",
+    "_ProjectionFragment",
     "ColumnName",
-    "Expr",
     "TableOrSubquery",
 });
 
