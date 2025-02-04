@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ed9288_4ef0c8bb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:55:04Z",
+      "side": 1,
+      "message": "If I had to pick between sched_extended and sched_proc_thread, I\u0027d pick latter.",
+      "parentUuid": "e2e7ebc7_f9f879ee",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b6325_b6f9b083",
         "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
         "patchSetId": 1
