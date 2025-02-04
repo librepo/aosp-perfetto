@@ -57,6 +57,30 @@
       ],
       "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7b346b_169b3ed5",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-02-04T13:37:32Z",
+      "side": 1,
+      "message": "Was hoping to save on an extra round-trip for this, sending aosp/3473552 on top to resolve it. (I dare not upload a patch set over this, as gerrit might ask for even more approvers...)",
+      "parentUuid": "15b8dc3a_857d0f37",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
