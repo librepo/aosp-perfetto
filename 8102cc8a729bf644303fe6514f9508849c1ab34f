@@ -22,6 +22,30 @@
       },
       "revId": "8102cc8a729bf644303fe6514f9508849c1ab34f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2cadad_527c816e",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:46:49Z",
+      "side": 1,
+      "message": "A bunch of the previous ones were not used so I removed those. Expr was being abused for things which were not exprs but were instead parts of a select part (projection) of the select statement.\n\nNecessary to make the next CLs work properly.",
+      "parentUuid": "b95657ed_421de6d3",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "8102cc8a729bf644303fe6514f9508849c1ab34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
