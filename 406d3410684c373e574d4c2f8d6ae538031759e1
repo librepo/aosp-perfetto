@@ -112,6 +112,30 @@
       },
       "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f912ad2d_955fc3b9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:11:17Z",
+      "side": 1,
+      "message": "Surely that is a property of the caller not of this? THis is a view remember, not a table.",
+      "parentUuid": "dff45fd4_9870da2e",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
