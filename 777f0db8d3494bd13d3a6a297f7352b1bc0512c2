@@ -34,6 +34,24 @@
       "parentUuid": "0a34bda7_a652fc7a",
       "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0826ab9_d1e7682e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T11:25:47Z",
+      "side": 1,
+      "message": "\u003e How are we avoiding a full read of the trace into memory today? Seems to me like I\u0027m just deferring some processing with this change but I guess that\u0027s not all?\n\nWe do windowed sorting where we incrementally parse and flush the trace contents so we don\u0027t need to have the full trace loaded.\n\n\u003e Happy to explore alternatives if this is the wrong approach.\n\nIf we did want to fix this, the correct way is to only do this stashing of TraceBlobViews for packets which don\u0027t have a timestamp available and leave the existing behaviour as-is.\n\nIf you do this, you will also need to inform the sorter that you need to do a full sort.",
+      "parentUuid": "461274af_ca96c65f",
+      "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
