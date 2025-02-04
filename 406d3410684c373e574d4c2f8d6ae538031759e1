@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92cda9a0_297578fc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T14:07:40Z",
+      "side": 1,
+      "message": "sched_proc_thread doesn\u0027t look like anything we have. Sched_with_process_thread?",
+      "parentUuid": "f7ed9288_4ef0c8bb",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b6325_b6f9b083",
         "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
         "patchSetId": 1
