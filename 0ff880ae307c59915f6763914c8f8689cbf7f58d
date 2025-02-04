@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4898d703_26c93961",
+        "filename": "BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 4438,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T19:47:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8afcf939_76dd3cfe",
+      "range": {
+        "startLine": 4438,
+        "startChar": 0,
+        "endLine": 4438,
+        "endChar": 23
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b647b11_2dd6c187",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdca257_61b40b99",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T19:47:18Z",
+      "side": 1,
+      "message": "Yes, but for Android.bp generated targets, we what it be \u0027perfetto_java_sdk_app\u0027, not just \u0027java_sdk_app\u0027, to not polute \"global namepsace\".",
+      "parentUuid": "3b647b11_2dd6c187",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59a488e_5c507065",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-04T16:28:42Z",
       "side": 1,
       "message": "missing () around assert? I thoguht it was mandatory in py3",
+      "range": {
+        "startLine": 501,
+        "startChar": 14,
+        "endLine": 501,
+        "endChar": 16
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f360552_53b146f3",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T19:47:18Z",
+      "side": 1,
+      "message": "It turned out, it is not mandatory: https://docs.python.org/3/reference/simple_stmts.html#grammar-token-python-grammar-assert_stmt\nI\u0027ve add braces here just in case anywhay.",
+      "parentUuid": "b59a488e_5c507065",
       "range": {
         "startLine": 501,
         "startChar": 14,
