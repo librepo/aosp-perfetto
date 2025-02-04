@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48e81238_b8e289d5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:32:54Z",
+      "side": 1,
+      "message": "\u003e why the file is not called sched_Extended but \"with_context\"?\n\nwith_context is a pattern we use elsehwere. It allows us to add other views/tables/functions here without exploding the number of files.\n\n\u003e what\u0027s the \"extended information\"? hwy don\u0027t you list it.\n\nI expect this join to be by far the most common one so I want some table name which is very easy to read/write. Though your suggestion of `sched_proc_thread` is short enough that it\u0027s probably fine.",
+      "parentUuid": "ba22b088_5029e9f8",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "406d3410684c373e574d4c2f8d6ae538031759e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b6325_b6f9b083",
         "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
         "patchSetId": 1
