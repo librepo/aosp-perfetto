@@ -40,6 +40,30 @@
       ],
       "revId": "79072fa53ed5893b2edb04acbc9906ad1dd9d4c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762ebce0_3d5ec79a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-04T13:38:04Z",
+      "side": 1,
+      "message": "Should we use arg_set_id / dimension_arg_set_id for this (and could it cause performance issues)?",
+      "parentUuid": "81d8060a_90e8b6dc",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "79072fa53ed5893b2edb04acbc9906ad1dd9d4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
