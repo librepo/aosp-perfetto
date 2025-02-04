@@ -46,6 +46,30 @@
       },
       "revId": "1b9bd494599211eac45ae00d6aa5cd2af2783efc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f65355_525a9321",
+        "filename": "protos/perfetto/perfetto_sql/structured_query.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-04T15:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f7820e_ab31e968",
+      "range": {
+        "startLine": 279,
+        "startChar": 31,
+        "endLine": 282,
+        "endChar": 0
+      },
+      "revId": "1b9bd494599211eac45ae00d6aa5cd2af2783efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
