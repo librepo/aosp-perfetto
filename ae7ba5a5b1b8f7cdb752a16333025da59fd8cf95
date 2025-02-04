@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306fcf22_778073ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-04T11:46:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "ae7ba5a5b1b8f7cdb752a16333025da59fd8cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04f4083_d9cdb1ce",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 41
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-04T11:46:25Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027d be a bit neater to load the machine_id for each process in the query below, and join on the grouped cpu query to find the cpu count for each process.\n\nOr build a mapping of machine_id to cpuCounts in traceinfo, pull out macine_id per process in the query below and use the mapping above to work out cpu counts.\n\nI just don\u0027t think we need to build a table with an entry for each process when we could just do it for each machine.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "ae7ba5a5b1b8f7cdb752a16333025da59fd8cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
