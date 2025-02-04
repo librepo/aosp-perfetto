@@ -277,6 +277,8 @@ message PerfettoSqlStructuredQuery {
 
     // The new name of the column. If not set, the name of the column is
     // `column_name`. Optional.
+    // NOTE: If using `GroupBy` operation, alias on newly created aggregated
+    // column name will be ignored.
     optional string alias = 2;
   }
   repeated SelectColumn select_columns = 10;
