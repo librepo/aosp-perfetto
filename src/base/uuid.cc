@@ -28,14 +28,9 @@ namespace {
 
 constexpr char kHexmap[] = {'0', '1', '2', '3', '4', '5', '6', '7',
                             '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-}  // namespace
 
-// A globally unique 128-bit number.
-// In the early days of perfetto we were (sorta) respecting rfc4122. Later we
-// started replacing the LSB of the UUID with the statsd subscription ID in
-// other parts of the codebase (see perfetto_cmd.cc) for the convenience of
-// trace lookups, so rfc4122 made no sense as it just reduced entropy.
-Uuid Uuidv4() {
+// This is invoked once per process lifetime.
+std::mt19937_64 CreateRng() {
   // Mix different sources of entropy to reduce the chances of collisions.
   // Only using boot time is not enough. Under the assumption that most traces
   // are started around the same time at boot, within a 1s window, the birthday
@@ -46,28 +41,32 @@ Uuid Uuidv4() {
   // unpredictable time if the system is idle.
   // The UUID does NOT need to be cryptographically secure, but random enough
   // to avoid collisions across a large number of devices.
-  static std::minstd_rand rng(
-      static_cast<uint32_t>(static_cast<uint64_t>(GetBootTimeNs().count()) ^
-                            static_cast<uint64_t>(GetWallTimeNs().count()) ^
-                            (reinterpret_cast<uintptr_t>(&kHexmap) >> 14)));
-  Uuid uuid;
-  auto& data = *uuid.data();
+  uint64_t entropy1 = static_cast<uint64_t>(GetBootTimeNs().count());
+  uint64_t entropy2 = static_cast<uint64_t>(GetWallTimeNs().count());
+  uint64_t entropy3 = reinterpret_cast<uint64_t>(&kHexmap) >> 14;
+  std::array<uint32_t, 6> entropy = {
+      static_cast<uint32_t>(entropy1 >> 32), static_cast<uint32_t>(entropy1),
+      static_cast<uint32_t>(entropy2 >> 32), static_cast<uint32_t>(entropy2),
+      static_cast<uint32_t>(entropy3 >> 32), static_cast<uint32_t>(entropy3)};
+  std::seed_seq entropy_seq(entropy.begin(), entropy.end());
+  return std::mt19937_64(entropy_seq);
+}
 
+}  // namespace
+
+// A globally unique 128-bit number.
+// In the early days of perfetto we were (sorta) respecting rfc4122. Later we
+// started replacing the LSB of the UUID with the statsd subscription ID in
+// other parts of the codebase (see perfetto_cmd.cc) for the convenience of
+// trace lookups, so rfc4122 made no sense as it just reduced entropy.
+Uuid Uuidv4() {
   // std::random is not thread safe and users of this class might mistakenly
   // assume Uuidv4() is thread_safe because from the outside looks like a
-  // local object.
+  // local object (it's not due to the "static").
+  static std::mt19937_64 rng = CreateRng();
   static base::NoDestructor<std::mutex> rand_mutex;
   std::unique_lock<std::mutex> rand_lock(rand_mutex.ref());
-
-  for (size_t i = 0; i < sizeof(data);) {
-    // Note: the 32-th bit of rng() is always 0 as minstd_rand operates modulo
-    // 2**31. Fill in blocks of 16b rather than 32b to not lose 1b of entropy.
-    const auto rnd_data = static_cast<uint16_t>(rng());
-    memcpy(&data[i], &rnd_data, sizeof(rnd_data));
-    i += sizeof(rnd_data);
-  }
-
-  return uuid;
+  return Uuid(static_cast<int64_t>(rng()), static_cast<int64_t>(rng()));
 }
 
 Uuid::Uuid() {}
