@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fce1fa_0a95a274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-02-04T13:23:16Z",
+      "side": 1,
+      "message": "Apologies for the delay, LGTM",
+      "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
