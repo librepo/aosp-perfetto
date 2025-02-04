@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d43a7e6_b757da9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-02-04T18:05:18Z",
+      "side": 1,
+      "message": "let\u0027s just say: create a UI plugin for \"Trusty TEE CPU timeline\"",
+      "revId": "e50b52bb549bb6156e65ca1649672e032b99da17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f99a505_2d25dfb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2025-02-04T18:05:18Z",
+      "side": 1,
+      "message": "then describe what this does instead of referring the past.",
+      "revId": "e50b52bb549bb6156e65ca1649672e032b99da17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
