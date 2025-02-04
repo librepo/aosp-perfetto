@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afcf939_76dd3cfe",
+        "filename": "BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 4438,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:28:42Z",
+      "side": 1,
+      "message": "also maybe we should call this perfetto_android_apk, which is better than \"binary\".\nActually depends if we want a dex or an apk here.\nprobably we want a dex for the in-tree case, and an apk for standalone testing.\nthey are different stages. let\u0027s talk in person",
+      "range": {
+        "startLine": 4438,
+        "startChar": 0,
+        "endLine": 4438,
+        "endChar": 23
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b647b11_2dd6c187",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:28:42Z",
+      "side": 1,
+      "message": "tbh this \"perfetto\" here seems redundant. you are already in the perfetto repo",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59a488e_5c507065",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T16:28:42Z",
+      "side": 1,
+      "message": "missing () around assert? I thoguht it was mandatory in py3",
+      "range": {
+        "startLine": 501,
+        "startChar": 14,
+        "endLine": 501,
+        "endChar": 16
+      },
+      "revId": "0ff880ae307c59915f6763914c8f8689cbf7f58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
