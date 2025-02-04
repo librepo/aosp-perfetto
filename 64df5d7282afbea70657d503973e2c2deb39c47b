@@ -22,6 +22,30 @@
       },
       "revId": "64df5d7282afbea70657d503973e2c2deb39c47b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df03217d_87f525a4",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-04T20:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72287207_8352593a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "64df5d7282afbea70657d503973e2c2deb39c47b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
