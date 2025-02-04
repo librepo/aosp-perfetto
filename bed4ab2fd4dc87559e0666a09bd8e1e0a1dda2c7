@@ -39,6 +39,30 @@
       },
       "revId": "bed4ab2fd4dc87559e0666a09bd8e1e0a1dda2c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16414aca_1f659735",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-04T09:25:43Z",
+      "side": 1,
+      "message": "I\u0027ve removed this check for now. I think it belongs in a separate CL anyway.",
+      "parentUuid": "c559371d_31205913",
+      "range": {
+        "startLine": 188,
+        "startChar": 70,
+        "endLine": 188,
+        "endChar": 73
+      },
+      "revId": "bed4ab2fd4dc87559e0666a09bd8e1e0a1dda2c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
