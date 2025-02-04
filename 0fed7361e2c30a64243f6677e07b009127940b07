@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82078ee3_b49d4e16",
+        "filename": "gn/perfetto_android_sdk.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T19:51:50Z",
+      "side": 1,
+      "message": "app or apk. binary is confusing",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "0fed7361e2c30a64243f6677e07b009127940b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f7b627_88eef576",
+        "filename": "src/java_sdk/main/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-04T19:51:50Z",
+      "side": 1,
+      "message": "maybe perfetto_sdk ? there are too many perfetto libs around already :D\nalso this might end up being called libperfetto_lib.so which is a bit rendundant",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "0fed7361e2c30a64243f6677e07b009127940b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
