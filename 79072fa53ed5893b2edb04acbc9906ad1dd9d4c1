@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d8060a_90e8b6dc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T11:44:29Z",
+      "side": 1,
+      "message": "We should be adding an \"is_idle\" column to thread instead of relying on the implicit pid \u003d\u003d 0.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "576d7f14_112685d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "WHERE NOT is_idle AND dur !\u003d -1\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79072fa53ed5893b2edb04acbc9906ad1dd9d4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
