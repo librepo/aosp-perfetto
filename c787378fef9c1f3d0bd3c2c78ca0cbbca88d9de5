@@ -81,6 +81,30 @@
       },
       "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63215be_38baa7d6",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2025-02-04T17:39:21Z",
+      "side": 1,
+      "message": "Thanks for the comment and fix!",
+      "parentUuid": "be7b346b_169b3ed5",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "c787378fef9c1f3d0bd3c2c78ca0cbbca88d9de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
