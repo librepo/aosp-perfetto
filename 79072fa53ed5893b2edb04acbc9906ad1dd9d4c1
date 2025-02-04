@@ -64,6 +64,30 @@
       },
       "revId": "79072fa53ed5893b2edb04acbc9906ad1dd9d4c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e8c01d_de37523f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-04T13:38:55Z",
+      "side": 1,
+      "message": "No it\u0027s an important enough property we should just make it a column (and thread is not a super memory-sensitive table).",
+      "parentUuid": "762ebce0_3d5ec79a",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "79072fa53ed5893b2edb04acbc9906ad1dd9d4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
