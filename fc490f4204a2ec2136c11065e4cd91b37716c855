@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3901b445_8c33bf59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-02-05T19:51:48Z",
+      "side": 1,
+      "message": "ddiproietto@ is OOO -\u003e +ktimofeev@ PTAL?",
+      "revId": "fc490f4204a2ec2136c11065e4cd91b37716c855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
