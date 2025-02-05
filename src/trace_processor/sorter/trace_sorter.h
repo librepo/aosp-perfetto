@@ -129,6 +129,9 @@ class TraceSorter {
 
   ~TraceSorter();
 
+  void set_sorting_mode(SortingMode sorting_mode) {
+    sorting_mode_ = sorting_mode;
+  }
   SortingMode sorting_mode() const { return sorting_mode_; }
 
   void AddMachineContext(TraceProcessorContext* context) {
