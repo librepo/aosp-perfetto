@@ -1355,6 +1355,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseCpuhpExit(ts, fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliGpuPowerStateFieldNumber: {
+        ParseGpuPowerState(ts, fld_bytes);
+        break;
+      }
       default:
         break;
     }
@@ -4040,5 +4044,19 @@ void FtraceParser::ParseCpuhpExit(int64_t ts, protozero::ConstBytes blob) {
   TrackId track_id = context_->track_tracker->InternTrack(
       kCpuHpBlueprint, tracks::Dimensions(cpuhp_event.cpu()));
   context_->slice_tracker->End(ts, track_id);
+}
+
+namespace {
+constexpr auto kGpuPowerStateBlueprint =
+    tracks::CounterBlueprint("gpu_power_state",
+                             tracks::UnknownUnitBlueprint(),
+                             tracks::DimensionBlueprints(),
+                             tracks::StaticNameBlueprint("gpu_power_state"));
+}
+
+void FtraceParser::ParseGpuPowerState(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::MaliGpuPowerStateFtraceEvent::Decoder event(blob);
+  TrackId track = context_->track_tracker->InternTrack(kGpuPowerStateBlueprint);
+  context_->event_tracker->PushCounter(ts, event.to_state(), track);
 }
 }  // namespace perfetto::trace_processor
