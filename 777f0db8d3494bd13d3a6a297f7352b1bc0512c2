@@ -52,6 +52,24 @@
       "parentUuid": "461274af_ca96c65f",
       "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475d1a42_0b12ed3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-02-05T19:14:24Z",
+      "side": 1,
+      "message": "Uploaded a new version of this patch in which I take a stab at implementing it the way you suggested. Ptal.",
+      "parentUuid": "f0826ab9_d1e7682e",
+      "revId": "777f0db8d3494bd13d3a6a297f7352b1bc0512c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
