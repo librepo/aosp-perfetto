@@ -9136,8 +9136,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -9928,6 +9930,11 @@ message MaliMaliPMMCURESETWAITFtraceEvent {
   optional uint32 kctx_id = 2;
   optional uint64 info_val = 3;
 }
+message MaliMaliGpuPowerStateFtraceEvent {
+  optional uint64 change_ns = 1;
+  optional int32 from_state = 2;
+  optional int32 to_state = 3;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -10477,7 +10484,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -11643,6 +11651,7 @@ message FtraceEvent {
     OpenExecFtraceEvent open_exec = 545;
     BlockIoStartFtraceEvent block_io_start = 546;
     BlockIoDoneFtraceEvent block_io_done = 547;
+    MaliMaliGpuPowerStateFtraceEvent mali_mali_gpu_power_state = 548;
   }
 }
 
