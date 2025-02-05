@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import protos from '../../protos';
+import m from 'mithril';
 
 import {ColumnControllerRow} from './query_builder/column_controller';
 
@@ -37,6 +38,7 @@ export interface QueryNode {
 
   validate(): boolean;
   getTitle(): string;
+  getDetails(): m.Child;
   getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined;
 }
 
