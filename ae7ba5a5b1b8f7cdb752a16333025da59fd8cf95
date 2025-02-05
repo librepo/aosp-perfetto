@@ -39,6 +39,30 @@
       },
       "revId": "ae7ba5a5b1b8f7cdb752a16333025da59fd8cf95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310f81c3_3ab32ddd",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 41
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-05T09:58:30Z",
+      "side": 1,
+      "message": "This is changed to getCpuCountByMachine() which iterates over ctx.traceInfo.cpus and to get CPU counts for each machine.",
+      "parentUuid": "f04f4083_d9cdb1ce",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "ae7ba5a5b1b8f7cdb752a16333025da59fd8cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
