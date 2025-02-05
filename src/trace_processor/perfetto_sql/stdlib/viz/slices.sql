@@ -16,12 +16,16 @@
 INCLUDE PERFETTO MODULE graphs.scan;
 
 CREATE PERFETTO MACRO _viz_slice_ancestor_agg(
-  inits TableOrSubquery
+    inits TableOrSubquery
 )
-RETURNS TableOrSubquery
-AS
+RETURNS TableOrSubquery AS
 (
-  SELECT id, parent_id AS parentId, name, self_dur, self_count
+  SELECT
+    id,
+    parent_id AS parentid,
+    name,
+    self_dur,
+    self_count
   FROM _graph_aggregating_scan!(
     (
       SELECT id AS source_node_id, parent_id AS dest_node_id
@@ -40,6 +44,7 @@ AS
       FROM agg a
       JOIN slice s USING (id)
     )
-  ) g
-  JOIN slice s USING (id)
+  ) AS g
+  JOIN slice AS s
+    USING (id)
 );
