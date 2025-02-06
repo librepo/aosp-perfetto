@@ -40,6 +40,30 @@
       ],
       "revId": "7d821e84391cca3778955c3224fe6f5fcdfec468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a501191d_280eacfe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2025-02-06T10:07:01Z",
+      "side": 1,
+      "message": "This metric is an aggregation of multiple test iterations right? For eg. \u0027max_dur_per_frame_ns-max\u0027 would be the maximum value of the max_dur_per_frame_ns values across multiple iterations. In this case how would we first pin-point which trace is the max value coming from?",
+      "parentUuid": "b7d3e568_48954654",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "7d821e84391cca3778955c3224fe6f5fcdfec468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
