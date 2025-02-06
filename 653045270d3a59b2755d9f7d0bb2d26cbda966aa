@@ -16,6 +16,98 @@
       "message": "PTAL, thanks!",
       "revId": "653045270d3a59b2755d9f7d0bb2d26cbda966aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041c41de_2df6d598",
+        "filename": "ui/src/plugins/dev.perfetto.QueryLog/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-06T12:57:20Z",
+      "side": 1,
+      "message": "I wonder if you should use BasicTable here? It should give you nicer formatting by default.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "653045270d3a59b2755d9f7d0bb2d26cbda966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191368b1_ba91b759",
+        "filename": "ui/src/plugins/dev.perfetto.QueryLog/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-06T12:57:20Z",
+      "side": 1,
+      "message": "Could you add `Start time` column as well? It can be useful to figure whether the query has been recent or not.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "653045270d3a59b2755d9f7d0bb2d26cbda966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362d8ae7_bfc103d5",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-06T12:57:20Z",
+      "side": 1,
+      "message": "Should we make this a constant?",
+      "range": {
+        "startLine": 459,
+        "startChar": 35,
+        "endLine": 459,
+        "endChar": 36
+      },
+      "revId": "653045270d3a59b2755d9f7d0bb2d26cbda966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031dd1fe_902c5757",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-06T12:57:20Z",
+      "side": 1,
+      "message": "nit: I think that `logQueryStart` would be a better name for this?",
+      "range": {
+        "startLine": 470,
+        "startChar": 26,
+        "endLine": 470,
+        "endChar": 42
+      },
+      "revId": "653045270d3a59b2755d9f7d0bb2d26cbda966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
