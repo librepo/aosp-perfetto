@@ -16,6 +16,23 @@
       "message": "+Anna\n\nMain thing is that multimap sucks as a data structure. Not sure why we need that tbh, a simple vector should be sufficient. \n\nAnna will take a look at the rest.",
       "revId": "bcd530da6da25581576ebf726c7b736f576967a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29a26eb_b0bc829e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2025-02-06T02:25:02Z",
+      "side": 1,
+      "message": "We should also have some protection around not changing the sorting mode once some packets have been pushed out of the sorter. Also we should only allow going from more related to less relaxed.",
+      "revId": "bcd530da6da25581576ebf726c7b736f576967a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
