@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d3e568_48954654",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-02-06T09:22:28Z",
+      "side": 1,
+      "message": "I think this is a good starting point and I\u0027m fine submitting this, but for the \"max\" aggregation I think we should highlight in the trace also the frame that has the max value, instead of all of them (as an additional track maybe?)",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be5e9672_9521889f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall_unittest.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/326132500): Highlight the frame with the max value for \"max\" aggregation.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d821e84391cca3778955c3224fe6f5fcdfec468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
