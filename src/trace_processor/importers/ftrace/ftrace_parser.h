@@ -320,7 +320,9 @@ class FtraceParser {
                        uint32_t cpu,
                        protozero::ConstBytes blob);
   void ParseCpuhpExit(int64_t ts, protozero::ConstBytes blob);
-  void ParseGpuPowerState(int64_t ts, protozero::ConstBytes blob);
+  void ParseGpuPowerState(uint32_t fld_id,
+                          int64_t ts,
+                          protozero::ConstBytes blob);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;

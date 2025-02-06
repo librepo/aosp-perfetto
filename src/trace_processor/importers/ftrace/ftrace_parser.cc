@@ -1355,8 +1355,11 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseCpuhpExit(ts, fld_bytes);
         break;
       }
+      // Intentional fallthrough for processing device specific GPU power trace
+      // events, wherein ultimately we only want the GPU power state
+      case FtraceEvent::kKgslKgslPwrlevelFieldNumber:
       case FtraceEvent::kMaliGpuPowerStateFieldNumber: {
-        ParseGpuPowerState(ts, fld_bytes);
+        ParseGpuPowerState(fld.id(), ts, fld_bytes);
         break;
       }
       default:
@@ -4054,9 +4057,26 @@ constexpr auto kGpuPowerStateBlueprint =
                              tracks::StaticNameBlueprint("gpu_power_state"));
 }
 
-void FtraceParser::ParseGpuPowerState(int64_t ts, protozero::ConstBytes blob) {
-  protos::pbzero::MaliGpuPowerStateFtraceEvent::Decoder event(blob);
+void FtraceParser::ParseGpuPowerState(uint32_t fld_id,
+                                      int64_t ts,
+                                      protozero::ConstBytes blob) {
+  int32_t pwr_state = INT32_MAX;
+  switch (fld_id) {
+    case protos::pbzero::FtraceEvent::kKgslKgslPwrlevelFieldNumber: {
+      protos::pbzero::KgslKgslPwrlevelFtraceEvent::Decoder event(blob);
+      pwr_state = static_cast<int32_t>(event.pwrlevel());
+      break;
+    }
+    case protos::pbzero::FtraceEvent::kMaliGpuPowerStateFieldNumber: {
+      protos::pbzero::MaliGpuPowerStateFtraceEvent::Decoder event(blob);
+      pwr_state = event.to_state();
+      break;
+    }
+    default:
+      // Each device specific GPU power state info needs to be explicitly added
+      return;
+  }
   TrackId track = context_->track_tracker->InternTrack(kGpuPowerStateBlueprint);
-  context_->event_tracker->PushCounter(ts, event.to_state(), track);
+  context_->event_tracker->PushCounter(ts, pwr_state, track);
 }
 }  // namespace perfetto::trace_processor
