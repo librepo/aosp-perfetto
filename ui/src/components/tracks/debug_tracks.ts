@@ -94,7 +94,8 @@ export async function addDebugSliceTrack(args: DebugSliceTrackArgs) {
 
   // Create the track node and pin it
   const trackNode = new TrackNode({uri, title, removable: true});
-  trace.workspace.pinnedTracksNode.addChildLast(trackNode);
+  trace.workspace.addChildFirst(trackNode);
+  trackNode.pin();
 }
 
 export interface DebugCounterTrackArgs {
@@ -127,5 +128,6 @@ export async function addDebugCounterTrack(args: DebugCounterTrackArgs) {
 
   // Create the track node and pin it
   const trackNode = new TrackNode({uri, title, removable: true});
-  trace.workspace.pinnedTracksNode.addChildLast(trackNode);
+  trace.workspace.addChildFirst(trackNode);
+  trackNode.pin();
 }
