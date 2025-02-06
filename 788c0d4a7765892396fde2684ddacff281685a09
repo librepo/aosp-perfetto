@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc541f9e_77bef4e8",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/operations/join.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-06T14:11:22Z",
+      "side": 1,
+      "message": "Nit: odd spacing here",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "788c0d4a7765892396fde2684ddacff281685a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50123e8a_ba1df727",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/source_nodes.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-06T14:11:22Z",
+      "side": 1,
+      "message": "Nit: no ws between inputs",
+      "revId": "788c0d4a7765892396fde2684ddacff281685a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa7ac3e_48ad4808",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/source_nodes.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-06T14:11:22Z",
+      "side": 1,
+      "message": "Nit: spacing",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 6
+      },
+      "revId": "788c0d4a7765892396fde2684ddacff281685a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38751dca_64570702",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-06T14:11:22Z",
+      "side": 1,
+      "message": "Nit: spacing",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "788c0d4a7765892396fde2684ddacff281685a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
