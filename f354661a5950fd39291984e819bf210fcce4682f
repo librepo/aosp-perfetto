@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "f354661a5950fd39291984e819bf210fcce4682f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747c9f3f_64a6fe21",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-06T18:09:15Z",
+      "side": 1,
+      "message": "do we need select *?",
+      "range": {
+        "startLine": 273,
+        "startChar": 28,
+        "endLine": 273,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ddf412e8_691d9043",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "      const query \u003d `select id from (${dataset.query()}) where id \u003d ${id}`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f354661a5950fd39291984e819bf210fcce4682f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
