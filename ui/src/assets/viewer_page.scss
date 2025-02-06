@@ -68,3 +68,8 @@
 .pf-track__track-details-popup {
   min-width: 350px;
 }
+
+.pf-track-tree__track-container {
+  // Stops track elements from overflowing the bounds of the timeline
+  overflow: hidden;
+}

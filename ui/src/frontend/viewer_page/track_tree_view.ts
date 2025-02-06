@@ -267,7 +267,11 @@ export class TrackTreeView implements m.ClassComponent<TrackTreeViewAttrs> {
           }
         },
       },
-      m('', {ref: TRACK_CONTAINER_REF}, trackVnodes),
+      m(
+        '.pf-track-tree__track-container',
+        {ref: TRACK_CONTAINER_REF},
+        trackVnodes,
+      ),
     );
   }
 
