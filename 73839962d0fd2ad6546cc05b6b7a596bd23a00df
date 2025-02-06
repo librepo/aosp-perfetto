@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6189a4_98d4cff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3864034
+      },
+      "writtenOn": "2025-02-06T01:27:37Z",
+      "side": 1,
+      "message": "oysteine@: We\u0027re starting to support a blink for tvOS. This CL is one of the supports. PTAL.",
+      "revId": "73839962d0fd2ad6546cc05b6b7a596bd23a00df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
