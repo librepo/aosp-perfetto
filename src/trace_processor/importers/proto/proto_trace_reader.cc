@@ -192,6 +192,24 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     }
   }
 
+  if (context_->content_analyzer && !decoder.has_track_event()) {
+    PacketAnalyzer::Get(context_)->ProcessPacket(packet, {});
+  }
+
+  if (decoder.has_trace_config()) {
+    ParseTraceConfig(decoder.trace_config());
+  }
+
+  return TimestampTokenizeAndPushToSorter(std::move(packet));
+}
+
+base::Status ProtoTraceReader::TimestampTokenizeAndPushToSorter(
+    TraceBlobView packet) {
+  protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
+
+  uint32_t seq_id = decoder.trusted_packet_sequence_id();
+  auto* state = GetIncrementalStateForPacketSequence(seq_id);
+
   protos::pbzero::TracePacketDefaults::Decoder* defaults =
       state->current_generation()->GetTracePacketDefaults();
 
@@ -232,6 +250,20 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         converted_clock_id =
             ClockTracker::SequenceToGlobalClock(seq_id, timestamp_clock_id);
       }
+      // If the clock tracker is missing a path to trace time for this clock
+      // then try to save this packet for processing later when a path exists.
+      if (!context_->clock_tracker->HasPathToTraceTime(converted_clock_id)) {
+        // We need to switch to full sorting mode to ensure that packets with
+        // missing timestamp are handled correctly. Don't save the packet unless
+        // switching to full sorting mode succeeded.
+        if (context_->sorter->SetSortingMode(
+                TraceSorter::SortingMode::kFullSort)) {
+          packets_with_missing_timestamp_[converted_clock_id].push_back(
+              std::move(packet));
+          return base::OkStatus();
+        }
+        // Fall-through and let ToTraceTime fail below.
+      }
       auto trace_ts =
           context_->clock_tracker->ToTraceTime(converted_clock_id, timestamp);
       if (!trace_ts.ok()) {
@@ -247,10 +279,6 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     timestamp = std::max(latest_timestamp_, context_->sorter->max_timestamp());
   }
   latest_timestamp_ = std::max(timestamp, latest_timestamp_);
-
-  if (context_->content_analyzer && !decoder.has_track_event()) {
-    PacketAnalyzer::Get(context_)->ProcessPacket(packet, {});
-  }
 
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -269,10 +297,6 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
           return res.ToStatus();
       }
     }
-  }
-
-  if (decoder.has_trace_config()) {
-    ParseTraceConfig(decoder.trace_config());
   }
 
   // Use parent data and length because we want to parse this again
@@ -446,9 +470,10 @@ base::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
                     opt_trace_ts.value() == trace_ts_for_check.value());
     trace_ts_for_check = *opt_trace_ts;
 
+    auto clock_id = static_cast<int64_t>(clock_timestamp.clock.id);
     tables::ClockSnapshotTable::Row row;
     row.ts = *opt_trace_ts;
-    row.clock_id = static_cast<int64_t>(clock_timestamp.clock.id);
+    row.clock_id = clock_id;
     row.clock_value =
         clock_timestamp.timestamp * clock_timestamp.clock.unit_multiplier_ns;
     row.clock_name = GetBuiltinClockNameOrNull(clock_timestamp.clock.id);
@@ -456,6 +481,15 @@ base::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
     row.machine_id = context_->machine_id();
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
+
+    // Advance packets that uses this clock and are missing a timestamp.
+    auto packets = std::move(packets_with_missing_timestamp_[clock_id]);
+    for (auto& packet : packets) {
+      auto status = TimestampTokenizeAndPushToSorter(std::move(packet));
+      if (!status.ok()) {
+        return status;
+      }
+    }
   }
   return base::OkStatus();
 }
