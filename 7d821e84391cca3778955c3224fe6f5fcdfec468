@@ -64,6 +64,30 @@
       },
       "revId": "7d821e84391cca3778955c3224fe6f5fcdfec468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1298f1_b0f82e0a",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-02-06T10:31:26Z",
+      "side": 1,
+      "message": "We can assume the problem of trace selection is solved at this stage, as the user chose a trace already and is opening it. This plugin is for a single trace and should highlight the maximum inside a frame of a specific cuj (when the aggregation is `max_dur_per_frame`. We can neglect the final `-max` or `-mean` suffix aggregation",
+      "parentUuid": "a501191d_280eacfe",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "7d821e84391cca3778955c3224fe6f5fcdfec468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
