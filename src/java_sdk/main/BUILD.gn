@@ -15,7 +15,7 @@
 import("../../../gn/perfetto.gni")
 import("../../../gn/perfetto_android_sdk.gni")
 
-assert(is_android)
+assert(enable_perfetto_android_java_sdk)
 
 perfetto_android_library("perfetto_lib") {
   sources = [ "java/com/google/perfetto/sdk/PerfettoExampleWrapper.java" ]
