@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95168aae_0d485c3d",
+        "filename": "BUILD.extras",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-07T11:32:28Z",
+      "side": 1,
+      "message": "how come these are in BUILD.extras rarther than using your GN thing?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "b177135eeb2f13066579154152f0d2a46d7fdeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
