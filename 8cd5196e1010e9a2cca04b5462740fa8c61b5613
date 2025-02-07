@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b69ffcb_927c50f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-07T06:39:17Z",
+      "side": 1,
+      "message": "Why read2?",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f095a83_f3e832b8",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-07T06:39:17Z",
+      "side": 1,
+      "message": "This should use `struct read_format` as well. This might also work as a special case of the above codepath with manual `nr \u003d 1` instead of reading it from the buffer.",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 10
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f81233d_cc13137f",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-07T06:39:17Z",
+      "side": 1,
+      "message": "-\u003e",
+      "fixSuggestions": [
+        {
+          "fixId": "9ac932b2_cdfc4a81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "    char* event \u003d ring_buffer_-\u003eReadRecordNonconsuming();\n"
+            },
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": "      ring_buffer_-\u003eConsume(event_hdr-\u003esize);\n"
+            },
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "      ring_buffer_-\u003eConsume(event_hdr-\u003esize);\n"
+            },
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 365,
+                "startChar": 0,
+                "endLine": 366,
+                "endChar": 0
+              },
+              "replacement": "      ring_buffer_-\u003eConsume(event_hdr-\u003esize);\n"
+            },
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "    ring_buffer_-\u003eConsume(event_hdr-\u003esize);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
