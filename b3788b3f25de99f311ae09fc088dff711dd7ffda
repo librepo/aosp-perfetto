@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484e282d_28dba8af",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-07T02:26:04Z",
+      "side": 1,
+      "message": "The datasource sets up all online cpus by default in this design but I noticed that some grouped events (e.g. c1-residency and tsc/msr) can\u0027t be scheduled on all cpus (e.g. not cpu\u003d0) and fails setup. \n\nFigured it\u0027s best to do this cpu masking in a separate follow up.",
+      "revId": "b3788b3f25de99f311ae09fc088dff711dd7ffda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
