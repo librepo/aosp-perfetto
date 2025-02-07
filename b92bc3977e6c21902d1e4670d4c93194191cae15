@@ -22,6 +22,30 @@
       },
       "revId": "b92bc3977e6c21902d1e4670d4c93194191cae15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7942d6c6_bbb499a1",
+        "filename": "bazel/run_ait_with_adb.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-02-07T19:25:28Z",
+      "side": 1,
+      "message": "Could you elaborate a little?\n\nHere we just filter out lines that adb sometimes print to stdout during normal execution",
+      "parentUuid": "24104872_30552219",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 91
+      },
+      "revId": "b92bc3977e6c21902d1e4670d4c93194191cae15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
