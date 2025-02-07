@@ -38,6 +38,10 @@ export interface TraceInfo {
   // The list of CPUs in the trace
   readonly cpus: Cpu[];
 
+  // The map of upid -> machine for remote machines. Index: upid, value:
+  // machine_id (> 0).
+  readonly remoteUpids: number[];
+
   // The number of import/analysis errors present in the `stats` table.
   readonly importErrors: number;
 
