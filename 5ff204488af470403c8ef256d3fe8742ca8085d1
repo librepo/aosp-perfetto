@@ -16,6 +16,24 @@
       "message": "Can you specify what the behavior is if no histogram names are set? (Records all?)",
       "revId": "5ff204488af470403c8ef256d3fe8742ca8085d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36ec8d0_bfb69a4a",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-02-07T15:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413f0d62_ae3ffeea",
+      "revId": "5ff204488af470403c8ef256d3fe8742ca8085d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
