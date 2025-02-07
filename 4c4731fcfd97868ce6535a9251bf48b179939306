@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e57d2c_84764192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-02-07T19:01:11Z",
+      "side": 1,
+      "message": "lalitmaganti@, does this latest version of the patch look good to you?",
+      "revId": "4c4731fcfd97868ce6535a9251bf48b179939306",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
