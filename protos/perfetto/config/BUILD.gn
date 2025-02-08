@@ -37,7 +37,6 @@ perfetto_proto_library("@TYPE@") {
 
   sources = [
     "chrome/chrome_config.proto",
-    "chrome/histogram_samples.proto",
     "chrome/scenario_config.proto",
     "chrome/system_metrics.proto",
     "chrome/v8_config.proto",
