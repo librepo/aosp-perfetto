@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a693c13_78ba9f1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Is this the right bug? Seems unrelated?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9cf3a6ab_3a323334",
@@ -31,6 +54,197 @@
       "writtenOn": "2025-02-04T18:36:40Z",
       "side": 1,
       "message": "Hi Alex, can you please review this CL? Thanks. We have a priority on asking for getting it mainlined.",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1573cf3e_56c8396f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Could you please provide some context (doc, bug, etc) about what you\u0027re trying to acheive with this plugin, and also a sample trace would be really helpful.",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc9de11_a377b61c",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "You can just assign these variables incline with the declaration above",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a144e10_3a89ec9f",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Can you run ui/format-sources? In future, using git cl upload should warn you about formatting issues. Please use it and heed the warnings!",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a572890_fd243e38",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "This should be private",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbf0797_0f411081",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Please remove dead code",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "100c50d9_b81f9d31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5aca10a_d518a060",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Please remove debugging console logs",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "977a7ba9_b7882370",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28216833_4f38bb0c",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/trusty_tee_cpu_timeline_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T10:26:54Z",
+      "side": 1,
+      "message": "Please don\u0027t create tracks from scratch unless you\u0027re doing something really out of the ordinary. It looks like you\u0027re creating a new track based on sched with a filter (glob \u0027trusty-nop*\u0027), right? You can do this very easily with a DatasetSliceTrack - please grep for examples throughout the codebase and copy one of those.\n\nFeel free to message me if you want some help.",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 38
+      },
       "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
