@@ -16,6 +16,77 @@
       "message": "PTAL, thanks!",
       "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c583a3_a846337d",
+        "filename": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-10T14:11:40Z",
+      "side": 1,
+      "message": "do you want \u0027scroll\u0027 or \u0027auto\u0027? IIRC scroll draws a scrollbar (at least on windows) even if there is nothing to scroll",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f948c1b_99895fb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "export type Overflow \u003d \u0027hidden\u0027 | \u0027visible\u0027 | \u0027auto\u0027;\n"
+            },
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  if (x \u003d\u003d\u003d \u0027auto\u0027 \u0026\u0026 y \u003d\u003d\u003d \u0027auto\u0027) {\n    return \u0027none\u0027;\n  } else if (x \u003d\u003d\u003d \u0027auto\u0027) {\n    return \u0027y\u0027;\n  } else if (y \u003d\u003d\u003d \u0027auto\u0027) {\n"
+            },
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "    return \u0027both\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
