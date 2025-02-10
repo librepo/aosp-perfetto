@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4383bec8_efe30cfb",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-10T12:05:48Z",
+      "side": 1,
+      "message": "Hm, I think that this should affect the \"Data visualiser\" part of the Explore Page, but in my testing this seems to work (and render ts / dur correctly).",
+      "parentUuid": "af2b458f_49f94310",
+      "range": {
+        "startLine": 163,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "4a929312eca45523d2741cd5b397452e5866df91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115ece4a_17228d37",
@@ -79,6 +103,30 @@
       "writtenOn": "2025-02-10T11:59:34Z",
       "side": 1,
       "message": "Please fix this. Or, even better, just format it so `.shortName` is always lower/uppercase",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "4a929312eca45523d2741cd5b397452e5866df91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5219c5_8acf7633",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-10T12:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115ece4a_17228d37",
       "range": {
         "startLine": 186,
         "startChar": 30,
