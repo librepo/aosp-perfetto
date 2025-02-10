@@ -61,6 +61,7 @@ PROCESS_TABLE = Table(
         C('parent_upid', CppOptional(CppSelfTableId())),
         C('uid', CppOptional(CppUint32())),
         C('android_appid', CppOptional(CppUint32())),
+        C('android_user_id', CppOptional(CppUint32())),
         C('cmdline', CppOptional(CppString())),
         C('arg_set_id', CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
