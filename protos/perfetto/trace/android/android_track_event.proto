@@ -30,5 +30,9 @@ message AndroidTrackEvent {
     optional string binder_interface_name = 2002;
     // The name of an apex.
     optional string apex_name = 2003;
+    optional string sending_thread_name = 2004;
+    optional string receiving_thread_name = 2005;
+    optional int32 what = 2006;
+    optional uint64 delay = 2007;
   }
 }
