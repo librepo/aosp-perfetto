@@ -275,7 +275,9 @@ base::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return base::Status("sched_blocked_reason: could not parse wakee_pid");
     }
     auto wakee_utid = context_->process_tracker->GetOrCreateThread(*wakee_pid);
-    auto io_wait = base::StringToInt32(args["iowait"]);
+    auto io_wait = base::StringToInt32(args["iowait"]) ?
+                   base::StringToInt32(args["iowait"]) :
+                   base::StringToInt32(args["io_wait"]) ;
     if (!io_wait.has_value()) {
       return base::Status("sched_blocked_reason: could not parse io_wait");
     }
