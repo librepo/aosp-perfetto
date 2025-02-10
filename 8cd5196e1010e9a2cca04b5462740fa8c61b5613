@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c767c2f_18eb2a26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-10T02:52:02Z",
+      "side": 1,
+      "message": "Part of the perf_event_open description\n\n`In general, counting event results are gathered with a read(2) call.`\nhttps://man7.org/linux/man-pages/man2/perf_event_open.2.html",
+      "parentUuid": "3b69ffcb_927c50f6",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f095a83_f3e832b8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-07T06:39:17Z",
       "side": 1,
       "message": "This should use `struct read_format` as well. This might also work as a special case of the above codepath with manual `nr \u003d 1` instead of reading it from the buffer.",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 10
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775e267e_dfb7467e",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-10T02:52:02Z",
+      "side": 1,
+      "message": "Ok, although the read_format will start to diverge if we later add different flags (e.g. `PERF_FORMAT_ID`). \n\nCan\u0027t use nr in non-group cases, see: \n`(nr) The number of events in this file descriptor. Only available if PERF_FORMAT_GROUP was specified.`",
+      "parentUuid": "8f095a83_f3e832b8",
       "range": {
         "startLine": 318,
         "startChar": 2,
@@ -118,6 +166,24 @@
           ]
         }
       ],
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dc537b_94f3b188",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-10T02:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f81233d_cc13137f",
       "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
