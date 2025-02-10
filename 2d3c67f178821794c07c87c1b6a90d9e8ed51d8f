@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409fd302_ba4fd0ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2025-02-10T19:27:04Z",
+      "side": 1,
+      "message": "The CI failure is unrelated to my change.",
+      "revId": "2d3c67f178821794c07c87c1b6a90d9e8ed51d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
