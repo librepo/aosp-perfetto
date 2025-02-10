@@ -370,7 +370,7 @@ class OverviewDataLoader {
             where
               ts >= ${start} and
               ts < ${end} and
-              utid != 0
+              utid not in (select utid from thread where is_idle = 1)
             group by cpu
             order by cpu
           `);

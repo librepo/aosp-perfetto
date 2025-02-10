@@ -38,5 +38,7 @@ SELECT
   CAST(SUM(dur * freq_khz / 1000) / SUM(dur / 1000) AS INT) AS avg_freq_khz
 FROM {{input_table}}
 LEFT JOIN core_type_per_cpu USING (cpu)
-WHERE utid != 0 AND dur != -1
+WHERE utid NOT IN (
+  SELECT utid FROM thread WHERE is_idle = 1
+) AND dur != -1
 GROUP BY utid, cpu;

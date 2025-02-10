@@ -93,6 +93,7 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/graph_traversal.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/import.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/is_idle_thread.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/math.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h"
@@ -950,6 +951,10 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
                                        engine_.get());
   RegisterFunction<ExperimentalMemoize>(engine_.get(), "EXPERIMENTAL_MEMOIZE",
                                         1, engine_.get());
+  RegisterFunction<IsIdleThread>(
+      engine_.get(), "IS_IDLE_THREAD", 1,
+      std::make_unique<IsIdleThread::Context>(
+          IsIdleThread::Context{context_.storage.get(), std::vector<bool>()}));
   RegisterFunction<Import>(
       engine_.get(), "IMPORT", 1,
       std::make_unique<Import::Context>(Import::Context{engine_.get()}));
