@@ -87,6 +87,30 @@
       ],
       "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0320bb78_7223ecdf",
+        "filename": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T14:47:56Z",
+      "side": 1,
+      "message": "Ah yes, right. `scroll` and `auto` are functionally identical on a mac but not on other systems. I\u0027ll switch back to `auto` as that\u0027s what I was using before.",
+      "parentUuid": "00c583a3_a846337d",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
