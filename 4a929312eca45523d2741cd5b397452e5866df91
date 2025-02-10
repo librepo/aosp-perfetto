@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115ece4a_17228d37",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/sql_modules.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-10T11:59:34Z",
+      "side": 1,
+      "message": "Please fix this. Or, even better, just format it so `.shortName` is always lower/uppercase",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "4a929312eca45523d2741cd5b397452e5866df91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
