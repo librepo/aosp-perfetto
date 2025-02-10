@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4be6c2_d53cd8b1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2025-02-10T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3d6534a_33c7a6d1",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 6
+      },
+      "revId": "bf7f693a5e08ad9d665e7a92d213da79b2000d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1e26945_93528930",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "If it\u0027s the same you can remove the min",
       "parentUuid": "e1e26945_93528930",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 488,
+        "endChar": 22
+      },
+      "revId": "bf7f693a5e08ad9d665e7a92d213da79b2000d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc03fe8_083a8144",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2025-02-10T17:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549358d0_8855f5b7",
       "range": {
         "startLine": 487,
         "startChar": 5,
