@@ -19,10 +19,14 @@
 
 #include <sqlite3.h>
 #include <unordered_map>
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/base64.h"
+#include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "src/trace_processor/importers/common/clock_converter.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {

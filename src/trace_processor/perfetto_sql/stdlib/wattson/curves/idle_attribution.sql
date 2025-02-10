@@ -87,7 +87,7 @@ first_non_swapper_slice AS (
     MIN(ts) as min,
     MIN(ts) + dur as next_ts
   FROM _ii_idle_threads
-  WHERE utid != 0
+  WHERE utid NOT IN (SELECT utid FROM thread WHERE is_idle = 1)
   GROUP BY idle_group
 ),
 -- MAX() here will give the last time slice in the group. This will be the

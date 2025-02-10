@@ -84,7 +84,7 @@ export class ProcessSchedulingTrack implements Track {
           from thread t
           cross join sched s using (utid)
           where
-            s.utid != 0 and
+            t.is_idle is NULL and
             t.upid = ${this.config.upid}
           order by ts
         `;
