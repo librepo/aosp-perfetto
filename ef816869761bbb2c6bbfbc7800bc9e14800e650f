@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ad2b73_0ebb59ac",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-10T04:07:02Z",
+      "side": 1,
+      "message": "Is reading a counter value of 0 special? Do we want to check whether the read returns the expected size instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "b913321b_d2ca1b3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_reader.cc",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "  auto bytes_read \u003d read(perf_fd_.get(), \u0026val, sizeof(val));\n  if (bytes_read !\u003d sizeof(val)) {\n    return std::nullopt;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef816869761bbb2c6bbfbc7800bc9e14800e650f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
