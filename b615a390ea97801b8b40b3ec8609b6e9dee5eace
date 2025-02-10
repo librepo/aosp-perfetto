@@ -111,6 +111,30 @@
       },
       "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f541c2f8_18d46ba1",
+        "filename": "ui/src/components/widgets/virtual_overlay_canvas.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-10T16:48:51Z",
+      "side": 1,
+      "message": "Changed to auto",
+      "parentUuid": "0320bb78_7223ecdf",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "b615a390ea97801b8b40b3ec8609b6e9dee5eace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
