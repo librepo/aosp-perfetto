@@ -50,6 +50,64 @@
       "message": "Added @primiano as this is more in his domain",
       "revId": "73839962d0fd2ad6546cc05b6b7a596bd23a00df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e77caa_d4e5f2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-11T15:33:54Z",
+      "side": 1,
+      "message": "The CL is fine, but can we please call it APPLE_TVOS. There are too many TV-OSes around, and OS_TVOS can be too confusing to people, as the first THing I\u0027d think about this is Android TV",
+      "revId": "73839962d0fd2ad6546cc05b6b7a596bd23a00df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d209ad_bca1dee3",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-11T15:33:54Z",
+      "side": 1,
+      "message": "this should be really\n\nLINUX || ANDROID || (APPLE \u0026\u0026 !TVOS)",
+      "range": {
+        "startLine": 233,
+        "startChar": 24,
+        "endLine": 233,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70eb5fab_5c3ffb2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/utils.cc",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) \u0026\u0026    \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73839962d0fd2ad6546cc05b6b7a596bd23a00df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
