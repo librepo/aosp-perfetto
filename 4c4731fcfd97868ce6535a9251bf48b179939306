@@ -33,6 +33,118 @@
       "message": "I\u0027m out for a week with no formal access to work. Can only look when I\u0027m back.",
       "revId": "4c4731fcfd97868ce6535a9251bf48b179939306",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0f9e66_c01e2ce0",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-11T03:50:28Z",
+      "side": 1,
+      "message": "This is not sufficient as F",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "787c888f_abcf007a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "    return FindPath(clock_id, trace_time_clock_id_).len \u003e 0;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4c4731fcfd97868ce6535a9251bf48b179939306",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d84b94_fd0ab620",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-11T03:50:28Z",
+      "side": 1,
+      "message": "I would suggest doing something different here:\n1) have a flat std::vector\u003cTraceBlobView\u003e for all clock snapshot deferred packets\n2) In NotifyEndOfFile, you run this\n3) We add a flag which keeps track of if you\u0027re in EOF so you don\u0027t add to the vector again above.\n\nIMO this is cleaner as it doesn\u0027t touch this codepath and also allows for future \"deferred\" parsing in a consistent way.",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bc7977a_320a26ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "          deferred_packets_.push_back(std::move(packet));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+              "range": {
+                "startLine": 813,
+                "startChar": 0,
+                "endLine": 813,
+                "endChar": 0
+              },
+              "replacement": "  // Advance packets that are missing a timestamp.\n  for (auto\u0026 packet : deferred_packets_) {\n    auto status \u003d TimestampTokenizeAndPushToSorter(std::move(packet));\n    if (!status.ok()) {\n      return status;\n    }\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c4731fcfd97868ce6535a9251bf48b179939306",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
