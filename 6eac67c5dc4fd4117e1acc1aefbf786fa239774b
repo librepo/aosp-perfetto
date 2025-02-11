@@ -16,6 +16,144 @@
       "message": "PTAL, thanks!",
       "revId": "6eac67c5dc4fd4117e1acc1aefbf786fa239774b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5747db5_12ecf27f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-11T23:01:33Z",
+      "side": 1,
+      "message": "Neat idea. one comment",
+      "revId": "6eac67c5dc4fd4117e1acc1aefbf786fa239774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a350d1_24f557fb",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-11T23:01:33Z",
+      "side": 1,
+      "message": "use showModal or omnibox prompt? I think alerts are tricky to screenshot test and the block the JS flow",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df1b54e5_97c4eaa4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "import {\n  maybeRenderFullscreenModalDialog,\n  showModal,\n  showSimpleModal,\n} from \u0027../widgets/modal\u0027;\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "            await showSimpleModal({\n              title: \u0027No pinned tracks to copy\u0027,\n              content: m(\u0027div\u0027, \u0027No pinned tracks to copy\u0027),\n              buttons: [],\n            });\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 427,
+                "startChar": 0,
+                "endLine": 428,
+                "endChar": 0
+              },
+              "replacement": "            await showSimpleModal({\n              title: \u0027No filtered tracks to copy\u0027,\n              content: m(\u0027div\u0027, \u0027No filtered tracks to copy\u0027),\n              buttons: [],\n            });\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 448,
+                "startChar": 0,
+                "endLine": 449,
+                "endChar": 0
+              },
+              "replacement": "            await showSimpleModal({\n              title: \u0027No selected tracks to copy\u0027,\n              content: m(\u0027div\u0027, \u0027No selected tracks to copy\u0027),\n              buttons: [],\n            });\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "        callback: async () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "          await showSimpleModal({\n            title: \u0027Quicksave successful\u0027,\n            content: m(\u0027div\u0027, \u0027UI state saved to localStorage\u0027),\n            buttons: [],\n          });\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 476,
+                "startChar": 0,
+                "endLine": 477,
+                "endChar": 0
+              },
+              "replacement": "        callback: async () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "            await showSimpleModal({\n              title: \u0027Nothing saved in the quicksave slot\u0027,\n              content: m(\u0027div\u0027, \u0027Nothing saved in the quicksave slot\u0027),\n              buttons: [],\n            });\n"
+            },
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 487,
+                "endChar": 0
+              },
+              "replacement": "            await showSimpleModal({\n              title: \u0027Quicksave successful\u0027,\n              content: m(\u0027div\u0027, \u0027UI state loaded from localStorage\u0027),\n              buttons: [],\n            });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6eac67c5dc4fd4117e1acc1aefbf786fa239774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
