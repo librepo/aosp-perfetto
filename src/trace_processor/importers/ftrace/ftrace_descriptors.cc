@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 548> descriptors{{
+std::array<FtraceMessageDescriptor, 549> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -6062,6 +6062,16 @@ std::array<FtraceMessageDescriptor, 548> descriptors{{
             {"rwbs", ProtoSchemaType::kString},
             {"comm", ProtoSchemaType::kString},
             {"cmd", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "dpu_disp_dpu_underrun",
+        3,
+        {
+            {},
+            {"id", ProtoSchemaType::kInt32},
+            {"frames_pending", ProtoSchemaType::kInt32},
+            {"vsync_count", ProtoSchemaType::kInt32},
         },
     },
 }};
