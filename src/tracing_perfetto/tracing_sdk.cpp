@@ -76,7 +76,7 @@ PerfettoTeHlExtra* const* Extra::get() const {
 
 Category::Category(const std::string& name, const std::string& tag,
                    const std::string& severity)
-    : category_({.enabled = &perfetto_atomic_false}),
+    : category_({&perfetto_atomic_false, {}, {}, 0}),
       name_(name),
       tag_(tag),
       severity_(severity) {
@@ -200,7 +200,7 @@ void RegisteredTrack::delete_track(RegisteredTrack* ptr) {
   delete ptr;
 }
 
-Proto::Proto() : proto_({PERFETTO_TE_HL_EXTRA_TYPE_PROTO_FIELDS}, nullptr) {
+Proto::Proto() : proto_({{PERFETTO_TE_HL_EXTRA_TYPE_PROTO_FIELDS}, nullptr}) {
 }
 
 void Proto::add_field(PerfettoTeHlProtoField* ptr) {
@@ -227,7 +227,7 @@ const PerfettoTeHlExtraProtoFields* Proto::get() const {
 }
 
 ProtoFieldNested::ProtoFieldNested()
-    : field_({PERFETTO_TE_HL_PROTO_TYPE_NESTED}, nullptr) {
+    : field_({{PERFETTO_TE_HL_PROTO_TYPE_NESTED, 0}, nullptr}) {
 }
 
 void ProtoFieldNested::add_field(PerfettoTeHlProtoField* ptr) {

@@ -18,6 +18,7 @@
 
 // #include <android-base/logging.h>
 #include <stdint.h>
+#include <string>
 
 #include <optional>
 #include <vector>
@@ -205,14 +206,19 @@ class Counter {
   template <typename>
   struct always_false : std::false_type {};
 
+  template <class I>
+  struct type_identity {
+    using type = I;
+  };
+
   struct TypeMap {
-    using type = std::invoke_result_t<decltype([]() {
+    using type = typename std::invoke_result_t<decltype([]() {
       if constexpr (std::is_same_v<T, int64_t>) {
-        return std::type_identity<PerfettoTeHlExtraCounterInt64>{};
+        return type_identity<PerfettoTeHlExtraCounterInt64>{};
       } else if constexpr (std::is_same_v<T, double>) {
-        return std::type_identity<PerfettoTeHlExtraCounterDouble>{};
+        return type_identity<PerfettoTeHlExtraCounterDouble>{};
       } else {
-        return std::type_identity<void>{};
+        return type_identity<void>{};
       }
     })>::type;
 
@@ -249,13 +255,13 @@ class Counter {
     delete counter;
   }
 
-  const TypeMap::type* get() const {
+  const typename TypeMap::type* get() const {
     return &counter_;
   }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(Counter);
-  TypeMap::type counter_;
+  typename TypeMap::type counter_;
 };
 
 /**
@@ -268,18 +274,23 @@ class DebugArg {
   template <typename>
   struct always_false : std::false_type {};
 
+  template <class I>
+  struct type_identity {
+    using type = I;
+  };
+
   struct TypeMap {
-    using type = std::invoke_result_t<decltype([]() {
+    using type = typename std::invoke_result_t<decltype([]() {
       if constexpr (std::is_same_v<T, bool>) {
-        return std::type_identity<PerfettoTeHlExtraDebugArgBool>{};
+        return type_identity<PerfettoTeHlExtraDebugArgBool>{};
       } else if constexpr (std::is_same_v<T, int64_t>) {
-        return std::type_identity<PerfettoTeHlExtraDebugArgInt64>{};
+        return type_identity<PerfettoTeHlExtraDebugArgInt64>{};
       } else if constexpr (std::is_same_v<T, double>) {
-        return std::type_identity<PerfettoTeHlExtraDebugArgDouble>{};
+        return type_identity<PerfettoTeHlExtraDebugArgDouble>{};
       } else if constexpr (std::is_same_v<T, const char*>) {
-        return std::type_identity<PerfettoTeHlExtraDebugArgString>{};
+        return type_identity<PerfettoTeHlExtraDebugArgString>{};
       } else {
-        return std::type_identity<void>{};
+        return type_identity<void>{};
       }
     })>::type;
 
@@ -330,13 +341,13 @@ class DebugArg {
     delete arg;
   }
 
-  const TypeMap::type* get() const {
+  const typename TypeMap::type* get() const {
     return &arg_;
   }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(DebugArg);
-  TypeMap::type arg_;
+  typename TypeMap::type arg_;
   const std::string name_;
 
   constexpr void free_string_value() {
@@ -356,16 +367,21 @@ class ProtoField {
   template <typename>
   struct always_false : std::false_type {};
 
+  template <class I>
+  struct type_identity {
+    using type = I;
+  };
+
   struct TypeMap {
-    using type = std::invoke_result_t<decltype([]() {
+    using type = typename std::invoke_result_t<decltype([]() {
       if constexpr (std::is_same_v<T, int64_t>) {
-        return std::type_identity<PerfettoTeHlProtoFieldVarInt>{};
+        return type_identity<PerfettoTeHlProtoFieldVarInt>{};
       } else if constexpr (std::is_same_v<T, double>) {
-        return std::type_identity<PerfettoTeHlProtoFieldDouble>{};
+        return type_identity<PerfettoTeHlProtoFieldDouble>{};
       } else if constexpr (std::is_same_v<T, const char*>) {
-        return std::type_identity<PerfettoTeHlProtoFieldCstr>{};
+        return type_identity<PerfettoTeHlProtoFieldCstr>{};
       } else {
-        return std::type_identity<void>{};
+        return type_identity<void>{};
       }
     })>::type;
 
@@ -414,13 +430,13 @@ class ProtoField {
     delete field;
   }
 
-  const TypeMap::type* get() const {
+  const typename TypeMap::type* get() const {
     return &arg_;
   }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(ProtoField);
-  TypeMap::type arg_;
+  typename TypeMap::type arg_;
 
   constexpr void free_string_value() {
     if constexpr (std::is_same_v<typename TypeMap::type,
