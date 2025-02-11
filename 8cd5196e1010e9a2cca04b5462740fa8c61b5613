@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f3718b_be5c5f6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-11T00:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992c7351_54dce140",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f095a83_f3e832b8",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "\u003e Ok, although the read_format will start to diverge if we later add different flags (e.g. `PERF_FORMAT_ID`). \n\nDo we expect single/multi configs to use different flags?\n\n\u003e Can\u0027t use nr in non-group cases, see: \n\u003e `(nr) The number of events in this file descriptor. Only available if PERF_FORMAT_GROUP was specified.`\n\nThe idea was to use a fixed value for `nr` instead of reading it from the buffer and then falling into a common codepath with `parse_pos` pointing at the leader.",
       "parentUuid": "775e267e_dfb7467e",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 10
+      },
+      "revId": "8cd5196e1010e9a2cca04b5462740fa8c61b5613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc5947a_76301f92",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-11T00:29:53Z",
+      "side": 1,
+      "message": "I think they should be kept separate. \n- The expected bytes are different between group and no-group \n- no-group doesn\u0027t have followers, there\u0027s no point running that code \n\nSince we are not using any additional flags, there\u0027s no reason to share the read_format.",
+      "parentUuid": "1fd651db_831f3ccb",
       "range": {
         "startLine": 318,
         "startChar": 2,
