@@ -44,6 +44,15 @@ import {NotesListEditor} from './notes_list_editor';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../public/utils';
 import {DurationPrecision, TimestampFormat} from '../public/timeline';
 import {Workspace} from '../public/workspace';
+import {
+  deserializeAppStatePhase1,
+  deserializeAppStatePhase2,
+  JsonSerialize,
+  parseAppState,
+  serializeAppState,
+} from '../core/state_serialization';
+
+const quicksaveLocalstorageKey = 'quicksave';
 
 const OMNIBOX_INPUT_REF = 'omnibox';
 
@@ -451,6 +460,34 @@ export class UiMainPerTrace implements m.ClassComponent {
             workspace.addChildLast(newNode);
           }
           trace.workspaces.switchWorkspace(workspace);
+        },
+      },
+      {
+        id: 'perfetto.Quicksave',
+        name: 'Quicksave UI state to localStorage',
+        callback: () => {
+          const state = serializeAppState(trace);
+          const json = JsonSerialize(state);
+          localStorage.setItem(quicksaveLocalstorageKey, json);
+        },
+      },
+      {
+        id: 'perfetto.Quickload',
+        name: 'Quickload UI state from the localStorage',
+        callback: () => {
+          const json = localStorage.getItem(quicksaveLocalstorageKey);
+          if (json === null) {
+            window.alert(
+              "No saved state found in localStorage to restore, use the 'perfetto.SaveState' command to save state first.",
+            );
+            return;
+          }
+          const parsed = JSON.parse(json);
+          const state = parseAppState(parsed);
+          if (state.success) {
+            deserializeAppStatePhase1(state.data, trace);
+            deserializeAppStatePhase2(state.data, trace);
+          }
         },
       },
     ];
