@@ -40,6 +40,30 @@
       ],
       "revId": "89636bf8ede67899b4e5e6563287f06c55857b26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7d7225_ac21975b",
+        "filename": "ui/src/test/table_viewer.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-11T12:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879af704_68a2382f",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "89636bf8ede67899b4e5e6563287f06c55857b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
