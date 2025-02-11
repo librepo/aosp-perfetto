@@ -1,0 +1,28 @@
+source_set("public") {
+  sources = [
+    "trace_categories.h",
+    "tracing_perfetto.h",
+    "tracing_sdk.h",
+  ]
+}
+
+source_set("tracing_perfetto") {
+  sources = [
+    "tracing_perfetto.cpp",
+    "tracing_perfetto_internal.cpp",
+    "tracing_perfetto_internal.h",
+    "tracing_sdk.cpp",
+  ]
+  deps = [
+    "../../gn:default_deps",
+    "../shared_lib:libperfetto_c",
+  ]
+  public_deps = [ ":public" ]
+}
+
+shared_library("libtracing_perfetto") {
+  deps = [
+    ":tracing_perfetto",
+    "../../gn:default_deps",
+  ]
+}
