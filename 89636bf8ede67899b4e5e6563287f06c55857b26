@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879af704_68a2382f",
+        "filename": "ui/src/test/table_viewer.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-11T10:49:19Z",
+      "side": 1,
+      "message": "Can this be \u0027pf-details-shell\u0027 rather than \u0027pf-content\u0027? \u0027pf-content\u0027 will probvably change whereas \u0027pf-details-shell\u0027 is more likely to stick around for a while.",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d39f196_9c5c9e7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/test/table_viewer.test.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "    .locator(\u0027.pf-details-shell tr.header a.pf-anchor\u0027, {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89636bf8ede67899b4e5e6563287f06c55857b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
