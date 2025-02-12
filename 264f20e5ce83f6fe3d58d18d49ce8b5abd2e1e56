@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e178eca6_001325fe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-12T04:26:56Z",
+      "side": 1,
+      "message": "RUN_METRIC should not be used in the UI. Please use the standard library only.\n\n@stevegolton@google.com can we please have a presubmit check preventing the creep of this sort of thing?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5d317d9_f636fc19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "      const result \u003d await ctx.engine.query(`\n                 SELECT frame_id, dur\n                 FROM android_blocking_calls_cuj_per_frame\n                 WHERE process_name \u003d \"${processName}\"\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
