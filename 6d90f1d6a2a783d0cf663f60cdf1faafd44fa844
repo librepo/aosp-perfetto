@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70c0153_d09a27b6",
+        "filename": "test/trace_processor/diff_tests/stdlib/linux/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-12T10:20:26Z",
+      "side": 1,
+      "message": "Plas ekeep the removal of upid/utid. That was a separate removal from the rest of the changes.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d296741_80c3ecaf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/linux/tests.py",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n            upid,\n            utid,\n            pid,\n            tid,\n            process_name,\n            thread_name\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/linux/tests.py",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "        ORDER by utid\n        LIMIT 10;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d90f1d6a2a783d0cf663f60cdf1faafd44fa844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
