@@ -50,6 +50,30 @@
       ],
       "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20b2844_893f443f",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-02-12T11:13:43Z",
+      "side": 1,
+      "message": "I agree we shouldn\u0027t be using RUN_METRIC here, but we\u0027re back at the old issue of moving jank cuj tables into the stdlib: until they are there as well, there is no way around using the run_metric here (and btw, moving those tables to the stdlib is the next project Devarshi will work on)",
+      "parentUuid": "e178eca6_001325fe",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
