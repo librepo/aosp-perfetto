@@ -16,6 +16,47 @@
       "message": "PTAL \nI hope I\u0027m holding this right, and not sure where and how to add tests if possible.",
       "revId": "de785625418ee2906cc202ed149cae6d8a4dcd75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660e6bd0_98154194",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2025-02-12T13:48:14Z",
+      "side": 1,
+      "message": "wire_bytes_base64 ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 13,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cabe492_b54ebdcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/v8_tables.py",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "            \u0027wire_bytes_base64\u0027: \u0027Raw write bytes of the script\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de785625418ee2906cc202ed149cae6d8a4dcd75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
