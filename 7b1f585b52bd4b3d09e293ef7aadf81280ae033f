@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a26c90a_ae2b8de7",
+        "filename": "protos/perfetto/metrics/android/android_garbage_collection_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-12T00:15:03Z",
+      "side": 1,
+      "message": "Isn\u0027t this reusing fields 1 and 2? Should we start from 17?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34f2d1d0_6daec9ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/android_garbage_collection_stats.proto",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  optional Stats overall \u003d 17;\n  repeated Process processes \u003d 18;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b1f585b52bd4b3d09e293ef7aadf81280ae033f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
