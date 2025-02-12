@@ -36,7 +36,7 @@ package perfetto.protos;
 //     }
 //   }
 //
-// Next id: 20
+// Next id: 21
 message PerfEventConfig {
   // What event to sample on, and how often.
   // Defined in common/perf_events.proto.
@@ -62,6 +62,10 @@ message PerfEventConfig {
   // kernel. If set, must be a power of two.
   // If unset, an implementation-defined default is used.
   optional uint32 ring_buffer_pages = 3;
+
+  // Specific target cpu(s) for measurements. If not specified, the events are
+  // measured on all online CPUs.
+  repeated uint32 target_cpu = 20;
 
   //
   // Daemon's resource usage limits:
