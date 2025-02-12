@@ -1,0 +1,12 @@
+source_set("nativehelper") {
+  sources = [
+    "JNIHelp.h",
+    "nativehelper_utils.h",
+    "scoped_local_frame.h",
+    "scoped_local_ref.h",
+    "scoped_primitive_array.h",
+    "scoped_string_chars.h",
+    "scoped_utf_chars.h",
+    "utils.h",
+  ]
+}

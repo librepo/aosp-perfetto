@@ -1,0 +1,16 @@
+config("my_config") {
+  include_dirs = ["../"]
+}
+
+shared_library("perfetto_jni") {
+  sources = [
+    "android_os_PerfettoTrace.cpp",
+    "android_os_PerfettoTrackEventExtra.cpp",
+  ]
+  deps = [
+    "../../../gn:default_deps",
+    "../nativehelper:nativehelper",
+    "../tracing_perfetto:tracing_perfetto",
+  ]
+  configs += [ ":my_config" ]
+}

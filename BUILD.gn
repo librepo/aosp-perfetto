@@ -147,7 +147,8 @@ if (enable_perfetto_android_java_sdk) {
     "src/java_sdk/main:perfetto_java_sdk_app",
     "src/java_sdk/test:perfetto_java_sdk_test_app",
     "src/java_sdk/test:perfetto_java_sdk_instrumentation_test",
-    "src/tracing_perfetto:libtracing_perfetto",
+    "src/android_sdk/tracing_perfetto:libtracing_perfetto",
+    "src/android_sdk/jni:perfetto_jni",
   ]
 }
 

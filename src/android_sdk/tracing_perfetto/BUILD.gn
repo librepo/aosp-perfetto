@@ -14,8 +14,8 @@ source_set("tracing_perfetto") {
     "tracing_sdk.cpp",
   ]
   deps = [
-    "../../gn:default_deps",
-    "../shared_lib:libperfetto_c",
+    "../../../gn:default_deps",
+    "../../shared_lib:libperfetto_c",
   ]
   public_deps = [ ":public" ]
 }
@@ -23,6 +23,6 @@ source_set("tracing_perfetto") {
 shared_library("libtracing_perfetto") {
   deps = [
     ":tracing_perfetto",
-    "../../gn:default_deps",
+    "../../../gn:default_deps",
   ]
 }
