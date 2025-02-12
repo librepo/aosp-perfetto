@@ -50,6 +50,30 @@
       ],
       "revId": "6d90f1d6a2a783d0cf663f60cdf1faafd44fa844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ed7d7c_53a5b3b1",
+        "filename": "test/trace_processor/diff_tests/stdlib/linux/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-12T11:02:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e70c0153_d09a27b6",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "6d90f1d6a2a783d0cf663f60cdf1faafd44fa844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
