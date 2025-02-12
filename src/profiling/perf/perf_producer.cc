@@ -463,12 +463,23 @@ void PerfProducer::StartDataSource(DataSourceInstanceID ds_id,
 
   std::vector<EventReader> per_cpu_readers;
 
-  // TODO(b/394723317): Support cpu masking for counting mode.
-  if (event_config->counting_mode()) {
-    online_cpus = {0};
+  std::vector<uint32_t> target_cpus;
+  if (event_config_pb.target_cpu().size() > 0) {
+    for (const auto& target : event_config_pb.target_cpu()) {
+      auto it = std::find(online_cpus.begin(), online_cpus.end(), target);
+      if (it != online_cpus.end()) {
+        target_cpus.push_back(target);
+      }
+    }
+    if (target_cpus.empty()) {
+      PERFETTO_ELOG("No target CPUs are online.");
+      return;
+    }
+  } else {
+    target_cpus = online_cpus;
   }
 
-  for (uint32_t cpu : online_cpus) {
+  for (uint32_t cpu : target_cpus) {
     std::optional<EventReader> event_reader =
         EventReader::ConfigureEvents(cpu, event_config.value());
     if (!event_reader.has_value()) {

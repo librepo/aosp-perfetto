@@ -1868,6 +1868,10 @@ message PerfEventConfig {
   // If unset, an implementation-defined default is used.
   optional uint32 ring_buffer_pages = 3;
 
+  // Specific target cpu(s) for measurements. If not specified, the events are
+  // measured on all online CPUs.
+  repeated uint32 target_cpu = 20;
+
   //
   // Daemon's resource usage limits:
   //
