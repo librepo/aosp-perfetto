@@ -16,6 +16,29 @@
       "message": "Steve, would you please take a look? Thanks.",
       "revId": "ef5e6a666759abf921f14a04dae92298f00d1289",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35828ce_03bf69a2",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-12T13:41:48Z",
+      "side": 1,
+      "message": "We\u0027ve been making quite an effort recently to remove any knowledge of threads and processes from the core, instead moving them out into plugins.\n\nCould you either move this to one of the thread/process related plugins, and reach into that plugin via plugin depedencies, or just load the machine ID twice in each of the plugins that need it.\n\nI\u0027m not convinced caching this information is really going to save that much time in the grand scheme, so I\u0027d suggest the latter, but willing to be proven wrong.",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 46
+      },
+      "revId": "ef5e6a666759abf921f14a04dae92298f00d1289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
