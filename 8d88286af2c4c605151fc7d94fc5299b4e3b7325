@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060345fc_49d6d5d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-12T08:17:15Z",
+      "side": 1,
+      "message": "Column is_idle doesn\u0027t work for all cases that we need to fix. The sched and ftrace_event tables both need to rule out utid !\u003d 0, while is_idle is only available in the thread table.\n\nImplementing an intrinsic function `is_idle_thread(utid)` the fastest solution so far. If we need to get the performance on par with utid !\u003d 0, we probabaly need to do similarly to what we do for `ucpu` by reserving idle task utids for multiple machines (e.g. 0-63 and support up to 64-machine traces).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "8d88286af2c4c605151fc7d94fc5299b4e3b7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
