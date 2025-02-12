@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e30bc6_82aec295",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-12T10:24:59Z",
+      "side": 1,
+      "message": "Please change the name to more verbose one",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c3c612e_79dc4a0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/android_track_event.proto",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  // Next id: 2008\n"
+            },
+            {
+              "path": "protos/perfetto/trace/android/android_track_event.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    optional int32 binder_transaction_code \u003d 2006;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167010ded5ff3b1b9ee13ab1a4e71e4768575cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4fb663_4580bd24",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-12T10:24:59Z",
+      "side": 1,
+      "message": "Please add comments",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "167010ded5ff3b1b9ee13ab1a4e71e4768575cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
