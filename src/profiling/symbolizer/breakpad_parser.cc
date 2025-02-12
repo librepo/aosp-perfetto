@@ -167,7 +167,7 @@ std::string BreakpadParser::GetRecordLabel(RecordType type) const {
     case RecordType::PUBLIC:
       return "PUBLIC";
   }
-  PERFETTO_FATAL("For GCC");
+  __builtin_unreachable();
 }
 
 void BreakpadParser::StoreSymbol(Symbol& symbol, RecordType type) {
