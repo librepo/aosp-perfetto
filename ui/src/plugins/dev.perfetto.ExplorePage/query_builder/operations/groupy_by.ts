@@ -145,6 +145,7 @@ export class GroupByNode implements QueryNode {
 export class GroupByOperation implements m.ClassComponent<GroupByAttrs> {
   private selectForAggregationColumns?: ColumnControllerRow[];
   private defaultOp: string = 'COUNT';
+  private curAggOp: string = this.defaultOp;
 
   view({attrs}: m.CVnode<GroupByAttrs>) {
     const selectGroupByColumns = (): m.Child => {
@@ -233,13 +234,14 @@ export class GroupByOperation implements m.ClassComponent<GroupByAttrs> {
               oninput: (e: Event) => {
                 if (!e.target || agg === undefined) return;
                 agg.aggregationOp = (e.target as HTMLSelectElement).value;
+                this.curAggOp = (e.target as HTMLSelectElement).value;
               },
             },
             optionNames.map((name) =>
               m('option', {
                 value: name.toUpperCase().replace(' ', '_'),
                 label: name,
-                selected: name === this.defaultOp,
+                selected: name === this.curAggOp ? true : undefined,
               }),
             ),
           ),
