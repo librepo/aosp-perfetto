@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec31108d_2367d65e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-12T00:21:35Z",
+      "side": 1,
+      "message": "This LG but I think you need to run `tools/gen_all out/xxx` as the merged proto doesn\u0027t seem updated",
+      "revId": "43ef65fe444dd12d279c86782aa28e76287f3815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
