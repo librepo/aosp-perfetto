@@ -30,6 +30,9 @@ export class TextInput implements m.ClassComponent<TextInputAttrs> {
     if (vnode.attrs.autofocus) {
       (vnode.dom as HTMLElement).focus();
     }
+    if (vnode.attrs.placeholder) {
+      (vnode.dom as HTMLElement).ariaPlaceholder = vnode.attrs.placeholder;
+    }
   }
 
   view({attrs}: m.CVnode<TextInputAttrs>) {
