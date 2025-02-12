@@ -40,6 +40,30 @@
       ],
       "revId": "7b1f585b52bd4b3d09e293ef7aadf81280ae033f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7926de49_2ba62374",
+        "filename": "protos/perfetto/metrics/android/android_garbage_collection_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1057373
+      },
+      "writtenOn": "2025-02-12T19:28:21Z",
+      "side": 1,
+      "message": "Good point.\n\nOn second thought, I reorganized the proto to avoid sharing \u0027Stats\u0027 between \u0027overall\u0027 and \u0027processes\u0027. That way I can keep the previous fields as is rather than have to delete them and I can avoid duplicating data per process that is already available in the overall stats.",
+      "parentUuid": "6a26c90a_ae2b8de7",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "7b1f585b52bd4b3d09e293ef7aadf81280ae033f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
