@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48923da_1278173b",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 3887978
+      },
+      "writtenOn": "2025-02-12T18:03:13Z",
+      "side": 0,
+      "message": "To avoid confusion, will it better to be something like \"SPAN_JOIN family\"?",
+      "range": {
+        "startLine": 606,
+        "startChar": 30,
+        "endLine": 606,
+        "endChar": 39
+      },
+      "revId": "955f325828f98d0a60ced060ed3e7674735126ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
