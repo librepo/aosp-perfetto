@@ -15,46 +15,88 @@
 @import "../../assets/widgets/theme";
 
 .pf-plugins-page {
-  padding: 20px;
-  font-size: 16px;
-  overflow: auto;
+  &__container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+  }
 
-  .pf-plugins-topbar {
+  &__entry {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    border: solid 1px rgb(189, 189, 189);
+    border-radius: 2px;
+    box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.1);
+
+    &.pf-disabled {
+      box-shadow: unset;
+    }
+  }
+
+  &__title-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-weight: 350;
+    font-size: 24px;
+    display: flex;
+    flex-direction: row;
+    column-gap: 8px;
+    align-items: center;
+    word-break: break-all; // Titles usually contain long contiguous strings
+  }
+
+  &__status-chips {
+    display: flex;
+    flex-direction: row;
+    column-gap: 4px;
+  }
+
+  &__chip {
+    font-size: 12px;
+    font-family: inherit;
+    border-color: gray;
+    color: gray;
+    font-weight: 400;
+  }
+
+  &__running-chip {
+    border-color: green;
+    color: green;
+    font-size: 12px;
+  }
+
+  &__id {
+    display: flex;
+    align-items: baseline;
+    margin-top: 2px;
+    column-gap: 2px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  // TODO(stevegolton): Restore this if we ever add plugin descriptions.
+  // &__description {
+  //   margin-top: 8px;
+  //   font-size: 12px;
+  // }
+
+  &__button-row {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .pf-plugins-page__topbar {
     margin-bottom: 10px;
-    & > button {
-      margin-right: 4px;
-    }
-  }
-
-  h1 {
-    margin: 32px 0 8px 0;
-    font-size: 28px;
-  }
-
-  .restart_needed {
-    margin: 16px 0;
-    color: #ef6c00;
-  }
-
-  .pf-plugins-grid {
-    display: inline-grid;
-    grid-template-columns: repeat(6, auto);
-    row-gap: 6px;
-    column-gap: 10px;
-  }
-
-  .pf-tag {
-    padding: 3px 6px;
-    display: inline;
-    width: 100px;
-    text-align: center;
-    border-radius: $pf-border-radius;
-
-    &.pf-active {
-      background: lightgreen;
-    }
-    &.pf-inactive {
-      background: lightcoral;
-    }
+    display: flex;
+    justify-content: space-between;
   }
 }
