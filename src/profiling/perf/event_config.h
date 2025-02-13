@@ -130,6 +130,9 @@ class EventConfig {
       const DataSourceConfig& raw_ds_config,
       tracepoint_id_fn_t tracepoint_id_lookup);
 
+  static std::optional<PerfCounter> FromDynamicEvent(std::string& base_path,
+                                                     std::string& event);
+
   uint32_t ring_buffer_pages() const { return ring_buffer_pages_; }
   uint32_t read_tick_period_ms() const { return read_tick_period_ms_; }
   uint64_t samples_per_tick_limit() const { return samples_per_tick_limit_; }
@@ -189,6 +192,9 @@ class EventConfig {
               uint64_t max_enqueued_footprint_bytes,
               std::vector<std::string> target_installed_by,
               bool counting_mode);
+
+  static std::optional<uint64_t> ReadConfigAsUInt64(const char* path);
+  static std::optional<uint32_t> ReadFileAsUInt32(const char* path);
 
   // Parameter struct for the timebase perf_event_open syscall.
   perf_event_attr perf_event_attr_ = {};
