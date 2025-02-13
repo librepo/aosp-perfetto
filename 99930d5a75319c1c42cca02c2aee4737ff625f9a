@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d49873_5eab7264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3864034
+      },
+      "writtenOn": "2025-02-13T07:15:39Z",
+      "side": 1,
+      "message": "primiano@: Any comments on the latest patchset?",
+      "revId": "99930d5a75319c1c42cca02c2aee4737ff625f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
