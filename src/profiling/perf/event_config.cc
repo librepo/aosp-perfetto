@@ -24,6 +24,10 @@
 #include <vector>
 
 #include "perfetto/base/flat_set.h"
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/profiling/perf/regs_parsing.h"
 
@@ -266,6 +270,10 @@ std::optional<PerfCounter> MakePerfCounter(
     const auto& raw = event_desc.raw_event();
     return PerfCounter::RawEvent(name, raw.type(), raw.config(), raw.config1(),
                                  raw.config2());
+  } else if (event_desc.has_pmu_event()) {
+    std::string base_path = "/sys/devices";
+    std::string pmu_event = std::string(event_desc.pmu_event());
+    return EventConfig::FromDynamicEvent(base_path, pmu_event);
   } else {
     return PerfCounter::BuiltinCounter(
         name, protos::gen::PerfEvents::PerfEvents::SW_CPU_CLOCK,
@@ -337,6 +345,62 @@ PerfCounter PerfCounter::RawEvent(std::string name,
   ret.attr_config1 = config1;
   ret.attr_config2 = config2;
   return ret;
+}
+
+std::optional<uint64_t> EventConfig::ReadConfigAsUInt64(const char* path) {
+  std::string buf;
+  if (!base::ReadFile(path, &buf))
+    return std::nullopt;
+  std::string val = base::StripPrefix(base::StripSuffix(buf, "\n"), "event=");
+  return base::StringToUInt64(val, 16);  // From hexadecimal
+}
+
+std::optional<uint32_t> EventConfig::ReadFileAsUInt32(const char* path) {
+  std::string buf;
+  if (!base::ReadFile(path, &buf))
+    return std::nullopt;
+  return base::StringToUInt32(base::StripSuffix(buf, "\n"));
+}
+
+std::optional<PerfCounter> EventConfig::FromDynamicEvent(std::string& base_path,
+                                                         std::string& event) {
+  base::StringSplitter token(event, '/');
+  if (!token.Next()) {
+    PERFETTO_ELOG(
+        "Invalid pmu_event provided. Should be in the format "
+        "pmu_name/event_name");
+    return std::nullopt;
+  }
+
+  std::string pmu_name = token.cur_token();
+  if (!token.Next()) {
+    PERFETTO_ELOG(
+        "Invalid pmu_event provided. Should be in the format "
+        "pmu_name/event_name");
+    return std::nullopt;
+  }
+
+  std::string event_name = token.cur_token();
+  base::StackString<256> pmu_type_path("%s/%s/type", base_path.c_str(),
+                                       pmu_name.c_str());
+  auto maybe_type = ReadFileAsUInt32(pmu_type_path.c_str());
+  if (!maybe_type) {
+    PERFETTO_ELOG("Couldn't read type from pmu: %s", pmu_name.c_str());
+    return std::nullopt;
+  }
+
+  uint32_t type = maybe_type.value();
+  base::StackString<256> pmu_event_config_path(
+      "%s/%s/events/%s", base_path.c_str(), pmu_name.c_str(),
+      event_name.c_str());
+  auto maybe_config = ReadConfigAsUInt64(pmu_event_config_path.c_str());
+  if (!maybe_config) {
+    PERFETTO_ELOG("Couldn't read config from event: %s", event_name.c_str());
+    return std::nullopt;
+  }
+
+  uint64_t config = maybe_config.value();
+  return PerfCounter::RawEvent(event, type, config, 0, 0);
 }
 
 std::optional<EventConfig> EventConfig::CreateCountingModeConfig(
