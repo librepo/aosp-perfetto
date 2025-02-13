@@ -22,6 +22,8 @@
 #include <optional>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "src/base/test/tmp_dir_tree.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/perf_events.gen.h"
@@ -445,6 +447,23 @@ TEST(EventConfigTest, GroupMultipleType) {
   EXPECT_EQ(tracepoint.type, PERF_TYPE_TRACEPOINT);
   EXPECT_EQ(tracepoint.config, 42u);
   EXPECT_TRUE(tracepoint.sample_type & PERF_SAMPLE_READ);
+}
+
+TEST(EventConfigTest, CreateDynamicEventTest) {
+  base::TmpDirTree tmpdir;
+  tmpdir.AddDir("pmu");
+  tmpdir.AddFile("pmu/type", "20\n");
+  tmpdir.AddDir("pmu/events");
+  tmpdir.AddFile("pmu/events/event_name", "0xff\n");
+
+  std::string test_event = "pmu/event_name";
+
+  std::string base_path = tmpdir.path();
+  auto pmu_counter = EventConfig::FromDynamicEvent(base_path, test_event);
+
+  ASSERT_TRUE(pmu_counter.has_value());
+  EXPECT_EQ(pmu_counter->attr_type, 20u);
+  EXPECT_EQ(pmu_counter->attr_config, 255u);  // 0xff in decimal
 }
 
 }  // namespace
