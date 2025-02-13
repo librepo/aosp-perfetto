@@ -122,6 +122,30 @@
       },
       "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db2f68e_1281df6d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-13T10:16:45Z",
+      "side": 1,
+      "message": "There is absolutely no option of calling Run Metric from the standard library, it\u0027s not supported. The best way is to aggresively migrate everything as internal tables and then do a cleanup.",
+      "parentUuid": "4e7a20a5_4f5c1eda",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
