@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c369a473_6f0ad948",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/operations/groupy_by.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-13T12:53:29Z",
+      "side": 1,
+      "message": "Can\u0027t you use `agg.aggregationOp` here, then you don\u0027t need to duplicate the state?",
+      "range": {
+        "startLine": 244,
+        "startChar": 35,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00d1f260_ceebacfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/operations/groupy_by.ts",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/operations/groupy_by.ts",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/operations/groupy_by.ts",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "                selected: name \u003d\u003d\u003d agg.aggregationOp ? true : undefined,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c451da13d73a0721e113c32f4c377f2212d45d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
