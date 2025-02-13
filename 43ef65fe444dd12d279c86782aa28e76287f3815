@@ -16,6 +16,24 @@
       "message": "This LG but I think you need to run `tools/gen_all out/xxx` as the merged proto doesn\u0027t seem updated",
       "revId": "43ef65fe444dd12d279c86782aa28e76287f3815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7985bed7_be79b44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436778
+      },
+      "writtenOn": "2025-02-13T10:58:22Z",
+      "side": 1,
+      "message": "Window manager is imported via \"extensions\", which is why I don\u0027t think there are changes to the merged proto\n\n(protos/perfetto/trace/android/winscope_extensions.proto)",
+      "parentUuid": "ec31108d_2367d65e",
+      "revId": "43ef65fe444dd12d279c86782aa28e76287f3815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
