@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba7f6be_5b97412a",
+        "filename": "ui/src/components/widgets/vega_view.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-13T19:36:56Z",
+      "side": 1,
+      "message": "Mind deleting the duplicated lines here too?",
+      "fixSuggestions": [
+        {
+          "fixId": "7eac5841_6f6f0f1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/vega_view.ts",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a36d5f2b49733d8476edb6bc6407693be7c4bc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
