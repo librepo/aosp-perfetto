@@ -129,7 +129,6 @@ export class TraceContext implements Disposable {
     );
 
     this.searchMgr = new SearchManagerImpl({
-      timeline: this.timeline,
       trackManager: this.trackMgr,
       engine: this.engine,
       workspace: this.workspaceMgr.currentWorkspace,
