@@ -73,6 +73,30 @@
       },
       "revId": "99930d5a75319c1c42cca02c2aee4737ff625f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ec5bb_a8d4a110",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3864034
+      },
+      "writtenOn": "2025-02-13T22:49:30Z",
+      "side": 1,
+      "message": "Ah, thank you for finding it! Fixed.",
+      "parentUuid": "8a5bcb34_babfbf59",
+      "range": {
+        "startLine": 115,
+        "startChar": 52,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "99930d5a75319c1c42cca02c2aee4737ff625f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
