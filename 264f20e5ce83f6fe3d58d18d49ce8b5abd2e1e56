@@ -98,6 +98,30 @@
       },
       "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7a20a5_4f5c1eda",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-13T10:10:25Z",
+      "side": 1,
+      "message": "We *do* have a [presubmit check](https://source.corp.google.com/piper///depot/google3/third_party/perfetto/python/tools/check_ratchet.py;l\u003d62) for this. I guess it\u0027s either not working or @devarshimb@google.com had to bypass it.\n\nEither way, I\u0027m very relucatant to make an exception even just this one time. What\u0027s the point of having a rule if we don\u0027t enforce it?\n\nPlease work on migrating this to stdlib first.",
+      "parentUuid": "91be476d_07155fcc",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
