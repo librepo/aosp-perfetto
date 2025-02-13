@@ -50,6 +50,29 @@
       "message": "The UI (wasm) build is failing here\n\nhttps://ci.perfetto.dev/#!/logs/20250213142350--cls-3476851-3--ui-clang-x86_64-release\n\nPerhaps a missing #include or a missing branch  in build_config.h?",
       "revId": "99930d5a75319c1c42cca02c2aee4737ff625f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5bcb34_babfbf59",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-13T15:35:31Z",
+      "side": 1,
+      "message": "you missed one here which is causing UI build failure",
+      "range": {
+        "startLine": 115,
+        "startChar": 52,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "99930d5a75319c1c42cca02c2aee4737ff625f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
