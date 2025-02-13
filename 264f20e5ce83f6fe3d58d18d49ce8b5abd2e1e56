@@ -74,6 +74,30 @@
       },
       "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91be476d_07155fcc",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2025-02-13T09:03:17Z",
+      "side": 1,
+      "message": "This change is the last part of the new per-frame metrics task. The stdlib migration might take some time, for which I feel this CL should not get blocked. Can we get an exception for this CL, and as mentioned by Nicolo, pick up the migraton task as an immediate follow-up?",
+      "parentUuid": "c20b2844_893f443f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "264f20e5ce83f6fe3d58d18d49ce8b5abd2e1e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
