@@ -154,6 +154,30 @@
       ],
       "revId": "6eac67c5dc4fd4117e1acc1aefbf786fa239774b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff683d6c_cec89519",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-13T10:21:17Z",
+      "side": 1,
+      "message": "Good point, switched to a modal.",
+      "parentUuid": "c0a350d1_24f557fb",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "6eac67c5dc4fd4117e1acc1aefbf786fa239774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
