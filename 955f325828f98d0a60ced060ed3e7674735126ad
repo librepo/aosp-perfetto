@@ -22,6 +22,30 @@
       },
       "revId": "955f325828f98d0a60ced060ed3e7674735126ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b8136c_9c5de905",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-13T09:58:19Z",
+      "side": 0,
+      "message": "I think it is clear enough as it is, as it also shows you an offset to the code where the error happened. The alternative is very verbose messages, like \"SPAN JOIN type operation always expects exactly two arguments\", which I don\u0027t think adds much",
+      "parentUuid": "f48923da_1278173b",
+      "range": {
+        "startLine": 606,
+        "startChar": 30,
+        "endLine": 606,
+        "endChar": 39
+      },
+      "revId": "955f325828f98d0a60ced060ed3e7674735126ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
