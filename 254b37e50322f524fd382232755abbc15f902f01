@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30fb665_02ee1db5",
+        "filename": "ui/src/widgets/text_input.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-13T12:57:14Z",
+      "side": 1,
+      "message": "What\u0027s are you trying to acheive here? The `placeholder` attribute should just work in the TextInput widget, no? I don\u0027t think you need to tinker with area attributes.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e40c6681_259f3871",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/text_input.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "254b37e50322f524fd382232755abbc15f902f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
