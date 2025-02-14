@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b804e2_f49a934d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/gpu/power_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-14T11:00:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it specify that it\u0027s only mali? Or if it\u0027s android we know it\u0027s mali?",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "da71fb704caec57cca01a137d128548c9dc4aaf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
