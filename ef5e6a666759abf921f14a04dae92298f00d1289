@@ -39,6 +39,30 @@
       },
       "revId": "ef5e6a666759abf921f14a04dae92298f00d1289",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce063a7d_50577ac8",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-14T07:06:15Z",
+      "side": 1,
+      "message": "Moved into the plugins. Thanks for the suggestion.",
+      "parentUuid": "d35828ce_03bf69a2",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 46
+      },
+      "revId": "ef5e6a666759abf921f14a04dae92298f00d1289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
