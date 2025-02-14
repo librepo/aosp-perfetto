@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e0a310_8cb93cda",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-14T10:59:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be `mali_gpu_power_state`?",
+      "range": {
+        "startLine": 4051,
+        "startChar": 30,
+        "endLine": 4051,
+        "endChar": 45
+      },
+      "revId": "199ebf41987718f1c7ec0fa5281315b6618368f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
