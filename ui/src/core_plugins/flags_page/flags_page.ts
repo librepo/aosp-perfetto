@@ -142,7 +142,10 @@ export class FlagsPage implements m.ClassComponent<PageAttrs> {
           'Reset all below',
         ),
 
-        featureFlags.allFlags().map((flag) => m(FlagWidget, {flag})),
+        featureFlags
+          .allFlags()
+          .filter((p) => !p.id.startsWith('plugin_'))
+          .map((flag) => m(FlagWidget, {flag})),
       ),
     );
   }

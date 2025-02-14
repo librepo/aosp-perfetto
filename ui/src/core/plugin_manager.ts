@@ -53,6 +53,10 @@ export interface PluginWrapper {
   // be enabled or not.
   readonly enableFlag: Flag;
 
+  // Record whether this plugin was enabled for this session, regardless of the
+  // current flag setting.
+  readonly enabled: boolean;
+
   // Keeps track of whether the plugin has been activated or not.
   active?: boolean;
 
@@ -85,6 +89,7 @@ export class PluginManagerImpl {
     this.registry.register({
       desc,
       enableFlag: flag,
+      enabled: flag.get(),
     });
   }
 
