@@ -45,6 +45,30 @@
       },
       "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88614bf9_73290883",
+        "filename": "ui/src/components/widgets/sql/legacy_table/query_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-14T11:51:53Z",
+      "side": 1,
+      "message": "This check is a part of the SQL generation, which ensures that we don\u0027t do the join on the same set of constraints.\n\nBy design, each column in the table is independent and any subset of columns can be shown or hidden. That means, that, for example, that both definitions for utid-\u003etid and utid-\u003ename would contain joins on the thread table:\n\n```\ntid: {\n  column: tid,\n  source: {\n    table: thread,\n    joinOn: {\n      id: utid,\n    },\n  }\n}\n\nthread_name: {\n  column: name,\n  source: {\n    table: thread,\n    joinOn: {\n      id: utid,\n    }\n  }\n}\n```\n\nQueryBuilder here is responsible for looking at all of the columns we want and ensuring that we do the joins like this one only once.",
+      "parentUuid": "908af90e_b6b91665",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 81
+      },
+      "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
