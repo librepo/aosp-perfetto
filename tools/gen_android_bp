@@ -152,6 +152,12 @@ proto_groups = {
             '//protos/perfetto/metrics:source_set',
         ]
     },
+    'summary': {
+        'types': ['python'],
+        'targets': [
+            '//protos/perfetto/summary:source_set',
+        ]
+    }
 }
 
 needs_libfts = [

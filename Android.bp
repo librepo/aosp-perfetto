@@ -15408,6 +15408,19 @@ filegroup {
     ],
 }
 
+// GN: [//protos/perfetto/summary:source_set]
+python_library_host {
+    name: "perfetto_summary_python_protos",
+    srcs: [
+        "protos/perfetto/perfetto_sql/structured_query.proto",
+        "protos/perfetto/summary/file.proto",
+        "protos/perfetto/summary/v2_metric.proto",
+    ],
+    proto: {
+        canonical_path_from_root: false,
+    },
+}
+
 // GN: //test:integrationtest_initializer
 filegroup {
     name: "perfetto_test_integrationtest_initializer",
