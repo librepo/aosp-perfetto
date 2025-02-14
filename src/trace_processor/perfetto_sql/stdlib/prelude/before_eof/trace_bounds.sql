@@ -32,6 +32,7 @@ SELECT end_ts FROM _trace_bounds;
 
 -- Fetch duration of the trace.
 CREATE PERFETTO FUNCTION trace_dur()
--- Duration of the trace.
+-- Duration of the trace (cast is important as most receivers expect this to be 
+-- an integer, but it can overflow leading to type coercion to real).
 RETURNS DURATION AS
-SELECT trace_end() - trace_start();
+SELECT CAST(trace_end() - trace_start() as INT);
