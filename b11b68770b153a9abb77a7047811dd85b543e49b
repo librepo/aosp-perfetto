@@ -69,6 +69,30 @@
       },
       "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4ed224_1ff489a8",
+        "filename": "ui/src/components/widgets/sql/legacy_table/query_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-14T11:58:06Z",
+      "side": 1,
+      "message": "Ok, so it\u0027s just coming from the design based on columns separation. That explains it. Thanks",
+      "parentUuid": "88614bf9_73290883",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 81
+      },
+      "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
