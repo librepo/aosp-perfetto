@@ -136,6 +136,13 @@ function chromeProbe(chromeCategoryGetter: ChromeCatFunction): RecordProbe {
         tc.addDataSource('org.chromium.system_metrics').chromeConfig =
           chromeConfig;
       }
+      if (cats.has('disabled-by-default-histogram_samples')) {
+        tc.addDataSource(
+          'org.chromium.histogram_samples',
+        ).chromiumHistogramSamples = {
+          filterHistogramNames: privacyFilteringEnabled,
+        };
+      }
     },
   };
 }
