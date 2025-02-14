@@ -1,0 +1,150 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96715e6c_b5d9b264",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-14T07:00:02Z",
+      "side": 1,
+      "message": "Please update.",
+      "fixSuggestions": [
+        {
+          "fixId": "ac6085e5_b24d01cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/config/profiling/perf_event_config.proto",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// Next id: 21\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419f80909b0c0937d518c1cddcdd6a82c18916d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775ed21f_8d44b457",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-14T07:00:02Z",
+      "side": 1,
+      "message": "`!empty()`",
+      "range": {
+        "startLine": 467,
+        "startChar": 35,
+        "endLine": 467,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db41cf35_8276b4d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/perf_producer.cc",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "  if (!event_config_pb.target_cpu().empty()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419f80909b0c0937d518c1cddcdd6a82c18916d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d176c756_05da3ea1",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-14T07:00:02Z",
+      "side": 1,
+      "message": "`GetOnlineCpus()` seems to return CPUs in sorted order, so we can `std::binary_search()`.",
+      "fixSuggestions": [
+        {
+          "fixId": "a1c24fbb_05ccae48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/perf_producer.cc",
+              "range": {
+                "startLine": 469,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "      if (std::binary_search(online_cpus.begin(), online_cpus.end(), target)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419f80909b0c0937d518c1cddcdd6a82c18916d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caaabf65_5de68c62",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1101393
+      },
+      "writtenOn": "2025-02-14T07:00:02Z",
+      "side": 1,
+      "message": "It\u0027s probably nicer to `std::move()` to avoid an unnecessary copy.",
+      "fixSuggestions": [
+        {
+          "fixId": "f4fc3c0e_a3be0530",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/perf_producer.cc",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "    target_cpus \u003d std::move(online_cpus);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "419f80909b0c0937d518c1cddcdd6a82c18916d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
