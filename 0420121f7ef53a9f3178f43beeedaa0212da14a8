@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f355205f_b5b0b49c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2025-02-14T23:26:31Z",
+      "side": 1,
+      "message": "Looks like I might need to update some screenshot tests. Can you please point to some docs on how I can do that?",
+      "revId": "0420121f7ef53a9f3178f43beeedaa0212da14a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
