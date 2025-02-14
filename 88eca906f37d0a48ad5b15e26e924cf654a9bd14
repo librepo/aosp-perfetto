@@ -57,6 +57,30 @@
       ],
       "revId": "88eca906f37d0a48ad5b15e26e924cf654a9bd14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dd08ea_6802e4fb",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-14T18:52:05Z",
+      "side": 1,
+      "message": "A plugin can be transitively active if it\u0027s not explicitly enabled by the user but another active plugin depends on it.\n\nIn summary, plugins can be in one of three states:\n- Inactive: Disabled and no active plugins depend on it.\n- Transitively active: Disabled but active because another plugin depends on it.\n- Explicitly active: Active because it was explicitly enabled by the user.\n\n`enabled` and `active` flags convey this information. Could I have used an enum? Absolutely! But I don\u0027t think it makes a whole lot of difference.\n\nI\u0027ve left a comment explaining the above.",
+      "parentUuid": "be7c8402_e0328ee5",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "88eca906f37d0a48ad5b15e26e924cf654a9bd14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
