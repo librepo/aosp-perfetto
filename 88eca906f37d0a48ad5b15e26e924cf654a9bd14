@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f125c11f_0b160aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-14T18:00:27Z",
+      "side": 1,
+      "message": "LGTM with 1 comment.\nAlso can you add a link from the bottom of the flags page that goes \"Plugins have been moved to the [plugin page](#!/plugin)\"",
+      "revId": "88eca906f37d0a48ad5b15e26e924cf654a9bd14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7c8402_e0328ee5",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-14T18:00:27Z",
+      "side": 1,
+      "message": "what\u0027s the difference beween enabled and active though? seems a bit confusing",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed2c8b74_4a64a31e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  // Record whether this plugin was enabled for this session, regardless of\n  // whether the current flag setting.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "88eca906f37d0a48ad5b15e26e924cf654a9bd14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
