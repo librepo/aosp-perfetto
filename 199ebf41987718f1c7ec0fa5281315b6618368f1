@@ -22,6 +22,30 @@
       },
       "revId": "199ebf41987718f1c7ec0fa5281315b6618368f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a019a1f8_23601f8c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-02-14T23:23:48Z",
+      "side": 1,
+      "message": "I\u0027m fine with changing it to `mali_gpu_power_state` in this patch, but eventually we\u0027d like for this track to be generic and apply to non-mali GPUs. The plan is to use something like aosp/3495696 and aosp/3495697",
+      "parentUuid": "a6e0a310_8cb93cda",
+      "range": {
+        "startLine": 4051,
+        "startChar": 30,
+        "endLine": 4051,
+        "endChar": 45
+      },
+      "revId": "199ebf41987718f1c7ec0fa5281315b6618368f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
