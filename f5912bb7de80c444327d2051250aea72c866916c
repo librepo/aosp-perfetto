@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb282b7_10935418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-14T12:11:50Z",
+      "side": 1,
+      "message": "This change LGTM.\nalthough as part of this I just learned about protos/perfetto/perfetto_sql, which contains only one proto file\n\nIs there a reason why that file is not under protos/perfetto/trace_processor?\n\nOn a similar note, protos/perfetto/summary is really a terrible name. \"Summary of what?\". Why metrics v2 is not under metrics?\n\nThe protos folder is getting very chaotic, IMHO with very little benefits other than some of you wanting to have a brand new folder for a shiny new thing, at the cost of making life harder for people who try to understand what is what.\n\nSo please find better names before exposing these publicly, as they will be harder to change later",
+      "revId": "f5912bb7de80c444327d2051250aea72c866916c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
