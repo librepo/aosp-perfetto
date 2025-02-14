@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3638a4d_a0d2a947",
+        "filename": "ui/src/components/widgets/sql/legacy_table/query_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-14T11:05:23Z",
+      "side": 1,
+      "message": "In the future I would like all this to be possible with Query Builder and QueryNodes. It\u0027s good to have it in mind.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 2
+      },
+      "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908af90e_b6b91665",
+        "filename": "ui/src/components/widgets/sql/legacy_table/query_builder.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-14T11:05:23Z",
+      "side": 1,
+      "message": "If this is possible it seems like something is wrong with the SQl generation.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 81
+      },
+      "revId": "b11b68770b153a9abb77a7047811dd85b543e49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
