@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2d19fb_55335130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-14T12:01:33Z",
+      "side": 1,
+      "message": "gg",
+      "revId": "6f1d86146aab88cf16bef791602763171ac0cf16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968886b5_ce012167",
+        "filename": "ui/src/plugins/dev.perfetto.CounterBreakdownTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-14T12:01:33Z",
+      "side": 1,
+      "message": "Should this accept an array so that the same module can have multiple root level breakdowns?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f38c03c_4a188252",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CounterBreakdownTracks/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    const binderCounterBreakdowns \u003d new CounterBreakdownTracks(\n      ctx,\n      [\n        {\n          columns: [\n            \u0027server_process\u0027,\n            \u0027interface\u0027,\n            \u0027aidl_name\u0027,\n            \u0027client_process\u0027,\n            \u0027client_thread\u0027,\n          ],\n          tableName: \u0027android_binder_client_server_breakdown\u0027,\n          modules: [\n            \u0027android.binder\u0027,\n            \u0027android.binder_breakdown\u0027,\n            \u0027intervals.overlap\u0027,\n          ],\n          aggregation: {\n            type: CounterBreakdownTrackAggType.COUNT,\n            tsCol: \u0027client_ts\u0027,\n            durCol: \u0027client_dur\u0027,\n            tableName: \u0027android_binder_txns\u0027,\n          },\n          sliceName: `aidl_name || \u0027 blocked on \u0027 || reason AS name`,\n          joinCol: \u0027binder_txn_id\u0027,\n        },\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CounterBreakdownTracks/index.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "    );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f1d86146aab88cf16bef791602763171ac0cf16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf116f6_0c3ff4c3",
+        "filename": "ui/src/plugins/dev.perfetto.CounterBreakdownTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-14T12:01:33Z",
+      "side": 1,
+      "message": "Should this also be an array of sliceNames?\n\nThat way, you can have multiple layers of slices after you\u0027ve drilled past the counters. I know my cl doesn\u0027t have that but ideally, we\u0027d show one layer of slice which just says the total latency per pinder txn and then another layer showing the \u0027breakdown\u0027 slices.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29dabcd0_aad777ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CounterBreakdownTracks/index.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "      sliceNames: [\n        \u0027aidl_name\u0027,\n        \u0027reason\u0027,\n      ],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f1d86146aab88cf16bef791602763171ac0cf16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
