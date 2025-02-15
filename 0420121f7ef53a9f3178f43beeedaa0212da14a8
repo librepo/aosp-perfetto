@@ -16,6 +16,23 @@
       "message": "Looks like I might need to update some screenshot tests. Can you please point to some docs on how I can do that?",
       "revId": "0420121f7ef53a9f3178f43beeedaa0212da14a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc211b5a_e2333953",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2025-02-15T04:55:06Z",
+      "side": 1,
+      "message": "Can we please put this in the stdlib?",
+      "revId": "0420121f7ef53a9f3178f43beeedaa0212da14a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
