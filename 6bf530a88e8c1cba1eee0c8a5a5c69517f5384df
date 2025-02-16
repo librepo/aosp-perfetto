@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb7128d_24451ce0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2025-02-16T04:13:09Z",
+      "side": 1,
+      "message": "Instead of a function, please just make this a table. It\u0027s way simpler and more composable.",
+      "revId": "6bf530a88e8c1cba1eee0c8a5a5c69517f5384df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
