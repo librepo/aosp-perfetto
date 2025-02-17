@@ -26,7 +26,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
-#include "protos/perfetto/perfetto_sql/structured_query.pbzero.h"
+#include "protos/perfetto/trace_processor/structured_query.pbzero.h"
 
 namespace perfetto::trace_processor::perfetto_sql::generator {
 

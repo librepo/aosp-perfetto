@@ -22,27 +22,21 @@ source_set("generator") {
   ]
   deps = [
     "../../../../gn:default_deps",
-    "../../../../protos/perfetto/perfetto_sql:zero",
+    "../../../../protos/perfetto/trace_processor:zero",
     "../../../base",
     "../../../protozero",
     "../../util",
   ]
 }
 
-perfetto_cc_proto_descriptor("gen_cc_perfetto_sql_descriptor") {
-  descriptor_name = "perfettosql.descriptor"
-  descriptor_target = "../../../../protos/perfetto/perfetto_sql:descriptor"
-}
-
 perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [ "structured_query_generator_unittest.cc" ]
   deps = [
-    ":gen_cc_perfetto_sql_descriptor",
     ":generator",
     "../../../../gn:default_deps",
     "../../../../gn:gtest_and_gmock",
-    "../../../../protos/perfetto/perfetto_sql:cpp",
+    "../../../../protos/perfetto/trace_processor:cpp",
     "../../../base",
     "../../../base:test_support",
     "../../../protozero/text_to_proto",
