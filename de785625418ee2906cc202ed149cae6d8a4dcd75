@@ -57,6 +57,30 @@
       ],
       "revId": "de785625418ee2906cc202ed149cae6d8a4dcd75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d93fb33_20f44887",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2025-02-17T14:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660e6bd0_98154194",
+      "range": {
+        "startLine": 121,
+        "startChar": 13,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "de785625418ee2906cc202ed149cae6d8a4dcd75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
