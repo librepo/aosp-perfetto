@@ -106,16 +106,14 @@ base::Status CreateSharedQueriesAndComputeMetrics(
       const auto& value = it.Get(col_count - 1);
       switch (value.type) {
         case SqlValue::kLong:
-          row->set_value(static_cast<double>(value.AsLong()));
+          row->set_double_value(static_cast<double>(value.AsLong()));
           break;
         case SqlValue::kDouble:
-          row->set_value(value.AsDouble());
+          row->set_double_value(value.AsDouble());
           break;
         case SqlValue::kNull:
-          return base::ErrStatus(
-              "Received null for metric value in metric %s: this is not "
-              "supported",
-              m.key().c_str());
+          row->set_null_value();
+          break;
         case SqlValue::kString:
           return base::ErrStatus(
               "Received string for metric value in metric %s: this is not "

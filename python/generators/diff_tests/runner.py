@@ -303,7 +303,7 @@ class TestCaseRunner:
           trace_path,
           cmd,
           text_format.MessageToString(expected_summary.metric[0]),
-          text_format.MessageToString(actual_summary.metric[0]),
+          text_format.MessageToString(actual_summary.metric[0]) if actual_summary.metric else "",
           stderr.decode('utf8'),
           tp.returncode,
           [line.decode('utf8') for line in tmp_perf_file.readlines()],

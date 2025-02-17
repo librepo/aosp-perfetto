@@ -175,13 +175,13 @@ message TraceMetricV2Spec {
 // something like:
 // ```
 // row: {
-//   value: 123456
+//   double_value: 123456
 //   dimensions: {
 //     string_value: "my_special_process"
 //   }
 // }
 // row: {
-//   value: 9876
+//   double_value: 9876
 //   dimensions: {
 //     string_value: "/bin/init"
 //   }
@@ -202,7 +202,7 @@ message TraceMetricV2Spec {
 // And for the `memory_per_process_and_cuj` example:
 // ```
 // row: {
-//   value: 123456
+//   double_value: 123456
 //   dimensions: {
 //     string_value: "<J>CujFoo"
 //     string_value: "my_special_process"
@@ -223,14 +223,17 @@ message TraceMetricV2 {
   // A single metric row corresponding to a value associated with a (unique) set
   // of dimensions
   message MetricRow {
+    message Null {}
     // The value of the metric associated with the `dimensions`.
-    optional double value = 1;
+    oneof value_oneof {
+      double double_value = 1;
+      Null null_value = 3;
+    }
 
     // The dimensions that `value` should be associated with. The order of
     // dimensions matches precisely the order of dimension names given by the
     // `spec`.
     message Dimension {
-      message Null {}
       oneof value_oneof {
         string string_value = 1;
         int64 int64_value = 2;

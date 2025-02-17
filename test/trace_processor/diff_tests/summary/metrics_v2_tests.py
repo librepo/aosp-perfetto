@@ -44,3 +44,17 @@ class SummaryMetricsV2(TestSuite):
           }
         '''),
         out=Path('smoke_metric_v2.out'))
+
+  # def test_returning_nulls(self):
+  #   return DiffTestBlueprint(
+  #       trace=DataPath('example_android_trace_30s.pb'),
+  #       query=MetricV2SpecTextproto('''
+  #         value: "x"
+  #         query: {
+  #           sql: {
+  #             sql: "SELECT NULL AS x"
+  #             column_names: ["x"]
+  #           }
+  #         }
+  #       '''),
+  #       out=Path('smoke_metric_v2.out'))
