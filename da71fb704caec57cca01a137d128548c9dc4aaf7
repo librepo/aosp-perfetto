@@ -46,6 +46,30 @@
       },
       "revId": "da71fb704caec57cca01a137d128548c9dc4aaf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa67fd3_9245a0bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/gpu/power_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-17T10:36:37Z",
+      "side": 1,
+      "message": "Hmm, wouldn\u0027t it be better to still have different tracks for mali and others, and then just merge them? With your approach we will lose information of the source of the data.",
+      "parentUuid": "fad03509_62823acd",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "da71fb704caec57cca01a137d128548c9dc4aaf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
