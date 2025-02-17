@@ -23,10 +23,7 @@ perfetto_proto_library("@TYPE@") {
   ]
 
   # needed for descriptor.proto.
-  deps = [
-    "../common:@TYPE@",
-    "../perfetto_sql:@TYPE@",
-  ]
+  deps = [ "../common:@TYPE@" ]
   sources = []
   foreach(source, trace_processor_protos) {
     sources += [ "$source.proto" ]

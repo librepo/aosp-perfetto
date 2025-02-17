@@ -20,7 +20,7 @@ package perfetto.protos;
 
 import "protos/perfetto/common/descriptor.proto";
 import "protos/perfetto/trace_processor/metatrace_categories.proto";
-import "protos/perfetto/perfetto_sql/structured_query.proto";
+import "protos/perfetto/trace_processor/structured_query.proto";
 
 // This file defines the schema for {,un}marshalling arguments and return values
 // when interfacing to the trace processor binary interface.

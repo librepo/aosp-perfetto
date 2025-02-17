@@ -32,7 +32,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "protos/perfetto/perfetto_sql/structured_query.pbzero.h"
+#include "protos/perfetto/trace_processor/structured_query.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_processor::perfetto_sql::generator {

@@ -28,7 +28,7 @@
 #include "src/trace_processor/perfetto_sql/generator/perfettosql.descriptor.h"
 #include "test/gtest_and_gmock.h"
 
-#include "protos/perfetto/perfetto_sql/structured_query.gen.h"
+#include "protos/perfetto/trace_processor/structured_query.gen.h"
 
 namespace perfetto::trace_processor::perfetto_sql::generator {
 namespace {
