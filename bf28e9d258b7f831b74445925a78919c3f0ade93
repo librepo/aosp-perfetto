@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bcd2e6_4a981a5a",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "Could you possibly keep these sorted alphabetically. It might sound pedantic but really there should be no dependencies between in which order these css files are defined, so alphabetical should be fine.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d956e134_d93cfa0a",
+        "filename": "ui/src/assets/widgets/sql_table.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure this does what you think it does. The pf-menu already tells its children to stretch to fill the container so this should work just fine without.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1640e55f_5b21e6f4",
+        "filename": "ui/src/assets/widgets/sql_table.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "We usually don\u0027t want to mess around with the height of widgets. It can make them look funny, and means it\u0027s more difficult to update. What\u0027s the reason behind this anyway?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105f6f2c_ae06d339",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "Nit: private",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e96835c4_a105b268",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  private size?: {width: number; height: number};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fd2af5_8b4b6f61",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "You update the size after every update cycle? Is that indended?\n\nEdit: I just played around with it and it behaves very strangely. Basically as you type into the filter box it gets smaller and smaller until it\u0027s basically unusable.\n\nI feel like you meant to put this in oncreate rather than onupdate, but that wouldn\u0027t work either as the first time this node is created it\u0027ll still be loading, so the height will be short.\n\nHonestly, I would just make the box a fixed size as discussed.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9163663b_22927143",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "Nit: I\u0027m attempting to adopt BEM css naming everywhere. Could you change this to `.pf-sql-table__select-column-menu`? I\u0027m assuming it\u0027s really part of `sql-table`.",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e85cb4dd_1be581cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "      \u0027div.pf-sql-table__select-column-menu\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b4beee_5dcfb053",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "You can remove the `div` `.pf-select...` is fine.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5033ac62_101e13d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "      \u0027.pf-select-table-column-menu\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e6fff4_9b791e4d",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "Nit: `private`",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3c12657_50f3ff37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "  private searchText \u003d \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7aa6c69_6c546f72",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-17T17:43:00Z",
+      "side": 1,
+      "message": "I think the convention is to use `Array.isArray()` to detect arrays",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f1831a3_d72a37fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "    if (Array.isArray(vnode.attrs.columns)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
