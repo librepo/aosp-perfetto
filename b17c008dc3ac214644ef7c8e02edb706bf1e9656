@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd36312_88478163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-17T19:38:10Z",
+      "side": 1,
+      "message": "Could you PTAL? This is a large change, but I\u0027m not entirely sure if there is a good way to split this into smaller chunks — this is pretty much MVP as far as the functionality is concerned and a lot of the size comes from boilerplater-ish code (e.g. menu declarations). \n\nI\u0027ve tried to add comments to all places which looked non-trivial to me, but please let me know if you have any questions.",
+      "revId": "b17c008dc3ac214644ef7c8e02edb706bf1e9656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
