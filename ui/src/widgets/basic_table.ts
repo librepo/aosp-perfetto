@@ -30,6 +30,7 @@ export class ReorderableColumns<T> {
 export interface TableAttrs<T> {
   readonly data: ReadonlyArray<T>;
   readonly columns: ReadonlyArray<ColumnDescriptor<T> | ReorderableColumns<T>>;
+  readonly extraClasses?: string;
 }
 
 export class BasicTable<T> implements m.ClassComponent<TableAttrs<T>> {
@@ -64,7 +65,7 @@ export class BasicTable<T> implements m.ClassComponent<TableAttrs<T>> {
     }
 
     return m(
-      'table.generic-table',
+      `table.generic-table.${attrs.extraClasses || ''}`,
       {
         // TODO(altimin, stevegolton): this should be the default for
         // generic-table, but currently it is overriden by
