@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f894af1_4148fc47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T14:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bd36312_88478163",
+      "revId": "b17c008dc3ac214644ef7c8e02edb706bf1e9656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54c5c0b_b472aff5",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-18T13:51:45Z",
       "side": 1,
       "message": "The standard is to call this `className`",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "b17c008dc3ac214644ef7c8e02edb706bf1e9656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3933b7_bed75401",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T14:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54c5c0b_b472aff5",
       "range": {
         "startLine": 33,
         "startChar": 11,
@@ -105,6 +147,30 @@
           ]
         }
       ],
+      "revId": "b17c008dc3ac214644ef7c8e02edb706bf1e9656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb591f8_1763e950",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T14:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edbba49_2a0a03ce",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 56
+      },
       "revId": "b17c008dc3ac214644ef7c8e02edb706bf1e9656",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
