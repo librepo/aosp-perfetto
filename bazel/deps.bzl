@@ -27,9 +27,9 @@ def perfetto_deps():
     _add_repo_if_not_existing(
         http_archive,
         name = "com_google_protobuf",
-        strip_prefix = "protobuf-3.10.1",
-        url = "https://github.com/protocolbuffers/protobuf/archive/v3.10.1.tar.gz",
-        sha256 = "6adf73fd7f90409e479d6ac86529ade2d45f50494c5c10f539226693cb8fe4f7",
+        strip_prefix = "protobuf-3.29.3",
+        url = "https://github.com/protocolbuffers/protobuf/archive/v3.29.3.tar.gz",
+        sha256 = "c8d0ed0085f559444f70311791cf7aef414246b9942441443963184b534dbf9e",
     )
 
     _add_repo_if_not_existing(
@@ -89,17 +89,6 @@ def perfetto_deps():
         sha256 = "f4a52e7f36edd7cacc844d5ae0e5f60b6f57c5afc40683e99f295886c9ce8ff4",
         strip_prefix = "llvm-project",
         build_file = "//bazel:llvm_demangle.BUILD",
-    )
-
-    # Without this protobuf.bzl fails. This seems a bug in protobuf_deps().
-    _add_repo_if_not_existing(
-        http_archive,
-        name = "bazel_skylib",
-        sha256 = "bc283cdfcd526a52c3201279cda4bc298652efa898b10b4db0837dc51652756f",
-        urls = [
-            "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/releases/download/1.7.1/bazel-skylib-1.7.1.tar.gz",
-            "https://github.com/bazelbuild/bazel-skylib/releases/download/1.7.1/bazel-skylib-1.7.1.tar.gz",
-        ]
     )
 
     _add_repo_if_not_existing(

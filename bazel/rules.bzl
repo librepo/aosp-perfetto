@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@com_google_protobuf//bazel:py_proto_library.bzl", "py_proto_library")
 load("@perfetto//bazel:proto_gen.bzl", "proto_descriptor_gen", "proto_gen")
 load("@perfetto//bazel:run_ait_with_adb.bzl", "android_instrumentation_test")
 load("@perfetto_cfg//:perfetto_cfg.bzl", "PERFETTO_CONFIG")
@@ -91,10 +92,9 @@ def perfetto_java_lite_proto_library(**kwargs):
 def perfetto_go_proto_library(**kwargs):
     _rule_override("go_proto_library", **kwargs)
 
-# Unlike the other rules, this is an noop by default because Bazel does not
-# support Python proto libraries.
 def perfetto_py_proto_library(**kwargs):
-    _rule_override("py_proto_library", **kwargs)
+    if not _rule_override("py_proto_library", **kwargs):
+        py_proto_library(**kwargs)
 
 # Unlike the other rules, this is an noop by default because Bazel does not
 # support Javascript/Typescript proto libraries.
