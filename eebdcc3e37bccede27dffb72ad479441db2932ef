@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058353ad_a8af3b3c",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-18T13:52:41Z",
+      "side": 1,
+      "message": "value of a row",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55bb98d4_b14d3858",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/summary/v2_metric.proto",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "// Note: if value of a row is NULL, the metric will not be emitted for that row.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f3ee88_264fd4a9",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-18T13:52:41Z",
+      "side": 1,
+      "message": "the row will *not* be emitted.",
+      "range": {
+        "startLine": 222,
+        "startChar": 36,
+        "endLine": 222,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cba6872_a7e638a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/summary/v2_metric.proto",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "// Note: if value in a row is NULL, the row will not be emitted.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9616a7e_ecedfabd",
+        "filename": "src/trace_processor/summary/summary.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-18T13:52:41Z",
+      "side": 1,
+      "message": "nit: Perfetto_fatal",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d16f2f1c_597b0392",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/summary/summary.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "          PERFETTO_FATAL(\n"
+            },
+            {
+              "path": "src/trace_processor/summary/summary.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "          PERFETTO_FATAL(\n"
+            },
+            {
+              "path": "src/trace_processor/summary/summary.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "          PERFETTO_FATAL(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
