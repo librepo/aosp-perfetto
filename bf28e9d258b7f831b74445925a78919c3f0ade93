@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a89555_07267904",
+        "filename": "ui/src/assets/widgets/sql_table.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T13:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578c45f1_306f0363",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "105f6f2c_ae06d339",

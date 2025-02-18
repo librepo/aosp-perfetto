@@ -40,6 +40,30 @@
       ],
       "revId": "d9dae35accaa571df414f0382c9a22ae8a196d3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbd1769_9e652f60",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T13:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb58a13e_8395221d",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "d9dae35accaa571df414f0382c9a22ae8a196d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
