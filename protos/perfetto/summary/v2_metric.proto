@@ -219,6 +219,7 @@ message TraceMetricV2Spec {
 //   ...(contents of spec)
 // }
 // ```
+// Note: if value in a row is NULL, the metric will not be emitted for that row.
 message TraceMetricV2 {
   // A single metric row corresponding to a value associated with a (unique) set
   // of dimensions

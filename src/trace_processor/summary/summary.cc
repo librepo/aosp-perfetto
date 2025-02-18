@@ -80,6 +80,13 @@ base::Status CreateSharedQueriesAndComputeMetrics(
     uint32_t col_count = it.ColumnCount();
     while (it.Next()) {
       PERFETTO_CHECK(col_count > 0);
+      const auto& value = it.Get(col_count - 1);
+
+      // Skip null rows.
+      if (value.is_null()) {
+        continue;
+      }
+
       auto* row = metric->add_row();
       for (uint32_t i = 0; i < col_count - 1; ++i) {
         const auto& dim = it.Get(i);
@@ -103,7 +110,7 @@ base::Status CreateSharedQueriesAndComputeMetrics(
                 m.key().c_str());
         }
       }
-      const auto& value = it.Get(col_count - 1);
+
       switch (value.type) {
         case SqlValue::kLong:
           row->set_value(static_cast<double>(value.AsLong()));
