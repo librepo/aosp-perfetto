@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcf4f20_6450e5e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-18T11:07:03Z",
+      "side": 1,
+      "message": "There are Perfetto CI failures, please fix.",
+      "revId": "98e79fc25e5f4adecb4a53ccbc53d53e982bd0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
