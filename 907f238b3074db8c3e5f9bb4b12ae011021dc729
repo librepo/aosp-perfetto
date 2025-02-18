@@ -16,6 +16,24 @@
       "message": "I don\u0027t think we want to support this. This is a legit error, metrics should filter out nulls (or we should automatically do it for them).\n\nThere\u0027s nothing meaningful the caller can do with having nulls returned to them.",
       "revId": "907f238b3074db8c3e5f9bb4b12ae011021dc729",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001898a9_e2831af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-18T13:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39454d49_04dfa29f",
+      "revId": "907f238b3074db8c3e5f9bb4b12ae011021dc729",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
