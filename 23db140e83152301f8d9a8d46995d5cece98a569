@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6351c95_2836e5ad",
+        "filename": "tools/heap_profile",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-02-18T15:55:32Z",
+      "side": 1,
+      "message": "While at it, could you confirm that this is malloc (or is it libc.malloc)",
+      "range": {
+        "startLine": 467,
+        "startChar": 59,
+        "endLine": 467,
+        "endChar": 65
+      },
+      "revId": "23db140e83152301f8d9a8d46995d5cece98a569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
