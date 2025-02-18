@@ -16,6 +16,24 @@
       "message": "Instead of a function, please just make this a table. It\u0027s way simpler and more composable.",
       "revId": "6bf530a88e8c1cba1eee0c8a5a5c69517f5384df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6832c9_def5610b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2025-02-18T17:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb7128d_24451ce0",
+      "revId": "6bf530a88e8c1cba1eee0c8a5a5c69517f5384df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
