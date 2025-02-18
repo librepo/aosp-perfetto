@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_EXT_TRACE_PROCESSOR_RPC_QUERY_RESULT_SERIALIZER_H_
 #define INCLUDE_PERFETTO_EXT_TRACE_PROCESSOR_RPC_QUERY_RESULT_SERIALIZER_H_
 
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -26,11 +27,9 @@
 
 namespace perfetto {
 
-namespace protos {
-namespace pbzero {
+namespace protos::pbzero {
 class QueryResult;
-}  // namespace pbzero
-}  // namespace protos
+}  // namespace protos::pbzero
 
 namespace trace_processor {
 
@@ -68,7 +67,7 @@ class QueryResultSerializer {
 
   // Like the above but stitches everything together in a vector. Incurs in
   // extra copies.
-  bool Serialize(std::vector<uint8_t>*);
+  bool SerializeForTesting(std::vector<uint8_t>*);
 
   void set_batch_size_for_testing(uint32_t cells_per_batch, uint32_t thres) {
     cells_per_batch_ = cells_per_batch;
