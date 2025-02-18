@@ -99,7 +99,7 @@ void TestDeserializer::SerializeAndDeserialize(
   std::vector<uint8_t> buf;
   error.clear();
   for (eof_reached = false; !eof_reached;) {
-    serializer->Serialize(&buf);
+    serializer->SerializeForTesting(&buf);
     DeserializeBuffer(buf.data(), buf.size());
     buf.clear();
   }
