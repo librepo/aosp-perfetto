@@ -54,26 +54,31 @@ export interface QueryBuilderAttrs extends PageWithTraceAttrs {
 }
 
 export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
+  selectedNode?: QueryNode;
+
+  // Method to update the selected node and trigger a redraw.
+  selectNode(node: QueryNode) {
+    this.selectedNode = node;
+  }
+
   view({attrs}: m.CVnode<QueryBuilderAttrs>) {
     const {trace, sqlModules, rootNode, onRootNodeCreated} = attrs;
 
-    // Helper function to create a modal with a given title, content component, and action handler.
-    function createModal(
+    // Helper function to create a modal
+    const createModal = (
       title: string,
       contentComponent: m.Component<{}>,
       onAdd: () => void,
-    ) {
+    ) => {
       showModal({
         title,
         buttons: [{text: 'Add node', action: onAdd}],
         content: () => m(contentComponent),
       });
-    }
+    };
 
     // --- Source Selection ---
-
-    // Creates the "Choose a source" button with a popup menu.
-    function chooseSourceButton(): m.Child {
+    const chooseSourceButton = (): m.Child => {
       return m(
         PopupMenu,
         {
@@ -94,56 +99,49 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
             const sqlTable = sqlModules.getTable(tableName);
             if (!sqlTable) return;
 
-            onRootNodeCreated(new StdlibTableState(sqlTable));
+            const newNode = new StdlibTableState(sqlTable);
+            onRootNodeCreated(newNode);
+            this.selectNode(newNode);
           },
         }),
-        // Simple Slices Modal
         m(MenuItem, {
           label: 'Slices',
           onclick: () =>
             createModal(
               'Slices source',
-              {
-                view: () => m(SimpleSlicesModalContent),
-              },
+              {view: () => m(SimpleSlicesModalContent)},
               () => {
                 const newSlices = new SimpleSlicesState(simpleSlicesAttrs);
                 if (newSlices.validate()) {
                   onRootNodeCreated(newSlices);
+                  this.selectNode(newSlices);
                 }
               },
             ),
         }),
-        // SQL Source Modal
         m(MenuItem, {
           label: 'SQL',
           onclick: () =>
             createModal(
               'SQL source',
-              {
-                view: () => m(SqlSourceModalContent),
-              },
+              {view: () => m(SqlSourceModalContent)},
               () => {
                 const newSqlSource = new SqlSourceState(sqlSourceAttrs);
                 if (newSqlSource.validate()) {
                   onRootNodeCreated(newSqlSource);
+                  this.selectNode(newSqlSource);
                 }
               },
             ),
         }),
         m(MenuItem, {label: 'Interval intersect', disabled: true}),
       );
-    }
+    };
 
-    // --- Operation Selection ---
-
-    // Creates the "+" button to add operations with a popup menu.
-    function chooseOperationButton(): m.Child {
+    const chooseOperationButton = (): m.Child => {
       return m(
         PopupMenu,
-        {
-          trigger: m(Button, {label: '+', intent: Intent.Primary}),
-        },
+        {trigger: m(Button, {label: '+', intent: Intent.Primary})},
         m(MenuItem, {
           label: 'GROUP BY',
           onclick: () => {
@@ -154,11 +152,11 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
             const newGroupByAttrs: GroupByAttrs = {prevNode: curNode};
             createModal(
               'GROUP BY',
-              {
-                view: () => m(GroupByOperation, newGroupByAttrs),
-              },
+              {view: () => m(GroupByOperation, newGroupByAttrs)},
               () => {
-                curNode.nextNode = new GroupByNode(newGroupByAttrs);
+                const newNode = new GroupByNode(newGroupByAttrs);
+                curNode.nextNode = newNode;
+                this.selectNode(newNode);
               },
             );
           },
@@ -173,18 +171,18 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
             const newFilterAttrs: FilterAttrs = {prevNode: curNode};
             createModal(
               'FILTER',
-              {
-                view: () => m(FilterOperation, newFilterAttrs),
-              },
+              {view: () => m(FilterOperation, newFilterAttrs)},
               () => {
-                curNode.nextNode = new FilterNode(newFilterAttrs);
+                const newNode = new FilterNode(newFilterAttrs);
+                curNode.nextNode = newNode;
+                this.selectNode(newNode);
               },
             );
           },
         }),
         m(MenuItem, {
           label: 'JOIN',
-          disabled: true, // JOIN is not implemented, keep disabled
+          disabled: true,
           onclick: () => {
             if (!rootNode) return;
             const curNode = getLastFinishedNode(rootNode);
@@ -200,17 +198,15 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
               () => {
                 newJoinState.validate();
                 curNode.nextNode = newJoinState;
+                this.selectNode(newJoinState);
               },
             );
           },
         }),
       );
-    }
+    };
 
-    // --- Node Rendering ---
-
-    // Renders the chain of nodes with buttons to view/edit them.
-    function renderNodesPanel(): m.Children {
+    const renderNodesPanel = (): m.Children => {
       const nodes: m.Child[] = [];
       let row = 1;
 
@@ -221,15 +217,15 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
       } else {
         let curNode: QueryNode | undefined = rootNode;
         while (curNode) {
+          const localCurNode = curNode;
           nodes.push(
             m(
               '',
               {style: {gridColumn: 3, gridRow: row}},
               m(Button, {
-                label: curNode.getTitle(),
+                label: localCurNode.getTitle(),
                 intent: Intent.Primary,
-                // TODO(mayzner): Add logic for button.
-                onclick: async () => {},
+                onclick: () => this.selectNode(localCurNode),
               }),
             ),
           );
@@ -252,15 +248,14 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
           style: {
             display: 'grid',
             gridTemplateColumns: 'repeat(5, 1fr)',
-            gridTemplateRows: 'repeat(3, 1fr)', // Adjusted rows for clarity
+            gridTemplateRows: 'repeat(3, 1fr)',
             gap: '10px',
           },
         },
         nodes,
       );
-    }
+    };
 
-    // --- Modal Contents (as separate components)---
     const simpleSlicesAttrs: SimpleSlicesAttrs = {};
     const SimpleSlicesModalContent = {
       view: () => {
@@ -355,7 +350,7 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
                 if (!e.target) return;
                 sqlSourceAttrs.sql = (e.target as HTMLInputElement).value
                   .trim()
-                  .split(';')[0]; // Taking only first statement
+                  .split(';')[0];
               },
             }),
           ),
@@ -371,12 +366,17 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
                 sqlSourceAttrs.columns = colsStr
                   .split(',')
                   .map((col) => col.trim())
-                  .filter(Boolean); // Split, trim, and remove empty strings.
+                  .filter(Boolean);
               },
             }),
           ),
         );
       },
+    };
+
+    const renderDataSourceViewer = () => {
+      if (!this.selectedNode) return;
+      return m(DataSourceViewer, {trace, queryNode: this.selectedNode});
     };
 
     // --- Main View ---
@@ -386,16 +386,12 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
         style: {
           display: 'grid',
           gridTemplateColumns: '50% 50%',
-          gridTemplateRows: '50% 50%', // Keep this for the main layout
+          gridTemplateRows: '50% 50%',
           gap: '10px',
         },
       },
       m('', {style: {gridColumn: 1}}, renderNodesPanel()),
-      m(
-        '',
-        {style: {gridColumn: 2}},
-        rootNode && [m(DataSourceViewer, {trace, queryNode: rootNode})],
-      ),
+      m('', {style: {gridColumn: 2}}, renderDataSourceViewer()),
     );
   }
 }
