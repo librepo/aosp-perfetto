@@ -13,78 +13,16 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {TableAndColumnImpl} from '../../dev.perfetto.SqlModules/sql_modules_impl';
-import {SqlTable, SqlColumn} from '../../dev.perfetto.SqlModules/sql_modules';
-import {QueryNode, NodeType} from '../query_node';
+import {NodeType, QueryNode} from '../../query_node';
 import {
   ColumnControllerRow,
-  columnControllerRowFromName,
   columnControllerRowFromSqlColumn,
-} from './column_controller';
-import protos from '../../../protos';
-import {TextParagraph} from '../../../widgets/text_paragraph';
-
-export class StdlibTableState implements QueryNode {
-  readonly type: NodeType = NodeType.kStdlibTable;
-  prevNode = undefined;
-  nextNode?: QueryNode;
-  finished: boolean = true;
-
-  dataName: string;
-  columns: ColumnControllerRow[];
-
-  sqlTable: SqlTable;
-
-  constructor(sqlTable: SqlTable) {
-    this.dataName = sqlTable.name;
-    this.columns = sqlTable.columns.map((c) =>
-      columnControllerRowFromSqlColumn(c, true),
-    );
-    this.sqlTable = sqlTable;
-  }
-
-  getDetails(): m.Child {
-    return m(TextParagraph, {
-      text: `
-    Table '${this.sqlTable.name}' from module 
-    '${this.sqlTable.includeKey ?? 'prelude'}'.`,
-    });
-  }
-
-  validate(): boolean {
-    return true;
-  }
-  getTitle(): string {
-    return `Table ${this.sqlTable.name}`;
-  }
-  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
-    if (!this.validate()) return;
-
-    const sq = new protos.PerfettoSqlStructuredQuery();
-    sq.id = `table_source_${this.sqlTable.name}`;
-    sq.table = new protos.PerfettoSqlStructuredQuery.Table();
-    sq.table.tableName = this.sqlTable.name;
-    sq.table.moduleName = this.sqlTable.includeKey
-      ? this.sqlTable.includeKey
-      : undefined;
-    sq.table.columnNames = this.columns
-      .filter((c) => c.checked)
-      .map((c) => c.column.name);
-
-    const selectedColumns: protos.PerfettoSqlStructuredQuery.SelectColumn[] =
-      [];
-    for (const c of this.columns.filter((c) => c.checked)) {
-      const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
-      newC.columnName = c.column.name;
-      if (c.alias) {
-        newC.alias = c.alias;
-      }
-      selectedColumns.push(newC);
-    }
-    sq.selectColumns = selectedColumns;
-    return sq;
-  }
-}
+} from '../column_controller';
+import protos from '../../../../protos';
+import {TextParagraph} from '../../../../widgets/text_paragraph';
+import {TextInput} from '../../../../widgets/text_input';
+import {SqlColumn} from '../../../dev.perfetto.SqlModules/sql_modules';
+import {TableAndColumnImpl} from '../../..//dev.perfetto.SqlModules/sql_modules_impl';
 
 export interface SimpleSlicesAttrs {
   slice_name?: string;
@@ -218,74 +156,58 @@ export class SimpleSlicesState implements QueryNode {
   }
 }
 
-export interface SqlSourceAttrs {
-  sql?: string;
-  columns?: string[];
-  preamble?: string;
-}
-
-export class SqlSourceState implements QueryNode {
-  type: NodeType = NodeType.kSqlSource;
-  prevNode = undefined;
-  nextNode?: QueryNode;
-  finished = true;
-
-  dataName: string = 'Sql source';
-  columns: ColumnControllerRow[];
-
-  attrs: SqlSourceAttrs;
-
-  constructor(attrs: SqlSourceAttrs) {
-    this.attrs = attrs;
-    this.columns =
-      attrs.columns?.map((c) => columnControllerRowFromName(c)) ?? [];
-  }
-
-  validate(): boolean {
-    return (
-      this.attrs.sql !== undefined &&
-      this.attrs.columns !== undefined &&
-      this.attrs.preamble !== undefined &&
-      this.columns.length > 0
+export class SlicesSource implements m.ClassComponent<SimpleSlicesAttrs> {
+  view({attrs}: m.CVnode<SimpleSlicesAttrs>) {
+    return m(
+      '',
+      m(
+        '',
+        'Slice name glob ',
+        m(TextInput, {
+          id: 'slice_name_glob',
+          type: 'string',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            attrs.slice_name = (e.target as HTMLInputElement).value.trim();
+          },
+        }),
+      ),
+      m(
+        '',
+        'Thread name glob ',
+        m(TextInput, {
+          id: 'thread_name_glob',
+          type: 'string',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            attrs.thread_name = (e.target as HTMLInputElement).value.trim();
+          },
+        }),
+      ),
+      m(
+        '',
+        'Process name glob ',
+        m(TextInput, {
+          id: 'process_name_glob',
+          type: 'string',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            attrs.process_name = (e.target as HTMLInputElement).value.trim();
+          },
+        }),
+      ),
+      m(
+        '',
+        'Track name glob ',
+        m(TextInput, {
+          id: 'track_name_glob',
+          type: 'string',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            attrs.track_name = (e.target as HTMLInputElement).value.trim();
+          },
+        }),
+      ),
     );
-  }
-
-  getTitle(): string {
-    return `Sql source`;
-  }
-
-  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
-    if (!this.validate()) return;
-
-    const sq = new protos.PerfettoSqlStructuredQuery();
-    sq.id = `sql_source`;
-    const sqlProto = new protos.PerfettoSqlStructuredQuery.Sql();
-
-    if (this.attrs.sql) sqlProto.sql = this.attrs.sql;
-    if (this.attrs.columns) sqlProto.columnNames = this.attrs.columns;
-    if (this.attrs.preamble) sqlProto.preamble = this.attrs.preamble;
-
-    const selectedColumns: protos.PerfettoSqlStructuredQuery.SelectColumn[] =
-      [];
-    for (const c of this.columns.filter((c) => c.checked)) {
-      const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
-      newC.columnName = c.column.name;
-      if (c.alias) {
-        newC.alias = c.alias;
-      }
-      selectedColumns.push(newC);
-    }
-    sq.sql = sqlProto;
-    sq.selectColumns = selectedColumns;
-    return sq;
-  }
-
-  getDetails(): m.Child {
-    return m(TextParagraph, {
-      text: `
-      Running custom SQL returning columns ${this.attrs.columns?.join(', ')}.\n
-      Preamble: \n${this.attrs.preamble ?? `NONE`}\n
-      SQL: \n${this.attrs.sql ?? `NONE`}`,
-    });
   }
 }

@@ -25,20 +25,19 @@ import {showModal} from '../../../widgets/modal';
 import {DataSourceViewer} from './data_source_viewer';
 import {MenuItem, PopupMenu} from '../../../widgets/menu';
 import {getLastFinishedNode} from '../query_node';
-import {TextInput} from '../../../widgets/text_input';
-import {
-  StdlibTableState,
-  SimpleSlicesAttrs,
-  SimpleSlicesState,
-  SqlSourceAttrs,
-  SqlSourceState,
-} from './source_nodes';
+import {StdlibTableState} from './sources/stdlib_table';
 import {
   GroupByAttrs,
   GroupByNode,
   GroupByOperation,
 } from './operations/groupy_by';
 import {FilterAttrs, FilterNode, FilterOperation} from './operations/filter';
+import {SqlSource, SqlSourceAttrs, SqlSourceState} from './sources/sql_source';
+import {
+  SimpleSlicesAttrs,
+  SimpleSlicesState,
+  SlicesSource,
+} from './sources/slices';
 
 export interface QueryBuilderTable {
   name: string;
@@ -105,36 +104,35 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
           },
         }),
         m(MenuItem, {
-          label: 'Slices',
-          onclick: () =>
+          label: 'From custom slices',
+          onclick: () => {
+            const newSimpleSlicesAttrs: SimpleSlicesAttrs = {};
             createModal(
-              'Slices source',
-              {view: () => m(SimpleSlicesModalContent)},
+              'SQL',
+              {view: () => m(SlicesSource, newSimpleSlicesAttrs)},
               () => {
-                const newSlices = new SimpleSlicesState(simpleSlicesAttrs);
-                if (newSlices.validate()) {
-                  onRootNodeCreated(newSlices);
-                  this.selectNode(newSlices);
-                }
+                const newNode = new SimpleSlicesState(newSimpleSlicesAttrs);
+                onRootNodeCreated(newNode);
+                this.selectNode(newNode);
               },
-            ),
+            );
+          },
         }),
         m(MenuItem, {
-          label: 'SQL',
-          onclick: () =>
+          label: 'From custom SQL',
+          onclick: () => {
+            const newSqlSourceAttrs: SqlSourceAttrs = {};
             createModal(
-              'SQL source',
-              {view: () => m(SqlSourceModalContent)},
+              'SQL',
+              {view: () => m(SqlSource, newSqlSourceAttrs)},
               () => {
-                const newSqlSource = new SqlSourceState(sqlSourceAttrs);
-                if (newSqlSource.validate()) {
-                  onRootNodeCreated(newSqlSource);
-                  this.selectNode(newSqlSource);
-                }
+                const newNode = new SqlSourceState(newSqlSourceAttrs);
+                onRootNodeCreated(newNode);
+                this.selectNode(newNode);
               },
-            ),
+            );
+          },
         }),
-        m(MenuItem, {label: 'Interval intersect', disabled: true}),
       );
     };
 
@@ -254,124 +252,6 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
         },
         nodes,
       );
-    };
-
-    const simpleSlicesAttrs: SimpleSlicesAttrs = {};
-    const SimpleSlicesModalContent = {
-      view: () => {
-        return m(
-          '',
-          m(
-            '',
-            'Slice name glob ',
-            m(TextInput, {
-              id: 'slice_name_glob',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                simpleSlicesAttrs.slice_name = (
-                  e.target as HTMLInputElement
-                ).value.trim();
-              },
-            }),
-          ),
-          m(
-            '',
-            'Thread name glob ',
-            m(TextInput, {
-              id: 'thread_name_glob',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                simpleSlicesAttrs.thread_name = (
-                  e.target as HTMLInputElement
-                ).value.trim();
-              },
-            }),
-          ),
-          m(
-            '',
-            'Process name glob ',
-            m(TextInput, {
-              id: 'process_name_glob',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                simpleSlicesAttrs.process_name = (
-                  e.target as HTMLInputElement
-                ).value.trim();
-              },
-            }),
-          ),
-          m(
-            '',
-            'Track name glob ',
-            m(TextInput, {
-              id: 'track_name_glob',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                simpleSlicesAttrs.track_name = (
-                  e.target as HTMLInputElement
-                ).value.trim();
-              },
-            }),
-          ),
-        );
-      },
-    };
-
-    const sqlSourceAttrs: SqlSourceAttrs = {};
-    const SqlSourceModalContent = {
-      view: () => {
-        return m(
-          '',
-          m(
-            '',
-            'Preamble',
-            m(TextInput, {
-              id: 'preamble',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                sqlSourceAttrs.preamble = (
-                  e.target as HTMLInputElement
-                ).value.trim();
-              },
-            }),
-          ),
-          m(
-            '',
-            'Sql ',
-            m(TextInput, {
-              id: 'sql_source',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                sqlSourceAttrs.sql = (e.target as HTMLInputElement).value
-                  .trim()
-                  .split(';')[0];
-              },
-            }),
-          ),
-          m(
-            '',
-            'Column names (comma separated strings) ',
-            m(TextInput, {
-              id: 'columns',
-              type: 'string',
-              oninput: (e: Event) => {
-                if (!e.target) return;
-                const colsStr = (e.target as HTMLInputElement).value.trim();
-                sqlSourceAttrs.columns = colsStr
-                  .split(',')
-                  .map((col) => col.trim())
-                  .filter(Boolean);
-              },
-            }),
-          ),
-        );
-      },
     };
 
     const renderDataSourceViewer = () => {
