@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "578c45f1_306f0363",
+        "filename": "ui/src/assets/widgets/sql_table.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T12:39:53Z",
+      "side": 1,
+      "message": "I would avoid it if possible. If we ever tinker with the widget it might break this instance of it in subtle ways.",
+      "parentUuid": "54c53f44_1a266d89",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "105f6f2c_ae06d339",
         "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
         "patchSetId": 2
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "Yeah, updated — this meant to run only when the size is not yet set. \n\nI also noticed that and I think that the best way around it is to use `min-height` and `min-width` rather than `height` and `width` — then it behaves much more consistently.\n\nI played with fixed height / width, but there is too much variation in the number of columns and their max width for this to behave nicely.",
       "parentUuid": "17fd2af5_8b4b6f61",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "bf28e9d258b7f831b74445925a78919c3f0ade93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd24289_b45c3cf1",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T12:39:53Z",
+      "side": 1,
+      "message": "Oh I see now. I didn\u0027t realize this component is only created after we already have results. Fair enough.",
+      "parentUuid": "ec8ec54d_de505b52",
       "range": {
         "startLine": 57,
         "startChar": 4,

@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb58a13e_8395221d",
+        "filename": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T12:39:53Z",
+      "side": 1,
+      "message": "Can you just put this in `oncreate` instead of `onupdate` and avoid the check?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9131134b_5d3a4f41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/legacy_table/select_column_menu.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  oncreate(vnode: m.VnodeDOM\u003cSelectColumnMenuImplAttrs, this\u003e) {\n    this.size \u003d {\n      width: vnode.dom.clientWidth,\n      height: vnode.dom.clientHeight,\n    };\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9dae35accaa571df414f0382c9a22ae8a196d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
