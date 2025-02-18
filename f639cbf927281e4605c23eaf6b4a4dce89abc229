@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c399cd_a40f5679",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-18T10:57:36Z",
+      "side": 1,
+      "message": "AFAIK you want filegroup + expose a java target in extras *not* python.",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 28
+      },
+      "revId": "f639cbf927281e4605c23eaf6b4a4dce89abc229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
