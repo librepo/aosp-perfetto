@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a590c6ab_e6aa636a",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T14:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229c7c1e_823d48a4",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 78
+      },
+      "revId": "506d7d20a4015e17c1aef301087d0dc46f9e2f15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9516b41d_60e7de6c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-18T13:47:20Z",
       "side": 1,
       "message": "Please remove console logs",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "506d7d20a4015e17c1aef301087d0dc46f9e2f15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1be5fe_d453562d",
+        "filename": "ui/src/base/array_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-18T14:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9516b41d_60e7de6c",
       "range": {
         "startLine": 91,
         "startChar": 14,
