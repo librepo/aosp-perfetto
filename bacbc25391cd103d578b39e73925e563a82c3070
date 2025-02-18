@@ -16,6 +16,24 @@
       "message": "use:\n\n`include trusty:main:/OWNERS`",
       "revId": "bacbc25391cd103d578b39e73925e563a82c3070",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fa3164_1bdf0ee7",
+        "filename": "ui/src/plugins/com.android.CvdVhostVcpuTimelineTrack/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-18T20:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2568ef2c_24f1cf48",
+      "revId": "bacbc25391cd103d578b39e73925e563a82c3070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
