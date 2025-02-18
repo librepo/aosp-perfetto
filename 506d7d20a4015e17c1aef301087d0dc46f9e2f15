@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d52f9e_0c48abc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T13:47:20Z",
+      "side": 1,
+      "message": "LGTM % rebaselining tests",
+      "revId": "506d7d20a4015e17c1aef301087d0dc46f9e2f15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229c7c1e_823d48a4",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T13:47:20Z",
+      "side": 1,
+      "message": "Unrelated comment about columns",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 78
+      },
+      "revId": "506d7d20a4015e17c1aef301087d0dc46f9e2f15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9516b41d_60e7de6c",
+        "filename": "ui/src/base/array_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T13:47:20Z",
+      "side": 1,
+      "message": "Please remove console logs",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "506d7d20a4015e17c1aef301087d0dc46f9e2f15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
