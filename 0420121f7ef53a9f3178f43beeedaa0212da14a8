@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "261395da_02c4dd04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-18T17:51:34Z",
+      "side": 1,
+      "message": "You can find the docs here: https://perfetto.dev/docs/contributing/testing#ui-pixel-diff-tests. Note, dispite the fact that the tests run on MacOS, tiny rendering variations mean that the resulting screenshot will not pass in the CI, so please use a Linux machine for this.",
+      "parentUuid": "f355205f_b5b0b49c",
+      "revId": "0420121f7ef53a9f3178f43beeedaa0212da14a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc211b5a_e2333953",
         "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
         "patchSetId": 1
