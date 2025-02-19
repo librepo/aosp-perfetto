@@ -135,12 +135,22 @@ def main():
             path = os.path.join(dirpath, name)
             extensions.append(path)
 
+
+    enums_path = os.path.join(proto_logging_dir, "stats", "enums")
+    enums = []
+    if os.path.isdir(enums_path):
+      for dirpath, dirnames, filenames in os.walk(enums_path):
+        for name in filenames:
+          if name.endswith(".proto"):
+            path = os.path.join(dirpath, name)
+            enums.append(path)
+
     cmd = [
       f"--proto_path={PROTOBUF_BUILTINS_DIR}",
       f"--proto_path={atoms_root}",
       f"--descriptor_set_out={DESCRIPTOR_PATH}",
       "--include_imports",
-      ] + extensions + [
+      ] + extensions + enums + [
       os.path.join(proto_logging_dir, "stats", "atoms.proto")
     ]
     call(PROTOC_PATH, *cmd)
