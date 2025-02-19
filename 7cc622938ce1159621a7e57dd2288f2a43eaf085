@@ -22,6 +22,30 @@
       },
       "revId": "7cc622938ce1159621a7e57dd2288f2a43eaf085",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d98281_c36a4a1f",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-19T20:45:03Z",
+      "side": 1,
+      "message": "I\u0027m refactoring this in next cls",
+      "parentUuid": "92c28c9e_50db97d8",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "7cc622938ce1159621a7e57dd2288f2a43eaf085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
