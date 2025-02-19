@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef13a9ae_a81fcf52",
+        "filename": "ui/src/plugins/com.example.ExampleSimpleTrack/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-19T10:57:12Z",
+      "side": 1,
+      "message": "id, ts, dur, name\n\nDon\u0027t encourage people to do \"select *\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef900a81_890ff734",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.example.ExampleSimpleTrack/index.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "          src: \"select id, ts, dur, name from slice where name glob \u0027a*\u0027\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7df8ffcd630daebc6b455dbe367564ab12a66af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
