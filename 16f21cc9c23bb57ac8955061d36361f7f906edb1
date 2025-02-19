@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4102591e_d42c8f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-19T00:48:17Z",
+      "side": 1,
+      "message": "Hi Steve, Thanks for your review. I have uploaded a cleaned up patch. Will appreciate further review.",
+      "revId": "16f21cc9c23bb57ac8955061d36361f7f906edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
