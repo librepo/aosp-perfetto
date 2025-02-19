@@ -39,6 +39,7 @@ import {
   GroupByOperation,
 } from './operations/groupy_by';
 import {FilterAttrs, FilterNode, FilterOperation} from './operations/filter';
+import {Icons} from '../../../base/semantic_icons';
 
 export interface QueryBuilderTable {
   name: string;
@@ -51,6 +52,7 @@ export interface QueryBuilderAttrs extends PageWithTraceAttrs {
   readonly sqlModules: SqlModules;
   readonly rootNode?: QueryNode;
   readonly onRootNodeCreated: (node: QueryNode) => void;
+  readonly visualiseDataMenuItems: (node: QueryNode) => m.Children;
 }
 
 export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
@@ -96,22 +98,30 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
         m(MenuItem, {
           label: 'Slices',
           onclick: () =>
-            createModal('Slices source', () => m(SimpleSlicesModalContent), () => {
-              const newSlices = new SimpleSlicesState(simpleSlicesAttrs);
-              if (newSlices.validate()) {
-                onRootNodeCreated(newSlices);
-              }
-            }),
+            createModal(
+              'Slices source',
+              () => m(SimpleSlicesModalContent),
+              () => {
+                const newSlices = new SimpleSlicesState(simpleSlicesAttrs);
+                if (newSlices.validate()) {
+                  onRootNodeCreated(newSlices);
+                }
+              },
+            ),
         }),
         m(MenuItem, {
           label: 'SQL',
           onclick: () =>
-            createModal('SQL source', () => m(SqlSourceModalContent), () => {
-              const newSqlSource = new SqlSourceState(sqlSourceAttrs);
-              if (newSqlSource.validate()) {
-                onRootNodeCreated(newSqlSource);
-              }
-            }),
+            createModal(
+              'SQL source',
+              () => m(SqlSourceModalContent),
+              () => {
+                const newSqlSource = new SqlSourceState(sqlSourceAttrs);
+                if (newSqlSource.validate()) {
+                  onRootNodeCreated(newSqlSource);
+                }
+              },
+            ),
         }),
         m(MenuItem, {label: 'Interval intersect', disabled: true}),
       );
@@ -147,9 +157,13 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
             const curNode = getLastFinishedNode(rootNode);
             if (!curNode) return;
             const newFilterAttrs: FilterAttrs = {prevNode: curNode};
-            createModal('FILTER', () => m(FilterOperation, newFilterAttrs), () => {
-              curNode.nextNode = new FilterNode(newFilterAttrs);
-            });
+            createModal(
+              'FILTER',
+              () => m(FilterOperation, newFilterAttrs),
+              () => {
+                curNode.nextNode = new FilterNode(newFilterAttrs);
+              },
+            );
           },
         }),
         m(MenuItem, {
@@ -174,6 +188,19 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
       );
     }
 
+    function renderNodeActions(curNode: QueryNode) {
+      return m(
+        PopupMenu,
+        {
+          trigger: m(Button, {
+            iconFilled: true,
+            icon: Icons.MoreVert,
+          }),
+        },
+        attrs.visualiseDataMenuItems(curNode),
+      );
+    }
+
     function renderNodesPanel(): m.Children {
       const nodes: m.Child[] = [];
       let row = 1;
@@ -188,13 +215,14 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
           nodes.push(
             m(
               '',
-              {style: {gridColumn: 3, gridRow: row}},
+              {style: {display: 'flex', gridColumn: 3, gridRow: row}},
               m(Button, {
                 label: curNode.getTitle(),
                 intent: Intent.Primary,
                 // TODO(mayzner): Add logic for button.
                 onclick: async () => {},
               }),
+              renderNodeActions(curNode),
             ),
           );
           row++;
