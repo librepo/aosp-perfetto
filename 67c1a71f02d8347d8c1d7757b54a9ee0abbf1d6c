@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d6ae71_1b99bd88",
+        "filename": "Android.bp.extras",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-19T11:12:58Z",
+      "side": 1,
+      "message": "You are missing a colon here. Please see how other targets in this file work.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "67c1a71f02d8347d8c1d7757b54a9ee0abbf1d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
