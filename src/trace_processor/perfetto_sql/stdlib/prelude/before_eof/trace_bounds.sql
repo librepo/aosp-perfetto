@@ -32,6 +32,14 @@ SELECT end_ts FROM _trace_bounds;
 
 -- Fetch duration of the trace.
 CREATE PERFETTO FUNCTION trace_dur()
--- Duration of the trace.
+-- Duration of the trace
+-- The cast here is important as most users expect this value to be an integer,
+-- notably typed columns in stdlib and the UI, but it can overflow when
+-- trace_start() is negative and trace_end() is large causing SQLite to coerce
+-- the result to a real to avoid integer overflow.
+-- In these cases, either the trace is corrupted or synthetic, so I think it
+-- makes sense to cast this to an int which will clamp the value to INT64_MAX.
+-- Returning a real breaks too many things, and throwing an error would be just
+-- as disruptive.
 RETURNS DURATION AS
-SELECT trace_end() - trace_start();
+SELECT CAST(trace_end() - trace_start() as INT);
