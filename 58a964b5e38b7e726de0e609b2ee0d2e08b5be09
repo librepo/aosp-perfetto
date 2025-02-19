@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3279dfcf_45e13fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-02-19T19:02:54Z",
+      "side": 1,
+      "message": "@mayzner@google.com am I right in assuming that nothing else is needed from me here and I just need another googler to approve this change for it to be merged automatically?",
+      "revId": "58a964b5e38b7e726de0e609b2ee0d2e08b5be09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
