@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470688c7_9bde2ccc",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T21:04:33Z",
+      "side": 1,
+      "message": "I\u0027d probably apply a new className when selected and control how that looks in scss.",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a8b76db_96377d58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "                className: attrs.selectedNode \u003d\u003d\u003d localCurNode\n                  ? \u0027selected-node\u0027\n                  : \u0027\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "666475e4e442306716614cea1276c2a266bd94a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
