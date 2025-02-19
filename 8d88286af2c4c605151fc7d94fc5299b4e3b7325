@@ -22,6 +22,30 @@
       },
       "revId": "8d88286af2c4c605151fc7d94fc5299b4e3b7325",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e88596f_36ae95bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-19T06:41:23Z",
+      "side": 1,
+      "message": "@lalitm@google.com WDYT about implementing an intrinsic function (e.g. is_idle_thread(utid))? Or can we make this fucntion emit a query depending on whether this is a multi- or single-machine trace:\n* utid !\u003d 0 for single-machine trace, or\n* utid not in (...) for multi-machine trace",
+      "parentUuid": "060345fc_49d6d5d0",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "8d88286af2c4c605151fc7d94fc5299b4e3b7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
