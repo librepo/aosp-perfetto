@@ -52,6 +52,24 @@
       "parentUuid": "93eb6250_0b753916",
       "revId": "3ce9244290e223c1adb23d932abecd9e8a05d4cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ead30c_363e485d",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2025-02-19T21:06:12Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3501435",
+      "parentUuid": "e2ed2acc_2d82e8c4",
+      "revId": "3ce9244290e223c1adb23d932abecd9e8a05d4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
