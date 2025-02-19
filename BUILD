@@ -471,7 +471,6 @@ perfetto_cc_library(
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
                ":protos_perfetto_perfetto_sql_zero",
-               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -491,6 +490,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_statsd_zero",
+               ":protos_perfetto_trace_summary_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
@@ -3556,7 +3556,7 @@ perfetto_filegroup(
 perfetto_cc_proto_descriptor(
     name = "src_trace_processor_summary_gen_cc_summary_descriptor",
     deps = [
-        ":protos_perfetto_summary_descriptor",
+        ":protos_perfetto_trace_summary_descriptor",
     ],
     outs = [
         "src/trace_processor/summary/summary.descriptor.h",
@@ -5627,41 +5627,6 @@ perfetto_cc_protozero_library(
     ],
 )
 
-# GN target: //protos/perfetto/summary:descriptor
-perfetto_proto_descriptor(
-    name = "protos_perfetto_summary_descriptor",
-    deps = [
-        ":protos_perfetto_summary_protos",
-    ],
-    outs = [
-        "protos_perfetto_summary_descriptor.bin",
-    ],
-)
-
-# GN target: //protos/perfetto/summary:source_set
-perfetto_proto_library(
-    name = "protos_perfetto_summary_protos",
-    srcs = [
-        "protos/perfetto/summary/file.proto",
-        "protos/perfetto/summary/v2_metric.proto",
-    ],
-    visibility = [
-        PERFETTO_CONFIG.proto_library_visibility,
-    ],
-    deps = [
-        ":protos_perfetto_perfetto_sql_protos",
-    ],
-)
-
-# GN target: //protos/perfetto/summary:zero
-perfetto_cc_protozero_library(
-    name = "protos_perfetto_summary_zero",
-    deps = [
-        ":protos_perfetto_perfetto_sql_zero",
-        ":protos_perfetto_summary_protos",
-    ],
-)
-
 # GN target: //protos/perfetto/trace/android:android_track_event_descriptor
 perfetto_proto_descriptor(
     name = "protos_perfetto_trace_android_android_track_event_descriptor",
@@ -6472,6 +6437,41 @@ perfetto_cc_protozero_library(
     ],
 )
 
+# GN target: //protos/perfetto/trace_summary:descriptor
+perfetto_proto_descriptor(
+    name = "protos_perfetto_trace_summary_descriptor",
+    deps = [
+        ":protos_perfetto_trace_summary_protos",
+    ],
+    outs = [
+        "protos_perfetto_trace_summary_descriptor.bin",
+    ],
+)
+
+# GN target: //protos/perfetto/trace_summary:source_set
+perfetto_proto_library(
+    name = "protos_perfetto_trace_summary_protos",
+    srcs = [
+        "protos/perfetto/trace_summary/file.proto",
+        "protos/perfetto/trace_summary/v2_metric.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+    deps = [
+        ":protos_perfetto_perfetto_sql_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/trace_summary:zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_trace_summary_zero",
+    deps = [
+        ":protos_perfetto_perfetto_sql_zero",
+        ":protos_perfetto_trace_summary_protos",
+    ],
+)
+
 # GN target: //protos/perfetto/trace/sys_stats:source_set
 perfetto_proto_library(
     name = "protos_perfetto_trace_sys_stats_protos",
@@ -7052,7 +7052,6 @@ perfetto_cc_library(
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
                ":protos_perfetto_perfetto_sql_zero",
-               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -7072,6 +7071,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_statsd_zero",
+               ":protos_perfetto_trace_summary_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
@@ -7261,7 +7261,6 @@ perfetto_cc_binary(
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
                ":protos_perfetto_perfetto_sql_zero",
-               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -7281,6 +7280,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_statsd_zero",
+               ":protos_perfetto_trace_summary_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
@@ -7473,7 +7473,6 @@ perfetto_cc_binary(
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
                ":protos_perfetto_perfetto_sql_zero",
-               ":protos_perfetto_summary_zero",
                ":protos_perfetto_trace_android_winscope_common_zero",
                ":protos_perfetto_trace_android_winscope_extensions_zero",
                ":protos_perfetto_trace_android_winscope_regular_zero",
@@ -7493,6 +7492,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_statsd_zero",
+               ":protos_perfetto_trace_summary_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
