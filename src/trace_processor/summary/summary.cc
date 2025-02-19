@@ -37,8 +37,8 @@
 #include "src/trace_processor/util/protozero_to_text.h"
 #include "src/trace_processor/util/status_macros.h"
 
-#include "protos/perfetto/summary/file.pbzero.h"
-#include "protos/perfetto/summary/v2_metric.pbzero.h"
+#include "protos/perfetto/trace_summary/file.pbzero.h"
+#include "protos/perfetto/trace_summary/v2_metric.pbzero.h"
 
 namespace perfetto::trace_processor::summary {
 
