@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e6828f_774251f8",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T21:03:15Z",
+      "side": 1,
+      "message": "Not for now but maybe passing these inside an object to createModal would be a bit more readable. Right now they are fairly mysterious unnamed arguments!",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d76f58e_e830e94e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    const createModal \u003d ({\n      title,\n      content,\n      onAdd,\n    }: {\n      title: string;\n      content: () \u003d\u003e m.Children;\n      onAdd: () \u003d\u003e void;\n    }) \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "            createModal({\n              title: \u0027Slices\u0027,\n              content: () \u003d\u003e m(SlicesSource, newSimpleSlicesAttrs),\n              onAdd: () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "            });\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "            createModal({\n              title: \u0027SQL\u0027,\n              content: () \u003d\u003e m(SqlSource, newSqlSourceAttrs),\n              onAdd: () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "            });\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "            createModal({\n              title: \u0027GROUP BY\u0027,\n              content: () \u003d\u003e m(GroupByOperation, newGroupByAttrs),\n              onAdd: () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "            });\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "            createModal({\n              title: \u0027FILTER\u0027,\n              content: () \u003d\u003e m(FilterOperation, newFilterAttrs),\n              onAdd: () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "            });\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "            createModal({\n              title: \u0027JOIN\u0027,\n              content: () \u003d\u003e\n                m(QueryBuilderJoin, {sqlModules, joinState: newJoinState}),\n              onAdd: () \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "            });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b07b153fe6dc9d28cf5695d117f182d1619badd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
