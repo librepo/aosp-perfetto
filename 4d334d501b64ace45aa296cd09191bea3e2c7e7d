@@ -203,6 +203,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "723ff6fa_06f3b9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T18:26:24Z",
+      "side": 1,
+      "message": "Please, please don\u0027t commit docs to the codebase! Instead, please create a google doc and share it.",
+      "parentUuid": "e605b620_8df8d88a",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc9de11_a377b61c",
         "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
         "patchSetId": 2
@@ -605,6 +623,30 @@
       "side": 1,
       "message": "Will this implementation cause an automatic display of the custom track on trace load?",
       "parentUuid": "bf561cba_7f8126b7",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421cd855_d5593803",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/trusty_tee_cpu_timeline_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T18:26:24Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "bbd3eb1f_54222fed",
       "range": {
         "startLine": 26,
         "startChar": 13,
