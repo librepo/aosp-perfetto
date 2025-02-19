@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c28c9e_50db97d8",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T17:31:28Z",
+      "side": 1,
+      "message": "Could this be private?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "7cc622938ce1159621a7e57dd2288f2a43eaf085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
