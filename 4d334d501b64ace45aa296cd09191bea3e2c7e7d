@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "182724f8_20160bc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T09:20:09Z",
+      "side": 1,
+      "message": "I can\u0027t seem to access this bug (invalid ID), perhaps I\u0027m lacking permission?",
+      "parentUuid": "ffb16032_1fd39783",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9cf3a6ab_3a323334",
@@ -119,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4c99aed_7024b0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T09:20:09Z",
+      "side": 1,
+      "message": "Where?",
+      "parentUuid": "2d881e15_dd4cef4c",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc9de11_a377b61c",
         "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
         "patchSetId": 2
@@ -154,6 +196,30 @@
       "side": 1,
       "message": "I do not know how to do that. The approach I took seems to be simple and working.",
       "parentUuid": "7dc9de11_a377b61c",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfae9ae3_d9682e5f",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T09:20:09Z",
+      "side": 1,
+      "message": "I made a typo, I meant \u0027inline\u0027 not \u0027incline\u0027, sorry about that.\n\nWhat I mean is please initialize these variables inline where they are defined.\n\n```\nprivate titleToIndexMap \u003d new Map\u003cstring, number\u003e();\nprivate usedIndices \u003d new Set\u003cnumber\u003e ();\n```\n\nThen you can get rid of the constructor entirely.\n\nThis is recommended practice in the TS style guide go/tsjs-style#field-initializers",
+      "parentUuid": "624e215e_1603b21d",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -449,6 +515,30 @@
       "side": 1,
       "message": "The basic requirement is that this track should be automatically visible on trace-load. I looked at several example and determined that this was the easiest way to implement.",
       "parentUuid": "28216833_4f38bb0c",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf561cba_7f8126b7",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/trusty_tee_cpu_timeline_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-19T09:20:09Z",
+      "side": 1,
+      "message": "This is by far the hardest way to do this! 😕\n\nThis track implementation has several performance issues and doesn\u0027t scale well at all unless the number of slices is trivially small.\n\nIt also lacks many features such as no tooltip on hover, no selection integration, no details panel, and the rendering is exremely basic so I\u0027m pretty sure you\u0027ll run into rendering issues at different zoom levels. It also doesn\u0027t provide a dataset so it won\u0027t work with aggregations or slice navigation.\n\nPlease take a look at https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3500290/1/ui/src/plugins/com.example.ExampleSimpleTrack/index.ts for an example of how to create a track from a query.",
+      "parentUuid": "e2d7e74f_1f103ab2",
       "range": {
         "startLine": 26,
         "startChar": 13,
