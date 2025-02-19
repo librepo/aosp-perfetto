@@ -258,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5761a23_a3c5eb7b",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-19T00:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c75bdd_1cc4165e",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcbf0797_0f411081",
