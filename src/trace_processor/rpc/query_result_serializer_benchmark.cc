@@ -62,7 +62,7 @@ static void BM_QueryResultSerializer_Mixed(benchmark::State& state) {
     serializer.set_batch_size_for_testing(
         static_cast<uint32_t>(state.range(0)),
         static_cast<uint32_t>(state.range(1)));
-    while (serializer.Serialize(&buf)) {
+    while (serializer.SerializeForTesting(&buf)) {
     }
     benchmark::DoNotOptimize(buf.data());
     buf.clear();
@@ -84,7 +84,7 @@ static void BM_QueryResultSerializer_Strings(benchmark::State& state) {
     serializer.set_batch_size_for_testing(
         static_cast<uint32_t>(state.range(0)),
         static_cast<uint32_t>(state.range(1)));
-    while (serializer.Serialize(&buf)) {
+    while (serializer.SerializeForTesting(&buf)) {
     }
     benchmark::DoNotOptimize(buf.data());
     buf.clear();
