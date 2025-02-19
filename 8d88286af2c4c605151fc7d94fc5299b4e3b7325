@@ -46,6 +46,30 @@
       },
       "revId": "8d88286af2c4c605151fc7d94fc5299b4e3b7325",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102df41e_819fc74c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-19T10:29:59Z",
+      "side": 1,
+      "message": "\u003e Column is_idle doesn\u0027t work for all cases that we need to fix. The sched and ftrace_event tables both need to rule out utid !\u003d 0, while is_idle is only available in the thread table.\n\nA join in these cases is not the end of the world for two reasons:\n1) In most analytic queries, you will be doing the join anyway so there is barely any extra cost\n2) In UI queries, you will only do this join once on startup and then never again.\n\n\u003e  WDYT about implementing an intrinsic function (e.g. is_idle_thread(utid))? Or can we make this fucntion emit a query depending on whether this is a multi- or single-machine trace:\n\nSure we could do this but IMO this is a premature optimization at the moment. Unlike cpu, it\u0027s not like utid is filtered *independently* of the thread table: in almost all cases the join on thread and utid filtering go together and in the cases where they don\u0027t it\u0027s rare that it\u0027s performance sensitive.\n\nWe can revisit this later if necessary but for now I\u0027d prefer to do the is_idle_thread on the thread table only.",
+      "parentUuid": "4e88596f_36ae95bc",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "8d88286af2c4c605151fc7d94fc5299b4e3b7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
