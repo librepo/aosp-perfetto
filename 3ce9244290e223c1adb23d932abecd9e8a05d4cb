@@ -1,5 +1,41 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93eb6250_0b753916",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1951215
+      },
+      "writtenOn": "2025-02-19T19:10:00Z",
+      "side": 1,
+      "message": "Should \"Classloading\" be 2 distinct words?",
+      "fixSuggestions": [
+        {
+          "fixId": "d07a2d98_d9b44fd5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "  const title \u003d `Class Loading for (${startup.package})`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ce9244290e223c1adb23d932abecd9e8a05d4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
