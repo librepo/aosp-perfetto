@@ -83,6 +83,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f869eec6_748af984",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-19T10:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f3ee88_264fd4a9",
+      "range": {
+        "startLine": 222,
+        "startChar": 36,
+        "endLine": 222,
+        "endChar": 80
+      },
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd8c57f_8a829cc6",
+        "filename": "protos/perfetto/summary/v2_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-19T10:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "058353ad_a8af3b3c",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9616a7e_ecedfabd",
@@ -140,6 +188,30 @@
           ]
         }
       ],
+      "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0405dfc_c2722b55",
+        "filename": "src/trace_processor/summary/summary.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-19T10:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9616a7e_ecedfabd",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 31
+      },
       "revId": "eebdcc3e37bccede27dffb72ad479441db2932ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
