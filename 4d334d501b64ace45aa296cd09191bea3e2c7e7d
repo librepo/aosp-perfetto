@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cf711891_b8a3b2e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-19T17:13:28Z",
+      "side": 1,
+      "message": "You are listed as reviewer in this CL, youi reviews are appearing here. History shows you were assigned this CR for review by Alexander Trimin. This CL passed presubmit verification.",
+      "parentUuid": "182724f8_20160bc9",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cf3a6ab_3a323334",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -155,6 +179,24 @@
       "side": 1,
       "message": "Where?",
       "parentUuid": "2d881e15_dd4cef4c",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e605b620_8df8d88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-19T17:13:28Z",
+      "side": 1,
+      "message": "Files list in this CL includes \u0027TrustyTeeCpuTimeline.docx\u0027.",
+      "parentUuid": "f4c99aed_7024b0a9",
       "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -539,6 +581,30 @@
       "side": 1,
       "message": "This is by far the hardest way to do this! 😕\n\nThis track implementation has several performance issues and doesn\u0027t scale well at all unless the number of slices is trivially small.\n\nIt also lacks many features such as no tooltip on hover, no selection integration, no details panel, and the rendering is exremely basic so I\u0027m pretty sure you\u0027ll run into rendering issues at different zoom levels. It also doesn\u0027t provide a dataset so it won\u0027t work with aggregations or slice navigation.\n\nPlease take a look at https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3500290/1/ui/src/plugins/com.example.ExampleSimpleTrack/index.ts for an example of how to create a track from a query.",
       "parentUuid": "e2d7e74f_1f103ab2",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd3eb1f_54222fed",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/trusty_tee_cpu_timeline_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-19T17:13:28Z",
+      "side": 1,
+      "message": "Will this implementation cause an automatic display of the custom track on trace load?",
+      "parentUuid": "bf561cba_7f8126b7",
       "range": {
         "startLine": 26,
         "startChar": 13,
