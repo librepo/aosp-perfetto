@@ -14,13 +14,17 @@
  * limitations under the License.
  */
 
+#include <memory>
 #include <mutex>
+#include <optional>
+#include <string>
 #include <thread>
 
 #include <grpcpp/server_context.h>
 #include <grpcpp/support/status.h>
 
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/trace_processor/rpc/query_result_serializer.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/bigtrace/worker/worker_impl.h"
@@ -98,15 +102,9 @@ grpc::Status WorkerImpl::QueryTrace(
     std::lock_guard<std::mutex> lk(mutex);
     if (is_thread_done) {
       execute_query_thread.join();
-      trace_processor::QueryResultSerializer serializer =
-          trace_processor::QueryResultSerializer(*std::move(iterator));
-
-      std::vector<uint8_t> serialized;
+      trace_processor::QueryResultSerializer serializer(*std::move(iterator));
       for (bool has_more = true; has_more;) {
-        serialized.clear();
-        has_more = serializer.Serialize(&serialized);
-        response->add_result()->ParseFromArray(
-            serialized.data(), static_cast<int>(serialized.size()));
+        has_more = serializer.Serialize(response->add_result());
       }
       response->set_trace(args->trace());
       return grpc::Status::OK;

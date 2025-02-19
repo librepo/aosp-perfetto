@@ -50,7 +50,7 @@ QueryResultSerializer::QueryResultSerializer(Iterator iter)
 
 QueryResultSerializer::~QueryResultSerializer() = default;
 
-bool QueryResultSerializer::Serialize(std::vector<uint8_t>* buf) {
+bool QueryResultSerializer::SerializeForTesting(std::vector<uint8_t>* buf) {
   const size_t slice = batch_split_threshold_ + 4096;
   protozero::HeapBuffered<protos::pbzero::QueryResult> result(slice, slice);
   bool has_more = Serialize(result.get());
