@@ -34,6 +34,24 @@
       ],
       "revId": "3ce9244290e223c1adb23d932abecd9e8a05d4cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ed2acc_2d82e8c4",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2025-02-19T19:24:10Z",
+      "side": 1,
+      "message": "I will re-word this to say its `Unoptimized Class Loading` becuase `Classloading` on its own does not tell you that this is potentially worth optimizing for.",
+      "parentUuid": "93eb6250_0b753916",
+      "revId": "3ce9244290e223c1adb23d932abecd9e8a05d4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
