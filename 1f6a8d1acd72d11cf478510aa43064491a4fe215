@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd02625_80b15136",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 18343,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-19T10:57:01Z",
+      "side": 1,
+      "message": "This is not going to work. This file has a recursive tree of dependencies. Please depend on the `perfetto_trace_summary_filegroup_proto` target.",
+      "range": {
+        "startLine": 18334,
+        "startChar": 0,
+        "endLine": 18343,
+        "endChar": 1
+      },
+      "revId": "1f6a8d1acd72d11cf478510aa43064491a4fe215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
