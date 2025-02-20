@@ -179,6 +179,23 @@ export class Time {
   }
 }
 
+// Format `value` to `n` significant digits.
+// Examples: (1234, 2  ) -> 1234.
+//           (12.34, 2)  -> 12.
+//           (0.1234, 2) -> 0.12.
+function toSignificantDigits(value: number, n: number): string {
+  const sign = Math.sign(value);
+  value = Math.abs(value);
+  let pow = 1;
+  let digitsAfterComma = 0;
+  for (let i = 0; i < n; i++, pow *= 10) {
+    if (value < pow) {
+      digitsAfterComma++;
+    }
+  }
+  return `${sign < 0 ? '-' : ''}${value === Math.round(value) ? value : value.toFixed(digitsAfterComma)}`;
+}
+
 export class Duration {
   // The min and max possible duration values - durations can be negative.
   static MIN = BigintMath.INT64_MIN;
@@ -244,14 +261,13 @@ export class Duration {
   static humanise(dur: duration): string {
     const sec = Duration.toSeconds(dur);
     const units = ['s', 'ms', 'us', 'ns'];
-    const sign = Math.sign(sec);
     let n = Math.abs(sec);
     let u = 0;
     while (n < 1 && n !== 0 && u < units.length - 1) {
       n *= 1000;
       u++;
     }
-    return `${sign < 0 ? '-' : ''}${Math.round(n * 10) / 10}${units[u]}`;
+    return `${toSignificantDigits(n, 4)}${units[u]}`;
   }
 
   // Print duration with absolute precision.
