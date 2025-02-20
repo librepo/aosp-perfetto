@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890f658c_dc4dfd4e",
+        "filename": "ui/src/core_plugins/flow_events/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-20T14:41:05Z",
+      "side": 1,
+      "message": "should\u0027t we just expose the registerAreaSelectionTab then?\nor the typecast is requires because FlowEventsAreaSelectedPanel requires a TraceImpl (fine in that case)",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad210324_dc19bd71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/flow_events/index.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import {PerfettoPlugin, Trace} from \u0027../../public/plugin\u0027;\n"
+            },
+            {
+              "path": "ui/src/core_plugins/flow_events/index.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/flow_events/index.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "        if (trace.flows.selectedFlows.length \u003e 0) {\n"
+            },
+            {
+              "path": "ui/src/core_plugins/flow_events/index.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "            content: m(FlowEventsAreaSelectedPanel, {trace}),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f683574c_99b07a1d",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-20T14:41:05Z",
+      "side": 1,
+      "message": "shouldn\u0027t content be (possibly) undefined if isLonading\u003dtrue?\n\nAlso what does the | undefined do instead?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3741b8f2_b80c08eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  readonly content?: m.Children;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da36d292_5bb92a27",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-20T14:41:05Z",
+      "side": 1,
+      "message": "what does this do (returning undefined)?\nPlz add in the comment",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe9107e9_b9b1bf05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  //\n  // If the tab is not ready to render yet, it should return undefined.\n  // Otherwise, it should return a ContentWithLoadingFlag object.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188fa36d_97b6fb1f",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-20T14:41:05Z",
+      "side": 1,
+      "message": "move these above, so earlies out more quickly without comparing tracks, if the area is different?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "565be813_c83e5a50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  if (a.start !\u003d\u003d b.start) return false;\n  if (a.end !\u003d\u003d b.end) return false;\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
