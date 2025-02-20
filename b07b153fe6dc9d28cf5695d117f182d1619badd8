@@ -160,6 +160,30 @@
       ],
       "revId": "b07b153fe6dc9d28cf5695d117f182d1619badd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3d9324_2199897c",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-20T09:32:40Z",
+      "side": 1,
+      "message": "Yeah, makes sense! Will do this change in other CLs",
+      "parentUuid": "46e6828f_774251f8",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "b07b153fe6dc9d28cf5695d117f182d1619badd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
