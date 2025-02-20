@@ -213,9 +213,13 @@ $bottom-tab-padding: 10px;
 .pivot-table {
   @include table-component;
 
-  thead,
-  i {
-    cursor: pointer;
+  thead {
+    i {
+      cursor: pointer;
+    }
+    tr {
+      position: sticky;
+    }
   }
   td.first {
     border-left: 1px solid $table-border-color;
@@ -503,6 +507,7 @@ button.query-ctrl {
   .total-values {
     text-align: right;
     padding-right: 10px;
+    font-weight: bold;
   }
 
   .empty-result {
