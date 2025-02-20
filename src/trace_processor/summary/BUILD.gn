@@ -27,7 +27,7 @@ source_set("summary") {
     "../../../gn:default_deps",
     "../../../include/perfetto/trace_processor",
     "../../../include/perfetto/trace_processor:basic_types",
-    "../../../protos/perfetto/summary:zero",
+    "../../../protos/perfetto/trace_summary:zero",
     "../../base",
     "../../protozero",
     "../../protozero/text_to_proto",
@@ -40,5 +40,5 @@ source_set("summary") {
 
 perfetto_cc_proto_descriptor("gen_cc_summary_descriptor") {
   descriptor_name = "summary.descriptor"
-  descriptor_target = "../../../protos/perfetto/summary:descriptor"
+  descriptor_target = "../../../protos/perfetto/trace_summary:descriptor"
 }
