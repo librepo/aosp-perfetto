@@ -212,6 +212,8 @@ int SliceMipmapOperator::Filter(sqlite3_vtab_cursor* cursor,
       --start_idx;
     }
 
+    // Prevent integer overflow
+    end = std::min(end, std::numeric_limits<int64_t>::max() - step);
     for (int64_t s = start; s < end; s += step) {
       auto end_idx = static_cast<uint32_t>(std::distance(
           tses.begin(),
