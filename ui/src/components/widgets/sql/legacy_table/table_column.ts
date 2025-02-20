@@ -70,8 +70,8 @@ export abstract class LegacyTableColumn<
   // Render a table cell. `value` corresponds to the fetched SQL value for the primary column, `dependentColumns` are the fetched values for the dependent columns.
   abstract renderCell(
     value: SqlValue,
-    tableManager: LegacyTableManager,
-    supportingValues: {[key in keyof SupportingColumns]: SqlValue},
+    tableManager?: LegacyTableManager,
+    supportingValues?: {[key in keyof SupportingColumns]: SqlValue},
   ): m.Children;
 
   // A set of columns to be added when opening this table.
