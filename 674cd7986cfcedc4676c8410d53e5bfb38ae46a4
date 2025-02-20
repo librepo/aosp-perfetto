@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13799f8_f0e1e658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-20T21:15:02Z",
+      "side": 1,
+      "message": "Note: Row limit was increased to 30k. Limits above this value slow down the time to results in query builder.",
+      "revId": "674cd7986cfcedc4676c8410d53e5bfb38ae46a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
