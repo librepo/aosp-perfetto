@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "770e2e3c_8fa75821",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-20T22:08:04Z",
+      "side": 1,
+      "message": "Do we need to make this a counter event? Can we not just set the metadata without also adding the counter event? If so, please move above and add a `continue`.",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a1b777be_d03f5903",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 472,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "\n    // Also embed the boot image profiling sysprops in global metadata. This\n    // greatly simplifies identification of associated traces, which generally\n    // have much different performance characteristics.\n    if (name \u003d\u003d \"debug.tracing.profile_boot_classpath\") {\n      context_-\u003emetadata_tracker-\u003eSetMetadata(\n          metadata::android_profile_boot_classpath,\n          Variadic::Integer(*state));\n    } else if (name \u003d\u003d \"debug.tracing.profile_system_server\") {\n      context_-\u003emetadata_tracker-\u003eSetMetadata(\n          metadata::android_profile_system_server,\n          Variadic::Integer(*state));\n    }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/android_probes_parser.cc",
+              "range": {
+                "startLine": 488,
+                "startChar": 0,
+                "endLine": 502,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e4180c8_9a7efa9a",
         "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
         "patchSetId": 3
@@ -37,6 +88,47 @@
         "endLine": 154,
         "endChar": 44
       },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1320f0ef_8bdf65cb",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-20T22:08:04Z",
+      "side": 1,
+      "message": "Naive question: what does profiling mean in this context? I know about profilable, but I\u0027ve never heard of \"profiling\".\n\nAnd my take is: if I\u0027ve never heard of it, I would imagine a lot of other casual trace readers would also not understand what this means. It would be nice if either this was some better phrase OR there was a link to some docs on what this means.",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "253f2dbe_55b727ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "      isProfiling \u0026\u0026 chips.push(\u0027profiled\u0027);\n"
+            }
+          ]
+        }
+      ],
       "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
