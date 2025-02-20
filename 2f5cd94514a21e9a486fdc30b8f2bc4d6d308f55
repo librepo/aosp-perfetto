@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "696b6891_6a8ba810",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-20T12:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e136e374_37d75410",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a054c42_b1cd97b1",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-02-20T10:06:16Z",
       "side": 1,
       "message": "Could we not just compare the new query string with the old query string?",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 66
+      },
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1aed775_598c4a6a",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-20T12:40:37Z",
+      "side": 1,
+      "message": "Comparing query is too sensitive: e.g. column order doesn\u0027t matter for us, as well as if some aggregations are no longer there, it\u0027s not a problem for us.\n\nAdded a comment.",
+      "parentUuid": "3a054c42_b1cd97b1",
       "range": {
         "startLine": 225,
         "startChar": 6,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f592236_9f50ef8a",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_tree_node.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-20T12:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4130b3b6_f1939026",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 94
+      },
       "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
