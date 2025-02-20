@@ -22,6 +22,30 @@
       },
       "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f762f097_b9e3b26f",
+        "filename": "ui/src/components/widgets/charts/histogram.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-20T19:57:31Z",
+      "side": 1,
+      "message": "So I recently learned that there\u0027s a `TopLevelSpec` type that can be used for Vega-Lite specs. The `values` property requires a type of `InlineDataset` which is defined as `export type InlineDataset \u003d number[] | string[] | boolean[] | object[] | string | object;`\n\nI figured that `Row[]` is most closely aligned to `object[]`. But I can also modify this to be `attrs.data as InlineDataset`. Let me know what you think.",
+      "parentUuid": "140b0434_ffb9cc08",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
