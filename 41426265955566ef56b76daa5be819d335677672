@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247851ec_b54c4975",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-20T09:42:28Z",
+      "side": 1,
+      "message": "Maybe we can somehow inform the user that this operation is slower because they don\u0027t have numpy?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 9
+      },
+      "revId": "41426265955566ef56b76daa5be819d335677672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
