@@ -155,6 +155,7 @@ export class QueryFlamegraph {
       metrics: this.metrics,
       data: this.data,
       state: this.state.state,
+      raf: this.trace.raf,
       onStateChange: (state) => {
         this.state.state = state;
       },

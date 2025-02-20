@@ -101,7 +101,7 @@ export class VirtualOverlayCanvas
 
   view({attrs, children}: m.CVnode<VirtualOverlayCanvasAttrs>) {
     this.attrs = attrs;
-    const {overflowX = 'visible', overflowY = 'visible'} = attrs;
+    const {overflowX = 'auto', overflowY = 'auto'} = attrs;
 
     return m(
       '.pf-virtual-overlay-canvas', // The scrolling container
@@ -129,7 +129,7 @@ export class VirtualOverlayCanvas
     const canvasContainerElement = toHTMLElement(
       assertExists(findRef(dom, CANVAS_CONTAINER_REF)),
     );
-    const {overflowX = 'visible', overflowY = 'visible'} = attrs;
+    const {overflowX = 'auto', overflowY = 'auto'} = attrs;
 
     // Create the virtual canvas inside the canvas container element. We assume
     // the scrolling container is the root level element of this component so we
