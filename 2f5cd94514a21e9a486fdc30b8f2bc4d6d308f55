@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e136e374_37d75410",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T10:06:16Z",
+      "side": 1,
+      "message": "I think you can just put data `data` here without the comparioson with undefined? Assuming data is an object, that is... Below also",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afd419f9_9a1d901d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    const nodes: PivotTreeNode[] \u003d data ? [...data.listDescendants()] : [];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a054c42_b1cd97b1",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T10:06:16Z",
+      "side": 1,
+      "message": "Could we not just compare the new query string with the old query string?",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 66
+      },
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4130b3b6_f1939026",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_tree_node.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T10:06:16Z",
+      "side": 1,
+      "message": "Please use jsdoc comments if you\u0027re going to annotate the function like this",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f9f7a2c_3f549ced",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/pivot_table/pivot_tree_node.ts",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * Return how the value at `pivotIndex` should be rendered for the row corresponding to this node:\n   * - \u0027expanded\u0027: \u0027pivotIndex\u0027 corresponds to this node\u0027s depth and the node is expanded.\n   * - \u0027collapsed\u0027: \u0027pivotIndex\u0027 corresponds to this node\u0027s depth and the node is collapsed.\n   * - \u0027last_pivot\u0027: \u0027pivotIndex\u0027 corresponds to this node\u0027s depth and as the last pivot can\u0027t be\n   *                 neither collapsed nor expanded.\n   * - \u0027auto_expanded\u0027: this is one of the parent pivots of this node that has been\n   *   auto-expanded due to having only one child.\n   * - \u0027pivoted_value\u0027: this is one of the parent pivots of this node and the pivoted value should be displayed.\n   * - \u0027hidden_behind_collapsed\u0027: this is one of the child pivots of this node and the parent pivot is collapsed,\n   *   so just an indication that there are some values should be displayed.\n   * - \u0027empty\u0027: this is one of the child pivots of the expanded node and should be left empty.\n   */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f5cd94514a21e9a486fdc30b8f2bc4d6d308f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
