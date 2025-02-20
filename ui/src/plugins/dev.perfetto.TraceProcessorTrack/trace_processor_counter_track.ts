@@ -20,6 +20,7 @@ import {
 import {TrackEventDetails} from '../../public/selection';
 import {Trace} from '../../public/trace';
 import {TrackMouseEvent} from '../../public/track';
+import {SourceDataset} from '../../trace_processor/dataset';
 import {LONG, LONG_NULL, NUM} from '../../trace_processor/query_result';
 import {CounterDetailsPanel} from './counter_details_panel';
 
@@ -44,6 +45,22 @@ export class TraceProcessorCounterTrack extends BaseCounterTrack {
       from ${this.rootTable}
       where track_id = ${this.trackId}
     `;
+  }
+
+  getDataset() {
+    return new SourceDataset({
+      src: this.rootTable,
+      schema: {
+        id: NUM,
+        ts: LONG,
+        value: NUM,
+        track_id: NUM,
+      },
+      filter: {
+        col: 'track_id',
+        eq: this.trackId,
+      },
+    });
   }
 
   onMouseClick({x, timescale}: TrackMouseEvent): boolean {
