@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34baf48_4687b224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-20T21:52:59Z",
+      "side": 1,
+      "message": "Wanted to get some initial thoughts before I add tests. I can also leave out the metadata change entirely, and just surface the chip for now, but the metadata entry will be more useful for bulk queries and such. I\u0027ll share example screenshots separately.",
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4180c8_9a7efa9a",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-20T21:52:59Z",
+      "side": 1,
+      "message": "I thought of reusing the `debuggable` chip but the semantics are slightly different. Don\u0027t feel too strongly either way.",
+      "range": {
+        "startLine": 154,
+        "startChar": 34,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
