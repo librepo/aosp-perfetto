@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52aa6174_5aea3ff4",
+        "filename": "ui/src/core_plugins/flow_events/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T14:54:47Z",
+      "side": 1,
+      "message": "Yeah it requires access to `trace.flows` which is only available on `TraceImpl`. `registerAreaSelectionTab()` is available on `Trace` by design, and many non-core plugins use it.",
+      "parentUuid": "890f658c_dc4dfd4e",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f683574c_99b07a1d",
@@ -115,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ad37d92_ec0f7ea2",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T14:54:47Z",
+      "side": 1,
+      "message": "\u003e shouldn\u0027t content be (possibly) undefined if isLonading\u003dtrue?\n\nIf it\u0027s loading we should really show some spinner or loading text. The `isLoading` flag is only really used for de-flicker so it\u0027ll just hold off switching content for at most ~50ms before showing the content anyway.\n\n(TBH a lot of the panels don\u0027t really support this yet so `isLoading` is almost always false, it\u0027s something I\u0027ll address in future CLs but I didn\u0027t want to touch the individual panel\u0027s implementations all that much in this CL to avoid creep).\n\nBesides we could always return `undefined` anyway as it\u0027s one of the possible values in the `m.Children` union - Mithril will simply render nothing.\n\n\u003e Also what does the | undefined do instead?\n\nAre you referring to if we return `undefiend` instead of `ContentWithLoadingFlag` from the `render` function below? It\u0027s used to hide the tab entirely if we have nothing relevant to show. I\u0027ve added a comment on your comment below.",
+      "parentUuid": "f683574c_99b07a1d",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da36d292_5bb92a27",
         "filename": "ui/src/public/selection.ts",
         "patchSetId": 4
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d882c38_b688cb23",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T14:54:47Z",
+      "side": 1,
+      "message": "If undefined is returned then the tab handle will be hidden, which gives the tab the option to dynamically remove itself from the list of tabs if it has nothing relevant to show.\n\nComment added.",
+      "parentUuid": "da36d292_5bb92a27",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 70
+      },
       "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -201,6 +273,30 @@
           ]
         }
       ],
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f76bc40_a06b648d",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T14:54:47Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "188fa36d_97b6fb1f",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 36
+      },
       "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
