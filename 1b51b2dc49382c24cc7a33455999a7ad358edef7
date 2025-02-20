@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01b910d5_ef6ea76a",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-02-20T17:37:19Z",
+      "side": 1,
+      "message": "Yeah I mainly meant: make sure the semantic of isLoading\u003dfalse is documented in the comment. It\u0027s not obvious what content shuld be while isLoading\u003dtrue",
+      "parentUuid": "1ad37d92_ec0f7ea2",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "1b51b2dc49382c24cc7a33455999a7ad358edef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da36d292_5bb92a27",
         "filename": "ui/src/public/selection.ts",
         "patchSetId": 4
