@@ -174,6 +174,7 @@ class LegacySqlTableTab implements Tab {
         title: 'Table',
         description: this.getDisplayName(),
         buttons: this.getTableButtons(),
+        fillParent: true,
       },
       m('div', renderFilters(this.state.filters)),
       this.pivots.length > 0 &&
