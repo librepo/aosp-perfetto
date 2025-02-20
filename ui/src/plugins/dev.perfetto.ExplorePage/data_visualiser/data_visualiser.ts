@@ -33,6 +33,8 @@ import {SqlTable} from '../../../components/widgets/sql/legacy_table/table';
 import {SqlTableState} from '../../../components/widgets/sql/legacy_table/state';
 import {sqlValueToSqliteString} from '../../../trace_processor/sql_utils';
 import {renderFilters} from '../../../components/widgets/sql/legacy_table/filters';
+import {MAX_DISPLAY_ROWS} from '../../../components/query_table/queries';
+import {Icon} from '../../../widgets/icon';
 
 export interface DataVisualiserState {
   queryNode?: QueryNode;
@@ -160,6 +162,17 @@ export class DataVisualiser implements m.ClassComponent<DataVisualiserAttrs> {
     );
   }
 
+  private renderDataWarning() {
+    return m(
+      'span',
+      {style: {display: 'flex', alignItems: 'center'}},
+      m(Icon, {
+        icon: Icons.Warning,
+      }),
+      m('em', `Warning: Chart data is truncated to ${MAX_DISPLAY_ROWS} rows`),
+    );
+  }
+
   view() {
     return m(
       SplitPanel,
@@ -168,11 +181,18 @@ export class DataVisualiser implements m.ClassComponent<DataVisualiserAttrs> {
         onVisibilityChange: (visibility) => {
           this.visibility = visibility;
         },
-        drawerContent:
+        drawerContent: m(
+          '.pf-chart-container',
+          this.viewSource?.data &&
+            this.viewSource?.data.length >= MAX_DISPLAY_ROWS &&
+            this.renderDataWarning(),
           this.viewSource?.visViews &&
-          Array.from(this.viewSource?.visViews.charts.values()).map((chart) => {
-            return this.renderRemovableChart(chart);
-          }),
+            Array.from(this.viewSource?.visViews.charts.values()).map(
+              (chart) => {
+                return this.renderRemovableChart(chart);
+              },
+            ),
+        ),
       },
       m(
         '.pf-chart-card',
