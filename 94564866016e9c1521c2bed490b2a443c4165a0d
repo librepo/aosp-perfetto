@@ -40,6 +40,30 @@
       ],
       "revId": "94564866016e9c1521c2bed490b2a443c4165a0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ca0f9a_cdea6376",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-20T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68d3a3b9_1d4971e1",
+      "range": {
+        "startLine": 131,
+        "startChar": 44,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "94564866016e9c1521c2bed490b2a443c4165a0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
