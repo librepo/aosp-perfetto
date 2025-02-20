@@ -60,6 +60,30 @@
       ],
       "revId": "666475e4e442306716614cea1276c2a266bd94a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5efd6a3_27dce7c7",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-20T09:35:24Z",
+      "side": 1,
+      "message": "In next CLs - we will very soon stop using the buttons and have our own DOMs for them",
+      "parentUuid": "470688c7_9bde2ccc",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "revId": "666475e4e442306716614cea1276c2a266bd94a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
