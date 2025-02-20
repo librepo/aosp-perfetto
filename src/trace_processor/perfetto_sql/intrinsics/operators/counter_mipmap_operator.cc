@@ -197,6 +197,9 @@ int CounterMipmapOperator::Filter(sqlite3_vtab_cursor* cursor,
     --ts_lb;
   }
   int64_t start_idx = std::distance(state->timestamps.begin(), ts_lb);
+
+  // Prevent integer overflow
+  end_ts = std::min(end_ts, std::numeric_limits<int64_t>::max() - step_ts);
   for (int64_t s = start_ts; s < end_ts; s += step_ts) {
     int64_t end_idx =
         std::distance(state->timestamps.begin(),
