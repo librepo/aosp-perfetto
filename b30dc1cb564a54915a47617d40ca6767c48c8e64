@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140b0434_ffb9cc08",
+        "filename": "ui/src/components/widgets/charts/histogram.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-20T10:10:49Z",
+      "side": 1,
+      "message": "Hmm suspicious type assertion here, why do we need this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
