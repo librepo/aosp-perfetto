@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f91580c_72c5fd71",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-20T22:27:07Z",
+      "side": 1,
+      "message": "I thought it might be nice to have both, but if you\u0027re OK with just the metadata, that\u0027s fine with me. Updated (and the CL description).",
+      "parentUuid": "770e2e3c_8fa75821",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 7
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4180c8_9a7efa9a",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76d2272_73a8a9b3",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-20T22:27:07Z",
+      "side": 1,
+      "message": "I was trying to think of a shorthand for \"boot image profiling\" that was succinct but different from `debuggable`. More details @ https://source.android.com/docs/core/runtime/boot-image-profiles. In short, boot image profiling effectively flips the entire system into full JIT mode (for bootclasspath + system_server code, and downstream code). Open to ideas on naming, also happy to just make this \"boot_image_profiling\" or something verbose, as it should be pretty rare. \n\nOpen to ideas on naming. Is there a way I can add a hover link or tooltip that links to https://source.android.com/docs/core/runtime/boot-image-profiles using the chip?",
+      "parentUuid": "1320f0ef_8bdf65cb",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 42
+      },
       "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
