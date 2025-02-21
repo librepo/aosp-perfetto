@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f917c367_27ee23fa",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-21T13:54:03Z",
+      "side": 1,
+      "message": "Perfetto does not start until post-data-fs. Unless your sysprop was being set after that point *and* tracing started before it was set, you\u0027ll be fine.",
+      "parentUuid": "267d6213_9d5d0154",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 7
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e4180c8_9a7efa9a",
         "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
         "patchSetId": 3
