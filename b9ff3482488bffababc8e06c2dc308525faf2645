@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d56e34e_172aabfb",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T17:05:52Z",
+      "side": 1,
+      "message": "Is passing state into each function really such a big deal? You only have two functions...",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "b9ff3482488bffababc8e06c2dc308525faf2645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0184d611_847aa4a7",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T17:05:52Z",
+      "side": 1,
+      "message": "You could acheive the same thing by using closures in the view function, which would have the added benefit of not having to write `this.` everywhere.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "b9ff3482488bffababc8e06c2dc308525faf2645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
