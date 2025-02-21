@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58005242_af01b90c",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T17:40:26Z",
+      "side": 1,
+      "message": "Good point -- I was thinking of extensibility down the line for DataVisualiserState but it\u0027s probably more confusing than just using `ExplorePageState`.",
+      "parentUuid": "5147d9d2_86ae198c",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb5522e_800f54ac",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-02-21T14:09:13Z",
       "side": 1,
       "message": "defining it here doesn\u0027t seem to help much, just makes it less readable. It would be nicer if you would use attrs.state.selectedNode",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90532235_26172d71",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T17:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb5522e_800f54ac",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ec2b65_30132408",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T17:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec3c94b_8b11cdb3",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ac5afb_ac5a2e78",
@@ -121,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee504b1_129cb032",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T17:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ac5afb_ac5a2e78",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2600e8a_95329601",
@@ -134,6 +230,30 @@
       "writtenOn": "2025-02-21T14:09:13Z",
       "side": 1,
       "message": "you don\u0027t need to return. just `.map(c \u003d\u003e this.renderRemovableChart(chart, state))`",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 13
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4b36f0_1399e07a",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T17:40:26Z",
+      "side": 1,
+      "message": "Done -- thanks for catching this!",
+      "parentUuid": "a2600e8a_95329601",
       "range": {
         "startLine": 176,
         "startChar": 23,
