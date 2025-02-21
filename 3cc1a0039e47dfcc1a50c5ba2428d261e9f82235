@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb73b84_2bdddf6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T17:08:40Z",
+      "side": 1,
+      "message": "Nit: long line \u003e80 chars in commit message",
+      "range": {
+        "startLine": 9,
+        "startChar": 111,
+        "endLine": 9,
+        "endChar": 118
+      },
+      "revId": "3cc1a0039e47dfcc1a50c5ba2428d261e9f82235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
