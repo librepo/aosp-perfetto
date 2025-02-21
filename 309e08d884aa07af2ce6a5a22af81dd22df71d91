@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fff058_5f0aae50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-21T19:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34baf48_4687b224",
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "770e2e3c_8fa75821",
@@ -141,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d9864e_0b51e928",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-21T19:14:22Z",
+      "side": 1,
+      "message": "Great, will just stick with the metadata for now then.",
+      "parentUuid": "f917c367_27ee23fa",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 7
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4180c8_9a7efa9a",
@@ -154,6 +196,30 @@
       "writtenOn": "2025-02-20T21:52:59Z",
       "side": 1,
       "message": "I thought of reusing the `debuggable` chip but the semantics are slightly different. Don\u0027t feel too strongly either way.",
+      "range": {
+        "startLine": 154,
+        "startChar": 34,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4373f526_8c780e82",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-21T19:14:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e4180c8_9a7efa9a",
       "range": {
         "startLine": 154,
         "startChar": 34,
@@ -243,6 +309,30 @@
       "side": 1,
       "message": "+Steve for question.",
       "parentUuid": "b76d2272_73a8a9b3",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc58265c_9d7d5755",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-21T19:14:22Z",
+      "side": 1,
+      "message": "Updated to \"boot image profiling\" in the chip, and added a comment.",
+      "parentUuid": "51a3b719_d990f32d",
       "range": {
         "startLine": 155,
         "startChar": 33,
