@@ -793,6 +793,19 @@ class JsonExporter {
         event["args"].removeMember(kLegacyEventArgsKey);
       }
 
+      // Bit mask the 64-bit sample trace ids to 53 bits to allow it to be used
+      // in JavaScript trace clients (e.g. DevTools).
+      uint64_t mask = ((1ULL << 53) - 1);
+      if (event["args"].isMember("sampleTraceId")) {
+        event["args"]["sampleTraceId"] =
+            event["args"]["sampleTraceId"].asUInt64() & mask;
+      }
+      if (event["args"].isMember("data") &&
+          event["args"]["data"].isMember("sampleTraceId")) {
+        event["args"]["data"]["sampleTraceId"] =
+            event["args"]["data"]["sampleTraceId"].asUInt64() & mask;
+      }
+
       // To prevent duplicate export of slices, only export slices on descriptor
       // or chrome tracks (i.e. TrackEvent slices). Slices on other tracks may
       // also be present as raw events and handled by trace_to_text. Only add
