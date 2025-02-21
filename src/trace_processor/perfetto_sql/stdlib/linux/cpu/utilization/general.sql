@@ -90,7 +90,9 @@ WHERE freq IS NOT NULL;
 CREATE PERFETTO VIEW _sched_without_id AS
 SELECT ts, dur, utid, ucpu
 FROM sched
-WHERE utid != 0 AND dur != -1;
+WHERE utid not in (
+    SELECT utid FROM thread WHERE is_idle = 1
+  ) AND dur != -1;
 
 CREATE VIRTUAL TABLE _cpu_freq_per_thread_span_join
 USING SPAN_LEFT_JOIN(
