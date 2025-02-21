@@ -23,6 +23,7 @@
 
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/public/compiler.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
@@ -101,7 +102,8 @@ void SystraceParser::ParseKernelTracingMarkWrite(int64_t ts,
                                                  bool trace_begin,
                                                  base::StringView trace_name,
                                                  uint32_t tgid,
-                                                 int64_t value) {
+                                                 int64_t value,
+                                                 bool ignore_tgid_association) {
   systrace_utils::SystraceTracePoint point{};
   point.name = trace_name;
   point.int_value = value;
@@ -133,7 +135,7 @@ void SystraceParser::ParseKernelTracingMarkWrite(int64_t ts,
   // but still trust that the tgid value is for a valid process (which will
   // usually fall onto swapper/init or some kthread) to have a
   // process_counter_track for the counter values.
-  ParseSystracePoint(ts, pid, point);
+  ParseSystracePoint(ts, pid, point, ignore_tgid_association);
 }
 
 // TODO(rsavitski): try to remove most special casing of tgid 0, as it is valid
@@ -141,9 +143,10 @@ void SystraceParser::ParseKernelTracingMarkWrite(int64_t ts,
 void SystraceParser::ParseSystracePoint(
     int64_t ts,
     uint32_t pid,
-    systrace_utils::SystraceTracePoint point) {
-  auto get_utid = [pid, &point, this]() {
-    if (point.tgid == 0)
+    systrace_utils::SystraceTracePoint point,
+    bool ignore_tgid_association) {
+  auto get_utid = [pid, &point, ignore_tgid_association, this]() {
+    if (PERFETTO_UNLIKELY(point.tgid == 0 || ignore_tgid_association))
       return context_->process_tracker->GetOrCreateThread(pid);
     return context_->process_tracker->UpdateThread(pid, point.tgid);
   };

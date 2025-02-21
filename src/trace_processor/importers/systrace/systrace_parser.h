@@ -302,7 +302,8 @@ class SystraceParser : public Destructible {
                                    bool trace_begin,
                                    base::StringView trace_name,
                                    uint32_t tgid,
-                                   int64_t value);
+                                   int64_t value,
+                                   bool ignore_tgid_association = false);
 
   // Parse a kernel "systrace/0" event which mimics the systrace format.
   void ParseZeroEvent(int64_t ts,
@@ -316,7 +317,8 @@ class SystraceParser : public Destructible {
   explicit SystraceParser(TraceProcessorContext*);
   void ParseSystracePoint(int64_t ts,
                           uint32_t pid,
-                          systrace_utils::SystraceTracePoint event);
+                          systrace_utils::SystraceTracePoint event,
+                          bool ignore_tgid_association = false);
   void PostProcessSpecialSliceBegin(int64_t ts, base::StringView name);
 
   TraceProcessorContext* const context_;
