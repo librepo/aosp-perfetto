@@ -47,6 +47,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:sqlite",
     "../../../base",
     "../../sqlite",
+    "../../util:sql_argument",
+    "../preprocessor",
   ]
 }
 
@@ -60,5 +62,6 @@ perfetto_unittest_source_set("test_utils") {
     "../../../../gn:sqlite",
     "../../../base",
     "../../sqlite",
+    "../../util:sql_argument",
   ]
 }
