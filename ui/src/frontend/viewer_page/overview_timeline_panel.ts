@@ -370,7 +370,7 @@ class OverviewDataLoader {
             where
               ts >= ${start} and
               ts < ${end} and
-              utid != 0
+              not is_idle_thread(utid)
             group by cpu
             order by cpu
           `);
