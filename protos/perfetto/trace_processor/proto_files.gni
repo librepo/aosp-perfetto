@@ -18,5 +18,6 @@ trace_processor_protos = [
   "metatrace_categories",
   "serialization",
   "stack",
+  "structured_query",
   "trace_processor",
 ]

@@ -20,7 +20,7 @@ perfetto_proto_library("@TYPE@") {
     "file.proto",
     "v2_metric.proto",
   ]
-  deps = [ "../perfetto_sql:@TYPE@" ]
+  deps = [ "../trace_processor:@TYPE@" ]
   generate_descriptor = "trace_summary.descriptor"
   descriptor_root_source = "file.proto"
 }
