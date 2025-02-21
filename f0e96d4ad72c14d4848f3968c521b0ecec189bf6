@@ -46,6 +46,30 @@
       },
       "revId": "f0e96d4ad72c14d4848f3968c521b0ecec189bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf00b15_79601920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T17:11:11Z",
+      "side": 1,
+      "message": "OK maybe put that in the description then?",
+      "parentUuid": "8b67318a_31013808",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "f0e96d4ad72c14d4848f3968c521b0ecec189bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
