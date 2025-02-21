@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5147d9d2_86ae198c",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-21T14:09:13Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to just use ExplorePageState?",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19840ec5_35eafa3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "import {ExploreState} from \u0027../explore_page\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "export type DataVisualiserState \u003d ExploreState;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb5522e_800f54ac",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-21T14:09:13Z",
+      "side": 1,
+      "message": "defining it here doesn\u0027t seem to help much, just makes it less readable. It would be nicer if you would use attrs.state.selectedNode",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec3c94b_8b11cdb3",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-21T14:09:13Z",
+      "side": 1,
+      "message": "As above. It doesn\u0027t seem like you are using this much",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ac5afb_ac5a2e78",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-21T14:09:13Z",
+      "side": 1,
+      "message": "This is not needed, I think",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2600e8a_95329601",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/data_visualiser/data_visualiser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-21T14:09:13Z",
+      "side": 1,
+      "message": "you don\u0027t need to return. just `.map(c \u003d\u003e this.renderRemovableChart(chart, state))`",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 13
+      },
+      "revId": "b122a7c3030acea684e30dc2e219dee377f67bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
