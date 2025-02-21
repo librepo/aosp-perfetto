@@ -41,7 +41,8 @@ class PerfettoFunction(TestSuite):
         trace=TextProto(""),
         query="""
         CREATE PERFETTO FUNCTION f(x INT) RETURNS INT AS SELECT $x + 1;
-        CREATE OR REPLACE PERFETTO FUNCTION f(x INT) RETURNS INT AS SELECT $x + 2;
+        CREATE OR REPLACE PERFETTO FUNCTION f(x INT)
+          RETURNS INT AS SELECT $x + 2;
 
         SELECT f(5) as result;
       """,
@@ -293,4 +294,31 @@ class PerfettoFunction(TestSuite):
         13,1
         14,1
         15,1
+      """))
+
+  def test_is_idle_thread_single_machine(self):
+    return DiffTestBlueprint(
+        trace=DataPath("compact_sched.pb"),
+        query="""
+        SELECT utid, machine_id
+        FROM thread
+        WHERE is_idle_thread(utid)
+      """,
+        out=Csv("""
+        "utid","machine_id"
+        0,"[NULL]"
+      """))
+
+  def test_is_idle_thread_multi_machine(self):
+    return DiffTestBlueprint(
+        trace=DataPath("arcvm_trace.pb.gz"),
+        query="""
+        SELECT utid, machine_id
+        FROM thread
+        WHERE is_idle_thread(utid)
+      """,
+        out=Csv("""
+        "utid","machine_id"
+        0,"[NULL]"
+        1,1
       """))
