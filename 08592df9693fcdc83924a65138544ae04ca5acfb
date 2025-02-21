@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda63ed7_4df6d8a3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-21T13:17:44Z",
+      "side": 1,
+      "message": "Instead of doing all of this, can we",
+      "range": {
+        "startLine": 1822,
+        "startChar": 54,
+        "endLine": 1826,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "249ce661_5154f4fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1027,
+                "startChar": 0,
+                "endLine": 1028,
+                "endChar": 0
+              },
+              "replacement": "        ParseDpuTracingMarkWrite(ts, fld_bytes);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1812,
+                "startChar": 0,
+                "endLine": 1813,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1820,
+                "startChar": 0,
+                "endLine": 1823,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1824,
+                "startChar": 0,
+                "endLine": 1827,
+                "endChar": 0
+              },
+              "replacement": "      timestamp, static_cast\u003cuint32_t\u003e(evt.pid()), static_cast\u003cchar\u003e(evt.type()),\n      /*trace_begin\u003d*/false, evt.name(), evt.value());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08592df9693fcdc83924a65138544ae04ca5acfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35afe5a_7091d52b",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-21T13:17:44Z",
+      "side": 1,
+      "message": "THis is also a bunch of other cases which look at the tgid directly below.\n\nHonestly, instead of plumbing this here, I\u0027d suggest handling this in the ParseKernelTracingMarkWrite above and just set tgid to zero. It will be simpler.",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 149,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29277ccf_dba6d639",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "                                                 bool use_pid_as_utid) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "  ParseSystracePoint(ts, pid, point, use_pid_as_utid);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    bool use_pid_as_utid) {\n  auto get_utid \u003d [pid, \u0026point, use_pid_as_utid, this]() {\n    if (PERFETTO_UNLIKELY(point.tgid \u003d\u003d 0 || use_pid_as_utid))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08592df9693fcdc83924a65138544ae04ca5acfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
