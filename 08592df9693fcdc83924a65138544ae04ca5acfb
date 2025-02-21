@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1bd680_d2a7b22b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-02-21T15:09:39Z",
+      "side": 1,
+      "message": "Your comment got cut off, but is this patchset what you were about to propose?",
+      "parentUuid": "dda63ed7_4df6d8a3",
+      "range": {
+        "startLine": 1822,
+        "startChar": 54,
+        "endLine": 1826,
+        "endChar": 40
+      },
+      "revId": "08592df9693fcdc83924a65138544ae04ca5acfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d35afe5a_7091d52b",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "08592df9693fcdc83924a65138544ae04ca5acfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd485172_c10bc2bd",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-02-21T15:09:39Z",
+      "side": 1,
+      "message": "I hate this since it introduces a new dependency on how tgid 0 is handled by systrace_parser. However my attempts to turn dpu events into effectively-async were unsuccessful and I cannot afford to spend more time on this.\n\nHence done with tgid\u003d0 override, which removes broken thread associations.",
+      "parentUuid": "d35afe5a_7091d52b",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 149,
+        "endChar": 68
+      },
       "revId": "08592df9693fcdc83924a65138544ae04ca5acfb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
