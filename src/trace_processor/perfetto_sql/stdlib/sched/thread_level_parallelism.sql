@@ -69,7 +69,7 @@ WITH
 tasks AS (
   SELECT ts, dur
   FROM sched
-  WHERE utid != 0
+  WHERE NOT is_idle_thread(utid)
 )
 SELECT
   ts, value as active_cpu_count

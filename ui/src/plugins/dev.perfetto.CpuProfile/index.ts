@@ -31,7 +31,7 @@ export default class implements PerfettoPlugin {
       with thread_cpu_sample as (
         select distinct utid
         from cpu_profile_stack_sample
-        where utid != 0
+        where not is_idle_thread(utid)
       )
       select
         utid,

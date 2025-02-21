@@ -75,7 +75,7 @@ tasks AS (
   FROM sched
   WHERE
     ucpu IN (SELECT ucpu FROM cluster)
-    AND utid != 0
+    AND NOT is_idle_thread(utid)
 )
 SELECT
   ts, value as active_cpu_count
