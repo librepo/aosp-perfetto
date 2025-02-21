@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd8bb7e_33802cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-21T09:45:04Z",
+      "side": 1,
+      "message": "Continue pursuing using SQL function is_idle_thread(utid) (or other similar names) for 2 reasons:\n\n1. performance is slightly better than `where utid not in (select utid in thread where is_idle)`.\n2. provides a more concise abstraction for the idle tasks than using a subquery.\n\nPTAL. Thanks.",
+      "revId": "5a9dba7dabb02189d63586683b7901066c79daf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
