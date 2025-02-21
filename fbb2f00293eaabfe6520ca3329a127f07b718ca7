@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff386698_d793ff53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T10:22:12Z",
+      "side": 1,
+      "message": "Why do we need anther table? Can\u0027t we just build colspan/rowspan options into basictable?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 122
+      },
+      "revId": "fbb2f00293eaabfe6520ca3329a127f07b718ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6f0255_b7f95ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T10:22:12Z",
+      "side": 1,
+      "message": "LGTM, only thing I\u0027m not sure about is the new table implementation.",
+      "revId": "fbb2f00293eaabfe6520ca3329a127f07b718ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f478f8d7_6f003e8c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T10:22:12Z",
+      "side": 1,
+      "message": "I\u0027d suggest bolder here so we can change the font-weight of the entire table in one go. But this is not a big deal so if bolder doesn\u0027t do what you want then don\u0027t worry.",
+      "range": {
+        "startLine": 506,
+        "startChar": 17,
+        "endLine": 506,
+        "endChar": 21
+      },
+      "revId": "fbb2f00293eaabfe6520ca3329a127f07b718ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
