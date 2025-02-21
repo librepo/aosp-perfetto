@@ -44,13 +44,21 @@ export interface PivotTableAttrs {
 }
 
 export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
-  private readonly state: PivotTableState;
+  view({attrs}: m.CVnode<PivotTableAttrs>) {
+    return new PivotTableImpl(attrs).render();
+  }
+}
 
-  constructor(vnode: m.CVnode<PivotTableAttrs>) {
-    this.state = vnode.attrs.state;
+// A helper class storing `state` as a member to avoid plumbing it to every method.
+// (We can't do the same for PivotTable itself as mithril might reuse the same component
+// for different states).
+class PivotTableImpl {
+  private readonly state: PivotTableState;
+  constructor(private attrs: PivotTableAttrs) {
+    this.state = attrs.state;
   }
 
-  view({attrs}: m.CVnode<PivotTableAttrs>) {
+  render(): m.Children {
     const data = this.state.getData();
     const pivotColumns: ColumnDescriptor<PivotTreeNode>[] = this.state
       .getPivots()
@@ -102,7 +110,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
         }),
       }));
 
-    const extraRowButton = attrs.extraRowButton;
+    const extraRowButton = this.attrs.extraRowButton;
     const extraButtonColumn: ReorderableColumns<PivotTreeNode> | undefined =
       extraRowButton && {
         columns: [
