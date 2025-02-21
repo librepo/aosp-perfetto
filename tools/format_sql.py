@@ -201,6 +201,20 @@ class Perfetto(SQLite):
     def return_property(self, expression: exp.ReturnsProperty) -> str:
       return f"RETURNS {self.sql(expression, 'this')}"
 
+    # https://www.sqlite.org/lang_aggfunc.html#group_concat
+    def groupconcat_sql(self, expression: exp.GroupConcat) -> str:
+      this = expression.this
+      distinct = expression.find(exp.Distinct)
+
+      if distinct:
+        this = distinct.expressions[0]
+        distinct_sql = "DISTINCT "
+      else:
+        distinct_sql = ""
+
+      separator = expression.args.get("separator")
+      return f"GROUP_CONCAT({distinct_sql}{self.format_args(this, separator)})"
+
   class Parser(SQLite.Parser):
     STATEMENT_PARSERS = {
         **SQLite.Parser.STATEMENT_PARSERS,
