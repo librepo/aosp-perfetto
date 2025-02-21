@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7797f89_9a5f9a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T16:57:35Z",
+      "side": 1,
+      "message": "Test failure looks like a flake",
+      "revId": "6830ef394305d94adba96588d748d6c1cde82888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ea32c2_8af41cd4",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T16:57:35Z",
+      "side": 1,
+      "message": "Can probably lose this now",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 20
+      },
+      "revId": "6830ef394305d94adba96588d748d6c1cde82888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
