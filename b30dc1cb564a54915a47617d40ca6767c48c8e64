@@ -46,6 +46,30 @@
       },
       "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de38fe5_4f4976ee",
+        "filename": "ui/src/components/widgets/charts/histogram.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-21T10:18:19Z",
+      "side": 1,
+      "message": "Hmm ok, I feel like we\u0027re just losing all type safety here, but I don\u0027t have much experience with vega-lite so maybe it uses a lot of runtime introspection?",
+      "parentUuid": "f762f097_b9e3b26f",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
