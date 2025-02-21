@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1996809a_75302e40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-21T18:38:39Z",
+      "side": 1,
+      "message": "You are reviewing b/3474267 - this is the active CL. The original CL 3469931 was abandoned.",
+      "parentUuid": "7fe7d342_9ef14631",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cf3a6ab_3a323334",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -239,6 +263,24 @@
       "side": 1,
       "message": "Please, please don\u0027t commit docs to the codebase! Instead, please create a google doc and share it.",
       "parentUuid": "e605b620_8df8d88a",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0a495a_fb49540a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-21T18:38:39Z",
+      "side": 1,
+      "message": "As advised, the document and the trace file will be removed. Here is a link to the same document in google docs: https://docs.google.com/document/d/1Ntvzjkf9GzeaPq26VdCbV2H567lQ-aNauJTb4TFTKqE/edit?tab\u003dt.0#heading\u003dh.lokt211zozez",
+      "parentUuid": "723ff6fa_06f3b9eb",
       "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
