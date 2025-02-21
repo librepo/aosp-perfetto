@@ -1817,7 +1817,12 @@ void FtraceParser::ParseDpuTracingMarkWrite(int64_t timestamp,
     return;
   }
 
-  uint32_t tgid = static_cast<uint32_t>(evt.pid());
+  // b/395779936: there are drivers emitting events that pretend that the
+  // emitting thread is part of a different process, while using B/E/I/C events.
+  // We cannot trust those tid<->tgid associations, so override the tgid to 0 to
+  // rely on the existing swapper workarounds, effectively turning dpu events
+  // thread-scoped.
+  uint32_t tgid = 0u;
   SystraceParser::GetOrCreate(context_)->ParseKernelTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.type()), false /*trace_begin*/,
       evt.name(), tgid, evt.value());
