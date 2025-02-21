@@ -13,12 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import os
 import sys
 from pathlib import Path
 import argparse
 import re
-from typing import List, Union
+from typing import List, Tuple, Union
 import typing as t
 
 # Add sqlglot from buildtools to the Python path
@@ -200,6 +199,20 @@ class Perfetto(SQLite):
 
     def return_property(self, expression: exp.ReturnsProperty) -> str:
       return f"RETURNS {self.sql(expression, 'this')}"
+
+    # https://www.sqlite.org/lang_aggfunc.html#group_concat
+    def groupconcat_sql(self, expression: exp.GroupConcat) -> str:
+      this = expression.this
+      distinct = expression.find(exp.Distinct)
+
+      if distinct:
+        this = distinct.expressions[0]
+        distinct_sql = "DISTINCT "
+      else:
+        distinct_sql = ""
+
+      separator = expression.args.get("separator")
+      return f"GROUP_CONCAT({distinct_sql}{self.format_args(this, separator)})"
 
   class Parser(SQLite.Parser):
     STATEMENT_PARSERS = {
@@ -414,7 +427,7 @@ class Perfetto(SQLite):
       return self.expression(exp.Not, this=this) if negate else this
 
 
-def preprocess_macros(sql: str) -> tuple[str, list[tuple[str, str]]]:
+def preprocess_macros(sql: str) -> Tuple[str, List[Tuple[str, str]]]:
   """Convert macro calls to placeholders for sqlglot parsing.
 
   Args:
