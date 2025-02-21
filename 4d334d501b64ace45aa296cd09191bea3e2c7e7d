@@ -285,6 +285,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960742da_eba2bff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-21T19:18:25Z",
+      "side": 1,
+      "message": "Example trace file has been placed in Shared Drive at the following location: https://drive.google.com/corp/drive/folders/1O8N1DaSOirVVrxE8ZbA-9CmRk0LiKoFW",
+      "parentUuid": "ec0a495a_fb49540a",
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc9de11_a377b61c",
