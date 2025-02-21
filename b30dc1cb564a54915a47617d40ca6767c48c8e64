@@ -70,6 +70,30 @@
       },
       "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a1110e_f5176d91",
+        "filename": "ui/src/components/widgets/charts/histogram.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2025-02-21T19:09:19Z",
+      "side": 1,
+      "message": "Got it -- I ended up removing this.",
+      "parentUuid": "8de38fe5_4f4976ee",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b30dc1cb564a54915a47617d40ca6767c48c8e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
