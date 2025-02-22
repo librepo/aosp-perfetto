@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16361f70_2001bd77",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-22T15:14:12Z",
+      "side": 1,
+      "message": "This can just be `extraRowButton?(node: PivotTreeNode): m.Children;` these days which has the advantage of being inherently readonly",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "076e1f78_0e929ca8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  extraRowButton?(node: PivotTreeNode): m.Children;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8059db13c768d2e06e39a14d7eb2ec6fd12bd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e08cb5_6ddc4be7",
+        "filename": "ui/src/widgets/custom_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-22T15:14:12Z",
+      "side": 1,
+      "message": "Can these be readonly please, unless they need to be mutable?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b0d10ac_03f7eff3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/custom_table.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  readonly columns: ColumnDescriptor\u003cT\u003e[];\n"
+            },
+            {
+              "path": "ui/src/widgets/custom_table.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  readonly reorder?: (from: number, to: number) \u003d\u003e void;\n"
+            },
+            {
+              "path": "ui/src/widgets/custom_table.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  readonly hasLeftBorder?: boolean;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8059db13c768d2e06e39a14d7eb2ec6fd12bd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
