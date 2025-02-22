@@ -374,6 +374,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f597f9d_cb842c81",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/color_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-22T01:08:45Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "dfae9ae3_d9682e5f",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a144e10_3a89ec9f",
@@ -731,6 +755,30 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "bbd3eb1f_54222fed",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c4b107_c98be1aa",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/trusty_tee_cpu_timeline_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-22T01:08:45Z",
+      "side": 1,
+      "message": "The suggested alternate implementation show performance problems. An email with details and attachments was sent to you today.",
+      "parentUuid": "421cd855_d5593803",
       "range": {
         "startLine": 26,
         "startChar": 13,
