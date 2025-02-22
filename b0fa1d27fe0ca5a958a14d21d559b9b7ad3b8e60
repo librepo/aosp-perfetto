@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78203f08_c2cb520e",
+        "filename": "src/trace_processor/metrics/sql/android/android_proxy_power.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-22T07:46:53Z",
+      "side": 1,
+      "message": "nit: update comment",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "b0fa1d27fe0ca5a958a14d21d559b9b7ad3b8e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1e407c_ce224a1b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-22T07:46:53Z",
+      "side": 1,
+      "message": "nit: comment",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "b0fa1d27fe0ca5a958a14d21d559b9b7ad3b8e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a35bd9b_806c7d19",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-02-22T07:46:53Z",
+      "side": 1,
+      "message": "nit: comment",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "b0fa1d27fe0ca5a958a14d21d559b9b7ad3b8e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
