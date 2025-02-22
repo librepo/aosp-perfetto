@@ -144,6 +144,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1a3d40_4d8ff733",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-22T15:09:00Z",
+      "side": 1,
+      "message": "OK I\u0027ve just realised you\u0027re referring to this CL.\n\nb/3474267 is a short link to https://b.corp.google.com/issues/3474267, which doesn\u0027t exist (try clicking the link).\n\naosp/3474267 is a short link to this CL.\n\nIt\u0027s customary that the text `Bug: XXX` in CL descriptions should refer to a buganizer bugs with that issue number, not the CL number. Indeed gerrit will replace it with a hyperlink to the buganizer bug.\n\nIf you have a related bug in buganizer, put it\u0027s number in here, otherwise please leave it blank.",
+      "parentUuid": "1996809a_75302e40",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4d334d501b64ace45aa296cd09191bea3e2c7e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9cf3a6ab_3a323334",
