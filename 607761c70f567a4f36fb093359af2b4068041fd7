@@ -51,6 +51,24 @@
       "message": "Fine to merge if presubmit is happy.",
       "revId": "607761c70f567a4f36fb093359af2b4068041fd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff389e02_c3a3fb0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2025-02-24T18:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85acc8d5_f79d1b37",
+      "revId": "607761c70f567a4f36fb093359af2b4068041fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
