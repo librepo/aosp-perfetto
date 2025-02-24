@@ -94,6 +94,30 @@
       },
       "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d111b_9f49e407",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T22:16:11Z",
+      "side": 0,
+      "message": "Basically: anything which is writing to tables should happen after (most of these calls) and anything which is pushing data to sorter should happen before (just a few of these cases).",
+      "parentUuid": "8740da7e_35e6d335",
+      "range": {
+        "startLine": 119,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
