@@ -545,9 +545,6 @@ base::Status TraceProcessorImpl::NotifyEndOfFile() {
   if (current_trace_name_.empty())
     current_trace_name_ = "Unnamed trace";
 
-  // Last opportunity to flush all pending data.
-  Flush();
-
 #if PERFETTO_BUILDFLAG(PERFETTO_ENABLE_ETM_IMPORTER)
   if (context_.etm_tracker) {
     RETURN_IF_ERROR(etm::EtmTracker::GetOrCreate(&context_)->Finalize());
@@ -558,6 +555,10 @@ base::Status TraceProcessorImpl::NotifyEndOfFile() {
   if (context_.perf_tracker) {
     perf_importer::PerfTracker::GetOrCreate(&context_)->NotifyEndOfFile();
   }
+
+  // Last opportunity to flush all pending data.
+  Flush();
+
   context_.storage->ShrinkToFitTables();
 
   // Rebuild the bounds table once everything has been completed: we do this

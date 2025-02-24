@@ -115,13 +115,12 @@ base::Status TraceProcessorStorageImpl::NotifyEndOfFile() {
   if (unrecoverable_parse_error_) {
     return base::ErrStatus("Unrecoverable parsing error already occurred");
   }
-  Flush();
   RETURN_IF_ERROR(parser_->NotifyEndOfFile());
-  // NotifyEndOfFile might have pushed packets to the sorter.
-  Flush();
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
     module->NotifyEndOfFile();
   }
+  // NotifyEndOfFile might have pushed packets to the sorter.
+  Flush();
   if (context_.content_analyzer) {
     PacketAnalyzer::Get(&context_)->NotifyEndOfFile();
   }
