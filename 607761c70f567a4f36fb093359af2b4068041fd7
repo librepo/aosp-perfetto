@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12639e60_c6074cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2025-02-24T17:14:25Z",
+      "side": 1,
+      "message": "Looks like I need to set up a proper checkout and run `tools/gen_c_protos`",
+      "revId": "607761c70f567a4f36fb093359af2b4068041fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
