@@ -16,6 +16,97 @@
       "message": "PTAL, I know you want to eventually rip out this code but I wanted to add this intermediate solution while figuring out a replacement.",
       "revId": "54270c3e69b2d59df22dab59ae254a971a8d68f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb9db0c_49774a88",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T16:12:05Z",
+      "side": 1,
+      "message": "Please don\u0027t use sstream in Perfetto: it bloats codesize massively for very little benefit. Use base::StackString instead.",
+      "range": {
+        "startLine": 519,
+        "startChar": 67,
+        "endLine": 535,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5746507_2d1bdc99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 524,
+                "startChar": 0,
+                "endLine": 526,
+                "endChar": 0
+              },
+              "replacement": "      base::StackString name;\n      name.Append(\"JS: \");\n"
+            },
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "        name.Append(\"(anonymous)\");\n"
+            },
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 529,
+                "startChar": 0,
+                "endLine": 530,
+                "endChar": 0
+              },
+              "replacement": "        name.Append(jsf_name.c_str());\n"
+            },
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 531,
+                "startChar": 0,
+                "endLine": 533,
+                "endChar": 0
+              },
+              "replacement": "      name.Append(\":\");\n      name.Append(jsf.line().value_or(0));\n      name.Append(\":\");\n      name.Append(jsf.col().value_or(0));\n      name.Append(\" [\");\n      name.Append(jsf_tier.c_str());\n      name.Append(\"]\");\n"
+            },
+            {
+              "path": "src/trace_processor/util/profile_builder.cc",
+              "range": {
+                "startLine": 539,
+                "startChar": 0,
+                "endLine": 540,
+                "endChar": 0
+              },
+              "replacement": "                   base::StringView(name.str()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "54270c3e69b2d59df22dab59ae254a971a8d68f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
