@@ -46,6 +46,30 @@
       },
       "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333103a3_2abe4562",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T20:51:55Z",
+      "side": 0,
+      "message": "Sadly this is not going to work. This will break symbolization of traces which rely on Flush calling ExtractEventsForced unconditionally.\n\nI think the problem is that NotifyEndOfFile is handled differently by different parts of trace processor: some want to see the state *before* all the events are pushed and some want to see them *after* all the events are pushed. We might need to refactor the whole codebase to distinguish between the two by refactoring everything into a OnPreEndOfFile() and OnPostEndOfFile() callbacks.",
+      "parentUuid": "ef0d21ef_1391a0a9",
+      "range": {
+        "startLine": 119,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
