@@ -341,6 +341,30 @@
       },
       "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e93033_f9cb194f",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessSummary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-24T16:26:39Z",
+      "side": 1,
+      "message": "\u003e Open to ideas on naming. Is there a way I can add a hover link or tooltip that links to https://source.android.com/docs/core/runtime/boot-image-profiles using the chip?\n\nUnfortunately there\u0027s no well lit path to do this right now, you\u0027d have to modify the track renderer. We discussed offline and decided to park it for now.",
+      "parentUuid": "bc58265c_9d7d5755",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "309e08d884aa07af2ce6a5a22af81dd22df71d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
