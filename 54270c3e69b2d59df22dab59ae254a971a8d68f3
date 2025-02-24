@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed9892c_594b6827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-02-24T16:09:36Z",
+      "side": 1,
+      "message": "PTAL, I know you want to eventually rip out this code but I wanted to add this intermediate solution while figuring out a replacement.",
+      "revId": "54270c3e69b2d59df22dab59ae254a971a8d68f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
