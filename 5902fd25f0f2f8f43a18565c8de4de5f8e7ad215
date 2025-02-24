@@ -16,6 +16,24 @@
       "message": "I explained this a bit more in https://github.com/google/perfetto/issues/1000. @lalitm@google.com, @mayzner@google.com, let me know if you think this is the right fix and I\u0027ll try to add a unit tests before we merge it?",
       "revId": "5902fd25f0f2f8f43a18565c8de4de5f8e7ad215",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c685b94_865568f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T19:24:30Z",
+      "side": 1,
+      "message": "This is not the right fix. See my comment for what I think should work.",
+      "parentUuid": "0b846b73_2495511a",
+      "revId": "5902fd25f0f2f8f43a18565c8de4de5f8e7ad215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
