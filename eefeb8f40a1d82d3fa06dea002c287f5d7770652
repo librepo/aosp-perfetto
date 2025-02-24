@@ -22,6 +22,30 @@
       },
       "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0d21ef_1391a0a9",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3855074
+      },
+      "writtenOn": "2025-02-24T20:41:32Z",
+      "side": 0,
+      "message": "That\u0027s not enough unless I guard against calling ExtractEventsForced() in TraceProcessorStorageImpl::Flush(), which is in practice the same as what I did in the original version of this change but maybe more robust and clear. Latest version of change takes that approach. Wdyt?",
+      "parentUuid": "04de5547_bc76065c",
+      "range": {
+        "startLine": 119,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "eefeb8f40a1d82d3fa06dea002c287f5d7770652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
