@@ -16,6 +16,24 @@
       "message": "Looks like I need to set up a proper checkout and run `tools/gen_c_protos`",
       "revId": "607761c70f567a4f36fb093359af2b4068041fd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85acc8d5_f79d1b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2025-02-24T17:56:51Z",
+      "side": 1,
+      "message": "Err, presubmit is passing now.\nLalit or Zim, do I also need to run `tools/gen_c_protos` before merging, or can I merge as is?",
+      "parentUuid": "12639e60_c6074cb4",
+      "revId": "607761c70f567a4f36fb093359af2b4068041fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
