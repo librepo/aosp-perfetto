@@ -103,8 +103,13 @@ void TraceProcessorStorageImpl::Flush() {
   if (unrecoverable_parse_error_)
     return;
 
-  if (context_.sorter)
-    context_.sorter->ExtractEventsForced();
+  if (context_.sorter) {
+    // Limit forced extraction of events until NotifyEndOfFile() has been
+    // called.
+    if (notify_eof_called_) {
+      context_.sorter->ExtractEventsForced();
+    }
+  }
   context_.args_tracker->Flush();
 }
 
@@ -117,11 +122,12 @@ base::Status TraceProcessorStorageImpl::NotifyEndOfFile() {
   }
   Flush();
   RETURN_IF_ERROR(parser_->NotifyEndOfFile());
-  // NotifyEndOfFile might have pushed packets to the sorter.
-  Flush();
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
     module->NotifyEndOfFile();
   }
+  notify_eof_called_ = true;
+  // NotifyEndOfFile might have pushed packets to the sorter.
+  Flush();
   if (context_.content_analyzer) {
     PacketAnalyzer::Get(&context_)->NotifyEndOfFile();
   }
