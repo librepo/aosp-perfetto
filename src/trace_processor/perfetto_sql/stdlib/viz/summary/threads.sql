@@ -23,7 +23,14 @@ SELECT
   count() AS running_count
 FROM sched
 WHERE
-  utid != 0 AND dur != -1
+  NOT utid IN (
+    SELECT
+      utid
+    FROM thread
+    WHERE
+      is_idle = 1
+  )
+  AND dur != -1
 GROUP BY
   utid;
 
