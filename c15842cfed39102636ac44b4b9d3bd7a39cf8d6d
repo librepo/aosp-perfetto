@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a45ce34_3e28a520",
+        "filename": "ui/src/base/perfetto_sql_lang/perfetto_sql.grammar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T17:02:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be ignored?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 17330
+      },
+      "revId": "c15842cfed39102636ac44b4b9d3bd7a39cf8d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc524c0_9b696081",
+        "filename": "ui/src/base/perfetto_sql_lang/perfetto_sql.grammar.terms.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-24T17:02:43Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89ba97cc_c5fa85be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/perfetto_sql_lang/perfetto_sql.grammar.terms.js",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "  Keyword \u003d 4,\n  Function \u003d 5,\n  MacroVariable \u003d 6,\n  Identifier \u003d 7\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c15842cfed39102636ac44b4b9d3bd7a39cf8d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
