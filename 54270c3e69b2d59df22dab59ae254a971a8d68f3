@@ -107,6 +107,30 @@
       ],
       "revId": "54270c3e69b2d59df22dab59ae254a971a8d68f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb220ae_7c296d6b",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-02-24T16:27:22Z",
+      "side": 1,
+      "message": "Much nicer with a StackString and a fmt string, thanks.",
+      "parentUuid": "beb9db0c_49774a88",
+      "range": {
+        "startLine": 519,
+        "startChar": 67,
+        "endLine": 535,
+        "endChar": 69
+      },
+      "revId": "54270c3e69b2d59df22dab59ae254a971a8d68f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
