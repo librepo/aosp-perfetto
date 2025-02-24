@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f0dd20_2ae61d26",
+        "filename": "ui/src/components/widgets/sql/pivot_table/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-24T12:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16361f70_2001bd77",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "8059db13c768d2e06e39a14d7eb2ec6fd12bd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e08cb5_6ddc4be7",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "8059db13c768d2e06e39a14d7eb2ec6fd12bd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed359fec_f210e8f1",
+        "filename": "ui/src/widgets/custom_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-02-24T12:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2e08cb5_6ddc4be7",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 9
+      },
       "revId": "8059db13c768d2e06e39a14d7eb2ec6fd12bd788",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
