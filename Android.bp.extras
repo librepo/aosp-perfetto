@@ -21,6 +21,17 @@ java_library {
 }
 
 java_library_host {
+    name: "trace_summary-full",
+    proto: {
+        type: "full",
+    },
+    srcs: [
+        ":perfetto_trace_summary_filegroup_proto",
+    ],
+    canonical_path_from_root: false,
+}
+
+java_library_host {
     name: "perfetto_trace-full",
     proto: {
         type: "full",
