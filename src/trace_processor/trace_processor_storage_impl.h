@@ -47,6 +47,7 @@ class TraceProcessorStorageImpl : public TraceProcessorStorage {
   bool unrecoverable_parse_error_ = false;
   size_t hash_input_size_remaining_ = 4096;
   ForwardingTraceParser* parser_ = nullptr;
+  bool notify_eof_called_ = false;
 };
 
 }  // namespace trace_processor
