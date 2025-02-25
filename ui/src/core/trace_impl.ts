@@ -52,6 +52,7 @@ import {PostedTrace} from './trace_source';
 import {PerfManager} from './perf_manager';
 import {EvtSource} from '../base/events';
 import {Raf} from '../public/raf';
+import {TaskTracker} from '../base/task_tracker';
 
 /**
  * Handles the per-trace state of the UI
@@ -79,6 +80,7 @@ export class TraceContext implements Disposable {
   readonly scrollHelper: ScrollHelper;
   readonly trash = new DisposableStack();
   readonly onTraceReady = new EvtSource<void>();
+  readonly taskTracker = new TaskTracker();
 
   // List of errors that were encountered while loading the trace by the TS
   // code. These are on top of traceInfo.importErrors, which is a summary of
@@ -312,6 +314,10 @@ export class TraceImpl implements Trace {
 
   get trace() {
     return this;
+  }
+
+  get taskTracker() {
+    return this.traceCtx.taskTracker;
   }
 
   get engine() {

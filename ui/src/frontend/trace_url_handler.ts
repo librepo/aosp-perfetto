@@ -18,7 +18,7 @@ import {showModal} from '../widgets/modal';
 import {loadPermalink} from './permalink';
 import {loadAndroidBugToolInfo} from './android_bug_tool';
 import {Route, Router} from '../core/router';
-import {taskTracker} from './task_tracker';
+import {taskTracker} from './global_task_tracker';
 import {AppImpl} from '../core/app_impl';
 
 function getCurrentTraceUrl(): undefined | string {

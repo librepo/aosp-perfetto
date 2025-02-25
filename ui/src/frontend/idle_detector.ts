@@ -15,7 +15,7 @@
 import {defer} from '../base/deferred';
 import {raf} from '../core/raf_scheduler';
 import {AppImpl} from '../core/app_impl';
-import {taskTracker} from './task_tracker';
+import {taskTracker} from './global_task_tracker';
 
 /**
  * This class is exposed by index.ts as window.waitForPerfettoIdle() and is used

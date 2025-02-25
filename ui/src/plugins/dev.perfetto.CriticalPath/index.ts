@@ -135,41 +135,47 @@ export default class implements PerfettoPlugin {
       id: CRITICAL_PATH_LITE_CMD,
       name: 'Critical path lite (selected thread state slice)',
       callback: async (utid?: Utid) => {
+        // Post notification in the UI that this task is running. It will be
+        // disposed when this function completes by virtue of the fact that
+        // we're using the |using| keyword.
+        using _ = ctx.taskTracker.createTask('Critical path lite');
+
         const thdInfo = await getThreadInfoForUtidOrSelection(ctx, utid);
         if (thdInfo === undefined) {
           return showModalErrorThreadStateRequired();
         }
-        ctx.engine
-          .query(`INCLUDE PERFETTO MODULE sched.thread_executing_span;`)
-          .then(() =>
-            addDebugSliceTrack({
-              trace: ctx,
-              data: {
-                sqlSource: `
-                SELECT
-                  cr.id,
-                  cr.utid,
-                  cr.ts,
-                  cr.dur,
-                  thread.name AS thread_name,
-                  process.name AS process_name,
-                  'thread_state' AS table_name
-                FROM
-                  _thread_executing_span_critical_path(
-                    ${thdInfo.utid},
-                    trace_bounds.start_ts,
-                    trace_bounds.end_ts - trace_bounds.start_ts) cr,
-                  trace_bounds
-                JOIN thread USING(utid)
-                JOIN process USING(upid)
-              `,
-                columns: sliceLiteColumnNames,
-              },
-              title: `${thdInfo.name}`,
-              columns: sliceLiteColumns,
-              argColumns: sliceLiteColumnNames,
-            }),
-          );
+
+        await ctx.engine.query(
+          `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
+        );
+
+        addDebugSliceTrack({
+          trace: ctx,
+          data: {
+            sqlSource: `
+              SELECT
+                cr.id,
+                cr.utid,
+                cr.ts,
+                cr.dur,
+                thread.name AS thread_name,
+                process.name AS process_name,
+                'thread_state' AS table_name
+              FROM
+                _thread_executing_span_critical_path(
+                  ${thdInfo.utid},
+                  trace_bounds.start_ts,
+                  trace_bounds.end_ts - trace_bounds.start_ts) cr,
+                trace_bounds
+              JOIN thread USING(utid)
+              JOIN process USING(upid)
+            `,
+            columns: sliceLiteColumnNames,
+          },
+          title: `${thdInfo.name}`,
+          columns: sliceLiteColumns,
+          argColumns: sliceLiteColumnNames,
+        });
       },
     });
 
@@ -177,34 +183,38 @@ export default class implements PerfettoPlugin {
       id: CRITICAL_PATH_CMD,
       name: 'Critical path (selected thread state slice)',
       callback: async (utid?: Utid) => {
+        // Post notification in the UI that this task is running. It will be
+        // disposed when this function completes by virtue of the fact that
+        // we're using the |using| keyword.
+        using _ = ctx.taskTracker.createTask('Critical path');
+
         const thdInfo = await getThreadInfoForUtidOrSelection(ctx, utid);
         if (thdInfo === undefined) {
           return showModalErrorThreadStateRequired();
         }
-        ctx.engine
-          .query(
-            `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
-          )
-          .then(() =>
-            addDebugSliceTrack({
-              trace: ctx,
-              data: {
-                sqlSource: `
-                SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
-                  FROM
-                    _thread_executing_span_critical_path_stack(
-                      ${thdInfo.utid},
-                      trace_bounds.start_ts,
-                      trace_bounds.end_ts - trace_bounds.start_ts) cr,
-                    trace_bounds WHERE name IS NOT NULL
-              `,
-                columns: sliceColumnNames,
-              },
-              title: `${thdInfo.name}`,
-              columns: sliceColumns,
-              argColumns: sliceColumnNames,
-            }),
-          );
+
+        await ctx.engine.query(
+          `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
+        );
+
+        addDebugSliceTrack({
+          trace: ctx,
+          data: {
+            sqlSource: `
+              SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
+                FROM
+                  _thread_executing_span_critical_path_stack(
+                    ${thdInfo.utid},
+                    trace_bounds.start_ts,
+                    trace_bounds.end_ts - trace_bounds.start_ts) cr,
+                  trace_bounds WHERE name IS NOT NULL
+            `,
+            columns: sliceColumnNames,
+          },
+          title: `${thdInfo.name}`,
+          columns: sliceColumns,
+          argColumns: sliceColumnNames,
+        });
       },
     });
 
@@ -212,6 +222,11 @@ export default class implements PerfettoPlugin {
       id: 'perfetto.CriticalPathLite_AreaSelection',
       name: 'Critical path lite (over area selection)',
       callback: async () => {
+        // Post notification in the UI that this task is running. It will be
+        // disposed when this function completes by virtue of the fact that
+        // we're using the |using| keyword.
+        using _ = ctx.taskTracker.createTask('Critical path lite');
+
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
         const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
         if (trackUtid === 0) {
@@ -253,8 +268,13 @@ export default class implements PerfettoPlugin {
 
     ctx.commands.registerCommand({
       id: 'perfetto.CriticalPath_AreaSelection',
-      name: 'Critical path  (over area selection)',
+      name: 'Critical path (over area selection)',
       callback: async () => {
+        // Post notification in the UI that this task is running. It will be
+        // disposed when this function completes by virtue of the fact that
+        // we're using the |using| keyword.
+        using _ = ctx.taskTracker.createTask('Critical path');
+
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
         const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
         if (trackUtid === 0) {
