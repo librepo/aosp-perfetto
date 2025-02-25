@@ -22,6 +22,7 @@ import {QueryBuilder} from './query_builder/builder';
 import {Button} from '../../widgets/button';
 import {Intent} from '../../widgets/common';
 import {QueryNode} from './query_node';
+import {assertExists} from '../../base/logging';
 
 export interface ExploreTableState {
   rootNode?: QueryNode;
@@ -76,7 +77,7 @@ export class ExplorePage implements m.ClassComponent<ExplorePageAttrs> {
       this.selectedMode === ExplorePageModes.QUERY_BUILDER &&
         m(QueryBuilder, {
           trace: attrs.trace,
-          sqlModules: attrs.sqlModulesPlugin.getSqlModules(),
+          sqlModules: assertExists(attrs.sqlModulesPlugin.stdlib),
           onRootNodeCreated(arg) {
             attrs.state.rootNode = arg;
             attrs.state.selectedNode = arg;

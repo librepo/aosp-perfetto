@@ -16,7 +16,6 @@ import m from 'mithril';
 
 import {PageWithTraceAttrs} from '../../../public/page';
 import {Button} from '../../../widgets/button';
-import {SqlModules, SqlTable} from '../../dev.perfetto.SqlModules/sql_modules';
 import {ColumnControllerRow} from './column_controller';
 import {QueryNode} from '../query_node';
 import {JoinState, QueryBuilderJoin} from './operations/join';
@@ -38,16 +37,17 @@ import {
   SlicesSourceNode,
   SlicesSource,
 } from './sources/slices';
+import {Stdlib, TableOrView} from '../../../trace_processor/perfetto_sql';
 
 export interface QueryBuilderTable {
   name: string;
-  asSqlTable: SqlTable;
+  asSqlTable: TableOrView;
   columnOptions: ColumnControllerRow[];
   sql: string;
 }
 
 export interface QueryBuilderAttrs extends PageWithTraceAttrs {
-  readonly sqlModules: SqlModules;
+  readonly sqlModules: Stdlib;
   readonly rootNode?: QueryNode;
   readonly selectedNode?: QueryNode;
 
@@ -118,7 +118,7 @@ export class QueryBuilder implements m.ClassComponent<QueryBuilderAttrs> {
           onclick: async () => {
             const tableName = await trace.omnibox.prompt(
               'Choose a table...',
-              sqlModules.listTablesNames(),
+              sqlModules.listTables().map((t) => t.name),
             );
             if (!tableName) return;
 

@@ -19,10 +19,10 @@ import {Trace} from '../../../public/trace';
 import {Row} from '../../../trace_processor/query_result';
 import {QueryNode} from '../query_node';
 import {SqlTableState} from '../../../components/widgets/sql/table/state';
-import {createTableColumnFromPerfettoSql} from '../../dev.perfetto.SqlModules/sql_modules';
 import {analyzeNode, Query} from '../query_builder/data_source_viewer';
 import {Filters} from '../../../components/widgets/sql/table/filters';
 import {buildSqlQuery} from '../../../components/widgets/sql/table/query_builder';
+import {createTableColumnFromPerfettoSql} from '../../dev.perfetto.SqlModules';
 
 export interface VisViewAttrs {
   charts: Set<ChartAttrs>;

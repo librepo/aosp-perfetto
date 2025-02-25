@@ -13,12 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {
-  SqlColumn,
-  SqlModules,
-  SqlTable,
-  TableAndColumn,
-} from '../../../dev.perfetto.SqlModules/sql_modules';
 import {NodeType, QueryNode} from '../../query_node';
 import {
   ColumnController,
@@ -31,9 +25,10 @@ import {Section} from '../../../../widgets/section';
 import {Select} from '../../../../widgets/select';
 import {TextParagraph} from '../../../../widgets/text_paragraph';
 import protos from '../../../../protos';
+import {PerfettoSqlColumn, Stdlib, TableAndColumn, tableAndColumnEquals, TableOrView} from '../../../../trace_processor/perfetto_sql';
 
 export interface JoinOperationAttrs {
-  readonly sqlModules: SqlModules;
+  readonly sqlModules: Stdlib;
   joinState: JoinState;
 }
 
@@ -48,10 +43,10 @@ export class JoinState implements QueryNode {
   imports?: string[];
   columns?: ColumnControllerRow[];
 
-  joinColumn?: SqlColumn;
+  joinColumn?: PerfettoSqlColumn;
 
-  secondaryTable?: SqlTable;
-  secondaryJoinColumn?: SqlColumn;
+  secondaryTable?: TableOrView;
+  secondaryJoinColumn?: PerfettoSqlColumn;
 
   primaryColumnsPicked?: ColumnControllerRow[];
   secondaryColumnsPicked?: ColumnControllerRow[];
@@ -266,11 +261,11 @@ export class QueryBuilderJoin implements m.ClassComponent<JoinOperationAttrs> {
 }
 
 interface SecondaryTableAndColumnPickerAttrs {
-  readonly primaryJoinCol: SqlColumn;
-  readonly sqlModules: SqlModules;
+  readonly primaryJoinCol: PerfettoSqlColumn;
+  readonly sqlModules: Stdlib;
 
-  readonly onTablePicked: (table: SqlTable) => void;
-  readonly onColumnPicked: (column: SqlColumn) => void;
+  readonly onTablePicked: (table: TableOrView) => void;
+  readonly onColumnPicked: (column: PerfettoSqlColumn) => void;
 }
 
 class SecondaryTableAndColumnSelector
@@ -278,10 +273,14 @@ class SecondaryTableAndColumnSelector
 {
   private trivialOrLinkedTable?: 'trivial' | 'linked';
 
-  private selectedTable?: SqlTable;
+  private selectedTable?: TableOrView;
 
   view({attrs}: m.CVnode<SecondaryTableAndColumnPickerAttrs>) {
-    function getLinkedIdTables(): SqlTable[] {
+    function getLinkedIdTables(): TableOrView[] {
+      const linkedIdTables: SqlTable[] = [];
+      for (const t of attrs.sqlModules.listTables()) {
+        if (t.columns.some((c) => c.type.kind === 'id' && c.type.target && tableAndColumnEquals(c.type.target, attrs.primaryJoinCol.type.tableAndColumn))) {
+      }
       return attrs.primaryJoinCol.type.tableAndColumn
         ? attrs.sqlModules.findAllTablesWithLinkedId(
             attrs.primaryJoinCol.type.tableAndColumn,
@@ -389,9 +388,9 @@ function getJoinIdColumns(cols: ColumnControllerRow[]): SqlColumn[] {
 }
 
 function getLinkedIdColumn(
-  t: SqlTable,
-  joinCol: SqlColumn,
-): SqlColumn | undefined {
+  t: TableOrView,
+  joinCol: PerfettoSqlColumn,
+): PerfettoSqlColumn | undefined {
   if (joinCol.type.tableAndColumn === undefined) {
     return;
   }

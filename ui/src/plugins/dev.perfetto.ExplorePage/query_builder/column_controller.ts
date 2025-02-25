@@ -19,8 +19,8 @@ import {EmptyState} from '../../../widgets/empty_state';
 import {Button} from '../../../widgets/button';
 import {Icons} from '../../../base/semantic_icons';
 import {Checkbox} from '../../../widgets/checkbox';
-import {SqlColumn} from '../../dev.perfetto.SqlModules/sql_modules';
 import {TextInput} from '../../../widgets/text_input';
+import {PerfettoSqlColumn} from '../../../trace_processor/perfetto_sql';
 
 export interface ColumnControllerRow {
   // The ID is used to indentify this option, and is used in callbacks.
@@ -28,7 +28,7 @@ export interface ColumnControllerRow {
   // Whether this column is selected or not.
   checked: boolean;
   // This is the name displayed and used for searching.
-  column: SqlColumn;
+  column: PerfettoSqlColumn;
   // What is the data source of the column. Used for formatting for SQL.
   source?: string;
   // Word column was renamed to.
@@ -36,7 +36,7 @@ export interface ColumnControllerRow {
 }
 
 export function columnControllerRowFromSqlColumn(
-  column: SqlColumn,
+  column: PerfettoSqlColumn,
   checked: boolean = false,
 ): ColumnControllerRow {
   return {
@@ -53,7 +53,7 @@ export function columnControllerRowFromName(
   return {
     id: name,
     checked,
-    column: {name: name, type: {name: 'NA', shortName: 'NA'}},
+    column: {name: name, description: '', type: {kind: 'string'}},
   };
 }
 

@@ -22,7 +22,7 @@ import protos from '../../../../protos';
 import {TextParagraph} from '../../../../widgets/text_paragraph';
 import {TextInput} from '../../../../widgets/text_input';
 import {SqlColumn} from '../../../dev.perfetto.SqlModules/sql_modules';
-import {TableAndColumnImpl} from '../../..//dev.perfetto.SqlModules/sql_modules_impl';
+import {TableAndColumnImpl} from '../../../dev.perfetto.SqlModules/parse_stdlib';
 
 export interface SlicesSourceAttrs {
   slice_name?: string;

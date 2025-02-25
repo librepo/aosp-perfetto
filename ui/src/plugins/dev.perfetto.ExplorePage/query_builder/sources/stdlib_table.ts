@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {SqlTable} from '../../../dev.perfetto.SqlModules/sql_modules';
+import {TableOrView} from '../../../dev.perfetto.SqlModules/sql_modules';
 import {QueryNode, NodeType} from '../../query_node';
 import {
   ColumnControllerRow,
@@ -31,9 +31,9 @@ export class StdlibTableNode implements QueryNode {
   dataName: string;
   columns: ColumnControllerRow[];
 
-  sqlTable: SqlTable;
+  sqlTable: TableOrView;
 
-  constructor(sqlTable: SqlTable) {
+  constructor(sqlTable: TableOrView) {
     this.dataName = sqlTable.name;
     this.columns = sqlTable.columns.map((c) =>
       columnControllerRowFromSqlColumn(c, true),

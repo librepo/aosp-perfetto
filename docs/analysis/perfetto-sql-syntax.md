@@ -178,7 +178,6 @@ Indexes can be dropped:
 DROP PERFETTO INDEX foo_track ON foo;
 ```
 
-
 ## Creating views with a schema
 
 Views can be created via `CREATE PERFETTO VIEW`, taking an optional schema.
@@ -192,6 +191,24 @@ the standard library where each column must be documented.
 CREATE PERFETTO VIEW foo(x INT, y STRING) AS
 SELECT 1 as x, 'test' as y
 ```
+
+## Type system
+
+PerfettoSQL supports following types, which can be used as a column type in
+a table or a view, a function argument or a return type.
+
+| Type      | Description           |
+|-----------|-----------------------|
+| LONG      | Integer (int64)       |
+| STRING    | String                |
+| DOUBLE    | Floating point        |
+| BOOL      | Boolean               |
+| BYTES     | Binary blob           |
+| TIMESTAMP | A point in time in trace processor time base, with nanosecond precision. Internally stored as int64. |
+| DURATION  | Time interval with nanosecond precision. Internally stored as int64. |
+| ID        | A unique integer ID column, which other tables and columns can reference. Must be unique and non-null |
+| JOINID    | A value which points to a row in a PerfettoSQL table. `JOINID` is always followed by parenthesis containing period-separated name of a table and its ID column, e.g. `JOINID(slice.id)`. |
+| ARGSETID  | A value which points to a set of rows in the `args` table with the same `arg_set_id`. |
 
 ## Defining macros
 `CREATE PEFETTO MACRO` allows macros to be defined in SQL. The design of macros
