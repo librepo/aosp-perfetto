@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baca4485_96e4cf17",
+        "filename": "ui/src/base/perfetto_sql_lang/perfetto_sql.grammar.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T09:47:07Z",
+      "side": 1,
+      "message": "While it\u0027s technically auto generated code, I\u0027m not quite sure I want to go to the trouble of adding a Lezer build step into the build system just yet, especially if we\u0027re not going to use it in the long run.",
+      "parentUuid": "1a45ce34_3e28a520",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 17330
+      },
+      "revId": "c15842cfed39102636ac44b4b9d3bd7a39cf8d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccc524c0_9b696081",
         "filename": "ui/src/base/perfetto_sql_lang/perfetto_sql.grammar.terms.js",
         "patchSetId": 8
