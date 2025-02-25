@@ -112,6 +112,30 @@
       },
       "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45857c4_4ced70a1",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2025-02-25T19:21:44Z",
+      "side": 1,
+      "message": "Hmm so this also explains why when I run the srcgen tool it adds the Android stuff but deletes a bunch of Chrome stuff.",
+      "parentUuid": "81490248_79dc6154",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
