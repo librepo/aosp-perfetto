@@ -40,6 +40,30 @@
       ],
       "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78ab47f_8245049b",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2025-02-25T18:39:28Z",
+      "side": 1,
+      "message": "I\u0027m trying to reproduce the build error.\n\nI set up an environment based on these instructions: https://perfetto.dev/docs/contributing/getting-started\n\nI successfully built at head:\n```\ntools/ninja -C out/linux_clang_debug\n```\n\nI made the change to `android_track_event.proto`, and built again. No error.\n\nI figured maybe I need to regenerate the C protos. I ran:\n```\ntools/gen_c_protos out/linux_clang_debug\n```\n\nThis modified the generated sources, similar to the diff that you got with: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3508030\n\nHowever, I ran `tools/ninja -C out/linux_clang_debug` to build and got no error.\n\nHow do I reproduce the error that you got please?",
+      "parentUuid": "b5790c7f_79693a21",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
