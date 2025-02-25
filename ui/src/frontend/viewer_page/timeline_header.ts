@@ -24,7 +24,7 @@ import {TraceImpl} from '../../core/trace_impl';
 import {
   VirtualOverlayCanvas,
   VirtualOverlayCanvasDrawContext,
-} from '../../widgets/virtual_overlay_canvas';
+} from '../../components/widgets/virtual_overlay_canvas';
 import {TRACK_SHELL_WIDTH} from '../css_constants';
 import {NotesPanel} from './notes_panel';
 import {TickmarkPanel} from './tickmark_panel';
@@ -88,9 +88,7 @@ export class TimelineHeader implements m.ClassComponent<TimelineHeaderAttrs> {
       m(
         VirtualOverlayCanvas,
         {
-          onMount: (redrawCanvas) =>
-            attrs.trace.raf.addCanvasRedrawCallback(redrawCanvas),
-          disableCanvasRedrawOnMithrilUpdates: true,
+          raf: attrs.trace.raf,
           onCanvasRedraw: (ctx) => {
             const rect = new Rect2D({
               left: TRACK_SHELL_WIDTH,
