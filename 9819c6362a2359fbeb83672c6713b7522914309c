@@ -16,6 +16,93 @@
       "message": "Hi Steve, I have modified the implementation as per your recommendations and uploaded the corresponding change. Please review.",
       "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9176b43d_355e1855",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T17:57:00Z",
+      "side": 1,
+      "message": "Nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7342e622_8a029a99",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T17:57:00Z",
+      "side": 1,
+      "message": "If you\u0027re ever planning on adding more tracks you should probably tweak this a little. Track URIs should be stable across versions as much as possible.",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ffe41d6_f7faee69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    const uri \u003d `com.android.TrustyTeeCpuTimeline#TrustyTeeCpuTimeline`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d95b37_5a59b6d2",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T17:57:00Z",
+      "side": 1,
+      "message": "I actually just landed a CL that removes the default details panel so you technically don\u0027t need to use this any more, but keep if it you\u0027re planning on adding a custom details panel anyway.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
