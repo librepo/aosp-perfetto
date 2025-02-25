@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83573ef6_8c5e9130",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-25T17:56:29Z",
+      "side": 1,
+      "message": "Is there a reason this is optional? I think we can basically determine categorically in all cases in all OSes whether a thread is idle or not. I would make this non-optional for now.",
+      "range": {
+        "startLine": 147,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee36ab2e_0908cc99",
         "filename": "ui/src/plugins/dev.perfetto.CpuProfile/index.ts",
         "patchSetId": 12
