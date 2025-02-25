@@ -33,6 +33,46 @@
       "message": "Steven, would you please take a look? Thanks.",
       "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b7b567_e9df58df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T17:53:58Z",
+      "side": 1,
+      "message": "LGTM from the UI side",
+      "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee36ab2e_0908cc99",
+        "filename": "ui/src/plugins/dev.perfetto.CpuProfile/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T17:53:58Z",
+      "side": 1,
+      "message": "Should check for is_idle \u003d 0 or NULL?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
