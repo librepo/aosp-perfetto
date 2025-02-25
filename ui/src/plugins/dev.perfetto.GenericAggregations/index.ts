@@ -18,8 +18,6 @@ import {
   metricsFromTableOrSubquery,
   QueryFlamegraph,
 } from '../../components/query_flamegraph';
-import {PivotTableManager} from '../../components/pivot_table/pivot_table_manager';
-import {PivotTable} from '../../components/pivot_table/pivot_table';
 import {PerfettoPlugin} from '../../public/plugin';
 import {
   AreaSelection,
@@ -31,6 +29,13 @@ import {SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {Flamegraph} from '../../widgets/flamegraph';
 import {CounterSelectionAggregator} from './counter_selection_aggregator';
 import {SliceSelectionAggregator} from './slice_selection_aggregator';
+import {PivotTableState} from '../../components/widgets/sql/pivot_table/pivot_table_state';
+import {assertExists} from '../../base/logging';
+import {getSqlTableDescription} from '../../components/widgets/sql/table/sql_table_registry';
+import {PivotTable} from '../../components/widgets/sql/pivot_table/pivot_table';
+import {Button} from '../../widgets/button';
+import {Icons} from '../../base/semantic_icons';
+import {extensions} from '../../components/extensions';
 
 /**
  * This plugin adds the generic aggregations for slice tracks and counter
@@ -54,8 +59,7 @@ export default class implements PerfettoPlugin {
 }
 
 function createPivotTableTab(trace: Trace): AreaSelectionTab {
-  // Add the pivot table and its manager
-  const pivotTableMgr = new PivotTableManager(trace.engine);
+  let state: PivotTableState | undefined = undefined;
   let previousSelection: undefined | AreaSelection;
   return {
     id: 'pivot_table',
@@ -65,28 +69,65 @@ function createPivotTableTab(trace: Trace): AreaSelectionTab {
         previousSelection === undefined ||
         !areaSelectionsEqual(previousSelection, selection)
       ) {
-        pivotTableMgr.setSelectionArea(selection);
         previousSelection = selection;
-      }
-
-      const pivotTableState = pivotTableMgr.state;
-      const tree = pivotTableState.queryResult?.tree;
-
-      if (
-        pivotTableState.selectionArea != undefined &&
-        (tree === undefined || tree.children.size > 0 || tree?.rows.length > 0)
-      ) {
-        return {
-          isLoading: false,
-          content: m(PivotTable, {
+        const trackIds = selection.tracks
+          .filter((track) => track.tags?.kind == SLICE_TRACK_KIND)
+          .flatMap((track) => track.tags?.trackIds ?? []);
+        if (trackIds.length === 0) return undefined;
+        if (state === undefined) {
+          const sliceTable = assertExists(getSqlTableDescription('slice'));
+          const name = assertExists(
+            sliceTable.columns.find((c) => c.column === 'name'),
+          );
+          const dur = assertExists(
+            sliceTable.columns.find((c) => c.column === 'dur'),
+          );
+          state = new PivotTableState({
             trace,
-            selectionArea: selection,
-            pivotMgr: pivotTableMgr,
-          }),
-        };
-      } else {
-        return undefined;
+            table: sliceTable,
+            pivots: [name],
+            aggregations: [
+              {
+                column: dur,
+                op: 'sum',
+              },
+            ],
+          });
+        }
+        state.filters.setFilters([
+          {
+            op: (cols) => `${cols[0]} + ${cols[1]} > ${selection.start}`,
+            columns: ['ts', 'dur'],
+          },
+          {op: (cols) => `${cols[0]} < ${selection.end}`, columns: ['ts']},
+          {
+            op: (cols) => `${cols[0]} in (${trackIds.join(', ')})`,
+            columns: ['track_id'],
+          },
+        ]);
       }
+
+      return {
+        isLoading: state?.getData() === undefined,
+        content:
+          state &&
+          m(PivotTable, {
+            state: state,
+            extraRowButton: (node) =>
+              m(Button, {
+                icon: Icons.GoTo,
+                onclick: () => {
+                  extensions.addLegacySqlTableTab(trace, {
+                    table: assertExists(getSqlTableDescription('slice')),
+                    filters: [
+                      ...(state?.filters.get() ?? []),
+                      ...node.getFilters(),
+                    ],
+                  });
+                },
+              }),
+          }),
+      };
     },
   };
 }
