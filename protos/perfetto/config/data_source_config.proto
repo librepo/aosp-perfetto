@@ -219,7 +219,7 @@ message DataSourceConfig {
   // Data source name: gpu.renderstages
   optional GpuRenderStagesConfig gpu_renderstages_config = 133 [lazy = true];
 
-  // Data source name: org.chromium.histogram_samples
+  // Data source name: org.chromium.histogram_sample
   optional ChromiumHistogramSamplesConfig chromium_histogram_samples = 134
       [lazy = true];
 
