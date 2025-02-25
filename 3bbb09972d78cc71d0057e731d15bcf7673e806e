@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5790c7f_79693a21",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-25T18:21:57Z",
+      "side": 1,
+      "message": "The problem here is that mutable is a keyword in C/C++ so we cannot use this as a field name. Can we use something else?",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "850c25ac_c66a6c6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/android_track_event.proto",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  optional int32 is_mutable \u003d 6;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
