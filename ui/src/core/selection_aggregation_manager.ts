@@ -20,29 +20,35 @@ import {TrackDescriptor} from '../public/track';
 import {Dataset, UnionDataset} from '../trace_processor/dataset';
 import {Engine} from '../trace_processor/engine';
 import {NUM} from '../trace_processor/query_result';
+import {raf} from './raf_scheduler';
 
 export class SelectionAggregationManager {
+  private engine: Engine;
   private readonly limiter = new AsyncLimiter();
-  private _sorting?: Sorting;
+  private _aggregators = new Array<AreaSelectionAggregator>();
+  private _aggregatedData = new Map<string, AggregateData>();
+  private _sorting = new Map<string, Sorting>();
   private _currentArea: AreaSelection | undefined = undefined;
-  private _aggregatedData?: AggregateData;
 
-  constructor(
-    private readonly engine: Engine,
-    private readonly aggregator: AreaSelectionAggregator,
-  ) {}
+  constructor(engine: Engine) {
+    this.engine = engine;
+  }
 
-  get aggregatedData(): AggregateData | undefined {
-    return this._aggregatedData;
+  registerAggregator(aggr: AreaSelectionAggregator) {
+    this._aggregators.push(aggr);
   }
 
   aggregateArea(area: AreaSelection) {
     this.limiter.schedule(async () => {
       this._currentArea = area;
-      this._aggregatedData = undefined;
-
-      const data = await this.runAggregator(area);
-      this._aggregatedData = data;
+      this._aggregatedData.clear();
+      for (const aggr of this._aggregators) {
+        const data = await this.runAggregator(aggr, area);
+        if (data !== undefined) {
+          this._aggregatedData.set(aggr.id, data);
+        }
+      }
+      raf.scheduleFullRedraw();
     });
   }
 
@@ -52,32 +58,34 @@ export class SelectionAggregationManager {
     // with the aggregation being displayed anyways once the promise completes.
     this.limiter.schedule(async () => {
       this._currentArea = undefined;
-      this._aggregatedData = undefined;
-      this._sorting = undefined;
+      this._aggregatedData.clear();
+      this._sorting.clear();
+      raf.scheduleFullRedraw();
     });
   }
 
-  getSortingPrefs(): Sorting | undefined {
-    return this._sorting;
+  getSortingPrefs(aggregatorId: string): Sorting | undefined {
+    return this._sorting.get(aggregatorId);
   }
 
-  toggleSortingColumn(column: string) {
-    const sorting = this._sorting;
+  toggleSortingColumn(aggregatorId: string, column: string) {
+    const sorting = this._sorting.get(aggregatorId);
+
     if (sorting === undefined || sorting.column !== column) {
       // No sorting set for current column.
-      this._sorting = {
+      this._sorting.set(aggregatorId, {
         column,
         direction: 'DESC',
-      };
+      });
     } else if (sorting.direction === 'DESC') {
       // Toggle the direction if the column is currently sorted.
-      this._sorting = {
+      this._sorting.set(aggregatorId, {
         column,
         direction: 'ASC',
-      };
+      });
     } else {
       // If direction is currently 'ASC' toggle to no sorting.
-      this._sorting = undefined;
+      this._sorting.delete(aggregatorId);
     }
 
     // Re-run the aggregation.
@@ -86,10 +94,18 @@ export class SelectionAggregationManager {
     }
   }
 
+  get aggregators(): ReadonlyArray<AreaSelectionAggregator> {
+    return this._aggregators;
+  }
+
+  getAggregatedData(aggregatorId: string): AggregateData | undefined {
+    return this._aggregatedData.get(aggregatorId);
+  }
+
   private async runAggregator(
+    aggr: AreaSelectionAggregator,
     area: AreaSelection,
   ): Promise<AggregateData | undefined> {
-    const aggr = this.aggregator;
     const dataset = this.createDatasetForAggregator(aggr, area.tracks);
     const viewExists = await aggr.createAggregateView(
       this.engine,
@@ -103,7 +119,7 @@ export class SelectionAggregationManager {
 
     const defs = aggr.getColumnDefinitions();
     const colIds = defs.map((col) => col.columnId);
-    const sorting = this._sorting;
+    const sorting = this._sorting.get(aggr.id);
     let sortClause = `${aggr.getDefaultSorting().column} ${
       aggr.getDefaultSorting().direction
     }`;

@@ -17,8 +17,9 @@ import {assertUnreachable} from '../base/logging';
 import {Icons} from '../base/semantic_icons';
 import {Timestamp} from '../components/widgets/timestamp';
 import {TraceImpl} from '../core/trace_impl';
+import {DetailsPanel} from '../public/details_panel';
 import {Note, SpanNote} from '../public/note';
-import {NoteSelection} from '../public/selection';
+import {Selection} from '../public/selection';
 import {Button} from '../widgets/button';
 
 function getStartTimestamp(note: Note | SpanNote) {
@@ -33,16 +34,17 @@ function getStartTimestamp(note: Note | SpanNote) {
   }
 }
 
-interface NodeDetailsPanelAttrs {
-  readonly trace: TraceImpl;
-  readonly selection: NoteSelection;
-}
+export class NotesEditorTab implements DetailsPanel {
+  constructor(private trace: TraceImpl) {}
 
-export class NoteEditor implements m.ClassComponent<NodeDetailsPanelAttrs> {
-  view(vnode: m.CVnode<NodeDetailsPanelAttrs>) {
-    const {selection, trace} = vnode.attrs;
+  render(selection: Selection) {
+    if (selection.kind !== 'note') {
+      return undefined;
+    }
+
     const id = selection.id;
-    const note = trace.notes.getNote(id);
+
+    const note = this.trace.notes.getNote(id);
     if (note === undefined) {
       return m('.', `No Note with id ${id}`);
     }
@@ -70,7 +72,7 @@ export class NoteEditor implements m.ClassComponent<NodeDetailsPanelAttrs> {
           },
           onchange: (e: InputEvent) => {
             const newText = (e.target as HTMLInputElement).value;
-            trace.notes.changeNote(id, {text: newText});
+            this.trace.notes.changeNote(id, {text: newText});
           },
         }),
         m(
@@ -80,14 +82,14 @@ export class NoteEditor implements m.ClassComponent<NodeDetailsPanelAttrs> {
             value: note.color,
             onchange: (e: Event) => {
               const newColor = (e.target as HTMLInputElement).value;
-              trace.notes.changeNote(id, {color: newColor});
+              this.trace.notes.changeNote(id, {color: newColor});
             },
           }),
         ),
         m(Button, {
           label: 'Remove',
           icon: Icons.Delete,
-          onclick: () => trace.notes.removeNote(id),
+          onclick: () => this.trace.notes.removeNote(id),
         }),
       ),
     );
