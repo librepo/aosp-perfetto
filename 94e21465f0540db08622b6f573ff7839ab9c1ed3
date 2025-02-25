@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d25c4e_cb711f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-25T23:15:20Z",
+      "side": 1,
+      "message": "This is still WIP, because I may have to change the names of the target VM threads, for the trusty AVF context, in the query. However, it works fine on finding \u0027%vhost% and \u0027%vcpu%\u0027. Please review.",
+      "revId": "94e21465f0540db08622b6f573ff7839ab9c1ed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
