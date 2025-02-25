@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad76043_c2c9ab13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T15:22:17Z",
+      "side": 1,
+      "message": "I\u0027m not too married to the name `TrackFSM`. It\u0027s likely to be removed soon anyway so it really doesn\u0027t need to be perfect, I just needed to reuse the name `TrackRenderer` for something else.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "119680a6a920ea48dda55121ed674bbbd5ce6328",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd80c4d2_03cb868e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-25T15:22:17Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "119680a6a920ea48dda55121ed674bbbd5ce6328",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
