@@ -20,16 +20,71 @@ import {assertFalse} from '../base/logging';
 import {OmniboxMode} from '../core/omnibox_manager';
 import {AppImpl} from '../core/app_impl';
 import {TraceImpl, TraceImplAttrs} from '../core/trace_impl';
+import {Engine} from '../trace_processor/engine';
+import {Button} from '../widgets/button';
+import {TaskTracker} from '../base/task_tracker';
+import {EmptyState} from '../widgets/empty_state';
+import {exists} from '../base/utils';
 
-class Progress implements m.ClassComponent<TraceImplAttrs> {
-  view({attrs}: m.CVnode<TraceImplAttrs>): m.Children {
-    const engine = attrs.trace.engine;
+export interface TopbarAttrs {
+  omnibox: m.Children;
+  trace?: TraceImpl;
+}
+
+export class Topbar implements m.ClassComponent<TopbarAttrs> {
+  view({attrs}: m.Vnode<TopbarAttrs>) {
+    const {omnibox, trace} = attrs;
+    return m(
+      '.topbar',
+      {
+        class: AppImpl.instance.sidebar.visible ? '' : 'hide-sidebar',
+      },
+      omnibox,
+      trace && this.renderProgress(trace.engine),
+      trace && m(TraceErrorIcon, {trace: trace}),
+      trace &&
+        m(
+          Popup,
+          {
+            trigger: trace.taskTracker.hasPendingTasks()
+              ? m(Button, {icon: 'autorenew', loading: true})
+              : m(Button, {icon: 'check_circle'}),
+          },
+          this.renderPendingTasks(trace.taskTracker),
+        ),
+    );
+  }
+
+  private renderProgress(engine: Engine) {
     const isLoading =
       AppImpl.instance.isLoadingTrace ||
       engine.numRequestsPending > 0 ||
       taskTracker.hasPendingTasks();
-    const classes = classNames(isLoading && 'progress-anim');
-    return m('.progress', {class: classes});
+    return m('.progress', {
+      className: classNames(isLoading && 'progress-anim'),
+    });
+  }
+
+  private renderPendingTasks(tasks: TaskTracker) {
+    const pendingTasks = Array.from(tasks.tasks);
+    if (pendingTasks.length === 0) {
+      return m(EmptyState, {icon: 'inbox', title: 'No pending tasks'});
+    } else {
+      return m(
+        '.pf-task-tracker',
+        pendingTasks.map((t) =>
+          m(
+            '.pf-task-tracker__task',
+            t.message,
+            m(
+              'progress',
+              {value: t.progressPercent, max: '100'},
+              exists(t.progressPercent) && t.progressPercent + '%',
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
 
@@ -74,26 +129,6 @@ class TraceErrorIcon implements m.ClassComponent<TraceImplAttrs> {
           'announcement',
         ),
       ),
-    );
-  }
-}
-
-export interface TopbarAttrs {
-  omnibox: m.Children;
-  trace?: TraceImpl;
-}
-
-export class Topbar implements m.ClassComponent<TopbarAttrs> {
-  view({attrs}: m.Vnode<TopbarAttrs>) {
-    const {omnibox} = attrs;
-    return m(
-      '.topbar',
-      {
-        class: AppImpl.instance.sidebar.visible ? '' : 'hide-sidebar',
-      },
-      omnibox,
-      attrs.trace && m(Progress, {trace: attrs.trace}),
-      attrs.trace && m(TraceErrorIcon, {trace: attrs.trace}),
     );
   }
 }
