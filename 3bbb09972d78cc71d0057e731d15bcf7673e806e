@@ -64,6 +64,30 @@
       },
       "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cf000e_2c337cb1",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-25T18:42:07Z",
+      "side": 1,
+      "message": "This error happened when we rolled Perfetto into Chromium: https://chromium-review.googlesource.com/c/chromium/src/+/6300167\n\nI think the problem is that Perfetto does not actually build this proto at all: we just host it but it\u0027s only built by our embedders (Android, Chromium). If we landed this and you tried to build it in Android then I think you would see the same error.",
+      "parentUuid": "e78ab47f_8245049b",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "3bbb09972d78cc71d0057e731d15bcf7673e806e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
