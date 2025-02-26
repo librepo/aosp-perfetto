@@ -18,8 +18,9 @@
 #include <string.h>
 
 #include "perfetto/ext/base/file_utils.h"
-#include "src/trace_config_utils/pb_to_txt.h"
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
+#include "src/trace_processor/util/protozero_to_text.h"
 
 namespace {
 void PrintUsage(const char* argv0) {
@@ -54,7 +55,9 @@ int main(int argc, char** argv) {
   }
 
   if (strcmp(cmd, "txt_to_pb") == 0) {
-    base::StatusOr<std::vector<uint8_t>> res = TraceConfigTxtToPb(in_data);
+    base::StatusOr<std::vector<uint8_t>> res = protozero::TextToProto(
+        kConfigDescriptor.data(), kConfigDescriptor.size(),
+        ".perfetto.protos.TraceConfig", "-", in_data);
     if (!res.ok()) {
       printf("%s\n", res.status().c_message());
       return 1;
@@ -64,7 +67,14 @@ int main(int argc, char** argv) {
   }
 
   if (strcmp(cmd, "pb_to_txt") == 0) {
-    std::string txt = TraceConfigPbToTxt(in_data.data(), in_data.size());
+    std::string txt = trace_processor::protozero_to_text::ProtozeroToText(
+        kConfigDescriptor.data(), kConfigDescriptor.size(),
+        ".perfetto.protos.TraceConfig",
+        protozero::ConstBytes{static_cast<const uint8_t*>(
+                                  static_cast<const void*>(in_data.data())),
+                              in_data.size()},
+        trace_processor::protozero_to_text::kIncludeNewLines);
+    // std::string txt = TraceConfigPbToTxt(in_data.data(), in_data.size());
     printf("%s\n", txt.c_str());
     return 0;
   }

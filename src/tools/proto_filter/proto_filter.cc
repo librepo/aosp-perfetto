@@ -17,12 +17,12 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/scoped_file.h"
-#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/version.h"
 #include "protos/perfetto/config/trace_config.gen.h"
 #include "src/protozero/filtering/filter_util.h"
 #include "src/protozero/filtering/message_filter.h"
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
+#include "src/tools/proto_filter/config.descriptor.h"
 
 namespace perfetto {
 namespace proto_filter {
@@ -263,7 +263,9 @@ int Main(int argc, char** argv) {
       PERFETTO_ELOG("Could not open config file %s", config_in.c_str());
       return 1;
     }
-    auto res = TraceConfigTxtToPb(config_data, config_in);
+    auto res = protozero::TextToProto(
+        kConfigDescriptor.data(), kConfigDescriptor.size(),
+        ".perfetto.protos.TraceConfig", config_data, config_in);
     if (!res.ok()) {
       fprintf(stderr, "%s\n", res.status().c_message());
       return 1;
