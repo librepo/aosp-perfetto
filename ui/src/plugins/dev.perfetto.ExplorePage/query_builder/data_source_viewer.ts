@@ -40,7 +40,7 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
   private prevSqString?: string;
   private curSqString?: string;
 
-  private currentSql?: Query;
+  private currentQuery?: Query;
 
   view({attrs}: m.CVnode<DataSourceAttrs>) {
     function renderPickColumns(node: QueryNode): m.Child {
@@ -73,10 +73,10 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
         return m(TextParagraph, {text: `Error: ${this.queryResult.error}`});
       }
       return (
-        this.currentSql &&
+        this.currentQuery &&
         m(QueryTable, {
           trace: attrs.trace,
-          query: queryToRun(this.currentSql),
+          query: queryToRun(this.currentQuery),
           resp: this.queryResult,
           fillParent: false,
         })
@@ -101,26 +101,29 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
     const sq = attrs.queryNode.getStructuredQuery();
     if (sq === undefined) return;
 
-    this.curSqString = JSON.stringify(sq.toJSON(), null, 2);
+    this.curSqString = this.currentQuery?.textproto;
 
-    if (this.curSqString !== this.prevSqString) {
+    if (
+      this.currentQuery === undefined ||
+      this.curSqString !== this.prevSqString
+    ) {
       this.tableAsyncLimiter.schedule(async () => {
-        this.currentSql = await analyzeNode(
+        this.currentQuery = await analyzeNode(
           attrs.queryNode,
           attrs.trace.engine,
         );
-        if (this.currentSql === undefined) {
+        if (this.currentQuery === undefined) {
           return;
         }
         this.queryResult = await runQuery(
-          queryToRun(this.currentSql),
+          queryToRun(this.currentQuery),
           attrs.trace.engine,
         );
         this.prevSqString = this.curSqString;
       });
     }
 
-    if (this.currentSql === undefined) return;
+    if (this.currentQuery === undefined) return;
 
     return [
       m(
@@ -130,7 +133,7 @@ export class DataSourceViewer implements m.ClassComponent<DataSourceAttrs> {
         renderButtons(),
         this.showDataSourceInfoPanel === 0 &&
           m(TextParagraph, {
-            text: queryToRun(this.currentSql),
+            text: queryToRun(this.currentQuery),
             compressSpace: false,
           }),
         this.showDataSourceInfoPanel === 1 &&
@@ -171,6 +174,7 @@ function getStructuredQueries(
 
 export interface Query {
   sql: string;
+  textproto: string;
   modules: string[];
   preambles: string[];
 }
@@ -201,9 +205,13 @@ export async function analyzeNode(
   if (lastRes.sql === null || lastRes.sql === undefined) {
     return;
   }
+  if (!lastRes.textproto) {
+    throw Error('No textproto in structured query results');
+  }
 
   const sql: Query = {
     sql: lastRes.sql,
+    textproto: lastRes.textproto ?? '',
     modules: lastRes.modules ?? [],
     preambles: lastRes.preambles ?? [],
   };
