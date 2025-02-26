@@ -22,8 +22,9 @@
 #include <string>
 
 #include "perfetto/ext/base/string_utils.h"
-#include "src/trace_config_utils/pb_to_txt.h"
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/pb_txt_conv/pb_to_txt.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
 
 namespace {
 // The buffer used to exchange input and output arguments. We assume 16MB
@@ -34,15 +35,15 @@ char wasm_buf[16 * 1024 * 1024];
 extern "C" {
 
 // Returns the pointer to the buffer.
-void* EMSCRIPTEN_KEEPALIVE trace_config_utils_buf();
-void* trace_config_utils_buf() {
+void* EMSCRIPTEN_KEEPALIVE pb_txt_conv_buf();
+void* pb_txt_conv_buf() {
   return &wasm_buf;
 }
 
-// Returns the size of the buffer, so trace_config_utils_wasm.ts doesn't have
+// Returns the size of the buffer, so pb_txt_conv_wasm.ts doesn't have
 // to hardcode the 16MB.
-uint32_t EMSCRIPTEN_KEEPALIVE trace_config_utils_buf_size();
-uint32_t trace_config_utils_buf_size() {
+uint32_t EMSCRIPTEN_KEEPALIVE pb_txt_conv_buf_size();
+uint32_t pb_txt_conv_buf_size() {
   return static_cast<uint32_t>(sizeof(wasm_buf));
 }
 
@@ -59,13 +60,40 @@ uint32_t trace_config_pb_to_txt(uint32_t size) {
   return static_cast<uint32_t>(wsize);
 }
 
+uint32_t EMSCRIPTEN_KEEPALIVE structured_query_pb_to_txt(uint32_t size);
+
+uint32_t structured_query_pb_to_txt(uint32_t size) {
+  std::string txt = perfetto::StructuredQueryPbToTxt(wasm_buf, size);
+  size_t wsize = perfetto::base::SprintfTrunc(wasm_buf, sizeof(wasm_buf), "%s",
+                                              txt.c_str());
+  return static_cast<uint32_t>(wsize);
+}
+
 // Like the above, but converts a pbtxt into proto-encoded bytes.
 // Because this can fail (the C++ function returns a StatusOr) we write
 // a success/failure in the first byte to tell the diffrence.
 uint32_t EMSCRIPTEN_KEEPALIVE trace_config_txt_to_pb(uint32_t size);
 
 uint32_t trace_config_txt_to_pb(uint32_t size) {
-  auto res = perfetto::TraceConfigTxtToPb(std::string(wasm_buf, size));
+  auto res = protozero::TextToProto(
+      kConfigDescriptor.data(), kConfigDescriptor.size(),
+      ".perfetto.protos.TraceConfig", "-", std::string(wasm_buf, size));
+  if (!res.ok()) {
+    wasm_buf[0] = 0;
+    size_t wsize = perfetto::base::SprintfTrunc(
+        &wasm_buf[1], sizeof(wasm_buf) - 1, "%s", res.status().c_message());
+    return static_cast<uint32_t>(wsize);
+  }
+  const size_t resp_size = std::min(res->size(), sizeof(wasm_buf) - 1);
+  wasm_buf[0] = 1;
+  memcpy(&wasm_buf[1], res->data(), resp_size);
+  return static_cast<uint32_t>(resp_size);
+}
+
+uint32_t EMSCRIPTEN_KEEPALIVE structured_query_txt_to_pb(uint32_t size);
+
+uint32_t structured_query_txt_to_pb(uint32_t size) {
+  auto res = perfetto::StructuredQueryTxtToPb(std::string(wasm_buf, size));
   if (!res.ok()) {
     wasm_buf[0] = 0;
     size_t wsize = perfetto::base::SprintfTrunc(

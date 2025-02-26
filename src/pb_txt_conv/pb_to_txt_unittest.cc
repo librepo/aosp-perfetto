@@ -14,15 +14,19 @@
  * limitations under the License.
  */
 
-#include "src/trace_config_utils/pb_to_txt.h"
+#include "src/pb_txt_conv/pb_to_txt.h"
 
+#include "perfetto/base/compiler.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "protos/perfetto/perfetto_sql/structured_query.pbzero.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {
 
 using protos::gen::TraceConfig;
+using protos::pbzero::PerfettoSqlStructuredQuery;
 
 TEST(PbToTxtTest, EmptyTraceConfig) {
   TraceConfig tc;
@@ -51,6 +55,26 @@ duration_ms: 1234
 write_into_file: true
 trace_uuid_msb: 1234567890124
 trace_uuid_lsb: 9223372036854775807)");
+}
+
+TEST(PbToTxtTest, EmptyStructuredQuery) {
+  protozero::HeapBuffered<PerfettoSqlStructuredQuery> x;
+  std::vector<uint8_t> data = x.SerializeAsArray();
+  std::string txt = StructuredQueryPbToTxt(data.data(), data.size());
+  EXPECT_EQ(txt, "");
+}
+
+TEST(PbToTxtTest, ValidStructuredQuery) {
+  protozero::HeapBuffered<PerfettoSqlStructuredQuery> x;
+  x->set_id("cheese");
+  x->add_select_columns()->set_column_name("foo");
+
+  std::vector<uint8_t> data = x.SerializeAsArray();
+  std::string txt = StructuredQueryPbToTxt(data.data(), data.size());
+  EXPECT_EQ(txt, R"(id: "cheese"
+select_columns {
+  column_name: "foo"
+})");
 }
 
 }  // namespace

@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../gn/perfetto.gni")
+import("../../gn/perfetto_cc_proto_descriptor.gni")
 import("../../gn/proto_library.gni")
 import("../../gn/test.gni")
 
@@ -40,6 +41,11 @@ executable("trigger_perfetto") {
   sources = [ "trigger_perfetto_main.cc" ]
 }
 
+perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
+  descriptor_name = "config.descriptor"
+  descriptor_target = "../../protos/perfetto/config:descriptor"
+}
+
 # Contains all the implementation but not the main() entry point. This target
 # is shared both by the executable and tests.
 source_set("perfetto_cmd") {
@@ -49,6 +55,7 @@ source_set("perfetto_cmd") {
   ]
   deps = [
     ":bugreport_path",
+    ":gen_cc_config_descriptor",
     ":trigger_producer",
     "../../gn:default_deps",
     "../../protos/perfetto/common:cpp",
@@ -59,7 +66,7 @@ source_set("perfetto_cmd") {
     "../base",
     "../base:version",
     "../protozero",
-    "../trace_config_utils:txt_to_pb",
+    "../protozero/text_to_proto",
     "../tracing/ipc/consumer",
   ]
   sources = [

@@ -18,8 +18,9 @@
 #include <string.h>
 
 #include "perfetto/ext/base/file_utils.h"
-#include "src/trace_config_utils/pb_to_txt.h"
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/pb_txt_conv/pb_to_txt.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
 
 namespace {
 void PrintUsage(const char* argv0) {
@@ -54,7 +55,9 @@ int main(int argc, char** argv) {
   }
 
   if (strcmp(cmd, "txt_to_pb") == 0) {
-    base::StatusOr<std::vector<uint8_t>> res = TraceConfigTxtToPb(in_data);
+    base::StatusOr<std::vector<uint8_t>> res = protozero::TextToProto(
+        kConfigDescriptor.data(), kConfigDescriptor.size(),
+        ".perfetto.protos.TraceConfig", "-", in_data);
     if (!res.ok()) {
       printf("%s\n", res.status().c_message());
       return 1;

@@ -17,23 +17,10 @@ import("../../gn/perfetto_cc_proto_descriptor.gni")
 import("../../gn/test.gni")
 import("../../gn/wasm.gni")
 
-source_set("txt_to_pb") {
-  deps = [
-    ":gen_cc_config_descriptor",
-    "../../gn:default_deps",
-    "../base",
-    "../protozero",
-    "../protozero/text_to_proto",
-  ]
-  sources = [
-    "txt_to_pb.cc",
-    "txt_to_pb.h",
-  ]
-}
-
 source_set("pb_to_txt") {
   deps = [
     ":gen_cc_config_descriptor",
+    ":gen_cc_structured_query_descriptor",
     "../../gn:default_deps",
     "../base",
     "../protozero",
@@ -46,22 +33,28 @@ source_set("pb_to_txt") {
   ]
 }
 
-source_set("main") {
-  deps = [
-    ":pb_to_txt",
-    ":txt_to_pb",
-    "../../gn:default_deps",
-    "../../include/perfetto/ext/base:base",
-  ]
-  sources = [ "main.cc" ]
-}
-
 perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
   descriptor_name = "config.descriptor"
   descriptor_target = "../../protos/perfetto/config:descriptor"
 }
 
-executable("trace_config_utils") {
+perfetto_cc_proto_descriptor("gen_cc_structured_query_descriptor") {
+  descriptor_name = "perfettosql.descriptor"
+  descriptor_target = "../../protos/perfetto/perfetto_sql:descriptor"
+}
+
+source_set("main") {
+  deps = [
+    ":gen_cc_config_descriptor",
+    ":pb_to_txt",
+    "../../gn:default_deps",
+    "../../include/perfetto/ext/base:base",
+    "../protozero/text_to_proto",
+  ]
+  sources = [ "main.cc" ]
+}
+
+executable("pb_txt_conv") {
   testonly = true
   deps = [
     ":main",
@@ -70,14 +63,15 @@ executable("trace_config_utils") {
 }
 
 if (enable_perfetto_ui) {
-  wasm_lib("trace_config_utils_wasm") {
-    name = "trace_config_utils"
+  wasm_lib("pb_txt_conv_wasm") {
+    name = "pb_txt_conv"
     sources = [ "wasm.cc" ]
     deps = [
+      ":gen_cc_config_descriptor",
       ":pb_to_txt",
-      ":txt_to_pb",
       "../../gn:default_deps",
       "../../include/perfetto/ext/base:base",
+      "../protozero/text_to_proto",
     ]
   }
 }
@@ -85,14 +79,18 @@ if (enable_perfetto_ui) {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
+    ":gen_cc_config_descriptor",
+    ":gen_cc_structured_query_descriptor",
     ":pb_to_txt",
-    ":txt_to_pb",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
     "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/ftrace:cpp",
+    "../../protos/perfetto/perfetto_sql:zero",
     "../../protos/perfetto/trace:cpp",
+    "../../src/protozero:protozero",
     "../base",
+    "../protozero/text_to_proto",
   ]
   sources = [
     "pb_to_txt_unittest.cc",
