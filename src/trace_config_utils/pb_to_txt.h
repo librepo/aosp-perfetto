@@ -24,5 +24,7 @@ namespace perfetto {
 
 std::string TraceConfigPbToTxt(const void* data, size_t size);
 
-}
+std::string StructuredQueryPbToTxt(const void* data, size_t size);
+
+}  // namespace perfetto
 #endif  // SRC_TRACE_CONFIG_UTILS_PB_TO_TXT_H_

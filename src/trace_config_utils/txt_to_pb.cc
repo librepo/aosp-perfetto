@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/status_or.h"
 #include "src/protozero/text_to_proto/text_to_proto.h"
 #include "src/trace_config_utils/config.descriptor.h"
+#include "src/trace_config_utils/perfettosql.descriptor.h"
 
 namespace perfetto {
 namespace {
@@ -36,6 +37,14 @@ base::StatusOr<std::vector<uint8_t>> TraceConfigTxtToPb(
   return protozero::TextToProto(kConfigDescriptor.data(),
                                 kConfigDescriptor.size(), kConfigProtoName,
                                 file_name, input);
+}
+
+base::StatusOr<std::vector<uint8_t>> StructuredQueryTxtToPb(
+    const std::string& input,
+    const std::string& file_name) {
+  return protozero::TextToProto(
+      kPerfettosqlDescriptor.data(), kPerfettosqlDescriptor.size(),
+      ".perfetto.protos.PerfettoSqlStructuredQuery", file_name, input);
 }
 
 }  // namespace perfetto

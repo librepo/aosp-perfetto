@@ -298,6 +298,7 @@ perfetto_cc_binary(
         ":src_base_base",
         ":src_base_version",
         ":src_trace_config_utils_gen_cc_config_descriptor",
+        ":src_trace_config_utils_gen_cc_structured_query_descriptor",
     ] + PERFETTO_CONFIG.deps.protobuf_full,
 )
 
@@ -1610,6 +1611,17 @@ perfetto_cc_proto_descriptor(
     ],
     outs = [
         "src/trace_config_utils/config.descriptor.h",
+    ],
+)
+
+# GN target: //src/trace_config_utils:gen_cc_structured_query_descriptor
+perfetto_cc_proto_descriptor(
+    name = "src_trace_config_utils_gen_cc_structured_query_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_descriptor",
+    ],
+    outs = [
+        "src/trace_config_utils/perfettosql.descriptor.h",
     ],
 )
 
@@ -5609,6 +5621,17 @@ perfetto_proto_library(
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
+# GN target: //protos/perfetto/perfetto_sql:descriptor
+perfetto_proto_descriptor(
+    name = "protos_perfetto_perfetto_sql_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_protos",
+    ],
+    outs = [
+        "protos_perfetto_perfetto_sql_descriptor.bin",
+    ],
+)
+
 # GN target: //protos/perfetto/perfetto_sql:source_set
 perfetto_proto_library(
     name = "protos_perfetto_perfetto_sql_protos",
@@ -6901,6 +6924,7 @@ perfetto_cc_binary(
         ":src_base_version",
         ":src_perfetto_cmd_protos_cpp",
         ":src_trace_config_utils_gen_cc_config_descriptor",
+        ":src_trace_config_utils_gen_cc_structured_query_descriptor",
     ],
 )
 
