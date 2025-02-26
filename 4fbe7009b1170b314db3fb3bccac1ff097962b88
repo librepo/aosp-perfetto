@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6656dd_d6727b72",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "You can remove the type here as it obvious from the constructor call",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86be98c0_3ada6cb5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "    const inputManager \u003d new InputManager();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74c0252_5025a201",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "Please put the word \u0027utid\u0027 somwhere in this variable",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd5906e_dc2ab44f",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "Would you mind formatting the query like in the suggestion? Its quite difficult to read as-is.\n\nAlso if you\u0027ve already chosen what utid you want, there\u0027s no need to filter by name. You can omit the join and the where clause `where thread_name like \u0027%vhost%\u0027 or thread_name like \u0027%vcpu%\u0027` and just filter on `utid \u003d \u0027${targetId}\u0027`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27ea5c57_072578f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "      SELECT\n        sched.id AS id,\n        ts,\n        dur,\n        cpu,\n        priority,\n        name,\n        utid,\n        thread.name AS thread_name,\n        cpu AS depth\n      FROM sched\n      JOIN thread\n        USING (utid)\n      WHERE\n        utid \u003d \u0027${targetId}\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1d43ff_c8670c26",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "I would just make this entire class a single async function (maybe with some helper functions for alertNoHits and isValidId). It\u0027s confusing that one needs to call initializeAvailableTargets before calling findValidTargets.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39397794_861b0166",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "You can lose this type as the type is obvious from the assignment",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5e77630_1a3006ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "  availableTargets \u003d new Map\u003cnumber, string\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c896bb39_1b3fee4f",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "These should all be `private readonly`",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88551d7f_b5c48327",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "  maxAttempts \u003d 3;\n  defaultValue \u003d 0;\n  availableTargets \u003d new Map\u003cnumber, string\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bbfcd5_4030309f",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "Please can you format this query",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4be72335_336dfbd5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    SELECT\n        sched.id AS id,\n        utid AS thread_id,\n        thread.name AS thread_name\n    FROM sched\n    JOIN thread USING (utid)\n    WHERE thread_name LIKE \u0027%vhost%\u0027 OR thread_name LIKE \u0027%vcpu%\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130deb6e_d07ace67",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "I\u0027d suggest a better name for this function might be `promptUserForThreadId`. `getUserInput` is rather vague",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e566066_63a23a72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  async promptUserForThreadId(): Promise\u003cnumber\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd26d2c_bf21809a",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "Why do we count and limit attempts?",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca63eb38_3cd74913",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-26T11:30:50Z",
+      "side": 1,
+      "message": "Prompting the user on startup is very unorthodox. I don\u0027t want to comment on how you want users to use your plugin, but if you leave this in we will not add it to the default plugins list (assuming that\u0027s your goal).\n\nI would suggest maybe using a command if you want the user to answer questions about what types of tracks they want to add, or just add all the possible tracks",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
