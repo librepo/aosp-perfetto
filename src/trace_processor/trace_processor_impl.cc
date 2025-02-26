@@ -118,6 +118,7 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_info.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.h"
 #include "src/trace_processor/perfetto_sql/stdlib/stdlib.h"
+#include "src/trace_processor/perfettosql.descriptor.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_aggregate_function.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
 #include "src/trace_processor/sqlite/sql_source.h"
@@ -661,6 +662,13 @@ base::Status TraceProcessorImpl::AnalyzeStructuredQueries(
   for (const auto& sq : sqs) {
     AnalyzedStructuredQuery newAnalyzedSq;
     ASSIGN_OR_RETURN(newAnalyzedSq.sql, sqg.Generate(sq.ptr, sq.size));
+    newAnalyzedSq.textproto =
+        perfetto::trace_processor::protozero_to_text::ProtozeroToText(
+            perfetto::kPerfettosqlDescriptor.data(),
+            perfetto::kPerfettosqlDescriptor.size(),
+            ".perfetto.protos.PerfettoSqlStructuredQuery",
+            protozero::ConstBytes{sq.ptr, sq.size},
+            perfetto::trace_processor::protozero_to_text::kIncludeNewLines);
     newAnalyzedSq.modules = sqg.ComputeReferencedModules();
     newAnalyzedSq.preambles = sqg.ComputePreambles();
     sqg.AddSharedQuery(sq.ptr, sq.size);

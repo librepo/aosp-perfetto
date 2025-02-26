@@ -502,6 +502,7 @@ perfetto_cc_library(
                ":src_base_clock_snapshots",
                ":src_base_version",
                ":src_trace_processor_containers_containers",
+               ":src_trace_processor_gen_cc_perfetto_sql_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_android_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_statsd_atoms_descriptor",
@@ -3855,6 +3856,17 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor:gen_cc_perfetto_sql_descriptor
+perfetto_cc_proto_descriptor(
+    name = "src_trace_processor_gen_cc_perfetto_sql_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_descriptor",
+    ],
+    outs = [
+        "src/trace_processor/perfettosql.descriptor.h",
+    ],
+)
+
 # GN target: //src/trace_processor:lib
 perfetto_filegroup(
     name = "src_trace_processor_lib",
@@ -5609,6 +5621,17 @@ perfetto_proto_library(
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
+# GN target: //protos/perfetto/perfetto_sql:descriptor
+perfetto_proto_descriptor(
+    name = "protos_perfetto_perfetto_sql_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_protos",
+    ],
+    outs = [
+        "protos_perfetto_perfetto_sql_descriptor.bin",
+    ],
+)
+
 # GN target: //protos/perfetto/perfetto_sql:source_set
 perfetto_proto_library(
     name = "protos_perfetto_perfetto_sql_protos",
@@ -7083,6 +7106,7 @@ perfetto_cc_library(
                ":src_base_base",
                ":src_base_clock_snapshots",
                ":src_trace_processor_containers_containers",
+               ":src_trace_processor_gen_cc_perfetto_sql_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_android_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_statsd_atoms_descriptor",
@@ -7294,6 +7318,7 @@ perfetto_cc_binary(
                ":src_base_http_http",
                ":src_base_version",
                ":src_trace_processor_containers_containers",
+               ":src_trace_processor_gen_cc_perfetto_sql_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_android_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_statsd_atoms_descriptor",
@@ -7505,6 +7530,7 @@ perfetto_cc_binary(
                ":src_base_clock_snapshots",
                ":src_base_version",
                ":src_trace_processor_containers_containers",
+               ":src_trace_processor_gen_cc_perfetto_sql_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_android_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_proto_gen_cc_statsd_atoms_descriptor",
