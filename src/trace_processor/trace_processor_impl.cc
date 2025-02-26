@@ -634,12 +634,12 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule module) {
 // |  Trace-based metrics (v2) related functionality starts here   |
 // =================================================================
 
-base::Status TraceProcessorImpl::ComputeV2Metrics(
+base::Status TraceProcessorImpl::Summarize(
+    const TraceSummaryComputationSpec& computation,
     const std::vector<TraceSummarySpecBytes>& specs,
     std::vector<uint8_t>* output,
-    TraceSummaryOutputFormat format,
-    const std::vector<std::string>& metric_ids) {
-  return summary::ComputeV2Metrics(this, specs, output, format, metric_ids);
+    const TraceSummaryOutputSpec& output_spec) {
+  return summary::Summarize(this, computation, specs, output, output_spec);
 }
 
 // =================================================================
@@ -663,7 +663,7 @@ base::Status TraceProcessorImpl::AnalyzeStructuredQueries(
     ASSIGN_OR_RETURN(newAnalyzedSq.sql, sqg.Generate(sq.ptr, sq.size));
     newAnalyzedSq.modules = sqg.ComputeReferencedModules();
     newAnalyzedSq.preambles = sqg.ComputePreambles();
-    sqg.AddSharedQuery(sq.ptr, sq.size);
+    sqg.AddQuery(sq.ptr, sq.size);
     output->push_back(newAnalyzedSq);
   }
   return base::OkStatus();
