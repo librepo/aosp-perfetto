@@ -18,7 +18,6 @@
 #define SRC_TRACE_PROCESSOR_SUMMARY_SUMMARY_H_
 
 #include <cstdint>
-#include <string>
 #include <vector>
 
 #include "perfetto/base/status.h"
@@ -31,11 +30,11 @@ namespace perfetto::trace_processor::summary {
 //
 // See the documentation on TraceProcessor: this is just a 1:1 implementation of
 // that API.
-base::Status ComputeV2Metrics(TraceProcessor* processor,
-                              const std::vector<TraceSummarySpecBytes>& specs,
-                              std::vector<uint8_t>* output,
-                              TraceSummaryOutputFormat,
-                              const std::vector<std::string>& metric_ids);
+base::Status Summarize(TraceProcessor* processor,
+                       const TraceSummaryComputationSpec& computation,
+                       const std::vector<TraceSummarySpecBytes>& specs,
+                       std::vector<uint8_t>* output,
+                       const TraceSummaryOutputSpec& output_spec);
 
 }  // namespace perfetto::trace_processor::summary
 
