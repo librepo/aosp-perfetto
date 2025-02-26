@@ -269,6 +269,7 @@ perfetto_cc_binary(
         ":include_perfetto_base_base",
         ":include_perfetto_public_abi_base",
         ":include_perfetto_public_base",
+        ":src_pb_txt_conv_txt_to_pb",
         ":src_protozero_filtering_bytecode_common",
         ":src_protozero_filtering_bytecode_generator",
         ":src_protozero_filtering_bytecode_parser",
@@ -276,7 +277,6 @@ perfetto_cc_binary(
         ":src_protozero_filtering_message_filter",
         ":src_protozero_filtering_string_filter",
         ":src_protozero_text_to_proto_text_to_proto",
-        ":src_trace_config_utils_txt_to_pb",
         "src/tools/proto_filter/proto_filter.cc",
     ],
     deps = [
@@ -297,7 +297,8 @@ perfetto_cc_binary(
         ":protozero",
         ":src_base_base",
         ":src_base_version",
-        ":src_trace_config_utils_gen_cc_config_descriptor",
+        ":src_pb_txt_conv_gen_cc_config_descriptor",
+        ":src_pb_txt_conv_gen_cc_structured_query_descriptor",
     ] + PERFETTO_CONFIG.deps.protobuf_full,
 )
 
@@ -1435,6 +1436,37 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/pb_txt_conv:gen_cc_config_descriptor
+perfetto_cc_proto_descriptor(
+    name = "src_pb_txt_conv_gen_cc_config_descriptor",
+    deps = [
+        ":protos_perfetto_config_descriptor",
+    ],
+    outs = [
+        "src/pb_txt_conv/config.descriptor.h",
+    ],
+)
+
+# GN target: //src/pb_txt_conv:gen_cc_structured_query_descriptor
+perfetto_cc_proto_descriptor(
+    name = "src_pb_txt_conv_gen_cc_structured_query_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_descriptor",
+    ],
+    outs = [
+        "src/pb_txt_conv/perfettosql.descriptor.h",
+    ],
+)
+
+# GN target: //src/pb_txt_conv:txt_to_pb
+perfetto_filegroup(
+    name = "src_pb_txt_conv_txt_to_pb",
+    srcs = [
+        "src/pb_txt_conv/txt_to_pb.cc",
+        "src/pb_txt_conv/txt_to_pb.h",
+    ],
+)
+
 # GN target: //src/perfetto_cmd:bugreport_path
 perfetto_filegroup(
     name = "src_perfetto_cmd_bugreport_path",
@@ -1599,26 +1631,6 @@ perfetto_filegroup(
         "src/shared_lib/thread_utils.cc",
         "src/shared_lib/tracing_session.cc",
         "src/shared_lib/track_event.cc",
-    ],
-)
-
-# GN target: //src/trace_config_utils:gen_cc_config_descriptor
-perfetto_cc_proto_descriptor(
-    name = "src_trace_config_utils_gen_cc_config_descriptor",
-    deps = [
-        ":protos_perfetto_config_descriptor",
-    ],
-    outs = [
-        "src/trace_config_utils/config.descriptor.h",
-    ],
-)
-
-# GN target: //src/trace_config_utils:txt_to_pb
-perfetto_filegroup(
-    name = "src_trace_config_utils_txt_to_pb",
-    srcs = [
-        "src/trace_config_utils/txt_to_pb.cc",
-        "src/trace_config_utils/txt_to_pb.h",
     ],
 )
 
@@ -5609,6 +5621,17 @@ perfetto_proto_library(
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
+# GN target: //protos/perfetto/perfetto_sql:descriptor
+perfetto_proto_descriptor(
+    name = "protos_perfetto_perfetto_sql_descriptor",
+    deps = [
+        ":protos_perfetto_perfetto_sql_protos",
+    ],
+    outs = [
+        "protos_perfetto_perfetto_sql_descriptor.bin",
+    ],
+)
+
 # GN target: //protos/perfetto/perfetto_sql:source_set
 perfetto_proto_library(
     name = "protos_perfetto_perfetto_sql_protos",
@@ -6827,11 +6850,11 @@ perfetto_cc_binary(
         ":include_perfetto_tracing_tracing",
         ":src_android_stats_android_stats",
         ":src_android_stats_perfetto_atoms",
+        ":src_pb_txt_conv_txt_to_pb",
         ":src_perfetto_cmd_bugreport_path",
         ":src_perfetto_cmd_perfetto_cmd",
         ":src_perfetto_cmd_trigger_producer",
         ":src_protozero_text_to_proto_text_to_proto",
-        ":src_trace_config_utils_txt_to_pb",
         ":src_tracing_common",
         ":src_tracing_core_core",
         ":src_tracing_ipc_common",
@@ -6899,8 +6922,9 @@ perfetto_cc_binary(
         ":protozero",
         ":src_base_base",
         ":src_base_version",
+        ":src_pb_txt_conv_gen_cc_config_descriptor",
+        ":src_pb_txt_conv_gen_cc_structured_query_descriptor",
         ":src_perfetto_cmd_protos_cpp",
-        ":src_trace_config_utils_gen_cc_config_descriptor",
     ],
 )
 

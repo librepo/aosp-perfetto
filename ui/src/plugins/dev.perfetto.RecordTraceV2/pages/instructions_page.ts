@@ -15,10 +15,10 @@
 import m from 'mithril';
 import {RecordingManager} from '../recording_manager';
 import {copyToClipboard} from '../../../base/clipboard';
-import {traceConfigToTxt} from '../config/trace_config_utils_wasm';
 import protos from '../../../protos';
 import {RecordSubpage} from '../config/config_interfaces';
 import {Anchor} from '../../../widgets/anchor';
+import {traceConfigToTxt} from '../config/trace_config_utils_wasm';
 
 export function instructionsPage(recMgr: RecordingManager): RecordSubpage {
   return {

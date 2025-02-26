@@ -13,23 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "src/trace_config_utils/pb_to_txt.h"
+#include "src/pb_txt_conv/pb_to_txt.h"
 
 #include <string>
 
-#include "src/trace_config_utils/config.descriptor.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/pb_txt_conv/perfettosql.descriptor.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/protozero_to_text.h"
 
 namespace perfetto {
 
 std::string TraceConfigPbToTxt(const void* data, size_t size) {
-  trace_processor::DescriptorPool pool;
-  pool.AddFromFileDescriptorSet(kConfigDescriptor.data(),
-                                kConfigDescriptor.size());
-
   return trace_processor::protozero_to_text::ProtozeroToText(
-      pool, ".perfetto.protos.TraceConfig",
+      kConfigDescriptor.data(), kConfigDescriptor.size(),
+      ".perfetto.protos.TraceConfig",
+      protozero::ConstBytes{static_cast<const uint8_t*>(data), size},
+      trace_processor::protozero_to_text::kIncludeNewLines);
+}
+
+std::string StructuredQueryPbToTxt(const void* data, size_t size) {
+  return trace_processor::protozero_to_text::ProtozeroToText(
+      kPerfettosqlDescriptor.data(), kPerfettosqlDescriptor.size(),
+      ".perfetto.protos.PerfettoSqlStructuredQuery",
       protozero::ConstBytes{static_cast<const uint8_t*>(data), size},
       trace_processor::protozero_to_text::kIncludeNewLines);
 }
