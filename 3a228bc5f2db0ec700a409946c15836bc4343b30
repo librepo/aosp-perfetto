@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62be941f_f52a0871",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-26T08:50:42Z",
+      "side": 1,
+      "message": "No reason this is optional. Updated to be non-optional (default to 0 so we only need to set it when it\u0027s value is non-zero).",
+      "parentUuid": "83573ef6_8c5e9130",
+      "range": {
+        "startLine": 147,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee36ab2e_0908cc99",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-02-25T17:53:58Z",
       "side": 1,
       "message": "Should check for is_idle \u003d 0 or NULL?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "3a228bc5f2db0ec700a409946c15836bc4343b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0722568f_29e79f59",
+        "filename": "ui/src/plugins/dev.perfetto.CpuProfile/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-02-26T08:50:42Z",
+      "side": 1,
+      "message": "Update: is_idle is now non-optional and will always be 0 or 1. This is updated to `not is_idle`",
+      "parentUuid": "ee36ab2e_0908cc99",
       "range": {
         "startLine": 48,
         "startChar": 12,
