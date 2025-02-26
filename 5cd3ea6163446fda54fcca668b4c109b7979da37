@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e6c1db_5a8f226e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-26T22:34:51Z",
+      "side": 1,
+      "message": "Waiting for changes as discussed offline",
+      "revId": "5cd3ea6163446fda54fcca668b4c109b7979da37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
