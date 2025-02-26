@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0170dd9_92d4d9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-02-26T06:22:29Z",
+      "side": 1,
+      "message": "Needs one more patch on SELinux policy (follow up CL)",
+      "revId": "81380e787fcd9ba8768c1cf8008cf297da5b8169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
