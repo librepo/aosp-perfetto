@@ -59,6 +59,15 @@ uint32_t trace_config_pb_to_txt(uint32_t size) {
   return static_cast<uint32_t>(wsize);
 }
 
+uint32_t EMSCRIPTEN_KEEPALIVE structured_query_pb_to_txt(uint32_t size);
+
+uint32_t structured_query_pb_to_txt(uint32_t size) {
+  std::string txt = perfetto::StructuredQueryPbToTxt(wasm_buf, size);
+  size_t wsize = perfetto::base::SprintfTrunc(wasm_buf, sizeof(wasm_buf), "%s",
+                                              txt.c_str());
+  return static_cast<uint32_t>(wsize);
+}
+
 // Like the above, but converts a pbtxt into proto-encoded bytes.
 // Because this can fail (the C++ function returns a StatusOr) we write
 // a success/failure in the first byte to tell the diffrence.
@@ -66,6 +75,22 @@ uint32_t EMSCRIPTEN_KEEPALIVE trace_config_txt_to_pb(uint32_t size);
 
 uint32_t trace_config_txt_to_pb(uint32_t size) {
   auto res = perfetto::TraceConfigTxtToPb(std::string(wasm_buf, size));
+  if (!res.ok()) {
+    wasm_buf[0] = 0;
+    size_t wsize = perfetto::base::SprintfTrunc(
+        &wasm_buf[1], sizeof(wasm_buf) - 1, "%s", res.status().c_message());
+    return static_cast<uint32_t>(wsize);
+  }
+  const size_t resp_size = std::min(res->size(), sizeof(wasm_buf) - 1);
+  wasm_buf[0] = 1;
+  memcpy(&wasm_buf[1], res->data(), resp_size);
+  return static_cast<uint32_t>(resp_size);
+}
+
+uint32_t EMSCRIPTEN_KEEPALIVE structured_query_txt_to_pb(uint32_t size);
+
+uint32_t structured_query_txt_to_pb(uint32_t size) {
+  auto res = perfetto::StructuredQueryTxtToPb(std::string(wasm_buf, size));
   if (!res.ok()) {
     wasm_buf[0] = 0;
     size_t wsize = perfetto::base::SprintfTrunc(

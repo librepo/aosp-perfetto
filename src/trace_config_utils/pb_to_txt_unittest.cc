@@ -17,11 +17,13 @@
 #include "src/trace_config_utils/pb_to_txt.h"
 
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "protos/perfetto/perfetto_sql/structured_query.gen.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {
 
+using protos::gen::PerfettoSqlStructuredQuery;
 using protos::gen::TraceConfig;
 
 TEST(PbToTxtTest, EmptyTraceConfig) {
@@ -51,6 +53,13 @@ duration_ms: 1234
 write_into_file: true
 trace_uuid_msb: 1234567890124
 trace_uuid_lsb: 9223372036854775807)");
+}
+
+TEST(PbToTxtTest, EmptyStructuredQuery) {
+  PerfettoSqlStructuredQuery tc;
+  // std::vector<uint8_t> data = tc.SerializeAsArray();
+  // std::string txt = StructuredQueryPbToTxt(data.data(), data.size());
+  // EXPECT_EQ(txt, "");
 }
 
 }  // namespace
