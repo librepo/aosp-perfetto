@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_CONFIG_UTILS_PB_TO_TXT_H_
-#define SRC_TRACE_CONFIG_UTILS_PB_TO_TXT_H_
+#ifndef SRC_PB_TXT_CONV_PB_TO_TXT_H_
+#define SRC_PB_TXT_CONV_PB_TO_TXT_H_
 
 #include <stddef.h>
 #include <string>
@@ -24,5 +24,7 @@ namespace perfetto {
 
 std::string TraceConfigPbToTxt(const void* data, size_t size);
 
-}
-#endif  // SRC_TRACE_CONFIG_UTILS_PB_TO_TXT_H_
+std::string StructuredQueryPbToTxt(const void* data, size_t size);
+
+}  // namespace perfetto
+#endif  // SRC_PB_TXT_CONV_PB_TO_TXT_H_

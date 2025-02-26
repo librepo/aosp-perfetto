@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_CONFIG_UTILS_TXT_TO_PB_H_
-#define SRC_TRACE_CONFIG_UTILS_TXT_TO_PB_H_
+#ifndef SRC_PB_TXT_CONV_TXT_TO_PB_H_
+#define SRC_PB_TXT_CONV_TXT_TO_PB_H_
 
 #include "perfetto/ext/base/status_or.h"
 
@@ -30,6 +30,10 @@ base::StatusOr<std::vector<uint8_t>> TraceConfigTxtToPb(
     const std::string& input,
     const std::string& file_name = "-");
 
+base::StatusOr<std::vector<uint8_t>> StructuredQueryTxtToPb(
+    const std::string& input,
+    const std::string& file_name = "-");
+
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_CONFIG_UTILS_TXT_TO_PB_H_
+#endif  // SRC_PB_TXT_CONV_TXT_TO_PB_H_

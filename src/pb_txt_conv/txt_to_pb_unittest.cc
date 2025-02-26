@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/pb_txt_conv/txt_to_pb.h"
 
 #include <memory>
 #include <string>
@@ -531,6 +531,19 @@ TEST(TxtToPbTest, UnknownNested) {
   EXPECT_FALSE(res.ok());
   EXPECT_THAT(res.status().message(), HasSubstr("No field named \"foo\" in "
                                                 "proto TraceConfig"));
+}
+
+TEST(TxtToPbTest, SqEmpty) {
+  auto res = StructuredQueryTxtToPb("");
+  EXPECT_TRUE(res.ok());
+}
+
+TEST(TxtToPbTest, StructuredQuery) {
+  auto res = StructuredQueryTxtToPb(R"(id: "cheese"
+select_columns {
+  column_name: "foo"
+})");
+  EXPECT_TRUE(res.ok());
 }
 
 // TODO(hjd): Add these tests.

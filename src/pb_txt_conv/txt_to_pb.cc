@@ -14,15 +14,16 @@
  * limitations under the License.
  */
 
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/pb_txt_conv/txt_to_pb.h"
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
 #include "perfetto/ext/base/status_or.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/pb_txt_conv/perfettosql.descriptor.h"
 #include "src/protozero/text_to_proto/text_to_proto.h"
-#include "src/trace_config_utils/config.descriptor.h"
 
 namespace perfetto {
 namespace {
@@ -36,6 +37,14 @@ base::StatusOr<std::vector<uint8_t>> TraceConfigTxtToPb(
   return protozero::TextToProto(kConfigDescriptor.data(),
                                 kConfigDescriptor.size(), kConfigProtoName,
                                 file_name, input);
+}
+
+base::StatusOr<std::vector<uint8_t>> StructuredQueryTxtToPb(
+    const std::string& input,
+    const std::string& file_name) {
+  return protozero::TextToProto(
+      kPerfettosqlDescriptor.data(), kPerfettosqlDescriptor.size(),
+      ".perfetto.protos.PerfettoSqlStructuredQuery", file_name, input);
 }
 
 }  // namespace perfetto
