@@ -18,6 +18,7 @@
 #include <string>
 
 #include "src/trace_config_utils/config.descriptor.h"
+#include "src/trace_config_utils/perfettosql.descriptor.h"  // Add this line
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/protozero_to_text.h"
 
@@ -30,6 +31,17 @@ std::string TraceConfigPbToTxt(const void* data, size_t size) {
 
   return trace_processor::protozero_to_text::ProtozeroToText(
       pool, ".perfetto.protos.TraceConfig",
+      protozero::ConstBytes{static_cast<const uint8_t*>(data), size},
+      trace_processor::protozero_to_text::kIncludeNewLines);
+}
+
+std::string StructuredQueryPbToTxt(const void* data, size_t size) {
+  trace_processor::DescriptorPool pool;
+  pool.AddFromFileDescriptorSet(kPerfettosqlDescriptor.data(),
+                                kPerfettosqlDescriptor.size());
+
+  return trace_processor::protozero_to_text::ProtozeroToText(
+      pool, ".perfetto.protos.PerfettoSqlStructuredQuery",
       protozero::ConstBytes{static_cast<const uint8_t*>(data), size},
       trace_processor::protozero_to_text::kIncludeNewLines);
 }

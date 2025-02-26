@@ -533,6 +533,19 @@ TEST(TxtToPbTest, UnknownNested) {
                                                 "proto TraceConfig"));
 }
 
+TEST(TxtToPbTest, SqEmpty) {
+  auto res = StructuredQueryTxtToPb("");
+  EXPECT_TRUE(res.ok());
+}
+
+TEST(TxtToPbTest, StructuredQuery) {
+  auto res = StructuredQueryTxtToPb(R"(id: "cheese"
+select_columns {
+  column_name: "foo"
+})");
+  EXPECT_TRUE(res.ok());
+}
+
 // TODO(hjd): Add these tests.
 // TEST(TxtToPbTest, WrongTypeString)
 // TEST(TxtToPbTest, OverflowOnIntegers)
