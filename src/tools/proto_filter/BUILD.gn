@@ -12,11 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("../../../gn/perfetto_cc_proto_descriptor.gni")
 import("../../../gn/perfetto_host_executable.gni")
 
 perfetto_host_executable("proto_filter") {
   testonly = true
   deps = [
+    ":gen_cc_config_descriptor",
     "../../../gn:default_deps",
     "../../../gn:protobuf_full",
     "../../../protos/perfetto/config:cpp",
@@ -26,7 +28,12 @@ perfetto_host_executable("proto_filter") {
     "../../protozero/filtering:bytecode_generator",
     "../../protozero/filtering:filter_util",
     "../../protozero/filtering:message_filter",
-    "../../trace_config_utils:txt_to_pb",
+    "../../protozero/text_to_proto",
   ]
   sources = [ "proto_filter.cc" ]
+}
+
+perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
+  descriptor_name = "config.descriptor"
+  descriptor_target = "../../../protos/perfetto/config:descriptor"
 }

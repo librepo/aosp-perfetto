@@ -13,18 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-#include "src/trace_config_utils/txt_to_pb.h"
-
 #include <memory>
 #include <string>
 
+#include "src/pb_txt_conv/perfettosql.descriptor.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/config/data_source_config.gen.h"
 #include "protos/perfetto/config/ftrace/ftrace_config.gen.h"
 #include "protos/perfetto/config/test_config.gen.h"
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "src/pb_txt_conv/config.descriptor.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
 
 namespace perfetto {
 namespace {
@@ -34,6 +34,22 @@ using ::testing::ElementsAre;
 using ::testing::HasSubstr;
 using ::testing::StrictMock;
 using TraceConfig = ::perfetto::protos::gen::TraceConfig;
+
+base::StatusOr<std::vector<uint8_t>> TraceConfigTxtToPb(
+    const std::string& input,
+    const std::string& file_name = "-") {
+  return protozero::TextToProto(
+      kConfigDescriptor.data(), kConfigDescriptor.size(),
+      ".perfetto.protos.TraceConfig", file_name, input);
+}
+
+base::StatusOr<std::vector<uint8_t>> StructuredQueryTxtToPb(
+    const std::string& input,
+    const std::string& file_name = "-") {
+  return protozero::TextToProto(
+      kPerfettosqlDescriptor.data(), kPerfettosqlDescriptor.size(),
+      ".perfetto.protos.PerfettoSqlStructuredQuery", file_name, input);
+}
 
 TraceConfig ToProto(const std::string& input) {
   base::StatusOr<std::vector<uint8_t>> output = TraceConfigTxtToPb(input);
@@ -531,6 +547,19 @@ TEST(TxtToPbTest, UnknownNested) {
   EXPECT_FALSE(res.ok());
   EXPECT_THAT(res.status().message(), HasSubstr("No field named \"foo\" in "
                                                 "proto TraceConfig"));
+}
+
+TEST(TxtToPbTest, SqEmpty) {
+  auto res = StructuredQueryTxtToPb("");
+  EXPECT_TRUE(res.ok());
+}
+
+TEST(TxtToPbTest, StructuredQuery) {
+  auto res = StructuredQueryTxtToPb(R"(id: "cheese"
+select_columns {
+  column_name: "foo"
+})");
+  EXPECT_TRUE(res.ok());
 }
 
 // TODO(hjd): Add these tests.

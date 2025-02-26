@@ -75,10 +75,11 @@
 #include "src/android_stats/perfetto_atoms.h"
 #include "src/android_stats/statsd_logging_helper.h"
 #include "src/perfetto_cmd/bugreport_path.h"
+#include "src/perfetto_cmd/config.descriptor.h"
 #include "src/perfetto_cmd/config.h"
 #include "src/perfetto_cmd/packet_writer.h"
 #include "src/perfetto_cmd/trigger_producer.h"
-#include "src/trace_config_utils/txt_to_pb.h"
+#include "src/protozero/text_to_proto/text_to_proto.h"
 
 #include "protos/perfetto/common/ftrace_descriptor.gen.h"
 #include "protos/perfetto/common/tracing_service_state.gen.h"
@@ -103,7 +104,9 @@ const uint32_t kCloneTimeoutMs = 30000;
 bool ParseTraceConfigPbtxt(const std::string& file_name,
                            const std::string& pbtxt,
                            TraceConfig* config) {
-  auto res = TraceConfigTxtToPb(pbtxt, file_name);
+  auto res =
+      protozero::TextToProto(kConfigDescriptor.data(), kConfigDescriptor.size(),
+                             ".perfetto.protos.TraceConfig", pbtxt, file_name);
   if (!res.ok()) {
     fprintf(stderr, "%s\n", res.status().c_message());
     return false;

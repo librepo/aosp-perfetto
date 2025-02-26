@@ -46,6 +46,17 @@ std::string ProtozeroToText(
     NewLinesMode new_lines_mode = NewLinesMode::kIncludeNewLines,
     uint32_t initial_indent_depth = 0);
 
+// Given a protozero message |protobytes| which is of fully qualified name
+// |type|, convert this into a text proto format string. All types used in
+// message definition of |type| must be available in |descriptor_set_data|.
+std::string ProtozeroToText(
+    const uint8_t* descriptor_set_ptr,
+    size_t descriptor_set_size,
+    const std::string& type,
+    protozero::ConstBytes protobytes,
+    NewLinesMode new_lines_mode = NewLinesMode::kIncludeNewLines,
+    uint32_t initial_indent_depth = 0);
+
 std::string ProtozeroToText(const DescriptorPool& pool,
                             const std::string& type,
                             const std::vector<uint8_t>& protobytes,
