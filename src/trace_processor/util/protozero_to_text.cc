@@ -457,6 +457,19 @@ std::string ProtozeroToText(const DescriptorPool& pool,
   return final_result;
 }
 
+std::string ProtozeroToText(const uint8_t* descriptor_set_ptr,
+                            size_t descriptor_set_size,
+                            const std::string& type,
+                            protozero::ConstBytes protobytes,
+                            NewLinesMode new_lines_mode,
+                            uint32_t initial_indent_depth) {
+  trace_processor::DescriptorPool pool;
+  pool.AddFromFileDescriptorSet(descriptor_set_ptr, descriptor_set_size);
+
+  return ProtozeroToText(pool, type, protobytes, new_lines_mode,
+                         initial_indent_depth);
+}
+
 std::string ProtozeroToText(const DescriptorPool& pool,
                             const std::string& type,
                             const std::vector<uint8_t>& protobytes,
