@@ -180,6 +180,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d596b63e_ed5abcd8",
+        "filename": "protos/perfetto/trace_summary/file.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-02-27T17:22:23Z",
+      "side": 1,
+      "message": "There is nothing like this anymore",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "b3dca7214fd783666d5031224abc427fbab4315b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20b8c3a_b9cc6eb7",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
