@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c920ab33_eda813c6",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-27T08:49:04Z",
+      "side": 1,
+      "message": "I don\u0027t agree. It\u0027s a very small thing to avoid big confusion.",
+      "parentUuid": "838eb09d_8e19303c",
+      "range": {
+        "startLine": 315,
+        "startChar": 27,
+        "endLine": 315,
+        "endChar": 40
+      },
+      "revId": "b3dca7214fd783666d5031224abc427fbab4315b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc039a6_5eb0f592",
@@ -170,6 +194,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4403e30_e5359c34",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-27T08:49:04Z",
+      "side": 1,
+      "message": "I disagree. There is potential for confusion, small addition allows big disambiguation.",
+      "parentUuid": "b13019bf_703212de",
+      "range": {
+        "startLine": 791,
+        "startChar": 19,
+        "endLine": 791,
+        "endChar": 22
+      },
+      "revId": "b3dca7214fd783666d5031224abc427fbab4315b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cddb6226_fc4fb879",
@@ -229,6 +277,30 @@
       "writtenOn": "2025-02-27T02:08:31Z",
       "side": 1,
       "message": "Can you please add this descriptor to the pool?",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 57
+      },
+      "revId": "b3dca7214fd783666d5031224abc427fbab4315b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaadd04c_b01e024b",
+        "filename": "src/trace_processor/trace_summary/summary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-27T08:49:04Z",
+      "side": 1,
+      "message": "Not only that, I will also pass it in to avoid doign this every time.",
+      "parentUuid": "37695548_a4c15422",
       "range": {
         "startLine": 218,
         "startChar": 0,
