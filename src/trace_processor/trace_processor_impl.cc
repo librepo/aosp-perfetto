@@ -128,6 +128,7 @@
 #include "src/trace_processor/trace_processor_storage_impl.h"
 #include "src/trace_processor/trace_reader_registry.h"
 #include "src/trace_processor/trace_summary/summary.h"
+#include "src/trace_processor/trace_summary/trace_summary.descriptor.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/gzip_utils.h"
@@ -639,6 +640,12 @@ base::Status TraceProcessorImpl::ComputeV2Metrics(
     std::vector<uint8_t>* output,
     TraceSummaryOutputFormat format,
     const std::vector<std::string>& metric_ids) {
+  auto opt_idx = metrics_descriptor_pool_.FindDescriptorIdx(
+      ".perfetto.protos.TraceSummarySpec");
+  if (!opt_idx) {
+    metrics_descriptor_pool_.AddFromFileDescriptorSet(
+        kTraceSummaryDescriptor.data(), kTraceSummaryDescriptor.size());
+  }
   return summary::ComputeV2Metrics(this, specs, output, format, metric_ids);
 }
 
@@ -657,10 +664,22 @@ void TraceProcessorImpl::EnableMetatrace(MetatraceConfig config) {
 base::Status TraceProcessorImpl::AnalyzeStructuredQueries(
     const std::vector<StructuredQueryBytes>& sqs,
     std::vector<AnalyzedStructuredQuery>* output) {
+  auto opt_idx = metrics_descriptor_pool_.FindDescriptorIdx(
+      ".perfetto.protos.TraceSummarySpec");
+  if (!opt_idx) {
+    metrics_descriptor_pool_.AddFromFileDescriptorSet(
+        kTraceSummaryDescriptor.data(), kTraceSummaryDescriptor.size());
+  }
   perfetto_sql::generator::StructuredQueryGenerator sqg;
   for (const auto& sq : sqs) {
     AnalyzedStructuredQuery newAnalyzedSq;
     ASSIGN_OR_RETURN(newAnalyzedSq.sql, sqg.Generate(sq.ptr, sq.size));
+    newAnalyzedSq.textproto =
+        perfetto::trace_processor::protozero_to_text::ProtozeroToText(
+            metrics_descriptor_pool_,
+            ".perfetto.protos.PerfettoSqlStructuredQuery",
+            protozero::ConstBytes{sq.ptr, sq.size},
+            perfetto::trace_processor::protozero_to_text::kIncludeNewLines);
     newAnalyzedSq.modules = sqg.ComputeReferencedModules();
     newAnalyzedSq.preambles = sqg.ComputePreambles();
     sqg.AddSharedQuery(sq.ptr, sq.size);
