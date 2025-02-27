@@ -95,13 +95,12 @@ void EtwParser::PushSchedSwitch(uint32_t cpu,
   if (pending_slice_idx < std::numeric_limits<uint32_t>::max()) {
     prev_pid_match_prev_next_pid = prev_tid == pending_sched->last_pid;
     if (PERFETTO_LIKELY(prev_pid_match_prev_next_pid)) {
-      context_->sched_event_tracker->ClosePendingSlice(pending_slice_idx, ts,
-                                                       prev_state_string_id);
-    } else {
       // If the pids are not consistent, make a note of this.
       context_->storage->IncrementStats(stats::mismatched_sched_switch_tids);
     }
   }
+  context_->sched_event_tracker->ClosePendingSlice(pending_slice_idx, ts,
+                                                   prev_state_string_id);
 
   auto new_slice_idx = context_->sched_event_tracker->AddStartSlice(
       cpu, ts, next_utid, next_prio);
