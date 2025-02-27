@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0800bb51_05f8bf56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-27T08:57:52Z",
+      "side": 1,
+      "message": "The need for this CL BTW strongly indicates that we need to change how we organize the nodes. In my mind, there should be a 1:1 relationships between the protos and UI nodes.",
+      "revId": "529d1b13f206d1663106f40718c64c488f09744a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
