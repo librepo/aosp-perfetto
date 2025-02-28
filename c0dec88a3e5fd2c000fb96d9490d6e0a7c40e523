@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713aed1b_cdd3d07c",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-28T23:33:30Z",
+      "side": 1,
+      "message": "Instead of making this a widget, should this be a component instead (i.e. similar to the SqlFlamegraph)? feels like it fits better in that model?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "c0dec88a3e5fd2c000fb96d9490d6e0a7c40e523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
