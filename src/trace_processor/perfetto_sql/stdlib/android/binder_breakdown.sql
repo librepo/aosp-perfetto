@@ -317,5 +317,10 @@ SELECT
     server_reason IS NOT NULL,
     server_reason || ' (server)',
     client_reason || ' (client)'
-  ) AS reason
+  ) AS reason,
+  iif(
+    server_reason IS NOT NULL,
+    'server',
+    'client'
+  ) AS reason_type
 FROM _binder_client_server_breakdown_sp;
