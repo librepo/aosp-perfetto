@@ -16,6 +16,23 @@
       "message": "PTAL,\nThanks",
       "revId": "fb7d7a27b89b89fc228518793a6f5a1ceb27e786",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c13685_afd81c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-02-28T11:28:12Z",
+      "side": 1,
+      "message": "Honestly this is working as intended in the current implementation. As much as possible in trace processor we try to preserve information about data loss and unknown information as possible. If the tids don\u0027t match, that\u0027s a sure-fire sign of something having been lost.\n\nIn that case, it\u0027s *much* better to *not* lie about this fact and instead be honest and say \"we don\u0027t know where something ended\" than just closing it off at some incorrect point. This makes debugging these data loss issues so much harder if you don\u0027t know where the data loss happened.\n\nPlease fix whatever your motivation for this issue at some other level, not here.",
+      "revId": "fb7d7a27b89b89fc228518793a6f5a1ceb27e786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
