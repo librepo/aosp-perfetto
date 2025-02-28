@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7a4d37_2938132f",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_node.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-28T13:01:06Z",
+      "side": 1,
+      "message": "Maybe just pass in node.columns? Looks like that\u0027s all we use from `node` in the function",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c199bdfe_148a0527",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_node.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  columns: ColumnControllerRow[],\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_node.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  if (columns?.every((c) \u003d\u003e c.checked)) return;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_node.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  for (const c of columns ?? []) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c07b109e63be124b5b2ad6ef96cbc99c91380c46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
