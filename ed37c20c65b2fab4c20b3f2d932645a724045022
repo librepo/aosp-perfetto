@@ -1,0 +1,269 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540e2da1_3d2838b8",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "Maybe some more detail about how this is used",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 76
+      },
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380d7041_af576a95",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "Some of the documentation here could be clearer",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 79
+      },
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8636b2d5_88660c6a",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "nit: maybe further prefix this with ui and plugin name to reduce the chances of collision: _ui_dev_perfetto_breakdown_tracks_intervals",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9617fbbb_e5612b79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "      FROM _ui_dev_perfetto_breakdown_tracks_intervals\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "      CREATE OR REPLACE PERFETTO TABLE _ui_dev_perfetto_breakdown_tracks_intervals\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13700c40_ce262dba",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "is this module used?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 52
+      },
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8287df_1f948a03",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "nit: can extract this into a function and re-use below",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5159fa1c_d8ed6e43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "    const joinClause \u003d this.getJoinClauseForTrackType(trackType);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "    const joinClause \u003d this.getJoinClauseForTrackType(trackType);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 374,
+                "endChar": 0
+              },
+              "replacement": "\n  private getJoinClauseForTrackType(trackType: BreakdownTrackType) {\n    if (trackType \u003d\u003d\u003d BreakdownTrackType.SLICE) {\n      return this.sliceJoinClause;\n    } else if (trackType \u003d\u003d\u003d BreakdownTrackType.PIVOT) {\n      return this.pivotJoinClause;\n    }\n\n    return \u0027\u0027;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec8f425_76ff5447",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "nit: more descriptive name. It\u0027s a long enough function",
+      "range": {
+        "startLine": 237,
+        "startChar": 28,
+        "endLine": 237,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46e25b6c_8b3e07fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "    res.rows.forEach(async (row) \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "          value: row[currColName]?.toString(),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "      const title \u003d `${row[currColName]?.toString()}`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6670b451_c5fc0cad",
+        "filename": "ui/src/plugins/dev.perfetto.BreakdownTracks/breakdown_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-02-28T20:39:57Z",
+      "side": 1,
+      "message": "nit: more descriptive name",
+      "range": {
+        "startLine": 300,
+        "startChar": 4,
+        "endLine": 300,
+        "endChar": 6
+      },
+      "revId": "ed37c20c65b2fab4c20b3f2d932645a724045022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
