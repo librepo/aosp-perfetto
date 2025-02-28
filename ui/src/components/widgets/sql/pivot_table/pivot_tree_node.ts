@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists, assertTrue} from '../../../../base/logging';
+import {
+  assertExists,
+  assertNotUndefined,
+  assertTrue,
+} from '../../../../base/logging';
 import {Row} from '../../../../trace_processor/query_result';
 import {SqlValue} from '../../../../trace_processor/sql_utils';
 import {Filter, StandardFilters} from '../table/filters';
@@ -26,12 +30,6 @@ import {
 } from './aggregations';
 import {aggregationId, pivotId} from './ids';
 import type {SortOrder} from './pivot_table_state';
-
-// assertExists trips over NULLs, but NULL is a valid SQL value we have to work with.
-function assertNotUndefined<T>(value: T | undefined): T {
-  if (value === undefined) throw new Error('Value is undefined');
-  return value;
-}
 
 interface Config {
   readonly pivots: ReadonlyArray<TableColumn>;
