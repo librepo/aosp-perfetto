@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8edfcc_d42b3a46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-28T12:58:05Z",
+      "side": 1,
+      "message": "UI side makes sense to me % comment",
+      "revId": "25604f92c43158539a4c33f46b861d7414d14d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec55fb7_3f7d54d9",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-02-28T12:58:05Z",
+      "side": 1,
+      "message": "I think the `content_copy` icon is the go-to icon for copy to clipboard (ask Primiano about this).\n\nAlso maybe just put the icon on the button instead of having a separate one.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f0bdb9e1_40ca1b52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "              \u0027div\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "              m(\u0027i.material-icons\u0027, \u0027content_copy\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25604f92c43158539a4c33f46b861d7414d14d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
