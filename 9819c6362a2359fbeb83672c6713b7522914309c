@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e203e52_403c3035",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-28T23:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9176b43d_355e1855",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7342e622_8a029a99",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21ae5f9_9d732715",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-28T23:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7342e622_8a029a99",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8d95b37_5a59b6d2",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-02-25T17:57:00Z",
       "side": 1,
       "message": "I actually just landed a CL that removes the default details panel so you technically don\u0027t need to use this any more, but keep if it you\u0027re planning on adding a custom details panel anyway.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "9819c6362a2359fbeb83672c6713b7522914309c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c24150_ea982967",
+        "filename": "ui/src/plugins/com.android.TrustyTeeCpuTimeline/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-02-28T23:58:12Z",
+      "side": 1,
+      "message": "I want to retain it so that I can add the details panel soon in future.",
+      "parentUuid": "e8d95b37_5a59b6d2",
       "range": {
         "startLine": 61,
         "startChar": 8,
