@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa8a3c3_147b39c3",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6656dd_d6727b72",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74c0252_5025a201",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-02-26T11:30:50Z",
       "side": 1,
       "message": "Please put the word \u0027utid\u0027 somwhere in this variable",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab426207_1d07a329",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74c0252_5025a201",
       "range": {
         "startLine": 32,
         "startChar": 10,
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4948c2cb_384315d6",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd5906e_dc2ab44f",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1d43ff_c8670c26",
@@ -119,6 +191,30 @@
       "writtenOn": "2025-02-26T11:30:50Z",
       "side": 1,
       "message": "I would just make this entire class a single async function (maybe with some helper functions for alertNoHits and isValidId). It\u0027s confusing that one needs to call initializeAvailableTargets before calling findValidTargets.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce132ed6_7898692e",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "I have changed the method names so that it gives a clear view of the workflow. I also think it is good to use the class to partition the workflow in a way so that there is clear responsibility and abstraction/encapsulation.",
+      "parentUuid": "ef1d43ff_c8670c26",
       "range": {
         "startLine": 18,
         "startChar": 13,
@@ -211,6 +307,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6877a027_208591e2",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c896bb39_1b3fee4f",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce6092b_b41833cd",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39397794_861b0166",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5bbfcd5_4030309f",
@@ -248,6 +392,30 @@
           ]
         }
       ],
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d552af_eeb731a2",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bbfcd5_4030309f",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 65
+      },
       "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -293,6 +461,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6372317b_6e9c1b34",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130deb6e_d07ace67",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd26d2c_bf21809a",
@@ -316,6 +508,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4776d186_56cf75d8",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "The user initially may not know the valid targets. So, providing opportunity to successfully select a valid target. (perhaps once may be enough)",
+      "parentUuid": "9fd26d2c_bf21809a",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca63eb38_3cd74913",
@@ -329,6 +545,30 @@
       "writtenOn": "2025-02-26T11:30:50Z",
       "side": 1,
       "message": "Prompting the user on startup is very unorthodox. I don\u0027t want to comment on how you want users to use your plugin, but if you leave this in we will not add it to the default plugins list (assuming that\u0027s your goal).\n\nI would suggest maybe using a command if you want the user to answer questions about what types of tracks they want to add, or just add all the possible tracks",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd333a3b_0f20d111",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-01T00:42:11Z",
+      "side": 1,
+      "message": "Can you please provide guidance on how to implement a command button to facilitate the equivalent functionality. Prompting for user input seems to be present in other places as well e.g. the \u0027show debug\u0027 button response. Please be aware that a requirement is that the command button response must refresh the contents of the custom track.",
+      "parentUuid": "ca63eb38_3cd74913",
       "range": {
         "startLine": 59,
         "startChar": 6,
