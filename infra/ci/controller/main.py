@@ -22,8 +22,9 @@ from datetime import datetime, timedelta
 from common_utils import init_logging, defer, req_async, utc_now_iso, parse_iso_time, SCOPES
 from config import DB, GERRIT_HOST, GERRIT_PROJECT, PROJECT
 from config import CI_SITE, GERRIT_VOTING_ENABLED, JOB_CONFIGS, LOGS_TTL_DAYS
-from config import TRUSTED_EMAILS, GCS_ARTIFACTS, JOB_TIMEOUT_SEC
+from config import GCS_ARTIFACTS, JOB_TIMEOUT_SEC
 from config import CL_TIMEOUT_SEC
+from contributors import CI_ACCESS_EMAILS
 from functools import wraps
 from stackdriver_metrics import STACKDRIVER_METRICS
 
@@ -44,8 +45,11 @@ is_handling_route = {}
 # ------------------------------------------------------------------------------
 
 
-def is_trusted(email):
-  return re.match(TRUSTED_EMAILS, email)
+def has_ci_access(email):
+  for pattern in CI_ACCESS_EMAILS:
+    if re.match(pattern, email):
+      return True
+  return False
 
 
 def no_concurrency(f):
@@ -174,7 +178,7 @@ async def check_new_cls():
     prs_owner = prs_ready.get('email', '')
     # Only submit jobs for patchsets that are either uploaded by a trusted
     # account or are marked as Presubmit-Verified by a trustd account.
-    if not is_trusted(owner) and not is_trusted(prs_owner):
+    if not has_ci_access(owner) and not has_ci_access(prs_owner):
       continue
     tasks.append(
         defer(

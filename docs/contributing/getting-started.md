@@ -103,10 +103,12 @@ There are two levels of CI / TryBots involved when submitting a Perfetto CL:
 - The [Android CI](https://ci.android.com) (also known as TreeHugger) builds a
   full system image and runs full integration tests within ~2-4 hours. This can
   shake a number of more rare integration bugs, often related with SELinux,
-  initrc files or similar.
+  initrc files or similar. Android CI does not cover Perfetto UI and SQL tests.
 
-Both CIs are kicked in when the `Presubmit-Ready: +1` is set and will publish a
-comment like [this][ci-example] on the CL.
+Android CI is kicked when the `Presubmit-Ready: +1` label is set. Perfetto CI
+starts to run each time an account with access uploads a patchset (or
+`Presubmit-Ready: +1` label is set) and will publish a comment like
+[this][ci-example] on the CL when `Presubmit-Ready: +1` label is set.
 
 You need to wait for both CIs to go green before submitting. The only
 exceptions are UI-only, docs-only or GN-only changes, for which the Android CI
@@ -114,6 +116,22 @@ can be bypassed, as those are not built as part of the Android tree.
 
 You can also
 [test a pending Perfetto CL against Chrome's TryBots](testing.md#chromium).
+
+### CI access
+
+Only Googlers can set `Presubmit-Ready: +1` label and kick off Android presubmit.
+External contributors can't get access to it -- if you have a change ready to review,
+please contact one of [Perfetto OWNERS](https://android.googlesource.com/platform/external/perfetto/+/refs/heads/main/OWNERS).
+
+Perfetto CI can be triggered by Googlers or trusted external contributors.
+Contributors with a track record of contributions to Perfetto (10+ non-trivial patches)
+can gain access:
+
+- Ask one of the Perfetto owners you worked with to nominate you.
+- You must provide an email address and a brief explanation why you'd like access.
+
+If no one objects within five working days, you will be approved for access
+and someone should get back to you to let you know.
 
 ## Community
 

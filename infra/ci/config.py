@@ -44,7 +44,6 @@ GCS_ARTIFACTS = 'perfetto-ci-artifacts'
 JOB_TIMEOUT_SEC = 45 * 60  # 45 min
 CL_TIMEOUT_SEC = 60 * 60 * 3  # 3 hours
 LOGS_TTL_DAYS = 15
-TRUSTED_EMAILS = '^.*@google.com$'
 
 GCE_REGIONS = 'us-west1'
 GCE_VM_NAME = 'ci-worker'
