@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df11f0a_cb40c879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2025-03-01T00:18:40Z",
+      "side": 1,
+      "message": "PTAL?\n\nNot sure how to test this, but I ~~feel~~ that it should work?",
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
