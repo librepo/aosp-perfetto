@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9220920b_530afbf9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-03T13:12:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be formatted correctly. Can you please run git cl format following our contributing instructions?",
+      "range": {
+        "startLine": 1868,
+        "startChar": 0,
+        "endLine": 1870,
+        "endChar": 57
+      },
+      "revId": "bb61949d770b9664627c430189d2651707836055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
