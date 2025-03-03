@@ -74,6 +74,71 @@
       ],
       "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3907d5a8_7f073434",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-03T13:22:52Z",
+      "side": 1,
+      "message": "+1 this works for Chromium because there\u0027s a lot more people but I don\u0027t think it\u0027s appropriate for us. We should just keep things small and lightweight.",
+      "parentUuid": "a5af0ad1_52072530",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 51
+      },
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6098e9ba_c3f1ec7c",
+        "filename": "infra/ci/contributors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-03T13:22:52Z",
+      "side": 1,
+      "message": "nit: please point to published docs website.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94b32cf2_7c3addbd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/ci/contributors.py",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "# https://perfetto.dev/docs/contributing/getting-started#ci-access\n"
+            }
+          ]
+        }
+      ],
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
