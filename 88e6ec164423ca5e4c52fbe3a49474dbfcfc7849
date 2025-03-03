@@ -16,6 +16,64 @@
       "message": "PTAL?\n\nNot sure how to test this, but I ~~feel~~ that it should work?",
       "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863245f8_7749f90e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-03T11:36:53Z",
+      "side": 1,
+      "message": "lg with one change",
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5af0ad1_52072530",
+        "filename": "docs/contributing/getting-started.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-03T11:36:53Z",
+      "side": 1,
+      "message": "I\u0027d just remove this part (to avoid that if we are out people don\u0027t appeal to the \"why isn\u0027t this done already\")?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6b6fbab_89e38b32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/contributing/getting-started.md",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
