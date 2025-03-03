@@ -1031,6 +1031,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseDpuDispDpuUnderrun(ts, fld_bytes);
         break;
       }
+      case FtraceEvent::kDpuDispVblankIrqEnableFieldNumber: {
+        ParseDpuDispVblankIrqEnable(ts, fld_bytes);
+        break;
+      }
       case FtraceEvent::kMaliTracingMarkWriteFieldNumber: {
         ParseMaliTracingMarkWrite(ts, pid, fld_bytes);
         break;
@@ -1860,6 +1864,23 @@ void FtraceParser::ParseDpuDispDpuUnderrun(int64_t timestamp,
             context_->storage->InternString(base::StringView("pending_frame")),
             Variadic::Integer(ex.frames_pending()));
         });
+}
+
+void FtraceParser::ParseDpuDispVblankIrqEnable(int64_t timestamp,
+                                               ConstBytes blob) {
+  protos::pbzero::DpuDispVblankIrqEnableFtraceEvent::Decoder ex(blob);
+
+  static constexpr auto kBlueprint = tracks::CounterBlueprint(
+      "disp_vblank_irq_enable", tracks::UnknownUnitBlueprint(),
+      tracks::DimensionBlueprints(tracks::UintDimensionBlueprint("display_id")),
+      tracks::FnNameBlueprint([](uint32_t display_id) {
+        return base::StackString<256>("vblank_irq_en[%u]", display_id);
+      }));
+
+  TrackId track = context_->track_tracker->InternTrack(
+      kBlueprint, tracks::Dimensions(ex.id()));
+  context_->event_tracker->PushCounter(timestamp,
+                                       static_cast<double>(ex.enable()), track);
 }
 
 void FtraceParser::ParseG2dTracingMarkWrite(int64_t timestamp,
