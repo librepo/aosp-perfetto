@@ -16,6 +16,289 @@
       "message": "Thanks, Steve. Please continue review.",
       "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923a66dd_d9f8109c",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "We use `camelCase` for variable names. Please be consistent.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e9aff1f_267ee4a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    const targetUtid: number \u003d await inputManager.selectValidTarget();\n    console.log(\u0027Selected Valid Target\u0027, targetUtid);\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        thread_utid \u003d \u0027${targetUtid}\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cc5d5e_457590b6",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "Please remove console.log()s",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d54443f_45dcfe08",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "Please remove console.logs()",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae45a50_df935b1a",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "Just call this utid. thread_id could be interpreted at something else.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e034961d_183294f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "        utid,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "      utid: NUM,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "      if (!this.validTargets.has(qRow.utid)) {\n        // collect unique utid in the available targets map\n        this.validTargets.set(qRow.utid, String(qRow.thread_name));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfe4564_ccc3f6ab",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "This should be `threadName` for consistient naming conventions when it reaches TS later.",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f03222_6ad5cf7f",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "GLOB should be preferred over LIKE for performance",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a52709f4_dec97e3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "      WHERE thread_name GLOB \u0027*vhost*\u0027 OR thread_name GLOB \u0027*vcpu*\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7dcdae_570c1a1c",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "This should always be non-null as the filter will filter out null values, so you could just make it STR. That avoid the call to `String()` below too.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4aba8d3_62fa69ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "import {NUM, STR} from \u0027../../trace_processor/query_result\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "      thread_name: STR,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "        this.validTargets.set(qRow.thread_id, qRow.thread_name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61db7260644c2448e0f3ed766e702372d96609d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

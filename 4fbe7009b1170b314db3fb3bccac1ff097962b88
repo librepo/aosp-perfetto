@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9284205c_b00b69c1",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "The problem is that the caller must do three things in order to use this feature.\n```ts\nconst inputManager: InputManager \u003d new InputManager();\nawait inputManager.initializeAvailableTargets(ctx.engine);\nconst targetId: number \u003d await inputManager.getUserInput();\n```\n\nWhat happens if we forget to call `initializeAvailableTargets`? Presumably the function `getUserInput` no longer works as expected.\n\nIt would be great if we could call `initializeAvailableTargets` in the construtor but JS does not support async constructors. It does however support async functions, so let\u0027s just use a factory function to create our object.\n\n```ts\nconst inputManager \u003d await createInputManager(ctx.engine);\nconst targetId: number \u003d await inputManager.getUserInput();\n```\n\nSince we don\u0027t reuse the input manager, we can just collapse this into one function like this:\n```ts\nconst targetId: number \u003d await promptForUtid(ctx.engine);\n```",
+      "parentUuid": "ce132ed6_7898692e",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39397794_861b0166",
         "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
         "patchSetId": 2
@@ -350,6 +374,30 @@
         "startChar": 20,
         "endLine": 21,
         "endChar": 39
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf6cb32_9e26aee2",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "Please make these readonly too.",
+      "parentUuid": "6877a027_208591e2",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
       },
       "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -534,6 +582,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4660643a_19e77198",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "Could you not just give up if the prompt returns null (which happens when user hits escape or clicks cancel), and keep trying otherwise? That feels like a better UX all round.\n\nIf you switch to triggering this on a command, you could also consider switching to using the omnibox API to prompt the user instead of the system prompt [example](https://source.corp.google.com/piper///depot/google3/third_party/perfetto/ui/src/core_plugins/commands/index.ts;l\u003d309-313), which allows you to pass a list of options to the user and has fuzzy search built in.",
+      "parentUuid": "4776d186_56cf75d8",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca63eb38_3cd74913",
         "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
         "patchSetId": 2
@@ -569,6 +641,30 @@
       "side": 1,
       "message": "Can you please provide guidance on how to implement a command button to facilitate the equivalent functionality. Prompting for user input seems to be present in other places as well e.g. the \u0027show debug\u0027 button response. Please be aware that a requirement is that the command button response must refresh the contents of the custom track.",
       "parentUuid": "ca63eb38_3cd74913",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681a270a_a46aa710",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:57:04Z",
+      "side": 1,
+      "message": "You\u0027ll notice that most if not all plugins that call `prompt` do so within a callback from a direct user action, such as a command or button callback, not within their onTraceLoad functions.\n\nYou can find documentation on commands [here](https://perfetto.dev/docs/contributing/ui-plugins#commands).",
+      "parentUuid": "dd333a3b_0f20d111",
       "range": {
         "startLine": 59,
         "startChar": 6,
