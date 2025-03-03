@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3135f5a_9607458a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "Still WIP to resolve all review comments/concerns. However, this new patch is an improvement, which removes the need for multiple attempts to get the targetId from the user, and also resolves several review comments.",
+      "revId": "470489fd9e1194c1d52dcd8dd4cd22d604eb7964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

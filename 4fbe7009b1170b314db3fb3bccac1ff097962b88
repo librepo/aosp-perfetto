@@ -202,6 +202,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ddc36a_89c9557b",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "Removing the join, as well as removing the match on thread names, breaks the query i.e. 0 hits. Also, there are several other properties that I would need for the details panel and those are not satisfied by the sched table alone.",
+      "parentUuid": "0b93ff92_ee910941",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1d43ff_c8670c26",
@@ -263,6 +287,30 @@
       "side": 1,
       "message": "The problem is that the caller must do three things in order to use this feature.\n```ts\nconst inputManager: InputManager \u003d new InputManager();\nawait inputManager.initializeAvailableTargets(ctx.engine);\nconst targetId: number \u003d await inputManager.getUserInput();\n```\n\nWhat happens if we forget to call `initializeAvailableTargets`? Presumably the function `getUserInput` no longer works as expected.\n\nIt would be great if we could call `initializeAvailableTargets` in the construtor but JS does not support async constructors. It does however support async functions, so let\u0027s just use a factory function to create our object.\n\n```ts\nconst inputManager \u003d await createInputManager(ctx.engine);\nconst targetId: number \u003d await inputManager.getUserInput();\n```\n\nSince we don\u0027t reuse the input manager, we can just collapse this into one function like this:\n```ts\nconst targetId: number \u003d await promptForUtid(ctx.engine);\n```",
       "parentUuid": "ce132ed6_7898692e",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938ef08b_ddf8aee5",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "Working on further modifications of the design.",
+      "parentUuid": "9284205c_b00b69c1",
       "range": {
         "startLine": 18,
         "startChar": 13,
@@ -417,6 +465,30 @@
       "side": 1,
       "message": "Please make these readonly too.",
       "parentUuid": "6877a027_208591e2",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dea34b_7c523de0",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "I have removed repeated attempts, because it is no longer needed in the modified design. defaultValue can not be readonly, because the value is modified later.",
+      "parentUuid": "8bf6cb32_9e26aee2",
       "range": {
         "startLine": 19,
         "startChar": 2,
@@ -628,6 +700,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbd6800_8b7ecdf0",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "I have modified the design so that there is no need for repeated attempts. The modified design is a step closer to using command/button interface to select the targetId and populate the custom track.",
+      "parentUuid": "4660643a_19e77198",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca63eb38_3cd74913",
@@ -689,6 +785,30 @@
       "side": 1,
       "message": "You\u0027ll notice that most if not all plugins that call `prompt` do so within a callback from a direct user action, such as a command or button callback, not within their onTraceLoad functions.\n\nYou can find documentation on commands [here](https://perfetto.dev/docs/contributing/ui-plugins#commands).",
       "parentUuid": "dd333a3b_0f20d111",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e7f234_278e5d84",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-03T21:40:29Z",
+      "side": 1,
+      "message": "I am working on using a command/button interface.",
+      "parentUuid": "681a270a_a46aa710",
       "range": {
         "startLine": 59,
         "startChar": 6,
