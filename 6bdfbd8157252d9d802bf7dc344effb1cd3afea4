@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0d400f_c6d94c18",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-03T23:41:09Z",
+      "side": 1,
+      "message": "We ask these days that counters actually have a unit. Please add a unit here.",
+      "range": {
+        "startLine": 1874,
+        "startChar": 32,
+        "endLine": 1874,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65db4ce3_e68a1a60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1874,
+                "startChar": 0,
+                "endLine": 1875,
+                "endChar": 0
+              },
+              "replacement": "      \"disp_vblank_irq_enable\", tracks::BoolUnitBlueprint(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bdfbd8157252d9d802bf7dc344effb1cd3afea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
