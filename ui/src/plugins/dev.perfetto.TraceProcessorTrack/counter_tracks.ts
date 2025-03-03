@@ -359,6 +359,11 @@ export const COUNTER_TRACK_SCHEMAS: ReadonlyArray<CounterTrackTypeSchema> = [
     group: undefined,
   },
   {
+    type: 'disp_vblank_irq_enable',
+    topLevelGroup: 'HARDWARE',
+    group: 'Display',
+  },
+  {
     type: 'virtgpu_latency',
     topLevelGroup: 'GPU',
     group: 'Virtgpu Latency',
