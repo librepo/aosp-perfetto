@@ -16,6 +16,64 @@
       "message": "PTAL thanks!",
       "revId": "25ac825278b7ceb95fdf99cb23c2c9cbec6699e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcffb06_87a3d88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-03T16:50:20Z",
+      "side": 1,
+      "message": "LG % name",
+      "revId": "25ac825278b7ceb95fdf99cb23c2c9cbec6699e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a162d6a_1b8b84a5",
+        "filename": "include/perfetto/tracing/trace_writer_base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-03T16:50:20Z",
+      "side": 1,
+      "message": "just drop_count?\nI would not call it \"packet\" because as you say in the comment doesn\u0027t necessarily correspond to packets. it\u0027s the number of continuguous drops really. but then \"drop_count\" is enough to tell thtat this is about drop, and generic enough to be non-binding on the semantic",
+      "range": {
+        "startLine": 95,
+        "startChar": 19,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "894895ea_c1f01d64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/trace_writer_base.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  virtual uint64_t drop_count() const \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25ac825278b7ceb95fdf99cb23c2c9cbec6699e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
