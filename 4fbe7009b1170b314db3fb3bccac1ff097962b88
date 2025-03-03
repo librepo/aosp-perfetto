@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b93ff92_ee910941",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-03T11:58:44Z",
+      "side": 1,
+      "message": "Please remove the join as I mentioned above.\n\n\u003e Also if you\u0027ve already chosen what utid you want, there\u0027s no need to filter by name. You can omit the join and the where clause where thread_name like \u0027%vhost%\u0027 or thread_name like \u0027%vcpu%\u0027 and just filter on utid \u003d \u0027${targetId}\u0027.",
+      "parentUuid": "4948c2cb_384315d6",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef1d43ff_c8670c26",
         "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
         "patchSetId": 2
