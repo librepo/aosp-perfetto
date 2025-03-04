@@ -250,6 +250,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f75675c_25817b4a",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-04T20:57:38Z",
+      "side": 1,
+      "message": "Fixed the query as per review comments (much simpler now). However, I have retained the \u0027JOIN thread\u0027 to pick the thread name, which is important in this use-case.",
+      "parentUuid": "9ff899ca_b675d6c4",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1d43ff_c8670c26",
