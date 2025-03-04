@@ -16,6 +16,57 @@
       "message": "Still WIP to resolve all review comments/concerns. However, this new patch is an improvement, which removes the need for multiple attempts to get the targetId from the user, and also resolves several review comments.",
       "revId": "470489fd9e1194c1d52dcd8dd4cd22d604eb7964",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908ee47d_d69455bd",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-04T15:34:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure about `threadUtid`. utid stands for \u0027unique thread id\u0027, so `threadUtid` means \u0027thread unique thread id\u0027. I\u0027d just call this `utid`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "05dbbba3_7944d08e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "        thread.utid,\n"
+            },
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "        utid \u003d \u0027${targetUtid}\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "470489fd9e1194c1d52dcd8dd4cd22d604eb7964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

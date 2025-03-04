@@ -228,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ff899ca_b675d6c4",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-04T15:34:06Z",
+      "side": 1,
+      "message": "The join (inner by default) and the extra `and` condition can only serve remove results not add them, so removing them can only ever possibly add results! Something else must be going wrong.\n\nI think I see what\u0027s going on. It looks like you\u0027re comparing an integer against a string in `threadUtid \u003d \u0027${targetUtid}\u0027` (note the single quotes) which evaluates to false in SQLite. You can see the schema for the `sched` table [here](https://perfetto.dev/docs/analysis/sql-tables#sched) to work out what the types of the columns are.\n\nYou should really replace this with `threadUtid \u003d ${targetUtid}` (remove the single quotes.\n\nSo why is your query returning any results at all? Operator precidence. You\u0027re doing:\n```\nthreadName LIKE \u0027%vhost%\u0027 OR threadName LIKE \u0027%vcpu%\u0027 AND threadUtid \u003d \u0027${targetUtid}\u0027\n```\n\nAND takes precedence over OR, so this is being interpreted as:\n\n```\nthreadName LIKE \u0027%vhost%\u0027 OR (threadName LIKE \u0027%vcpu%\u0027 AND threadUtid \u003d \u0027${targetUtid}\u0027)\n```\n\nThe right side of the AND is always false, so really you\u0027re just left with:\n\n```\nthreadName LIKE \u0027%vhost%\u0027\n```\n\nSo your query simply returns vhost slices regarless of what the user selected, which I\u0027m assuming is not what was indended?\n\nI hope you can see now that you can remove the LIKE conditions and just keep the utid comparison and everything should still work.\n\nI\u0027d still recommend removing the join for performance reasons, though I can see now you\u0027re using it for the slice names. However, given that you\u0027re only showing slices for one thread, this slice name should be the same for all slices, so I\u0027d recommend pulling out the thread name beforehand and injecting it in as a constant.\n\nFor the details panel, you shouldn\u0027t pull out all the details you need in the dataset query as this will mean this data is extracted for every slices that\u0027s loaded by the track even though you don\u0027t use 99.9% of them. I\u0027d recommend loading the details separately within the details panel. Again, this is a performance improvement so you might not notice anything on small traces but on larget traces things might start to fall over.",
+      "parentUuid": "d9ddc36a_89c9557b",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef1d43ff_c8670c26",
         "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
         "patchSetId": 2
@@ -489,6 +513,30 @@
       "side": 1,
       "message": "I have removed repeated attempts, because it is no longer needed in the modified design. defaultValue can not be readonly, because the value is modified later.",
       "parentUuid": "8bf6cb32_9e26aee2",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e85005a_d750048e",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-04T15:34:06Z",
+      "side": 1,
+      "message": "`validTargets` can be readonly. The map can still be modified, readonly only means that the variable cannot be reassigned.\n\nI missed the fact that you\u0027re writing to defaultState. However, I\u0027d argue it\u0027s duplicate state that can get out of sync with validTargets. In fact it does if you ever call initializeAvailableTargets multiple times as you forgot to reset it.\n\nI\u0027d remove it and just work pull out the first validTarget in the selectValidTarget function.",
+      "parentUuid": "b3dea34b_7c523de0",
       "range": {
         "startLine": 19,
         "startChar": 2,
