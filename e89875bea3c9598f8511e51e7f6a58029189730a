@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37655439_b8e50d73",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-04T03:21:57Z",
+      "side": 1,
+      "message": "THis should be interned in the constructor.",
+      "range": {
+        "startLine": 1882,
+        "startChar": 20,
+        "endLine": 1884,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ca58fa0_5c7fdd3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1882,
+                "startChar": 0,
+                "endLine": 1882,
+                "endChar": 0
+              },
+              "replacement": "  StringId slice_name_id \u003d\n      context_-\u003estorage-\u003eInternString(base::StringView(\"disp_vblank_irq_enable\"));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1883,
+                "startChar": 0,
+                "endLine": 1885,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 1886,
+                "startChar": 0,
+                "endLine": 1887,
+                "endChar": 0
+              },
+              "replacement": "        timestamp, track_id, kNullStringId, slice_name_id,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e89875bea3c9598f8511e51e7f6a58029189730a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
