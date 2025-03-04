@@ -69,6 +69,7 @@ inline constexpr auto kBytesUnitBlueprint =
     tracks::StaticUnitBlueprint("bytes");
 
 // Begin of shared unit blueprints.
+inline constexpr auto kBoolUnitBlueprint = tracks::StaticUnitBlueprint("bool");
 
 // Begin slice blueprints
 
