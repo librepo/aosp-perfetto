@@ -16,6 +16,24 @@
       "message": "Feels like this is being done by the previous CL? Was there some mistake here?",
       "revId": "c28a858fb98d43ce18e6fd96ceaaae6d5fdea8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f54794_c2641167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2010085
+      },
+      "writtenOn": "2025-03-04T03:17:05Z",
+      "side": 1,
+      "message": "I have 2 patches originally. Not sure why they combine into one in previous CL when I use \"git cl upload\". Since the previous CL contains all the changes we need, I\u0027ll abandon this CL.",
+      "parentUuid": "fda55840_e5bab3c1",
+      "revId": "c28a858fb98d43ce18e6fd96ceaaae6d5fdea8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
