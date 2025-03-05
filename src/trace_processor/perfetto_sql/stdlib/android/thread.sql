@@ -13,9 +13,12 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-CREATE PERFETTO FUNCTION _thread_prefix(
+-- Given a thread name, Returns the thread name prefix
+CREATE PERFETTO FUNCTION android_thread_prefix(
+    -- Thread name
     thread_name STRING
 )
+-- Simplified name
 RETURNS STRING AS
 SELECT
   str_split(str_split(str_split(str_split($thread_name, "-", 0), "[", 0), ":", 0), " ", 0);
@@ -44,7 +47,7 @@ WITH
     SELECT
       pid,
       upid,
-      _thread_prefix(thread.name) AS thread_name_prefix,
+      android_thread_prefix(thread.name) AS thread_name_prefix,
       process.name AS process_name,
       count(thread.start_ts) OVER (PARTITION BY upid, thread.name ORDER BY thread.start_ts RANGE BETWEEN CURRENT ROW AND cast_int!($sliding_window_dur) FOLLOWING) AS count
     FROM thread
