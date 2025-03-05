@@ -369,6 +369,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb938702_0d00c7ff",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-05T20:07:41Z",
+      "side": 1,
+      "message": "Changes made as per recommendations. Module \u0027input_manager.ts\u0027 is removed and the code from it is now merged into \u0027index.ts\u0027.",
+      "parentUuid": "938ef08b_ddf8aee5",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39397794_861b0166",
@@ -561,6 +585,30 @@
       "side": 1,
       "message": "`validTargets` can be readonly. The map can still be modified, readonly only means that the variable cannot be reassigned.\n\nI missed the fact that you\u0027re writing to defaultState. However, I\u0027d argue it\u0027s duplicate state that can get out of sync with validTargets. In fact it does if you ever call initializeAvailableTargets multiple times as you forgot to reset it.\n\nI\u0027d remove it and just work pull out the first validTarget in the selectValidTarget function.",
       "parentUuid": "b3dea34b_7c523de0",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddda8e1_358a61e4",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-05T20:07:41Z",
+      "side": 1,
+      "message": "Removed \u0027input_manager.ts\u0027 and merged the code from it into \u0027index.ts\u0027, as recommended. Review-specific changes made in the merged code.",
+      "parentUuid": "5e85005a_d750048e",
       "range": {
         "startLine": 19,
         "startChar": 2,
