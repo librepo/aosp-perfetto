@@ -44,6 +44,8 @@ source_set("functions") {
     "math.h",
     "pprof_functions.cc",
     "pprof_functions.h",
+    "replace_numbers_functions.cc",
+    "replace_numbers_functions.h",
     "sqlite3_str_split.cc",
     "sqlite3_str_split.h",
     "stack_functions.cc",
