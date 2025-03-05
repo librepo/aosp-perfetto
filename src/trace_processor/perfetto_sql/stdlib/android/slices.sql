@@ -13,6 +13,41 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+CREATE PERFETTO FUNCTION _is_numeric(
+    -- Raw slice name
+    name STRING
+)
+RETURNS BOOL AS
+SELECT
+  length($name) > 0
+  AND length(
+    replace(
+      replace(
+        replace(
+          replace(
+            replace(
+              replace(
+                replace(replace(replace(replace($name, "1", ""), "2", ""), "3", ""), "4", ""),
+                "5",
+                ""
+              ),
+              "6",
+              ""
+            ),
+            "7",
+            ""
+          ),
+          "8",
+          ""
+        ),
+        "9",
+        ""
+      ),
+      "0",
+      ""
+    )
+  ) = 0;
+
 CREATE PERFETTO FUNCTION _remove_lambda_name(
     -- Raw slice name containing at least one "$"
     name STRING
@@ -225,7 +260,7 @@ SELECT
     -- E.g. +job=1234:"com.google.android.apps.internal.betterbug"
     -- To +job=<...>:"com.google.android.apps.internal.betterbug"
     WHEN $name GLOB "[+-a-z]*=[0-9]*:*" OR $name GLOB "[a-z]*=[0-9]*:*"
-    THEN substr($name, 1, instr($name, "=")) || "=<...>:" || substr($name, instr($name, ":") + 1)
+    THEN substr($name, 1, instr($name, "=")) || "<...>:" || substr($name, instr($name, ":") + 1)
     -- E.g. InputConsumer processing on ea6145 NotificationShade (0xb000000000000000)
     -- To InputConsumer processing on <...> NotificationShade (<...>)
     -- E.g. InputConsumer processing on [Gesture Monitor] swipe-up (0xb000000000000000)
@@ -258,7 +293,7 @@ SELECT
     THEN CASE
       WHEN $name GLOB "Transaction (Thread-*, *)"
       THEN substr($name, 1, instr($name, "(")) || "Thread-<...>," || substr($name, instr($name, ","), length($name))
-      ELSE substr($name, 1, instr($name, ",") + 1) || " <...>)"
+      ELSE substr($name, 1, instr($name, ",") + 1) || "<...>)"
     END
     -- E.g. FrameBuffer-201#invokeListeners-non-direct
     -- To: FrameBuffer-<...>#invokeListeners-non-direct
@@ -281,5 +316,13 @@ SELECT
     -- To: Handler: android.os.AsyncTask
     WHEN $name GLOB "*.*$*: #*"
     THEN "Handler: " || _remove_lambda_name($name)
-    ELSE $name
+    WHEN $name GLOB "deliverInputEvent*"
+    THEN "deliverInputEvent <...>"
+    WHEN $name GLOB "parseHistogramDrmEvent(*)"
+    THEN "parseHistogramDrmEvent(<...>)"
+    WHEN $name GLOB "*::notifyMotion(*)"
+    THEN substr($name, 1, instr($name, "(")) || "<...>)"
+    WHEN _is_numeric($name)
+    THEN "<number>"
+    ELSE replace_hex_decimals($name)
   END;
