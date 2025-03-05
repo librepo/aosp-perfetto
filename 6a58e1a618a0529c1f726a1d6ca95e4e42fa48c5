@@ -16,6 +16,24 @@
       "message": "Few points:\n1) I don\u0027t want this to be made public without signifcantly better documentation of what android_thread_prefix is doing.\n2) Also I wonder if this should be a Linux function\n3) I really don\u0027t like the name. It\u0027s seems like a table name rather than a function name. Can we pease find a better one?",
       "revId": "6a58e1a618a0529c1f726a1d6ca95e4e42fa48c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a88b70_4a151474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-05T14:50:10Z",
+      "side": 1,
+      "message": "1. Updated the documentation and added examples\n2. I am not sure, I think it still does some heurstic to get the prefix, so it works better as a sql function ?\n3. Changed the name to `android_extract_thread_prefix`",
+      "parentUuid": "55f81131_2e386ba6",
+      "revId": "6a58e1a618a0529c1f726a1d6ca95e4e42fa48c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
