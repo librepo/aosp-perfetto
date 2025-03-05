@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25632533_d307694c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-05T10:41:18Z",
+      "side": 1,
+      "message": "Added a few minor nitpicky comments on comments and naming, feel free to action as much as you feel like.",
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5629016_c36c9bd5",
+        "filename": "protos/perfetto/config/android/app_wakelock_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-05T10:41:18Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear how events are bundled from this description, it could be taken as meaning it controls the interning lifecycle or something. I guess this will actually control how many events go into the packed arrays?\n\nIt might be nice to add a suggested delay you might use in practice here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93added9_a69d16a4",
+        "filename": "protos/perfetto/config/android/app_wakelock_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-05T10:41:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t say what the threshold does. \n\nignore_below_duration_ms?",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773757ab_0de7c004",
+        "filename": "protos/perfetto/trace/android/app_wakelock_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-05T10:41:18Z",
+      "side": 1,
+      "message": "Is this a wakelock or a set of wakelock params? To me the individual slice is a single wakelock.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64775ea7_f3328c51",
+        "filename": "protos/perfetto/trace/android/app_wakelock_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-05T10:41:18Z",
+      "side": 1,
+      "message": "Oh, neat!",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 59
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
