@@ -1,0 +1,290 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e10b72_0273eb6e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "__instrinsic_strip_hex",
+      "range": {
+        "startLine": 41,
+        "startChar": 43,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a089681_910cb8ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "//  __intrinsic_replace_hex_decimals(name STRING)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr char kFunctionName[] \u003d \"__intrinsic_replace_hex_decimals\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf6d1a2_076da92e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "You\u0027re creating a copy for no reason here, this should be a reference.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ed22509_bad9b322",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    const std::string\u0026 input \u003d value.value();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483a2c55_51fa3fe5",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "std::array to as it\u0027s more efficient.",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc8b6938_47bf3d4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    const std::array\u003cstd::string, 4\u003e kPrefixes \u003d {\"0x\", \"@\", \"\u003d\", \"0X\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837dd546_6e50e494",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "2) we should use memcpy not strcpy",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76f78391_1e27aeae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    out \u003d SqlValue::String(result);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdc90a8_43260539",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "3) we are leaking memory here because we are not setting a destructor.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "292e91c0_11b41b51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    destructors.push_back([result_cstr]() { delete[] result_cstr; });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8650da07_538c8fe6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-05T17:06:02Z",
+      "side": 1,
+      "message": "1) This can be simplified signifcantly with a for loop",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33ffe674_a993049e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    for (size_t i \u003d 0; i \u003c input.length(); i++) {\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    out \u003d SqlValue::String(result);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
