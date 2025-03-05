@@ -274,7 +274,14 @@ std::unique_ptr<TraceRedactor> TraceRedactor::CreateInstance(
   // This block of transforms should be registered last. They clean-up after the
   // other transforms. The most common function will be to remove empty
   // messages.
-  { redactor->emplace_transform<DropEmptyFtraceEvents>(); }
+  //
+  // DropEmptyFtraceEventBundle must come after DropEmptyFtraceEvents because
+  // DropEmptyFtraceEvents will remove ftrace events and that may create empty
+  // ftrace event bundles.
+  {
+    redactor->emplace_transform<DropEmptyFtraceEvents>();
+    redactor->emplace_transform<DropEmptyFtraceEventBundle>()
+  }
 
   return redactor;
 }
