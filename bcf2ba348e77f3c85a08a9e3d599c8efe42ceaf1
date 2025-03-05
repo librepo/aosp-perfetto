@@ -16,6 +16,24 @@
       "message": "Here\u0027s what it looks like",
       "revId": "bcf2ba348e77f3c85a08a9e3d599c8efe42ceaf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bfd147_a9aa10e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-05T09:07:53Z",
+      "side": 1,
+      "message": "Apparently can\u0027t share screenshot links",
+      "parentUuid": "9f03c514_035b1d72",
+      "revId": "bcf2ba348e77f3c85a08a9e3d599c8efe42ceaf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
