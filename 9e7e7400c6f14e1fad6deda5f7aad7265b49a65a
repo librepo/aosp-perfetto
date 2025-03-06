@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4dbdb0_815b982e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:30:38Z",
+      "side": 1,
+      "message": "I think it\u0027s not just the header, we need a comment here too.",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "9e7e7400c6f14e1fad6deda5f7aad7265b49a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1fff6e_d63f0d20",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:30:38Z",
+      "side": 1,
+      "message": "This can become a for loop as well.",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "9e7e7400c6f14e1fad6deda5f7aad7265b49a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
