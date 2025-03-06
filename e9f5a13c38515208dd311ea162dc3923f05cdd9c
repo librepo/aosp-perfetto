@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49021b5f_efb7f713",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "No need to take a reference to a primitive.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b12935e_ec010a6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    const int64_t min_repeated_digits \u003d second_arg.AsLong();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14913aa_a7a532ae",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "I think it would be better if this was const char* instead.",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fe1363b_8cfa2b4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    const std::array\u003cconst char*, 2\u003e special_prefixes \u003d {\"0x\", \"0X\"};\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "        if (input.substr(i, strlen(special_prefix)) \u003d\u003d special_prefix) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68823772_a94203f5",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "This can be constexpr",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6febba54_2006611b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    constexpr std::array\u003cbase::StringView, 2\u003e special_prefixes \u003d {\"0x\", \"0X\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0986a47_34ed2580",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t this implicitly mean isspace is true?",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e98c2d1b_5f40b474",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "      if (prefix_len \u003d\u003d 0 \u0026\u0026 !isalnum(input[i])) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed198e6_6a08705f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "I don[t understand the point of this branch.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a932a216_f5f23ac8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a202ab_defa4fd1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T13:08:54Z",
+      "side": 1,
+      "message": "If you use malloc here, you can just use free as destructor.",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 54
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
