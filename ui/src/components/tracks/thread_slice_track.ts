@@ -14,7 +14,12 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {clamp} from '../../base/math_utils';
-import {LONG, LONG_NULL, NUM, STR} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {ThreadSliceDetailsPanel} from '../details/thread_slice_details_tab';
 import {Trace} from '../../public/trace';
 import {DatasetSliceTrack} from './dataset_slice_track';
@@ -36,31 +41,22 @@ export function createThreadSliceTrack(
         ts: LONG,
         dur: LONG,
         depth: NUM,
-        name: STR,
-        threadDur: LONG_NULL,
+        name: STR_NULL,
+        thread_dur: LONG_NULL,
       },
-      src: `
-        SELECT
-          id,
-          ts,
-          dur,
-          depth,
-          ifnull(name, '') as name,
-          thread_dur as threadDur,
-          track_id
-        FROM ${tableName}
-      `,
+      src: tableName,
       filter: {
         col: 'track_id',
         eq: trackId,
       },
     }),
+    sliceName: (row) => (row.name === null ? '[null]' : row.name),
     initialMaxDepth: maxDepth,
     rootTableName: tableName,
     detailsPanel: () => new ThreadSliceDetailsPanel(trace),
     fillRatio: (row) => {
-      if (row.dur > 0n && row.threadDur !== null) {
-        return clamp(BIMath.ratio(row.threadDur, row.dur), 0, 1);
+      if (row.dur > 0n && row.thread_dur !== null) {
+        return clamp(BIMath.ratio(row.thread_dur, row.dur), 0, 1);
       } else {
         return 1;
       }
