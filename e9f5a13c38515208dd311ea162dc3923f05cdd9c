@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6856f30b_5f5846cf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49021b5f_efb7f713",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14913aa_a7a532ae",
@@ -134,6 +158,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0006a293_54859da6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68823772_a94203f5",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077ec22d_f99b1d56",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14913aa_a7a532ae",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0986a47_34ed2580",
@@ -171,6 +243,30 @@
           ]
         }
       ],
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e902ba51_4880c6f1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0986a47_34ed2580",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 49
+      },
       "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -216,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cfc13e_8aa9523a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "It considers any non alpha numeric charater as a prefix that is possible to replace what is after, I added detailed documention for the function in the header file.",
+      "parentUuid": "fed198e6_6a08705f",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28a202ab_defa4fd1",
@@ -229,6 +349,30 @@
       "writtenOn": "2025-03-06T13:08:54Z",
       "side": 1,
       "message": "If you use malloc here, you can just use free as destructor.",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 54
+      },
+      "revId": "e9f5a13c38515208dd311ea162dc3923f05cdd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7ebff3_d93c7098",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a202ab_defa4fd1",
       "range": {
         "startLine": 131,
         "startChar": 5,
