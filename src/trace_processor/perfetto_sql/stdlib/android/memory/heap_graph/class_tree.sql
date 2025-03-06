@@ -56,3 +56,44 @@ CREATE PERFETTO TABLE _heap_graph_class_tree AS
 SELECT
   *
 FROM _heap_graph_path_hashes_to_class_tree!(_heap_graph_path_hashes_aggregated);
+
+CREATE PERFETTO TABLE _heap_graph_object_references AS
+SELECT path_hash, COUNT(DISTINCT outgoing.id) AS outgoing_reference_count,
+   COUNT(DISTINCT incoming.id) AS incoming_reference_count,
+   c.name AS class_name, o.*
+FROM _heap_graph_path_hashes h
+JOIN heap_graph_object o
+  ON h.id = o.id
+JOIN heap_graph_class c
+  ON o.type_id = c.id
+JOIN heap_graph_reference outgoing
+  ON outgoing.owner_id = o.id
+JOIN heap_graph_reference incoming
+  ON incoming.owned_id = o.id
+GROUP BY o.id, path_hash
+ORDER BY outgoing_reference_count DESC;
+
+
+CREATE PERFETTO TABLE _heap_graph_incoming_references AS
+SELECT path_hash, c.name AS class_name, r.field_name, r.field_type_name, src.*
+FROM _heap_graph_path_hashes h
+JOIN heap_graph_reference r
+  ON r.owned_id = dst.id
+JOIN heap_graph_object src
+  ON src.id = r.owner_id
+JOIN heap_graph_object dst
+  ON h.id = dst.id
+JOIN heap_graph_class c
+  ON src.type_id = c.id;
+
+CREATE PERFETTO TABLE _heap_graph_outgoing_references AS
+SELECT path_hash, c.name AS class_name, r.field_name, r.field_type_name, dst.*
+FROM _heap_graph_path_hashes h
+JOIN heap_graph_reference r
+ ON r.owner_id = src.id
+JOIN heap_graph_object src
+ ON h.id = src.id
+JOIN heap_graph_object dst
+ ON dst.id = r.owned_id
+JOIN heap_graph_class c
+ ON dst.type_id = c.id;
