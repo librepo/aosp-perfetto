@@ -937,6 +937,30 @@
       },
       "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae388f2_2c6720fb",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/input_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-06T19:32:37Z",
+      "side": 1,
+      "message": "I have changed the design as per your recommendations. The user input selection is now command (and hot-key) triggered.",
+      "parentUuid": "92e7f234_278e5d84",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "4fbe7009b1170b314db3fb3bccac1ff097962b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
