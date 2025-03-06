@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d507e154_596ba089",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fcabe81_c422dfaa",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "684725616629e34b20b4aa982227395cbd8c7685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad416d0_60418eab",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cabb52b_15526a8c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad416d0_60418eab",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "684725616629e34b20b4aa982227395cbd8c7685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ab0f5e_0bf010c1",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-06T13:05:44Z",
       "side": 1,
       "message": "Isn\u0027t this redundant? (!isalnum already is true for isspace?)",
+      "range": {
+        "startLine": 109,
+        "startChar": 52,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "684725616629e34b20b4aa982227395cbd8c7685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4b3d0e_674d100a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T13:08:51Z",
+      "side": 1,
+      "message": "Yes removed!",
+      "parentUuid": "30ab0f5e_0bf010c1",
       "range": {
         "startLine": 109,
         "startChar": 52,
