@@ -39,6 +39,7 @@ import {
   FLAMEGRAPH_STATE_SCHEMA,
   FlamegraphState,
 } from '../../widgets/flamegraph';
+import {addQueryResultsTab} from '../../components/query_table/query_result_tab';
 
 export enum ProfileType {
   HEAP_PROFILE = 'heap_profile',
@@ -84,7 +85,7 @@ export class HeapProfileFlamegraphDetailsPanel
     profileType: ProfileType,
     ts: time,
   ) {
-    const metrics = flamegraphMetrics(profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -173,6 +174,7 @@ export class HeapProfileFlamegraphDetailsPanel
 }
 
 function flamegraphMetrics(
+  trace: Trace,
   type: ProfileType,
   ts: time,
   upid: number,
@@ -265,7 +267,8 @@ function flamegraphMetrics(
               root_type,
               heap_type,
               self_size as value,
-              self_count
+              self_count,
+              CONCAT('', path_hash_stable) AS path_hash_stable
             from _heap_graph_class_tree
             where graph_sample_ts = ${ts} and upid = ${upid}
           `,
@@ -278,6 +281,92 @@ function flamegraphMetrics(
               name: 'self_count',
               displayName: 'Self Count',
               mergeAggregation: 'SUM',
+            },
+            {
+              name: 'path_hash_stable',
+              displayName: 'Path Hash',
+              mergeAggregation: 'CONCAT_WITH_COMMA',
+            },
+          ],
+          optionalActions: [
+            {
+              name: 'Open tab with objects',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT o.*, c.name AS class_name
+                        FROM _heap_graph_path_hashes h
+                        JOIN heap_graph_object o
+                          ON h.id = o.id
+                        JOIN heap_graph_class c
+                          ON o.type_id = c.id
+                        WHERE path_hash IN (${value})
+                    `,
+                    title: 'Objects',
+                  });
+                }
+              },
+            },
+            {
+              name: 'Incoming references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT c.name AS class_name, r.field_name, r.field_type_name, src.*
+                        FROM _heap_graph_path_hashes h
+                        JOIN heap_graph_reference r
+                          ON r.owned_id = dst.id
+                        JOIN heap_graph_object src
+                          ON src.id = r.owner_id
+                        JOIN heap_graph_object dst
+                          ON h.id = dst.id
+                        JOIN heap_graph_class c
+                          ON src.type_id = c.id
+                        WHERE path_hash IN (${value})
+                    `,
+                    title: 'Incoming references',
+                  });
+                }
+              },
+              {
+              name: 'Outgoing references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT c.name AS class_name, r.field_name, r.field_type_name, dst.*
+                        FROM _heap_graph_path_hashes h
+                        JOIN heap_graph_reference r
+                          ON r.owner_id = src.id
+                        JOIN heap_graph_object src
+                          ON h.id = src.id
+                        JOIN heap_graph_object dst
+                          ON dst.id = r.owned_id
+                        JOIN heap_graph_class c
+                          ON dst.type_id = c.id
+                        WHERE path_hash IN (${value})
+                    `,
+                    title: 'Outgoing references',
+                  });
+                }
+              },
             },
           ],
         },
