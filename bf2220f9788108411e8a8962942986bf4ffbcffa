@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e634f9_dab3f18d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-06T14:00:57Z",
+      "side": 1,
+      "message": "We don\u0027t need this, we have in the header.\n\nWhen I said comment previously, I meant inline comment in the implemenetation of the `if (prefix_len \u003d\u003d 0 \u0026\u0026 !isalnum(input[i])) {` branch. That branch is honestly very counterinuitive when reading the code.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e89a498_6347f44c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bf2220f9788108411e8a8962942986bf4ffbcffa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
