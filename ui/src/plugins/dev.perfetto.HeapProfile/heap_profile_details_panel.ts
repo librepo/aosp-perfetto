@@ -39,6 +39,7 @@ import {
   FLAMEGRAPH_STATE_SCHEMA,
   FlamegraphState,
 } from '../../widgets/flamegraph';
+import {addQueryResultsTab} from '../../components/query_table/query_result_tab';
 
 export enum ProfileType {
   HEAP_PROFILE = 'heap_profile',
@@ -84,7 +85,7 @@ export class HeapProfileFlamegraphDetailsPanel
     profileType: ProfileType,
     ts: time,
   ) {
-    const metrics = flamegraphMetrics(profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -173,6 +174,7 @@ export class HeapProfileFlamegraphDetailsPanel
 }
 
 function flamegraphMetrics(
+  trace: Trace,
   type: ProfileType,
   ts: time,
   upid: number,
@@ -265,7 +267,8 @@ function flamegraphMetrics(
               root_type,
               heap_type,
               self_size as value,
-              self_count
+              self_count,
+              CONCAT('', path_hash_stable) AS path_hash_stable
             from _heap_graph_class_tree
             where graph_sample_ts = ${ts} and upid = ${upid}
           `,
@@ -278,6 +281,118 @@ function flamegraphMetrics(
               name: 'self_count',
               displayName: 'Self Count',
               mergeAggregation: 'SUM',
+            },
+            {
+              name: 'path_hash_stable',
+              displayName: 'Path Hash',
+              mergeAggregation: 'CONCAT_WITH_COMMA',
+            },
+          ],
+          optionalActions: [
+            {
+              name: 'Open tab with objects',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT o.*, c.name AS class_name
+                        FROM _heap_graph_path_hashes h
+                        JOIN heap_graph_object o
+                          ON h.id = o.id
+                        JOIN heap_graph_class c
+                          ON o.type_id = c.id
+                        WHERE path_hash = ${value}
+                    `,
+                    title: 'Objects',
+                  });
+                }
+              },
+            },
+            {
+              name: 'Outgoing references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT o.*, c.name AS class_name
+                        FROM
+                          graph_reachable_bfs
+                            !(
+                              (
+                                SELECT
+                                  IFNULL(parent_id, id) AS source_node_id,
+                                  IFNULL(id, parent_id) AS dest_node_id
+                                FROM _heap_graph_object_min_depth_tree
+                              ),
+                              (
+                                SELECT o.id AS node_id
+                                FROM _heap_graph_path_hashes h
+                                JOIN heap_graph_object o
+                                  ON h.id = o.id
+                                JOIN heap_graph_class c
+                                  ON o.type_id = c.id
+                                WHERE path_hash = ${value}
+                              ))
+                              b
+                        JOIN heap_graph_object o
+                          ON b.node_id = o.id
+                        JOIN heap_graph_class c
+                          ON o.type_id = c.id
+                    `,
+                    title: 'Reachable Objects',
+                  });
+                }
+              },
+              {
+              name: 'Incoming references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  addQueryResultsTab(trace, {
+                    query: `
+                        SELECT o.*, c.name AS class_name
+                        FROM
+                          graph_reachable_bfs
+                            !(
+                              (
+                                SELECT
+                                  IFNULL(id, parent_id) AS source_node_id,
+                                  IFNULL(parent_id, id) AS dest_node_id
+                                FROM _heap_graph_object_min_depth_tree
+                              ),
+                              (
+                                SELECT o.id AS node_id
+                                FROM _heap_graph_path_hashes h
+                                JOIN heap_graph_object o
+                                  ON h.id = o.id
+                                JOIN heap_graph_class c
+                                  ON o.type_id = c.id
+                                WHERE path_hash = ${value}
+                              ))
+                              b
+                        JOIN heap_graph_object o
+                          ON b.node_id = o.id
+                        JOIN heap_graph_class c
+                          ON o.type_id = c.id
+                    `,
+                    title: 'Reachable Objects',
+                  });
+                }
+              },
             },
           ],
         },
