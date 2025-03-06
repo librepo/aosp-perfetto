@@ -35,6 +35,7 @@ import {
   FlamegraphQueryData,
   FlamegraphState,
   FlamegraphView,
+  OptionalFlamegraphAction,
 } from '../widgets/flamegraph';
 import {Trace} from '../public/trace';
 
@@ -86,6 +87,8 @@ export interface QueryFlamegraphMetric {
   //
   // Examples include the source file and line number.
   readonly aggregatableProperties?: ReadonlyArray<AggQueryFlamegraphColumn>;
+
+  readonly optionalActions?: ReadonlyArray<OptionalFlamegraphAction>;
 }
 
 export interface QueryFlamegraphState {
@@ -105,6 +108,7 @@ export function metricsFromTableOrSubquery(
   dependencySql?: string,
   unaggregatableProperties?: ReadonlyArray<QueryFlamegraphColumn>,
   aggregatableProperties?: ReadonlyArray<AggQueryFlamegraphColumn>,
+  optionalActions?: ReadonlyArray<OptionalFlamegraphAction>,
 ): QueryFlamegraphMetric[] {
   const metrics = [];
   for (const {name, unit, columnName} of tableMetrics) {
@@ -118,6 +122,7 @@ export function metricsFromTableOrSubquery(
       `,
       unaggregatableProperties,
       aggregatableProperties,
+      optionalActions,
     });
   }
   return metrics;
@@ -169,6 +174,7 @@ async function computeFlamegraphTree(
     statement,
     unaggregatableProperties,
     aggregatableProperties,
+    optionalActions,
   }: QueryFlamegraphMetric,
   {filters, view}: FlamegraphState,
 ): Promise<FlamegraphQueryData> {
@@ -232,6 +238,8 @@ async function computeFlamegraphTree(
 
   const agg = aggregatableProperties ?? [];
   const aggCols = agg.map((x) => x.name);
+
+  const actions = optionalActions ?? [];
 
   const groupingColumns = `(${(unaggCols.length === 0 ? ['groupingColumn'] : unaggCols).join()})`;
   const groupedColumns = `(${(aggCols.length === 0 ? ['groupedColumn'] : aggCols).join()})`;
@@ -443,6 +451,7 @@ async function computeFlamegraphTree(
     unfilteredCumulativeValue,
     minDepth,
     maxDepth,
+    actions,
   };
 }
 

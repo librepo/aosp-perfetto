@@ -25,6 +25,7 @@ import {SegmentedButtons} from './segmented_buttons';
 import {z} from 'zod';
 import {Rect2D, Size2D} from '../base/geom';
 import {VirtualOverlayCanvas} from './virtual_overlay_canvas';
+import {MenuItem, PopupMenu} from './menu';
 
 const LABEL_FONT_STYLE = '12px Roboto';
 const NODE_HEIGHT = 20;
@@ -79,6 +80,11 @@ interface ZoomRegion {
   readonly type: 'ABOVE_ROOT' | 'BELOW_ROOT' | 'ROOT';
 }
 
+export interface OptionalFlamegraphAction {
+  readonly name: string;
+  execute: (value: string) => void;
+}
+
 export interface FlamegraphQueryData {
   readonly nodes: ReadonlyArray<{
     readonly id: number;
@@ -96,6 +102,7 @@ export interface FlamegraphQueryData {
   readonly allRootsCumulativeValue: number;
   readonly minDepth: number;
   readonly maxDepth: number;
+  readonly actions: ReadonlyArray<OptionalFlamegraphAction>;
 }
 
 const FLAMEGRAPH_FILTER_SCHEMA = z
@@ -106,6 +113,7 @@ const FLAMEGRAPH_FILTER_SCHEMA = z
         z.literal('HIDE_STACK').readonly(),
         z.literal('SHOW_FROM_FRAME').readonly(),
         z.literal('HIDE_FRAME').readonly(),
+        z.literal('OPTIONS').readonly(),
       ])
       .readonly(),
     filter: z.string().readonly(),
@@ -562,7 +570,7 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
         m('.tooltip-text', 'Nodes too small to show, please use filters'),
       );
     }
-    const {nodes, allRootsCumulativeValue, unfilteredCumulativeValue} =
+    const {nodes, allRootsCumulativeValue, unfilteredCumulativeValue, actions} =
       assertExists(this.attrs.data);
     const {unit} = assertExists(this.selectedMetric);
     if (source.kind === 'ROOT') {
@@ -702,6 +710,34 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
             });
           },
         }),
+        m(
+          PopupMenu,
+          {
+            trigger: m(Button, {
+              icon: 'menu',
+              compact: true,
+            }),
+            position: PopupPosition.Bottom,
+          },
+          actions && actions.length > 0
+            ? actions.map((action) =>
+                m(MenuItem, {
+                  label: `${action.name}`,
+                  onclick: () => {
+                    const prop = properties.get(action.name);
+                    if (prop !== undefined) {
+                      console.log(prop);
+                      action.execute(prop);
+                    }
+                  },
+                }),
+              )
+            : [
+                m(MenuItem, {
+                  label: 'No actions available',
+                }),
+              ],
+        ),
       ),
     );
   }
@@ -951,6 +987,8 @@ function toTags(state: FlamegraphState): ReadonlyArray<string> {
         return 'Show From Frame: ' + x.filter;
       case 'SHOW_STACK':
         return 'Show Stack: ' + x.filter;
+      case 'OPTIONS':
+        return 'Options';
     }
   };
   const filters = state.filters.map((x) => toString(x));

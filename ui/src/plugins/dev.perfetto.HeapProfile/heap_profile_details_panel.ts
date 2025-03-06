@@ -39,6 +39,7 @@ import {
   FLAMEGRAPH_STATE_SCHEMA,
   FlamegraphState,
 } from '../../widgets/flamegraph';
+import {addQueryResultsTab} from '../../components/query_table/query_result_tab';
 
 export enum ProfileType {
   HEAP_PROFILE = 'heap_profile',
@@ -84,7 +85,7 @@ export class HeapProfileFlamegraphDetailsPanel
     profileType: ProfileType,
     ts: time,
   ) {
-    const metrics = flamegraphMetrics(profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -173,6 +174,7 @@ export class HeapProfileFlamegraphDetailsPanel
 }
 
 function flamegraphMetrics(
+  trace: Trace,
   type: ProfileType,
   ts: time,
   upid: number,
@@ -265,19 +267,37 @@ function flamegraphMetrics(
               root_type,
               heap_type,
               self_size as value,
-              self_count
+              self_count,
+              CONCAT('', path_hash_stable) AS path_hash_stable
             from _heap_graph_class_tree
             where graph_sample_ts = ${ts} and upid = ${upid}
           `,
           unaggregatableProperties: [
             {name: 'root_type', displayName: 'Root Type'},
             {name: 'heap_type', displayName: 'Heap Type'},
+            {name: 'path_hash_stable', displayName: 'Path Hash'},
           ],
           aggregatableProperties: [
             {
               name: 'self_count',
               displayName: 'Self Count',
               mergeAggregation: 'SUM',
+            },
+          ],
+          optionalActions: [
+            {
+              name: 'Path Hash',
+              execute: (value: string) => {
+                addQueryResultsTab(trace, {
+                  query: `
+INCLUDE PERFETTO MODULE android.memory.heap_graph.class_tree;
+SELECT o.*, c.name AS class_name FROM _heap_graph_path_hashes h
+join heap_graph_object o on h.id = o.id
+join heap_graph_class c on o.type_id = c.id
+WHERE path_hash = ${value}`,
+                  title: 'Objects',
+                });
+              },
             },
           ],
         },
