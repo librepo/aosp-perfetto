@@ -13,6 +13,10 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {SqlTableDescription} from '../../components/widgets/sql/table/table_description';
+import {StandardColumn} from '../../components/widgets/sql/table/columns';
+
+import {extensions} from '../../components/extensions';
 import {assertExists, assertFalse} from '../../base/logging';
 import {time} from '../../base/time';
 import {
@@ -84,7 +88,7 @@ export class HeapProfileFlamegraphDetailsPanel
     profileType: ProfileType,
     ts: time,
   ) {
-    const metrics = flamegraphMetrics(profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -173,6 +177,7 @@ export class HeapProfileFlamegraphDetailsPanel
 }
 
 function flamegraphMetrics(
+  trace: Trace,
   type: ProfileType,
   ts: time,
   upid: number,
@@ -265,7 +270,8 @@ function flamegraphMetrics(
               root_type,
               heap_type,
               self_size as value,
-              self_count
+              self_count,
+              CONCAT('', path_hash_stable) AS path_hash_stable
             from _heap_graph_class_tree
             where graph_sample_ts = ${ts} and upid = ${upid}
           `,
@@ -278,6 +284,76 @@ function flamegraphMetrics(
               name: 'self_count',
               displayName: 'Self Count',
               mergeAggregation: 'SUM',
+            },
+            {
+              name: 'path_hash_stable',
+              displayName: 'Path Hash',
+              mergeAggregation: 'CONCAT_WITH_COMMA',
+            },
+          ],
+          optionalActions: [
+            {
+              name: 'Open tab with objects',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  extensions.addLegacySqlTableTab(trace, {
+                    table: getHeapGraphObjectReferencesTable(),
+                    filters: [
+                      {
+                        op: (cols) => `${cols[0]} IN (${value})`,
+                        columns: ['path_hash'],
+                      },
+                    ],
+                  });
+                }
+              },
+            },
+            {
+              name: 'Incoming references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  extensions.addLegacySqlTableTab(trace, {
+                    table: getHeapGraphIncomingReferencesTable(),
+                    filters: [
+                      {
+                        op: (cols) => `${cols[0]} IN (${value})`,
+                        columns: ['path_hash'],
+                      },
+                    ],
+                  });
+                }
+              },
+            },
+            {
+              name: 'Outgoing references',
+              execute: (kv: ReadonlyMap<string, string>) => {
+                const value = kv.get('path_hash_stable');
+                kv.forEach((k, v) => {
+                  console.log(`key: ${k}, value: ${v}`);
+                });
+
+                if (value !== undefined) {
+                  extensions.addLegacySqlTableTab(trace, {
+                    table: getHeapGraphOutgoingReferencesTable(),
+                    filters: [
+                      {
+                        op: (cols) => `${cols[0]} IN (${value})`,
+                        columns: ['path_hash'],
+                      },
+                    ],
+                  });
+                }
+              },
             },
           ],
         },
@@ -444,4 +520,55 @@ async function downloadPprof(trace: Trace, upid: number, ts: time) {
   }
   const blob = await trace.getTraceFile();
   convertTraceToPprofAndDownload(blob, pid.firstRow({pid: NUM}).pid, ts);
+}
+
+function getHeapGraphObjectReferencesTable(): SqlTableDescription {
+  return {
+    name: '_heap_graph_object_references',
+    columns: [
+      new StandardColumn('path_hash'),
+      new StandardColumn('outgoing_reference_count'),
+      new StandardColumn('incoming_reference_count'),
+      new StandardColumn('class_name'),
+      new StandardColumn('self_size'),
+      new StandardColumn('native_size'),
+      new StandardColumn('heap_type'),
+      new StandardColumn('root_type'),
+      new StandardColumn('reachable'),
+    ],
+  };
+}
+
+function getHeapGraphIncomingReferencesTable(): SqlTableDescription {
+  return {
+    name: '_heap_graph_incoming_references',
+    columns: [
+      new StandardColumn('path_hash'),
+      new StandardColumn('class_name'),
+      new StandardColumn('field_name'),
+      new StandardColumn('field_type_name'),
+      new StandardColumn('self_size'),
+      new StandardColumn('native_size'),
+      new StandardColumn('heap_type'),
+      new StandardColumn('root_type'),
+      new StandardColumn('reachable'),
+    ],
+  };
+}
+
+function getHeapGraphOutgoingReferencesTable(): SqlTableDescription {
+  return {
+    name: '_heap_graph_outgoing_references',
+    columns: [
+      new StandardColumn('path_hash'),
+      new StandardColumn('class_name'),
+      new StandardColumn('field_name'),
+      new StandardColumn('field_type_name'),
+      new StandardColumn('self_size'),
+      new StandardColumn('native_size'),
+      new StandardColumn('heap_type'),
+      new StandardColumn('root_type'),
+      new StandardColumn('reachable'),
+    ],
+  };
 }
