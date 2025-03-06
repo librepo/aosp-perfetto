@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12800835_53956acc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e10b72_0273eb6e",
+      "range": {
+        "startLine": 41,
+        "startChar": 43,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf6d1a2_076da92e",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a88c6e8_1d156410",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "faf6d1a2_076da92e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 38
+      },
       "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -134,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4d71ab_af76e84d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "483a2c55_51fa3fe5",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f200a2e9_88194131",
@@ -175,6 +247,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d51c4d_1afde481",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f200a2e9_88194131",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952c210f_f0c59fa8",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f200a2e9_88194131",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c63f29d_546134bc",
@@ -198,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf08c40e_c6ae0958",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c63f29d_546134bc",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e236e74_1a708280",
@@ -211,6 +355,30 @@
       "writtenOn": "2025-03-06T09:48:35Z",
       "side": 1,
       "message": "nit: technically this could be number (e.g. this will match \u003d123)",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ea88d7_d31fb925",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "I was planning to create another function to replace all 3+ repeated digits, but after discussing offline, maybe I could merge into this function",
+      "parentUuid": "8e236e74_1a708280",
       "range": {
         "startLine": 100,
         "startChar": 22,
@@ -272,6 +440,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cecd0e_0bc07a57",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837dd546_6e50e494",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdc90a8_43260539",
@@ -309,6 +501,30 @@
           ]
         }
       ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1716e1a1_60635ffc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cdc90a8_43260539",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 40
+      },
       "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -370,6 +586,30 @@
           ]
         }
       ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c19cbb_899ac124",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-06T12:45:30Z",
+      "side": 1,
+      "message": "Not sure if it could be simplified further, it will be the same logic ?",
+      "parentUuid": "8650da07_538c8fe6",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 3
+      },
       "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
