@@ -136,6 +136,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f200a2e9_88194131",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-06T09:48:35Z",
+      "side": 1,
+      "message": "Probably reserve(input.length()) as well",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "825d1a50_40dee527",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "    result.reserve(input.length());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c63f29d_546134bc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-06T09:48:35Z",
+      "side": 1,
+      "message": "maybe this could be nicer using a StringView (StringView(input).substr(i).StartsWith(prefix))",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e236e74_1a708280",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-06T09:48:35Z",
+      "side": 1,
+      "message": "nit: technically this could be number (e.g. this will match \u003d123)",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "e8f16bca2e9b5168a4ae8cf9f0216c5e5c0ae0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "837dd546_6e50e494",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_functions.cc",
         "patchSetId": 8
