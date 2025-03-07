@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209acec9_dd87e086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-07T18:14:10Z",
+      "side": 1,
+      "message": "noted.",
+      "parentUuid": "f92105a6_c9f74f4f",
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf3ff456_a97b71bf",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-07T10:07:32Z",
       "side": 1,
       "message": "This can be undefined if the list is empty. I\u0027m not sure why typescript isn\u0027t complaining about this...",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874ac8aa_de56f75b",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-07T18:14:10Z",
+      "side": 1,
+      "message": "This is resolved by testing for emptiness, and the track is created only if the validTargets set is not empty.",
+      "parentUuid": "bf3ff456_a97b71bf",
       "range": {
         "startLine": 32,
         "startChar": 10,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712c72cd_6c564887",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-07T18:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c124aa95_7f90b53c",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8059ea52_5b4e7e9c",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-07T10:07:32Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3afafa_8fd952e2",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-07T18:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8059ea52_5b4e7e9c",
       "range": {
         "startLine": 42,
         "startChar": 10,
@@ -124,6 +214,30 @@
           ]
         }
       ],
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678d9619_08716503",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1966057
+      },
+      "writtenOn": "2025-03-07T18:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201eb36f_5d667e98",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 7
+      },
       "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
