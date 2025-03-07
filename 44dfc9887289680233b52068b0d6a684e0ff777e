@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf9752a_47a6cfdc",
+        "filename": "include/perfetto/trace_processor/read_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-07T13:44:29Z",
+      "side": 1,
+      "message": "If we\u0027re covering Windows, should this be a `PlatformHandle`?\n\nThat looks to be the type the implementation expects, unless I\u0027m getting lost in the ifdefs: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/base/scoped_mmap.cc;l\u003d43;drc\u003d2a1b1365d3e90ef4cdc486576d17177f15591314.\n\nAnd if the above is accurate, then `base::ScopedFile(dup(fd)),` in read_trace.cc is wrong as well.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "44dfc9887289680233b52068b0d6a684e0ff777e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531ab704_353b9bcc",
+        "filename": "src/trace_processor/read_trace_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-07T13:44:29Z",
+      "side": 1,
+      "message": "Code organisation: this is hard to follow since there are two identically-named functions, one taking a filename, the other taking a ScopedFile. Normally a reader would expect the first to call the latter with a base::OpenFile(filename) arg.\n\nHowever here we have two parallel implementations that are laid out in different order (one starts with `if (ShouldTryMmap())`, the other with `if (!ShouldTryMmap())`).\n\nEven if there\u0027s a good reason for the order of operations to be different, the code isn\u0027t making it clear right now. Am I missing something obvious?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 1
+      },
+      "revId": "44dfc9887289680233b52068b0d6a684e0ff777e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
