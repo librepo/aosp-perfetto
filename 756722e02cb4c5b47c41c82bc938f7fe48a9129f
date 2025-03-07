@@ -16,6 +16,52 @@
       "message": "Fixed issues from review comments. Thanks.",
       "revId": "756722e02cb4c5b47c41c82bc938f7fe48a9129f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113f026c_a15b8123",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T21:47:02Z",
+      "side": 1,
+      "message": "This is a very cryptic name! Bear in mind this is going to be shown in the command list along with all the other commands, so it should tell the user what it does. Maybe something like \u0027Add track: AVF VM sched slices\u0027",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "756722e02cb4c5b47c41c82bc938f7fe48a9129f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f225d52_af08f010",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T21:47:02Z",
+      "side": 1,
+      "message": "Shift+T is already being used for another command (grep the codebase for Shift+T), so one or the other may not work. Can you choose something else? Just make sure to grep the codebase for it first to make sure it\u0027s not being used.\n\nWe will work on improving hotkey support in the future, right now it doesn\u0027t deal with collisions well.",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "756722e02cb4c5b47c41c82bc938f7fe48a9129f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
