@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "7f90d70124f5ae3675767b5250ed2edaaf423f6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6cb358_4a46adc0",
+        "filename": "ui/src/trace_processor/dataset.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-07T12:15:31Z",
+      "side": 1,
+      "message": "Can we have an assert here that areTypesCompatible is true?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 52
+      },
+      "revId": "7f90d70124f5ae3675767b5250ed2edaaf423f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
