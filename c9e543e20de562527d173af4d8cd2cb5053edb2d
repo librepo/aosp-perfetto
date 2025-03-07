@@ -40,6 +40,30 @@
       ],
       "revId": "c9e543e20de562527d173af4d8cd2cb5053edb2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e8e5b9_518cd325",
+        "filename": "src/trace_processor/importers/instruments/instruments_xml_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-03-07T14:24:06Z",
+      "side": 1,
+      "message": "I agree, it\u0027s really unfortunate. Seems their expectation is that you\u0027d use this buffer from the start, and `read` into it. At a skim of the source code, I think the reason is because they want to be able to mutate the buffer contents as part of the parse?\n\nAt least this patch provides an upper bound on this extra memory...",
+      "parentUuid": "2b7a7655_1acc6e7b",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "c9e543e20de562527d173af4d8cd2cb5053edb2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
