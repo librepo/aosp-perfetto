@@ -184,8 +184,7 @@ export class SourceDataset<T extends DatasetSchema = DatasetSchema>
   implements(required: DatasetSchema) {
     return Object.entries(required).every(([name, required]) => {
       return (
-        name in this.schema &&
-        checkTypeIsCompatible(required, this.schema[name])
+        name in this.schema && checkTypeIsSubType(required, this.schema[name])
       );
     });
   }
@@ -230,8 +229,13 @@ export class UnionDataset implements Dataset {
       } else {
         const newSch: Record<string, ColumnType> = {};
         for (const [key, kind] of Object.entries(sch)) {
-          if (key in dsSchema && dsSchema[key] === kind) {
-            newSch[key] = kind;
+          if (key in dsSchema) {
+            // Choose the nullable version when there's a mix of nullable and
+            // non-nullable
+            if (areTypesCompatible(kind, dsSchema[key])) {
+              // Use the type that can represent both (the nullable one)
+              newSch[key] = getNullableType(kind, dsSchema[key]);
+            }
           }
         }
         sch = newSch;
@@ -337,8 +341,7 @@ export class UnionDataset implements Dataset {
   implements(required: DatasetSchema) {
     return Object.entries(required).every(([name, required]) => {
       return (
-        name in this.schema &&
-        checkTypeIsCompatible(required, this.schema[name])
+        name in this.schema && checkTypeIsSubType(required, this.schema[name])
       );
     });
   }
@@ -351,10 +354,7 @@ function mergeFilters(filters: InFilter[]): InFilter | undefined {
   return {col, in: Array.from(values)};
 }
 
-function checkTypeIsCompatible(
-  required: ColumnType,
-  actual: ColumnType,
-): boolean {
+function checkTypeIsSubType(required: ColumnType, actual: ColumnType): boolean {
   // Return early if we have an exact match
   if (required === actual) return true;
 
@@ -371,4 +371,37 @@ function checkTypeIsCompatible(
     default:
       return false;
   }
+}
+
+// Helper functions for schema compatibility checking
+function areTypesCompatible(typeA: ColumnType, typeB: ColumnType): boolean {
+  // Exact match
+  if (typeA === typeB) return true;
+
+  // Check if they're nullable/non-nullable versions of same type
+  if (
+    (typeA === STR && typeB === STR_NULL) ||
+    (typeA === STR_NULL && typeB === STR) ||
+    (typeA === NUM && typeB === NUM_NULL) ||
+    (typeA === NUM_NULL && typeB === NUM) ||
+    (typeA === LONG && typeB === LONG_NULL) ||
+    (typeA === LONG_NULL && typeB === LONG) ||
+    (typeA === BLOB && typeB === BLOB_NULL) ||
+    (typeA === BLOB_NULL && typeB === BLOB)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function getNullableType(typeA: ColumnType, typeB: ColumnType): ColumnType {
+  // If either type is a nullable version, return it
+  if (typeA === STR_NULL || typeB === STR_NULL) return STR_NULL;
+  if (typeA === NUM_NULL || typeB === NUM_NULL) return NUM_NULL;
+  if (typeA === LONG_NULL || typeB === LONG_NULL) return LONG_NULL;
+  if (typeA === BLOB_NULL || typeB === BLOB_NULL) return BLOB_NULL;
+
+  // They must be the same exact type at this point
+  return typeA;
 }

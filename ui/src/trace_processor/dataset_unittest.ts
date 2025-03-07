@@ -303,3 +303,20 @@ test('optimize a union dataset with different schemas', () => {
     },
   });
 });
+
+test('union type widening to optional', () => {
+  const dataset = new UnionDataset([
+    new SourceDataset({
+      src: 'slice',
+      schema: {foo: NUM},
+    }),
+    new SourceDataset({
+      src: 'slice',
+      schema: {foo: NUM_NULL},
+    }),
+  ]);
+
+  expect(dataset.schema).toEqual({
+    foo: NUM_NULL,
+  });
+});
