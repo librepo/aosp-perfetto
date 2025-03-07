@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7a7655_1acc6e7b",
+        "filename": "src/trace_processor/importers/instruments/instruments_xml_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-07T13:58:32Z",
+      "side": 1,
+      "message": "This is very unfortunate. We try and work with large mmaped files where possible for efficiency. Is there really no API of libexpat which works with unowned buffers?\n\nThat\u0027s very sad.",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f967162_69595b08",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/instruments_xml_tokenizer.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(leszeks): Consider using XML_ParseMemory instead of copying the\n    // data into a buffer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9e543e20de562527d173af4d8cd2cb5053edb2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
