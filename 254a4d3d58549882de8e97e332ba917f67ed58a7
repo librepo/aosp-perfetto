@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3314e7_a8ffaa64",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cb1b49_bab3e597",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "254a4d3d58549882de8e97e332ba917f67ed58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4abce99_ccdc3d95",
@@ -136,6 +160,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf382548_01e1ced3",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4abce99_ccdc3d95",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "254a4d3d58549882de8e97e332ba917f67ed58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709dc0a3_e04239bd",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05364f24_43b72a92",
+      "range": {
+        "startLine": 61,
+        "startChar": 59,
+        "endLine": 61,
+        "endChar": 68
+      },
+      "revId": "254a4d3d58549882de8e97e332ba917f67ed58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce72096_f5b2e0a5",
@@ -149,6 +221,30 @@
       "writtenOn": "2025-03-07T12:46:58Z",
       "side": 1,
       "message": "Can I ask you to refactor this function so you can add unittests for this? I feel this logic has gotten complex enough that some unittesting is warranted (just the logic part, we don\u0027t need to test the sql input/output part).",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "254a4d3d58549882de8e97e332ba917f67ed58a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4242bd6_0fb67d86",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:23:00Z",
+      "side": 1,
+      "message": "I exposed the internals in another function in namespace test, let me know if there is a better way.",
+      "parentUuid": "dce72096_f5b2e0a5",
       "range": {
         "startLine": 71,
         "startChar": 22,
