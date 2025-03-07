@@ -17,28 +17,46 @@
 #ifndef INCLUDE_PERFETTO_TRACE_PROCESSOR_READ_TRACE_H_
 #define INCLUDE_PERFETTO_TRACE_PROCESSOR_READ_TRACE_H_
 
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <vector>
 
 #include "perfetto/base/export.h"
-#include "perfetto/trace_processor/status.h"
+#include "perfetto/base/status.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 class TraceProcessor;
 
+// Reads the file at `filename` and parses the contents into the trace processor
+// instance `tp`.
+//
+// `progress_callback` is an optional callback used to receive progress updates
+// on how many bytes have been parsed so far.
 base::Status PERFETTO_EXPORT_COMPONENT ReadTrace(
     TraceProcessor* tp,
     const char* filename,
     const std::function<void(uint64_t parsed_size)>& progress_callback =
         [](uint64_t) {});
 
+// Reads the contents of the file at `fd` and parses the contents into the trace
+// processor instance `tp`.
+//
+// *IMPORTANT*: this function *does not* take ownership of `fd`. It's up to the
+// caller to close `fd` after this function returns.
+//
+// `progress_callback` is an optional callback used to receive progress updates
+// on how many bytes have been parsed so far.
+base::Status PERFETTO_EXPORT_COMPONENT ReadTrace(
+    TraceProcessor* tp,
+    int fd,
+    const std::function<void(uint64_t parsed_size)>& progress_callback =
+        [](uint64_t) {});
+
 base::Status PERFETTO_EXPORT_COMPONENT
 DecompressTrace(const uint8_t* data, size_t size, std::vector<uint8_t>* output);
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // INCLUDE_PERFETTO_TRACE_PROCESSOR_READ_TRACE_H_
