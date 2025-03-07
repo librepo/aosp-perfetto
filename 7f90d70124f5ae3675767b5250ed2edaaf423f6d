@@ -39,6 +39,30 @@
       },
       "revId": "7f90d70124f5ae3675767b5250ed2edaaf423f6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72773bb_7333f5cd",
+        "filename": "ui/src/trace_processor/dataset.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T14:57:23Z",
+      "side": 1,
+      "message": "I actually reworked this function into a new function called `unionTypes` which avoids having to assert anything.",
+      "parentUuid": "ab6cb358_4a46adc0",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 52
+      },
+      "revId": "7f90d70124f5ae3675767b5250ed2edaaf423f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
