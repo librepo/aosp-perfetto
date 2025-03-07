@@ -43,10 +43,10 @@ class TraceProcessorContext;
 // Replacement Criteria:
 //   - Replaces hex/num sequences [0-9a-fA-F] with at least one occurrence of a
 //     digit preceded by:
+//      - Start of the string
 //      - Defined prefix ("0x", "0X")
 //      - Non-alphanumeric character
-//      - Whitespace character
-//   -  Replaces only sequences with length >= 'min_repeated_digits'.
+//   -  Replaces only sequences with length >= 'min_repeated_digits'
 //
 // Return Value:
 //   The string with replaced hex sequences.

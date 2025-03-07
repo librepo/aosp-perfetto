@@ -42,6 +42,7 @@ namespace {
 //   "<num>" based on specified criteria.
 struct StripHexFunction : public SqlFunction {
   static constexpr char kFunctionName[] = "__instrinsic_strip_hex";
+  static constexpr std::array<const char*, 2> kSpecialPrefixes = {"0x", "0X"};
 
   using Context = void;
 
@@ -55,6 +56,16 @@ struct StripHexFunction : public SqlFunction {
       return base::ErrStatus("%s: %s", kFunctionName, status.message().c_str());
     }
     return status;
+  }
+
+  static const char* matchesSpecialPrefix(base::StringView inputView,
+                                          size_t pos) {
+    for (const auto& special_prefix : kSpecialPrefixes) {
+      if (inputView.substr(pos, strlen(special_prefix)) == special_prefix) {
+        return special_prefix;
+      }
+    }
+    return nullptr;
   }
 
   static base::Status RunImpl(void*,
@@ -91,29 +102,25 @@ struct StripHexFunction : public SqlFunction {
     }
 
     base::StringView inputView = base::StringView(input);
-    constexpr std::array<const char*, 2> special_prefixes = {"0x", "0X"};
     std::string result;
     result.reserve(input.length());
     for (size_t i = 0; i < input.length();) {
-      size_t prefix_len = 0;
-      for (const auto& special_prefix : special_prefixes) {
-        if (inputView.substr(i, strlen(special_prefix)) == special_prefix) {
-          prefix_len = strlen(special_prefix);
-          break;
-        }
-      }
-      if (prefix_len == 0 && !isalnum(input[i])) {
-        // Treat the current character as a prefix if no defined prefix was
-        // found and the character is non-alphanumeric.
-        prefix_len = 1;
-      }
-      if (prefix_len == 0) {
+      const char* special_prefix = matchesSpecialPrefix(inputView, i);
+      if (special_prefix != nullptr) {
+        // Case 1: Special prefixes for hex sequence found
+        result += input.substr(i, strlen(special_prefix));
+        i += strlen(special_prefix);
+      } else if (!isalnum(input[i])) {
+        // Case 2: Non alpha numeric prefix for hex sequence found
+        result += input[i++];
+      } else if (i == 0 && isxdigit(input[i])) {
+        // Case 3: Start of input is hex digit, continue to check hex sequence
+      } else {
+        // Case 4: No potential prefix for hex digits found
         result += input[i++];
         continue;
       }
-      result += input.substr(i, prefix_len);
 
-      i += prefix_len;
       size_t hex_start = i;
       bool digit_found = false;
       for (; i < input.length() && isxdigit(input[i]); i++) {
