@@ -16,6 +16,116 @@
       "message": "I believe you have a few presubmit errors.\n\nPlease use [depottools](https://perfetto.dev/docs/contributing/getting-started#contributing) to contribute to perfetto, and don\u0027t bypass presubmit checks.",
       "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3ff456_a97b71bf",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T10:07:32Z",
+      "side": 1,
+      "message": "This can be undefined if the list is empty. I\u0027m not sure why typescript isn\u0027t complaining about this...",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c124aa95_7f90b53c",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T10:07:32Z",
+      "side": 1,
+      "message": "Please use fully qualified name to name commands. You can find this at ctx.pluginId.",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8059ea52_5b4e7e9c",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T10:07:32Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201eb36f_5d667e98",
+        "filename": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T10:07:32Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0902961b_e93d748d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.android.AvfVmCpuTimeline/index.ts",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "    const defaultTarget \u003d this.validTargets.keys().next().value;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
