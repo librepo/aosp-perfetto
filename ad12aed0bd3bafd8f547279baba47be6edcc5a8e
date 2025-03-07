@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6497f192_e5d1d169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2025-03-07T13:37:46Z",
+      "side": 1,
+      "message": "PTAL, I hit this when trying to parse a 1.5GB XML file (recording of Jetstream2).",
+      "revId": "ad12aed0bd3bafd8f547279baba47be6edcc5a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
