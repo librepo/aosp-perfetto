@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454581ba_72c12b5c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48797d9c_38faac7c",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 20
+      },
+      "revId": "04e3e767626968d6f9242c223e9a16fc9515a25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf3ec3fa_88a2926a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-07T16:25:25Z",
       "side": 1,
       "message": "Can we change the name of this funciton.",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "04e3e767626968d6f9242c223e9a16fc9515a25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe465c0_19bbfd7a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3ec3fa_88a2926a",
       "range": {
         "startLine": 53,
         "startChar": 13,
@@ -94,6 +142,30 @@
           ]
         }
       ],
+      "revId": "04e3e767626968d6f9242c223e9a16fc9515a25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36610aff_63f209ec",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-07T16:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc9e4b8_ce3ddea5",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 20
+      },
       "revId": "04e3e767626968d6f9242c223e9a16fc9515a25d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
