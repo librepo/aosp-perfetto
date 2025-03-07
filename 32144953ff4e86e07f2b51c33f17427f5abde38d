@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92105a6_c9f74f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T10:02:15Z",
+      "side": 1,
+      "message": "I believe you have a few presubmit errors.\n\nPlease use [depottools](https://perfetto.dev/docs/contributing/getting-started#contributing) to contribute to perfetto, and don\u0027t bypass presubmit checks.",
+      "revId": "32144953ff4e86e07f2b51c33f17427f5abde38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
