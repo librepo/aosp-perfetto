@@ -40,7 +40,7 @@ class ScopedMmap {
   // Creates a memory mapping for the first `length` bytes of `file`.
   static ScopedMmap FromHandle(base::ScopedPlatformHandle file, size_t length);
 
-  ScopedMmap() {}
+  ScopedMmap() = default;
   ~ScopedMmap();
   ScopedMmap(ScopedMmap&& other) noexcept;
 
@@ -86,6 +86,10 @@ ScopedMmap ReadMmapFilePart(const char* fname, size_t length);
 
 // Tries to open `fname` and maps the whole file into memory.
 ScopedMmap ReadMmapWholeFile(const char* fname);
+
+// Maps the whole file backed by `fd` into memory. Fails if `fd` is not a real
+// file.
+ScopedMmap ReadMmapWholeFile(base::ScopedPlatformHandle);
 
 }  // namespace perfetto::base
 
