@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4286f420_24509c57",
+        "filename": "ui/src/assets/widgets/charts.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "I would prefer some BEM action here, but I\u0027m not going to let it block the CL.\n\nI.e. `\u0026__tooltip-text-line`",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917b03ab_69de5ab4",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "assertDefined?",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c98c41_b7593288",
+        "filename": "ui/src/components/widgets/charts/sql_bar_chart.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "I think we should prefer interfaces over types for this sort of thing. https://g3doc.corp.google.com/javascript/typescript/g3doc/dev/readability/styleguide.md?cl\u003dhead#prefer-interfaces",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbd718d_5e27ceed",
+        "filename": "ui/src/components/widgets/charts/sql_bar_chart.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "Nit: private?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4feaec51_08194b72",
+        "filename": "ui/src/components/widgets/charts/sql_bar_chart.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "\u0027chart\u0027 is a very generic class name, can you be more specific?",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0a2e17_b8899c39",
+        "filename": "ui/src/components/widgets/charts/sql_bar_chart.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-07T09:52:16Z",
+      "side": 1,
+      "message": "This should be in an scss file",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "200fc2245004b1c3e78ab26e73480b46a011a8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
