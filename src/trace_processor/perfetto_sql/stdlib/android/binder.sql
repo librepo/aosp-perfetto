@@ -465,6 +465,8 @@ LEFT JOIN _oom_score AS server_oom
 CREATE PERFETTO TABLE android_binder_txns (
   -- Fully qualified name of the binder endpoint if existing.
   aidl_name STRING,
+  -- Fully qualified name of the binder endpoint or "unknown" if we are missing the name.
+  aidl_name_or_unknown STRING,
   -- Interface of the binder endpoint if existing.
   interface STRING,
   -- Method name of the binder endpoint if existing.
@@ -543,6 +545,7 @@ WITH
     FROM _async_binder_metrics_by_txn
   )
 SELECT
+  IFNULL(aidl_name, "unknown") AS aidl_name_or_unknown,
   str_split(aidl_name, '::', 2) AS interface,
   str_split(aidl_name, '::', 3) AS method_name,
   all_binder.*,

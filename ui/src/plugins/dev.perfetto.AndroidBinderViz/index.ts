@@ -41,7 +41,7 @@ export default class implements PerfettoPlugin {
         tableName: 'android_binder_txns',
       },
       slice: {
-        columns: ['aidl_name'],
+        columns: ['aidl_name_or_unknown'],
         tableName: 'android_binder_txns',
         tsCol: 'client_ts',
         durCol: 'client_dur',
