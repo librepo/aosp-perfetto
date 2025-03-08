@@ -23,6 +23,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/ipc/basic_types.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
 #include "perfetto/ext/tracing/core/shared_memory.h"
 #include "perfetto/ext/tracing/core/shared_memory_abi.h"
@@ -133,7 +134,19 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
       bool should_commit_synchronously =
           task_runner_runs_on_current_thread &&
           buffer_exhausted_policy == BufferExhaustedPolicy::kStall &&
-          commit_data_req_ && bytes_pending_commit_ >= shmem_abi_.size() / 2;
+          commit_data_req_;
+      if (use_shmem_emulation_) {
+        // When using shmem emulation we also need to check if the total size of
+        // the completed chunks is greater than half of the capacity of the IPC
+        // frame buffer because the chunk data will be serialized and passed
+        // directly through the socket connection.
+        should_commit_synchronously &=
+            bytes_pending_commit_ >=
+            std::min(ipc::kIPCBufferSize, shmem_abi_.size()) / 2;
+      } else {
+        should_commit_synchronously &=
+            bytes_pending_commit_ >= shmem_abi_.size() / 2;
+      }
 
       const size_t initial_page_idx = page_idx_;
       for (size_t i = 0; i < shmem_abi_.num_pages(); i++) {
