@@ -208,6 +208,11 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // reservation ID in |target_buffer_reservations_|.
   static constexpr BufferID kInvalidBufferId = 0;
 
+  // This determines the maximum size allowed for an IPC message. This value
+  // needs to match the value of |kIPCBufferSize| in
+  // |perfetto/ext/ipc/basic_types.h|.
+  static constexpr size_t kIPCBufferSize = 128 * 1024;
+
   static SharedMemoryABI::PageLayout default_page_layout;
 
   SharedMemoryArbiterImpl(const SharedMemoryArbiterImpl&) = delete;
