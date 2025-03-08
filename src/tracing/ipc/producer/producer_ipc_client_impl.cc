@@ -362,7 +362,7 @@ void ProducerIPCClientImpl::OnServiceRequest(
       // TODO(chinglinyu): Let the tracing service decide on the shmem size and
       // propagate the size in InitializeConnectionResponse.
       ipc_shared_memory = InProcessSharedMemory::Create(
-          /*size=*/InProcessSharedMemory::kDefaultSize);
+          /*size=*/InProcessSharedMemory::kShmemEmulationSize);
     }
     if (ipc_shared_memory) {
       auto shmem_mode = use_shmem_emulation_
