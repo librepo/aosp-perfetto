@@ -50,6 +50,30 @@
       ],
       "revId": "c534c7e34707fa15a986131802fa36a674715ab7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2278090d_d2f28c76",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-08T00:26:57Z",
+      "side": 1,
+      "message": "Fair. Now I wish tables had private columns.\n\nAnyways, skipped this change for now. It\u0027s just a slightly less nice experience for missing aidls but the core change is fixing a crash.",
+      "parentUuid": "a077bff5_193ba0e6",
+      "range": {
+        "startLine": 547,
+        "startChar": 6,
+        "endLine": 548,
+        "endChar": 55
+      },
+      "revId": "c534c7e34707fa15a986131802fa36a674715ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
