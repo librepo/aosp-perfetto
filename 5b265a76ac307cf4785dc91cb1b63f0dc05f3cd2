@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a545efc_dc63085c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T18:02:19Z",
+      "side": 1,
+      "message": "@primiano@google.com from my understanding of how chunks are handled, we only send chunks to the tracing service once they are marked completed. But it is common to have multiple chunks being written to at any point in time. Hence we need to cache the chunks in the \"being written\" state somewhere, currently we use the in-process SMB.\n\nThe reason for this CL is that during unified tracing we are seeing that given the limited size of the SMB, all the chunks in it were marked \"being written\", therefore when trying to get a new chunk it would stall and crash because no new chunks were available and none could be flushed because all were \"being written\". So I think we will still need to increase the size of the SMB in emulation mode to be able to be able to accomodate all of the trace writers trying to acquire chunks in `traced_probes`.",
+      "parentUuid": "477eb71b_4259509b",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
