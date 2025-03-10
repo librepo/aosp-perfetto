@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94baa6d9_51ab3621",
+        "filename": "protos/perfetto/config/android/app_wakelock_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-10T15:24:50Z",
+      "side": 1,
+      "message": "SG!",
+      "parentUuid": "afb9f33b_89241bc6",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93added9_a69d16a4",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I\u0027m not sure I follow... is the issue that this doesn\u0027t (fully) describe a wakelock because it doesn\u0027t have the time information?",
       "parentUuid": "773757ab_0de7c004",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "a7174046f6196d47d5d6e100aaad50f31aa35b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d083a9f2_40131aba",
+        "filename": "protos/perfetto/trace/android/app_wakelock_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-10T15:24:50Z",
+      "side": 1,
+      "message": "All I meant was: it\u0027s not immediately clear to me whether \"a wakelock\" should mean \"set of parameters which define a wakelock minus the time\" (e.g. \"the AudioMix wakelock for Spotify\") or including the time (e.g. \"this wakelock here\" (pointing at a slice)).\n\nI think both are in common use so it would be nice to be clearer in this comment that we\u0027re talking about the former.",
+      "parentUuid": "79a8f195_25404a65",
       "range": {
         "startLine": 21,
         "startChar": 0,

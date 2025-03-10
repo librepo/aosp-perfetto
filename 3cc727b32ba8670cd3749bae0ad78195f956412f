@@ -108,6 +108,30 @@
       },
       "revId": "3cc727b32ba8670cd3749bae0ad78195f956412f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724c5ecb_d48d66e5",
+        "filename": "protos/perfetto/config/android/app_wakelock_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2025-03-10T15:24:50Z",
+      "side": 1,
+      "message": "Just as an additional data point the current flush_period_ms in 24h traces is 12 hours since we start a new block in the in memory buffer every time we flush.",
+      "parentUuid": "e8959b0d_cfaa23f6",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "3cc727b32ba8670cd3749bae0ad78195f956412f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
