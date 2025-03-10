@@ -129,6 +129,30 @@
       },
       "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ee66c1_c145eebd",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T22:16:51Z",
+      "side": 1,
+      "message": "Is there any extra information the tracing service has that it could use to suggest a better SMB size?",
+      "parentUuid": "31378928_4609bcef",
+      "range": {
+        "startLine": 361,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
