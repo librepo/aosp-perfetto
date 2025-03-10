@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fb71d7_e0c76e39",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-10T13:10:23Z",
+      "side": 1,
+      "message": "You haven\u0027t run ui/format-sources here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 56,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "a18a6f7c6ff1000d78a4c0c5679150ea711cee5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
