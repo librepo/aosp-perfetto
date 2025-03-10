@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa4a38e3_a80c1059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T21:15:08Z",
+      "side": 1,
+      "message": "IMO, 256 threads per process should be more than enough. The 1MB is not shared across all processes. Each producer (aka process) will have multiple data sources/trace writers (aka threads) which most likely will be below 256.\n\nIn my experiments, the SMB-128KB stalls when there are 4 consecutive trace writers (buffer filled). When using SMB-1MB I can capture unified traces without any issues.",
+      "parentUuid": "7a285d16_bc9b7d5c",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
