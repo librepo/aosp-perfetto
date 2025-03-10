@@ -30,6 +30,11 @@ TEST(ReplaceNumbersFunctionTest, TestReplaceWithPrefix) {
   ASSERT_STREQ(result.c_str(), "0x<num>");
 }
 
+TEST(ReplaceNumbersFunctionTest, TestDoNotReplaceWithPrefix) {
+  std::string result = SqlStripHex("0xabcd", 3);
+  ASSERT_STREQ(result.c_str(), "0xabcd");
+}
+
 TEST(ReplaceNumbersFunctionTest, TestReplaceAtTheStart) {
   std::string result = SqlStripHex("12a34", 3);
   ASSERT_STREQ(result.c_str(), "<num>");
@@ -55,6 +60,12 @@ TEST(ReplaceNumbersFunctionTest, TestReplaceDoingNothing) {
   ASSERT_STREQ(result.c_str(), "aaaaaa");
 }
 
+TEST(ReplaceNumbersFunctionTest,
+     TestReplaceSpecialPrefixAfterNonAlphaNumericChar) {
+  std::string result =
+      SqlStripHex("InputConsumer on 0x1234 Controller (0x75dfea9cc0)", 3);
+  ASSERT_STREQ(result.c_str(), "InputConsumer on 0x<num> Controller (0x<num>)");
+}
 }  // namespace
 }  // namespace test
 }  // namespace trace_processor
