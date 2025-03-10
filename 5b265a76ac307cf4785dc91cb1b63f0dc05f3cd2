@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a714e46e_061a8c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T21:25:51Z",
+      "side": 1,
+      "message": "So the only thing `traced_relay` does is pipe the unix socket message to vsock and synchronize the clocks.\n```\nproducer (guest) --unix-socket--\u003e traced_relay (guest) --vsock-socket--\u003e traced (host) \n```\nIt doesn\u0027t handle anything related to buffers. Each producer thinks its talking directly to `traced` in the host. When the producer detects it needs to use `shmem_emulation` it creates its own in-process SMB.",
+      "parentUuid": "058ed94b_a53e5f3e",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
