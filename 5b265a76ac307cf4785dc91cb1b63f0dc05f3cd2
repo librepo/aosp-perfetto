@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "058ed94b_a53e5f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-10T21:20:45Z",
+      "side": 1,
+      "message": "Isn\u0027t it going to be 256 threads total? I don\u0027t remember how traced-relay works. Does it use one connection and one SMB for all the muxed connections? or creates one connection (and one SMB) per process?",
+      "parentUuid": "fa4a38e3_a80c1059",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
