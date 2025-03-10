@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5e224d0_c6542ea9",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-10T10:48:03Z",
+      "side": 1,
+      "message": "Added test, it won\u0027t be replaced.\n\n\u003e maybe we should also consider that the special prefix gets the same treatment as digit_found\n\nNot sure I understand, could you please elaborate ?\n\nThere are 3 different cases where a hex/num will be replaced \n1. At the start of the string\n2. After non-alpha numerica character\n3. After special prefix (0x)\n\nThe condition of isdigit is to avoid replacing strings like \"Decode\" with \"\u003cnum\u003eode\".\n\nThis commit is to fix a problem if the prefix occurs just a non-aplha numeric char. as the 0x prefix was never checked properly",
+      "parentUuid": "96d35f14_54055b7e",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0448a1ad_68c5d49d",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-10T10:38:38Z",
       "side": 1,
       "message": "Not sure I understand the logic of first character in the entire string? Seems like after consuming a non-alnum you just need to continue so that you recheck if it\u0027s the 0x prefix?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8781a890_03e6300e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-10T10:48:03Z",
+      "side": 1,
+      "message": "To replace numbers at the start of string even if the 0x prefix doesn\u0027t exist, \"1234\" should be replaced with \"\u003cnum\u003e\"",
+      "parentUuid": "0448a1ad_68c5d49d",
       "range": {
         "startLine": 108,
         "startChar": 0,
