@@ -22,6 +22,30 @@
       },
       "revId": "a18a6f7c6ff1000d78a4c0c5679150ea711cee5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6684c9_dd4eb613",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-10T13:24:42Z",
+      "side": 1,
+      "message": "Done in next CL. Something happened to my branches and I would like to not make a bigger mess out of it.",
+      "parentUuid": "20fb71d7_e0c76e39",
+      "range": {
+        "startLine": 29,
+        "startChar": 56,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "a18a6f7c6ff1000d78a4c0c5679150ea711cee5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
