@@ -93,6 +93,30 @@
       },
       "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de0e35c_63e14081",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-10T10:51:12Z",
+      "side": 1,
+      "message": "\u003e Seems like after consuming a non-alnum you just need to continue so that you recheck if it\u0027s the 0x prefix?\n\nThis will only replace hex after \"0x\" prefix, we need to replace hexdecimals that doesn\u0027t start with 0x For example \"@1234\"",
+      "parentUuid": "8781a890_03e6300e",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
