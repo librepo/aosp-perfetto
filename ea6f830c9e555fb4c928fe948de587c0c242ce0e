@@ -16,6 +16,24 @@
       "message": "Let\u0027s wait for crrev.com/c/6335842 to land and then invoke copybara again",
       "revId": "ea6f830c9e555fb4c928fe948de587c0c242ce0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f560f852_71dd127c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-03-10T21:03:17Z",
+      "side": 1,
+      "message": "The CL landed, I\u0027ll try abandoning this one to see if the bot creates a new one",
+      "parentUuid": "3b46a760_d05dc3bc",
+      "revId": "ea6f830c9e555fb4c928fe948de587c0c242ce0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
