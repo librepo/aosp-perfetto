@@ -60,6 +60,30 @@
       ],
       "revId": "c07b109e63be124b5b2ad6ef96cbc99c91380c46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df24ba4_6ede4d65",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_node.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-10T13:07:10Z",
+      "side": 1,
+      "message": "This code gets completely rewritten in the next CL",
+      "parentUuid": "aa7a4d37_2938132f",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "c07b109e63be124b5b2ad6ef96cbc99c91380c46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
