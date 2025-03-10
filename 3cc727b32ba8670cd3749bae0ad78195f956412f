@@ -60,6 +60,30 @@
       ],
       "revId": "3cc727b32ba8670cd3749bae0ad78195f956412f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4113a55_5615b893",
+        "filename": "protos/perfetto/config/android/app_wakelock_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2025-03-10T13:59:53Z",
+      "side": 1,
+      "message": "I have been burned in the past by the global nature of incremental state clear period. Someone sets it very long/short for their data source, having negative consequences for other data sources.\n\nFor example, network tracing is done using a separate poll_ms. It could have been done with flush_period_ms, it is flushing pending data after all. However, network tracing really needs a short interval, whereas this data source benefits from a longer one.\n\nBeing separate also allows us to set a reasonable default for this specific data source and doesn\u0027t necessarily subject us to the \"one flush period late\" issue with respect to writing data.\n\nIf you feel strongly, I can rely on OnFlush instead. However, the current config only flushes every 12 hours, so I may require some assistance understanding how changing that will affect things.",
+      "parentUuid": "1f209593_4882e8a1",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "3cc727b32ba8670cd3749bae0ad78195f956412f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
