@@ -34,6 +34,24 @@
       "parentUuid": "032a426b_0e5689a0",
       "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a6219f_2d1fe60a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T21:55:35Z",
+      "side": 1,
+      "message": "Updated the code to immediately commit the completed chunks. This does have the downside that we aren\u0027t batching any completed chunks so in theory marking a chunk complete would be quite slower in the shmem_emulation mode.",
+      "parentUuid": "e72b272c_710ea6a2",
+      "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
