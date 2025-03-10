@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477eb71b_4259509b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-10T11:06:24Z",
+      "side": 1,
+      "message": "Do we need to actually use the SMB at all in shmem emulation? In my mind that should only be there to allow valid pointers to code that expect some. but we should send chunks stragith away. The real \"SMB\" should be the socket buffer really.\nOtherwise you pile up stuff in the SMB, then start sending, and now you move the problem to the socket buffer, which gets bursty behaviour",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31378928_4609bcef",
