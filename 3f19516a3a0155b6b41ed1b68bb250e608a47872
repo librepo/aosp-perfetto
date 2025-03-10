@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d35f14_54055b7e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-10T10:38:38Z",
+      "side": 1,
+      "message": "tl;dr; let\u0027s add a test for 0xabcd please\n\nIn more detail: why do we do isdigit on top of isxdigit? If the concern is overmatching random inputs, maybe we should also consider that the special prefix gets the same treatment as digit_found",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0448a1ad_68c5d49d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-10T10:38:38Z",
+      "side": 1,
+      "message": "Not sure I understand the logic of first character in the entire string? Seems like after consuming a non-alnum you just need to continue so that you recheck if it\u0027s the 0x prefix?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
