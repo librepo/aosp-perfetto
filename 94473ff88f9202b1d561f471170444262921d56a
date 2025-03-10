@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5815c2_1382a41d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-10T13:09:58Z",
+      "side": 1,
+      "message": "new_analyzed_sq",
+      "range": {
+        "startLine": 680,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d157476e_44bb12e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 678,
+                "startChar": 0,
+                "endLine": 681,
+                "endChar": 0
+              },
+              "replacement": "    AnalyzedStructuredQuery new_analyzed_sq;\n    ASSIGN_OR_RETURN(new_analyzed_sq.sql, sqg.Generate(sq.ptr, sq.size));\n    new_analyzed_sq.textproto \u003d\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 686,
+                "startChar": 0,
+                "endLine": 688,
+                "endChar": 0
+              },
+              "replacement": "    new_analyzed_sq.modules \u003d sqg.ComputeReferencedModules();\n    new_analyzed_sq.preambles \u003d sqg.ComputePreambles();\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 689,
+                "startChar": 0,
+                "endLine": 690,
+                "endChar": 0
+              },
+              "replacement": "    output-\u003epush_back(new_analyzed_sq);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94473ff88f9202b1d561f471170444262921d56a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
