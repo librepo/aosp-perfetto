@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a285d16_bc9b7d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-10T20:59:49Z",
+      "side": 1,
+      "message": "Aaah I see, in the case it would make sense. so just to double check: you have a \"chunk being written\" for each TraceWriter (which means each thread writing trace).\nDO you expect to have those many threads in the guest? I guess depends on how many processes are tracing.\nHonestly in that case even just 1MB is not enough then.\n1 MB gives you at most 256 threads, which is not a lot.",
+      "parentUuid": "3a545efc_dc63085c",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
