@@ -34,6 +34,24 @@
       "parentUuid": "3b46a760_d05dc3bc",
       "revId": "ea6f830c9e555fb4c928fe948de587c0c242ce0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b73dd2_ffab9299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-03-10T23:38:40Z",
+      "side": 1,
+      "message": "Ohhh, copybara actually incorporated my CL as patchset 2, so I can use this one",
+      "parentUuid": "f560f852_71dd127c",
+      "revId": "ea6f830c9e555fb4c928fe948de587c0c242ce0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
