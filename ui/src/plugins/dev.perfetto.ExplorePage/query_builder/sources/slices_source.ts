@@ -13,18 +13,80 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {createSelectColumnsProto, NodeType, QueryNode} from '../../query_node';
+import {
+  createSelectColumnsProto,
+  NodeType,
+  QueryNode,
+  QueryNodeAttrs,
+} from '../../query_node';
 import {
   ColumnControllerRow,
   columnControllerRowFromSqlColumn,
+  newColumnControllerRows,
 } from '../column_controller';
 import protos from '../../../../protos';
 import {TextParagraph} from '../../../../widgets/text_paragraph';
 import {TextInput} from '../../../../widgets/text_input';
 import {SqlColumn} from '../../../dev.perfetto.SqlModules/sql_modules';
-import {TableAndColumnImpl} from '../../..//dev.perfetto.SqlModules/sql_modules_impl';
+import {TableAndColumnImpl} from '../../../dev.perfetto.SqlModules/sql_modules_impl';
+import {Filter} from '../operations/filter';
+import {GroupByAgg} from '../operations/groupy_by';
+import {Operator} from '../operations/operation_component';
 
-export interface SlicesSourceAttrs {
+const slicesCols: ColumnControllerRow[] = [
+  {
+    name: 'id',
+    type: {
+      name: 'ID(slice.id)',
+      shortName: 'id',
+      tableAndColumn: new TableAndColumnImpl('string', 'id'),
+    },
+  },
+  {
+    name: 'ts',
+    type: {
+      name: 'TIMESTAMP',
+      shortName: 'TIMESTAMP',
+    },
+  },
+  {
+    name: 'dur',
+    type: {
+      name: 'DURATION',
+      shortName: 'DURATION',
+    },
+  },
+  {
+    name: 'slice_name',
+    type: {
+      name: 'STRING',
+      shortName: 'STRING',
+    },
+  },
+  {
+    name: 'thread_name',
+    type: {
+      name: 'STRING',
+      shortName: 'STRING',
+    },
+  },
+  {
+    name: 'process_name',
+    type: {
+      name: 'STRING',
+      shortName: 'STRING',
+    },
+  },
+  {
+    name: 'track_name',
+    type: {
+      name: 'STRING',
+      shortName: 'STRING',
+    },
+  },
+].map((c) => columnControllerRowFromSqlColumn(c, true));
+
+export interface SlicesSourceAttrs extends QueryNodeAttrs {
   slice_name?: string;
   thread_name?: string;
   process_name?: string;
@@ -38,43 +100,21 @@ export class SlicesSourceNode implements QueryNode {
   finished: boolean = true;
 
   dataName: string = 'Simple slices';
-  columns: ColumnControllerRow[];
+  sourceCols: ColumnControllerRow[];
 
-  attrs: SlicesSourceAttrs;
+  readonly filters?: Filter[];
+  readonly groupByColumns?: ColumnControllerRow[];
+  readonly aggregations?: GroupByAgg[];
 
-  validate(): boolean {
-    return (
-      this.attrs.slice_name !== undefined ||
-      this.attrs.process_name !== undefined ||
-      this.attrs.thread_name !== undefined ||
-      this.attrs.track_name !== undefined
-    );
-  }
-
-  getTitle(): string {
-    return `Simple slices`;
-  }
-
-  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
-    if (!this.validate()) return;
-
-    const sq = new protos.PerfettoSqlStructuredQuery();
-    sq.id = `simple_slices_source`;
-    const ss = new protos.PerfettoSqlStructuredQuery.SimpleSlices();
-
-    if (this.attrs.slice_name) ss.sliceNameGlob = this.attrs.slice_name;
-    if (this.attrs.thread_name) ss.threadNameGlob = this.attrs.thread_name;
-    if (this.attrs.process_name) ss.processNameGlob = this.attrs.process_name;
-    if (this.attrs.track_name) ss.trackNameGlob = this.attrs.track_name;
-
-    sq.simpleSlices = ss;
-    const selectedColumns = createSelectColumnsProto(this);
-    if (selectedColumns) sq.selectColumns = selectedColumns;
-    return sq;
-  }
+  readonly attrs: SlicesSourceAttrs;
 
   constructor(attrs: SlicesSourceAttrs) {
     this.attrs = attrs;
+
+    this.filters = attrs.filters;
+    this.groupByColumns = attrs.groupByColumns;
+    this.aggregations = attrs.aggregations;
+
     const cols: SqlColumn[] = [
       {
         name: 'id',
@@ -127,7 +167,44 @@ export class SlicesSourceNode implements QueryNode {
         },
       },
     ];
-    this.columns = cols.map((c) => columnControllerRowFromSqlColumn(c, true));
+    this.sourceCols = cols.map((c) =>
+      columnControllerRowFromSqlColumn(c, true),
+    );
+  }
+
+  getAttrs(): QueryNodeAttrs {
+    return this.attrs;
+  }
+
+  validate(): boolean {
+    return (
+      this.attrs.slice_name !== undefined ||
+      this.attrs.process_name !== undefined ||
+      this.attrs.thread_name !== undefined ||
+      this.attrs.track_name !== undefined
+    );
+  }
+
+  getTitle(): string {
+    return `Simple slices`;
+  }
+
+  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
+    if (!this.validate()) return;
+
+    const sq = new protos.PerfettoSqlStructuredQuery();
+    sq.id = `simple_slices_source`;
+    const ss = new protos.PerfettoSqlStructuredQuery.SimpleSlices();
+
+    if (this.attrs.slice_name) ss.sliceNameGlob = this.attrs.slice_name;
+    if (this.attrs.thread_name) ss.threadNameGlob = this.attrs.thread_name;
+    if (this.attrs.process_name) ss.processNameGlob = this.attrs.process_name;
+    if (this.attrs.track_name) ss.trackNameGlob = this.attrs.track_name;
+
+    sq.simpleSlices = ss;
+    const selectedColumns = createSelectColumnsProto(this);
+    if (selectedColumns) sq.selectColumns = selectedColumns;
+    return sq;
   }
 
   getDetails(): m.Child {
@@ -150,6 +227,10 @@ export class SlicesSourceNode implements QueryNode {
 
 export class SlicesSource implements m.ClassComponent<SlicesSourceAttrs> {
   view({attrs}: m.CVnode<SlicesSourceAttrs>) {
+    if (attrs.sourceCols.length === 0) {
+      attrs.sourceCols = slicesCols;
+      attrs.groupByColumns = newColumnControllerRows(slicesCols, false);
+    }
     return m(
       '',
       m(
@@ -200,6 +281,13 @@ export class SlicesSource implements m.ClassComponent<SlicesSourceAttrs> {
           },
         }),
       ),
+      m(Operator, {
+        filter: {sourceCols: attrs.sourceCols, filters: attrs.filters},
+        groupby: {
+          groupByColumns: attrs.groupByColumns,
+          aggregations: attrs.aggregations,
+        },
+      }),
     );
   }
 }

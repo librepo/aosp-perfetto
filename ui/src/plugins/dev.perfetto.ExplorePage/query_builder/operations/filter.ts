@@ -13,13 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {createSelectColumnsProto, NodeType, QueryNode} from '../../query_node';
-import {
-  ColumnControllerRow,
-  newColumnControllerRows,
-} from '../column_controller';
-import protos from '../../../../protos';
-import {TextParagraph} from '../../../../widgets/text_paragraph';
+import {ColumnControllerRow} from '../column_controller';
 import {Button} from '../../../../widgets/button';
 import {Select} from '../../../../widgets/select';
 import {TextInput} from '../../../../widgets/text_input';
@@ -34,82 +28,91 @@ export interface Filter {
 }
 
 export interface FilterAttrs {
-  prevNode: QueryNode;
-
-  filters?: Filter[];
-}
-
-export class FilterNode implements QueryNode {
-  type: NodeType = NodeType.kFilterOperator;
-  prevNode: QueryNode;
-  nextNode?: QueryNode;
-
-  dataName = undefined;
-  columns: ColumnControllerRow[];
-
+  sourceCols: ColumnControllerRow[];
   filters: Filter[];
-
-  getTitle(): string {
-    const cols = this.filters
-      .map((f) => f.columnName)
-      .map((c) => c.alias ?? c.id)
-      .join(', ');
-    return `Filter ${cols}`;
-  }
-
-  getDetails(): m.Child {
-    const filterStrs: string[] = [];
-    for (const f of this.filters) {
-      filterStrs.push(
-        `'${f.columnName.id}' ${f.filterOp} ${
-          f.stringsRhs.join(', ') + f.doubleRhs.join(', ') + f.intRhs.join(', ')
-        }`,
-      );
-    }
-
-    return m(TextParagraph, {
-      text: filterStrs.join('\nOR '),
-    });
-  }
-
-  constructor(attrs: FilterAttrs) {
-    this.prevNode = attrs.prevNode;
-    this.filters = attrs.filters ?? [];
-
-    // Columns consists of all columns from previous node.
-    this.columns = newColumnControllerRows(
-      this.prevNode.columns?.filter((c) => c.checked) ?? [],
-      true,
-    );
-  }
-
-  validate(): boolean {
-    return true;
-  }
-
-  getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
-    if (!this.validate()) return;
-    const prevNodeSq = this.prevNode.getStructuredQuery();
-    if (prevNodeSq === undefined) {
-      return;
-    }
-
-    const sq =
-      prevNodeSq.filters.length !== 0
-        ? new protos.PerfettoSqlStructuredQuery()
-        : prevNodeSq;
-    sq.id = `filter_on_${prevNodeSq.id}`;
-    if (prevNodeSq.filters.length !== 0) {
-      sq.innerQuery = prevNodeSq;
-    }
-
-    sq.filters = this.filters.map((f) => FilterToProto(f));
-
-    const selectedColumns = createSelectColumnsProto(this);
-    if (selectedColumns) sq.selectColumns = selectedColumns;
-    return sq;
-  }
 }
+
+// export interface FilterAttrs {
+//   prevNode: QueryNode;
+
+//   filters?: Filter[];
+// }
+
+// export class FilterNode implements QueryNode {
+//   type: NodeType = NodeType.kFilterOperator;
+//   prevNode: QueryNode;
+//   nextNode?: QueryNode;
+
+//   dataName = 'fiter';
+//   sourceCols: ColumnControllerRow[];
+
+//   filters: Filter[];
+
+//   getTitle(): string {
+//     const cols = this.filters
+//       .map((f) => f.columnName)
+//       .map((c) => c.alias ?? c.id)
+//       .join(', ');
+//     return `Filter ${cols}`;
+//   }
+
+//   getDetails(): m.Child {
+//     const filterStrs: string[] = [];
+//     for (const f of this.filters) {
+//       filterStrs.push(
+//         `'${f.columnName.id}' ${f.filterOp} ${
+//           f.stringsRhs.join(', ') + f.doubleRhs.join(', ') + f.intRhs.join(', ')
+//         }`,
+//       );
+//     }
+
+//     return m(TextParagraph, {
+//       text: filterStrs.join('\nOR '),
+//     });
+//   }
+
+//   constructor(attrs: FilterAttrs) {
+//     this.prevNode = attrs.prevNode;
+//     this.filters = attrs.filters ?? [];
+
+//     // Columns consists of all columns from previous node.
+//     this.sourceCols = newColumnControllerRows(
+//       this.prevNode.sourceCols?.filter((c) => c.checked) ?? [],
+//       true,
+//     );
+//   }
+
+//   getAttrs(): QueryNodeAttrs {
+//     throw new Error('Method not implemented.');
+//   }
+
+//   validate(): boolean {
+//     return true;
+//   }
+
+//   getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined {
+//     if (!this.validate()) return;
+//     const prevNodeSq = this.prevNode.getStructuredQuery();
+//     if (prevNodeSq === undefined) {
+//       return;
+//     }
+
+//     const sq =
+//       prevNodeSq.filters.length !== 0
+//         ? new protos.PerfettoSqlStructuredQuery()
+//         : prevNodeSq;
+//     sq.id = `filter_on_${prevNodeSq.id}`;
+//     if (prevNodeSq.filters.length !== 0) {
+//       sq.innerQuery = prevNodeSq;
+//     }
+
+//     sq.filters = this.filters.map((f) => FilterToProto(f));
+
+//     const selectedColumns = createSelectColumnsProto(this);
+//     if (selectedColumns) sq.selectColumns = selectedColumns;
+//     return sq;
+//   }
+// }
 
 export class FilterOperation implements m.ClassComponent<FilterAttrs> {
   private defaultOp: string = 'EQUAL';
@@ -130,7 +133,7 @@ export class FilterOperation implements m.ClassComponent<FilterAttrs> {
       if (attrs.filters === undefined) {
         attrs.filters = [];
       }
-      const firstCheckedColumn = attrs.prevNode.columns?.find((c) => c.checked);
+      const firstCheckedColumn = attrs.sourceCols?.find((c) => c.checked);
       if (!firstCheckedColumn) {
         return;
       }
@@ -148,7 +151,7 @@ export class FilterOperation implements m.ClassComponent<FilterAttrs> {
     };
 
     const filterWidgets = attrs.filters?.map((filter, index): m.Children => {
-      const columnOptions = (attrs.prevNode.columns ?? [])
+      const columnOptions = (attrs.sourceCols ?? [])
         .filter((c) => c.checked)
         .map((col) => {
           return m(
@@ -187,7 +190,7 @@ export class FilterOperation implements m.ClassComponent<FilterAttrs> {
             {
               onchange: (e: Event) => {
                 const target = e.target as HTMLSelectElement;
-                const selectedColumn = attrs.prevNode.columns?.find(
+                const selectedColumn = attrs.sourceCols?.find(
                   (c) => c.id === target.value,
                 );
                 if (selectedColumn) {
@@ -248,40 +251,40 @@ export class FilterOperation implements m.ClassComponent<FilterAttrs> {
   }
 }
 
-function StringToFilterOp(s: string) {
-  switch (s) {
-    case 'EQUAL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.EQUAL;
-    case 'NOT_EQUAL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.NOT_EQUAL;
-    case 'GREATER_THAN':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.GREATER_THAN;
-    case 'GREATER_THAN_EQUAL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator
-        .GREATER_THAN_EQUAL;
-    case 'LESS_THAN':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.LESS_THAN;
-    case 'LESS_THAN_EQUAL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.LESS_THAN_EQUAL;
-    case 'IS_NULL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.IS_NULL;
-    case 'IS_NOT_NULL':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.IS_NOT_NULL;
-    case 'GLOB':
-      return protos.PerfettoSqlStructuredQuery.Filter.Operator.GLOB;
-    default:
-      throw new Error(`Invalid filter operation '${s}'`);
-  }
-}
+// function StringToFilterOp(s: string) {
+//   switch (s) {
+//     case 'EQUAL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.EQUAL;
+//     case 'NOT_EQUAL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.NOT_EQUAL;
+//     case 'GREATER_THAN':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.GREATER_THAN;
+//     case 'GREATER_THAN_EQUAL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator
+//         .GREATER_THAN_EQUAL;
+//     case 'LESS_THAN':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.LESS_THAN;
+//     case 'LESS_THAN_EQUAL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.LESS_THAN_EQUAL;
+//     case 'IS_NULL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.IS_NULL;
+//     case 'IS_NOT_NULL':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.IS_NOT_NULL;
+//     case 'GLOB':
+//       return protos.PerfettoSqlStructuredQuery.Filter.Operator.GLOB;
+//     default:
+//       throw new Error(`Invalid filter operation '${s}'`);
+//   }
+// }
 
-function FilterToProto(
-  filter: Filter,
-): protos.PerfettoSqlStructuredQuery.Filter {
-  const newFilter = new protos.PerfettoSqlStructuredQuery.Filter();
-  newFilter.columnName = filter.columnName.id;
-  newFilter.op = StringToFilterOp(filter.filterOp);
-  newFilter.doubleRhs = filter.doubleRhs;
-  newFilter.int64Rhs = filter.intRhs;
-  newFilter.stringRhs = filter.stringsRhs;
-  return newFilter;
-}
+// function _FilterToProto(
+//   filter: Filter,
+// ): protos.PerfettoSqlStructuredQuery.Filter {
+//   const newFilter = new protos.PerfettoSqlStructuredQuery.Filter();
+//   newFilter.columnName = filter.columnName.id;
+//   newFilter.op = StringToFilterOp(filter.filterOp);
+//   newFilter.doubleRhs = filter.doubleRhs;
+//   newFilter.int64Rhs = filter.intRhs;
+//   newFilter.stringRhs = filter.stringsRhs;
+//   return newFilter;
+// }
