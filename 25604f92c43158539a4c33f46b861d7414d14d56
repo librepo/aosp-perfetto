@@ -67,6 +67,30 @@
       ],
       "revId": "25604f92c43158539a4c33f46b861d7414d14d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08784d8a_8c70491d",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-10T13:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec55fb7_3f7d54d9",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 50
+      },
+      "revId": "25604f92c43158539a4c33f46b861d7414d14d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
