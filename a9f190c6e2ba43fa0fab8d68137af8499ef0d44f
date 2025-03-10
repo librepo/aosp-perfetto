@@ -16,6 +16,24 @@
       "message": "Why size/2 ? I mean seems a bit arbitary. why don\u0027t we commit each chunk straight away?",
       "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72b272c_710ea6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2025-03-10T18:18:40Z",
+      "side": 1,
+      "message": "`size/2` is mostly based on capacity planning heuristic where you increase size of buffer by 2 if you need more space. Because the max we can pass through the IPC buffer is 128Kb, we basically assume the buffer is half of that and leave the second half as extra room for extra chunks that might be added to the commit data request in between the time we surpassed the 64Kb threshold and when GetNewChunk is called. It is still a heuristic nonetheless.\n\nWe could simply make a synchronized call to `FlushPendingCommitDataRequest` when marking the chunk completed. I did implement such an approach, but this was a much more minimal change, that fixed the issue.",
+      "parentUuid": "032a426b_0e5689a0",
+      "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
