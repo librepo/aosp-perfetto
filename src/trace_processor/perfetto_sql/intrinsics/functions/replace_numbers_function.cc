@@ -93,17 +93,22 @@ struct StripHexFunction : public SqlFunction {
         continue;
       }
 
-      size_t hex_start = i;
+      size_t hex_end = i;
       bool digit_found = false;
-      for (; i < input.length() && isxdigit(input[i]); i++) {
-        if (isdigit(input[i])) {
+      for (; hex_end < input.length() && isxdigit(input[hex_end]); hex_end++) {
+        if (isdigit(input[hex_end])) {
           digit_found = true;
         }
       }
-      result += digit_found && (i - hex_start >=
-                                static_cast<size_t>(min_repeated_digits))
-                    ? "<num>"
-                    : input.substr(hex_start, i - hex_start);
+      size_t hex_length = hex_end - i;
+      if (digit_found &&
+          hex_length >= static_cast<size_t>(min_repeated_digits)) {
+        result += "<num>";
+        i = hex_end;
+      } else if (i == 0) {
+        // Skip the first character if it is xdigit
+        result += input[i++];
+      }
     }
     return result;
   }
