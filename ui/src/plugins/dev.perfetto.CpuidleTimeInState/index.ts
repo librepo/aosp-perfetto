@@ -51,6 +51,27 @@ export default class implements PerfettoPlugin {
     group.addChildInOrder(node);
   }
 
+  async addCstatePkgTrack(
+    ctx: Trace,
+    state: string,
+    group: TrackNode,
+  ): Promise<void> {
+    const trimmedState = state.replace('cstate_pkg/', '');
+    await this.addCounterTrack(
+      ctx,
+      `${trimmedState}`,
+      `
+        select
+          ts,
+          idle_percentage as value
+        from linux_cstate_package
+        where state = '${state}'
+      `,
+      group,
+      {unit: 'percent', yOverrideMaximum: 100, yOverrideMinimum: 0},
+    );
+  }
+
   async addIdleStateTrack(
     ctx: Trace,
     state: string,
@@ -134,6 +155,27 @@ export default class implements PerfettoPlugin {
         .getPlugin(StandardGroupsPlugin)
         .getOrCreateStandardGroup(ctx.workspace, 'CPU');
       cpuGroup.addChildInOrder(perCpuGroup);
+    }
+
+    const pkgGroup = new TrackNode({
+      title: 'Perf CState Package Residencies',
+      isSummary: true,
+    });
+
+    await e.query(`INCLUDE PERFETTO MODULE linux.cpu.idle_package;`);
+    const pkgStates = await e.query(
+      `select distinct state from linux_cstate_package`,
+    );
+    const pkgIt = pkgStates.iter({state: STR});
+    for (; pkgIt.valid(); pkgIt.next()) {
+      await this.addCstatePkgTrack(ctx, pkgIt.state, pkgGroup);
+    }
+
+    if (pkgGroup.hasChildren) {
+      const cpuGroup = ctx.plugins
+        .getPlugin(StandardGroupsPlugin)
+        .getOrCreateStandardGroup(ctx.workspace, 'CPU');
+      cpuGroup.addChildInOrder(pkgGroup);
     }
   }
 }

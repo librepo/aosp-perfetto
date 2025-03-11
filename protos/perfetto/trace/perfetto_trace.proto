@@ -1726,7 +1726,6 @@ message PerfEvents {
       Counter counter = 4;
       Tracepoint tracepoint = 3;
       RawEvent raw_event = 5;
-      // stat list for full range of events available on device.
       PmuEvent pmu_event = 12;
     }
 
