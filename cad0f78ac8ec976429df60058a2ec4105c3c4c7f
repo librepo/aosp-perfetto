@@ -22,6 +22,30 @@
       },
       "revId": "cad0f78ac8ec976429df60058a2ec4105c3c4c7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1c6912_13060eb0",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/data_source_viewer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-11T17:28:17Z",
+      "side": 1,
+      "message": "I don\u0027t want to switch to his table, it\u0027s too powerful. In the future I want to expose minimal version of his table and use it here.",
+      "parentUuid": "242f629a_9062ba28",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "cad0f78ac8ec976429df60058a2ec4105c3c4c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
