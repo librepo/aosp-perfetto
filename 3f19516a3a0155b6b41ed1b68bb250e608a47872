@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b91f407_6e1ad825",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-11T12:43:34Z",
+      "side": 1,
+      "message": "Refactored the code to check on the prefix in a different way to handle \"(0x1234)\"",
+      "parentUuid": "e5e224d0_c6542ea9",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0448a1ad_68c5d49d",
