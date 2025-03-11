@@ -237,6 +237,30 @@
       },
       "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c46b19_60c4b2c9",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-11T17:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c498102_dd5b7c99",
+      "range": {
+        "startLine": 471,
+        "startChar": 45,
+        "endLine": 471,
+        "endChar": 64
+      },
+      "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
