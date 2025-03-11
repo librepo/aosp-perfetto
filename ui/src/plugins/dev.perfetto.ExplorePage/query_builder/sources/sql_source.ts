@@ -13,18 +13,29 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {createSelectColumnsProto, NodeType, QueryNode} from '../../query_node';
+import {
+  createSelectColumnsProto,
+  NodeType,
+  QueryNode,
+  QueryNodeAttrs,
+} from '../../query_node';
 import {
   ColumnControllerRow,
   columnControllerRowFromName,
+  newColumnControllerRows,
 } from '../column_controller';
 import protos from '../../../../protos';
 import {TextParagraph} from '../../../../widgets/text_paragraph';
 import {TextInput} from '../../../../widgets/text_input';
+import {
+  createFiltersProto,
+  createGroupByProto,
+  Operator,
+} from '../operations/operation_component';
 
-export interface SqlSourceAttrs {
+export interface SqlSourceAttrs extends QueryNodeAttrs {
   sql?: string;
-  columns?: string[];
+  sqlColumns?: string[];
   preamble?: string;
 }
 
@@ -35,22 +46,26 @@ export class SqlSourceNode implements QueryNode {
   finished = true;
 
   dataName: string = 'Sql source';
-  columns: ColumnControllerRow[];
+  sourceCols: ColumnControllerRow[];
 
   attrs: SqlSourceAttrs;
 
   constructor(attrs: SqlSourceAttrs) {
     this.attrs = attrs;
-    this.columns =
-      attrs.columns?.map((c) => columnControllerRowFromName(c)) ?? [];
+    this.sourceCols =
+      attrs.sqlColumns?.map((c) => columnControllerRowFromName(c)) ?? [];
+  }
+
+  getAttrs(): QueryNodeAttrs {
+    return this.attrs;
   }
 
   validate(): boolean {
     return (
       this.attrs.sql !== undefined &&
-      this.attrs.columns !== undefined &&
+      this.attrs.sqlColumns !== undefined &&
       this.attrs.preamble !== undefined &&
-      this.columns.length > 0
+      this.sourceCols.length > 0
     );
   }
 
@@ -66,9 +81,17 @@ export class SqlSourceNode implements QueryNode {
     const sqlProto = new protos.PerfettoSqlStructuredQuery.Sql();
 
     if (this.attrs.sql) sqlProto.sql = this.attrs.sql;
-    if (this.attrs.columns) sqlProto.columnNames = this.attrs.columns;
+    if (this.attrs.sqlColumns) sqlProto.columnNames = this.attrs.sqlColumns;
     if (this.attrs.preamble) sqlProto.preamble = this.attrs.preamble;
     sq.sql = sqlProto;
+
+    const filtersProto = createFiltersProto(this.attrs.filters);
+    if (filtersProto) sq.filters = filtersProto;
+    const groupByProto = createGroupByProto(
+      this.attrs.groupByColumns,
+      this.attrs.aggregations,
+    );
+    if (groupByProto) sq.groupBy = groupByProto;
 
     const selectedColumns = createSelectColumnsProto(this);
     if (selectedColumns) sq.selectColumns = selectedColumns;
@@ -78,7 +101,7 @@ export class SqlSourceNode implements QueryNode {
   getDetails(): m.Child {
     return m(TextParagraph, {
       text: `
-        Running custom SQL returning columns ${this.attrs.columns?.join(', ')}.\n
+        Running custom SQL returning columns ${this.attrs.sqlColumns?.join(', ')}.\n
         Preamble: \n${this.attrs.preamble ?? `NONE`}\n
         SQL: \n${this.attrs.sql ?? `NONE`}`,
     });
@@ -123,14 +146,27 @@ export class SqlSource implements m.ClassComponent<SqlSourceAttrs> {
           type: 'string',
           oninput: (e: Event) => {
             if (!e.target) return;
-            const colsStr = (e.target as HTMLInputElement).value.trim();
-            attrs.columns = colsStr
+            attrs.sqlColumns = (e.target as HTMLInputElement).value
               .split(',')
               .map((col) => col.trim())
               .filter(Boolean);
+            attrs.sourceCols = attrs.sqlColumns.map((c) =>
+              columnControllerRowFromName(c, true),
+            );
+            attrs.groupByColumns = newColumnControllerRows(
+              attrs.sourceCols,
+              false,
+            );
           },
         }),
       ),
+      m(Operator, {
+        filter: {sourceCols: attrs.sourceCols, filters: attrs.filters},
+        groupby: {
+          groupByColumns: attrs.groupByColumns,
+          aggregations: attrs.aggregations,
+        },
+      }),
     );
   }
 }
