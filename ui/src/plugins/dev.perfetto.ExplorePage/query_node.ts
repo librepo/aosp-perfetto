@@ -15,6 +15,11 @@
 import protos from '../../protos';
 import m from 'mithril';
 import {ColumnControllerRow} from './query_builder/column_controller';
+import {
+  GroupByAgg,
+  placeholderNewColumnName,
+} from './query_builder/operations/groupy_by';
+import {Filter} from './query_builder/operations/filter';
 
 export enum NodeType {
   // Sources
@@ -28,17 +33,37 @@ export enum NodeType {
   kFilterOperator,
 }
 
+// All information required to create a new node.
+export interface QueryNodeAttrs {
+  prevNode?: QueryNode;
+  sourceCols: ColumnControllerRow[];
+
+  filters: Filter[];
+  groupByColumns: ColumnControllerRow[];
+  aggregations: GroupByAgg[];
+}
+
 export interface QueryNode {
   readonly type: NodeType;
   readonly prevNode?: QueryNode;
   nextNode?: QueryNode;
 
-  dataName?: string;
-  columns?: ColumnControllerRow[];
+  readonly dataName: string;
+  readonly sourceCols: ColumnControllerRow[];
+
+  // Where clauses on the query
+  readonly filters?: Filter[];
+
+  // Group by clauses on the query
+  readonly groupByColumns?: ColumnControllerRow[];
+
+  // Aggregations on the query. Require groupByColumns to be set.
+  readonly aggregations?: GroupByAgg[];
 
   validate(): boolean;
   getTitle(): string;
   getDetails(): m.Child;
+  getAttrs(): QueryNodeAttrs;
   getStructuredQuery(): protos.PerfettoSqlStructuredQuery | undefined;
 }
 
@@ -59,11 +84,29 @@ export function getFirstNode(node: QueryNode): QueryNode | undefined {
 export function createSelectColumnsProto(
   node: QueryNode,
 ): protos.PerfettoSqlStructuredQuery.SelectColumn[] | undefined {
+  // If there are group by columns, we should ignore sourceCols and use groupByColumns.
+  if (node.groupByColumns) {
+    const selected = node.groupByColumns
+      .filter((c) => c.checked)
+      .map((c) => {
+        const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
+        newC.columnName = c.column.name;
+        return newC;
+      });
+    if (node.aggregations) {
+      for (const agg of node.aggregations) {
+        const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
+        newC.columnName = agg.newColumnName ?? placeholderNewColumnName(agg);
+        selected.push(newC);
+      }
+    }
+  }
+
   // If all columns are checked there is no need to select columns.
-  if (node.columns?.every((c) => c.checked)) return;
+  if (node.sourceCols?.every((c) => c.checked)) return;
   const selectedColumns: protos.PerfettoSqlStructuredQuery.SelectColumn[] = [];
 
-  for (const c of node.columns ?? []) {
+  for (const c of node.sourceCols ?? []) {
     if (c.checked === false) continue;
     const newC = new protos.PerfettoSqlStructuredQuery.SelectColumn();
     newC.columnName = c.column.name;
