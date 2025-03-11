@@ -213,6 +213,30 @@
       },
       "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c498102_dd5b7c99",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T17:16:55Z",
+      "side": 1,
+      "message": "I\u0027d rather not.  It becomes visible in stdlib.",
+      "parentUuid": "2ff71e34_2fd3e70e",
+      "range": {
+        "startLine": 471,
+        "startChar": 45,
+        "endLine": 471,
+        "endChar": 64
+      },
+      "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
