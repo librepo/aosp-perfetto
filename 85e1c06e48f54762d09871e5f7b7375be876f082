@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31a29ce_90516808",
+        "filename": "ui/src/components/query_flamegraph.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T00:48:54Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cb8f5ee_84f60760",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_flamegraph.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  // Optional actions to be displayed in the flamegraph.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5839a542_d1f300b3",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T00:48:54Z",
+      "side": 1,
+      "message": "Why concat? Isn\u0027t this ifnull?",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d65066ee_35410c0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "              path_hash_stable\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "              mergeAggregation: \u0027CONCAT_WITH_COMMA_AND_EMPTY\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 312,
+                "endChar": 0
+              },
+              "replacement": "              path_hash_stable\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "              mergeAggregation: \u0027CONCAT_WITH_COMMA_AND_EMPTY\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82da137_9582a123",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T00:48:54Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 311,
+        "startChar": 14,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

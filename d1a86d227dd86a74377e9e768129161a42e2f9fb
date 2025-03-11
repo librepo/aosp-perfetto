@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b79144_3bb26162",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T00:48:54Z",
+      "side": 1,
+      "message": "Imports are in the wrong place.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5cdded57_f8088993",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "import {SqlTableDescription} from \u0027../../components/widgets/sql/table/table_description\u0027;\nimport {StandardColumn} from \u0027../../components/widgets/sql/table/columns\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b487e55_15f6ca9d",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-11T00:48:54Z",
+      "side": 1,
+      "message": "@mayzner@google.com is there a way to avoid doing this now?",
+      "range": {
+        "startLine": 471,
+        "startChar": 45,
+        "endLine": 471,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92af500f_77263b6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 326,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 470,
+                "startChar": 0,
+                "endLine": 579,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
