@@ -52,6 +52,24 @@
       "parentUuid": "e72b272c_710ea6a2",
       "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a9dec9_2c1a545c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-03-11T02:38:54Z",
+      "side": 1,
+      "message": "Synchronous flushes could make the slower shmem_emulation mode even slower because we lose the benefit of batching. Reusing the size/2 heuristic for shmem but have a bigger buffer size for shmem emulation mode looks a good tradeoff to me.",
+      "parentUuid": "17a6219f_2d1fe60a",
+      "revId": "a9f190c6e2ba43fa0fab8d68137af8499ef0d44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
