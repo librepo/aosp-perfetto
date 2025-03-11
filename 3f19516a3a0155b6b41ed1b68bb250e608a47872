@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd48c21_a891e602",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/replace_numbers_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2025-03-11T13:29:23Z",
+      "side": 1,
+      "message": "I misunderstood it to replace any hex chars. Agreed, with 0x prefix we should be confident to replace what is after.\n\nUpdated!",
+      "parentUuid": "52bfb425_03d17659",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "3f19516a3a0155b6b41ed1b68bb250e608a47872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0448a1ad_68c5d49d",
