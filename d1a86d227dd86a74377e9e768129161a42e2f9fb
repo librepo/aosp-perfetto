@@ -189,6 +189,30 @@
       },
       "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff71e34_2fd3e70e",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-11T17:16:17Z",
+      "side": 1,
+      "message": "If the table is exposed (even if just in the viz module). We can do something much simpler. Are you happy to expose @lalitm@google.com?",
+      "parentUuid": "c7016edb_9e1ab54e",
+      "range": {
+        "startLine": 471,
+        "startChar": 45,
+        "endLine": 471,
+        "endChar": 64
+      },
+      "revId": "d1a86d227dd86a74377e9e768129161a42e2f9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
