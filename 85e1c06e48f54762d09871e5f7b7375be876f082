@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9400bbc1_44e5273b",
+        "filename": "ui/src/components/query_flamegraph.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-11T01:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31a29ce_90516808",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5839a542_d1f300b3",
@@ -113,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6827666c_0a80db18",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-11T01:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5839a542_d1f300b3",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c82da137_9582a123",
@@ -126,6 +174,30 @@
       "writtenOn": "2025-03-11T00:48:54Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 311,
+        "startChar": 14,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "85e1c06e48f54762d09871e5f7b7375be876f082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01ffe38_6bf343f3",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-11T01:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82da137_9582a123",
       "range": {
         "startLine": 311,
         "startChar": 14,
