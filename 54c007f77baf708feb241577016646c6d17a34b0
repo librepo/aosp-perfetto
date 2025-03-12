@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a66c71_2d88b09f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-03-12T00:24:52Z",
+      "side": 1,
+      "message": "https://r.android.com/3526350",
+      "revId": "54c007f77baf708feb241577016646c6d17a34b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
