@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c848cbb_90c2d40f",
+        "filename": "tools/format_sql.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-03-12T17:11:51Z",
+      "side": 1,
+      "message": "LMK if there\u0027s any place where I can add test coverage, I didn\u0027t find one",
+      "revId": "3137bc4b7ebdf9515bee256017e0f75a9668bf06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
