@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34700f64_5d7f97fa",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-12T19:43:59Z",
+      "side": 1,
+      "message": "Please use async lambda + await here instead of .then syntax.",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4973fcc_cef9f66b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 562,
+                "startChar": 0,
+                "endLine": 570,
+                "endChar": 0
+              },
+              "replacement": "          extensions.addSqlTableTab(trace, \u0027heap_graph_object_references\u0027, {\n            pathHash: value,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 579,
+                "startChar": 0,
+                "endLine": 587,
+                "endChar": 0
+              },
+              "replacement": "          extensions.addSqlTableTab(trace, \u0027heap_graph_incoming_references\u0027, {\n            pathHash: value,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 604,
+                "endChar": 0
+              },
+              "replacement": "          extensions.addSqlTableTab(trace, \u0027heap_graph_outgoing_references\u0027, {\n            pathHash: value,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 613,
+                "startChar": 0,
+                "endLine": 623,
+                "endChar": 0
+              },
+              "replacement": "          extensions.addSqlTableTab(trace, \u0027heap_graph_retained_object_counts\u0027, {\n            pathHash: value,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 632,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": "          extensions.addSqlTableTab(trace, \u0027heap_graph_retaining_object_counts\u0027, {\n            pathHash: value,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c2dc5aa4f73dc9cf4573074760c4f4d6347b64b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
