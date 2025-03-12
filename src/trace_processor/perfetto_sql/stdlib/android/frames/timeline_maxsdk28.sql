@@ -27,6 +27,8 @@ CREATE PERFETTO TABLE _frames_maxsdk_28 (
   -- Duration of the frame, defined as the duration until the last
   -- "DrawFrame" of this frame finishes.
   dur DURATION,
+  -- End timestamp of the frame as defined by the sum of start timestamp as duration.
+  ts_end TIMESTAMP,
   -- Slice with name "Choreographer#doFrame" corresponding to this frame.
   do_frame_id JOINID(slice.id),
   -- Slice with name "DrawFrame" corresponding to this frame. Fetched as one
@@ -73,7 +75,7 @@ WITH
       id,
       ts,
       dur,
-      ts + dur AS ts_end,
+      ts + dur AS df_ts_end,
       utid,
       upid
     FROM thread_slice
@@ -83,7 +85,8 @@ WITH
 SELECT
   row_number() OVER () AS frame_id,
   do.ts,
-  max(draw.ts_end) OVER (PARTITION BY do.id) - do.ts AS dur,
+  max(draw.df_ts_end) OVER (PARTITION BY do.id) - do.ts AS dur,
+  (do.ts + dur) AS ts_end,
   do.id AS do_frame_id,
   draw.id AS draw_frame_id,
   draw.utid AS render_thread_utid,
