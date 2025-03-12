@@ -1,21 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE intervals.intersect;
 
--- The time a thread spent in each scheduling state during it's lifetime.
 CREATE PERFETTO TABLE sched_time_in_state_for_thread (
   -- Utid of the thread.
   utid JOINID(thread.id),
@@ -67,9 +51,6 @@ CREATE PERFETTO MACRO _case_for_state(
 RETURNS Expr AS
 max(CASE WHEN state = $state THEN percentage_in_state END);
 
--- Summary of time spent by thread in each scheduling state, in percentage ([0, 100]
--- ranges). Sum of all states might be smaller than 100, as those values
--- are rounded down.
 CREATE PERFETTO TABLE sched_percentage_of_time_in_state (
   -- Utid of the thread.
   utid JOINID(thread.id),
@@ -108,14 +89,6 @@ FROM sched_time_in_state_for_thread
 GROUP BY
   utid;
 
--- Time the thread spent each state in a given interval.
---
--- This function is only designed to run over a small number of intervals
--- (10-100 at most). It will be *very slow* for large sets of intervals.
---
--- Specifically for any non-trivial subset of thread slices, prefer using
--- `thread_slice_time_in_state` in the `slices.time_in_state` module for this
--- purpose instead.
 CREATE PERFETTO FUNCTION sched_time_in_state_for_thread_in_interval(
     -- The start of the interval.
     ts TIMESTAMP,
@@ -170,7 +143,6 @@ GROUP BY
 ORDER BY
   4 DESC;
 
--- Time the thread spent each state and cpu in a given interval.
 CREATE PERFETTO FUNCTION sched_time_in_state_and_cpu_for_thread_in_interval(
     -- The start of the interval.
     ts TIMESTAMP,
@@ -218,7 +190,6 @@ GROUP BY
 ORDER BY
   5 DESC;
 
--- Time spent by CPU in each scheduling state in a provided interval.
 CREATE PERFETTO FUNCTION sched_time_in_state_for_cpu_in_interval(
     -- CPU id.
     cpu LONG,

@@ -1,19 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
--- Similar to `ancestor_slice`, but returns the slice itself in addition to strict ancestors.
 CREATE PERFETTO FUNCTION _slice_ancestor_and_self(
     -- Id of the slice.
     slice_id JOINID(slice.id)
@@ -72,7 +56,6 @@ SELECT
   thread_dur
 FROM ancestor_slice($slice_id);
 
--- Similar to `descendant_slice`, but returns the slice itself in addition to strict descendants.
 CREATE PERFETTO FUNCTION _slice_descendant_and_self(
     -- Id of the slice.
     slice_id JOINID(slice.id)
@@ -131,11 +114,6 @@ SELECT
   thread_dur
 FROM descendant_slice($slice_id);
 
--- Delete rows from |slice_table| where the |column_name| value is NULL.
---
--- The |parent_id| of the remaining rows are adjusted to point to the closest
--- ancestor remaining. This keeps the trees as connected as possible,
--- allowing further graph analysis.
 CREATE PERFETTO MACRO _slice_remove_nulls_and_reparent(
     -- Table or subquery containing a subset of the slice table. Required columns are
     -- (id LONG, parent_id LONG, depth LONG, <column_name>).

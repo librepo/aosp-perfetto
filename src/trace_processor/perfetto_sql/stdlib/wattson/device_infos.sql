@@ -1,21 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.device;
 
--- Device specific info for deep idle time offsets
 CREATE PERFETTO TABLE _device_cpu_deep_idle_offsets AS
 WITH
   data(device, cpu, offset_ns) AS (
@@ -106,7 +90,6 @@ FROM soc_model
 JOIN _device_cpu_deep_idle_offsets AS map
   ON map.device = name;
 
--- Device specific mapping from CPU to policy
 CREATE PERFETTO TABLE _cpu_to_policy_map AS
 WITH
   data(device, cpu, policy) AS (
@@ -143,7 +126,6 @@ SELECT
   *
 FROM data;
 
--- Prefilter table based on device
 CREATE PERFETTO TABLE _dev_cpu_policy_map AS
 SELECT
   cpu,
@@ -154,7 +136,6 @@ JOIN _wattson_device AS device
 ORDER BY
   cpu;
 
--- Policy and freq that will give minimum volt vote
 CREATE PERFETTO TABLE _device_min_volt_vote AS
 WITH
   data(device, policy, freq) AS (
@@ -170,7 +151,6 @@ SELECT
   *
 FROM data;
 
--- Get policy corresponding to minimum volt vote
 CREATE PERFETTO FUNCTION _get_min_policy_vote()
 RETURNS LONG AS
 SELECT
@@ -179,7 +159,6 @@ FROM _device_min_volt_vote AS vote_tbl, _wattson_device AS device
 WHERE
   vote_tbl.device = device.name;
 
--- Get frequency corresponding to minimum volt vote
 CREATE PERFETTO FUNCTION _get_min_freq_vote()
 RETURNS LONG AS
 SELECT
@@ -188,7 +167,6 @@ FROM _device_min_volt_vote AS vote_tbl, _wattson_device AS device
 WHERE
   vote_tbl.device = device.name;
 
--- Devices that require using devfreq
 CREATE PERFETTO TABLE _use_devfreq AS
 WITH
   data(device) AS (
@@ -201,7 +179,6 @@ SELECT
   *
 FROM data;
 
--- Creates non-empty table if device needs devfreq
 CREATE PERFETTO TABLE _use_devfreq_for_calc AS
 SELECT
   TRUE AS devfreq_necessary
@@ -209,7 +186,6 @@ FROM _use_devfreq AS d
 JOIN _wattson_device AS device
   ON d.device = device.name;
 
--- Creates empty table if device needs devfreq; inverse of _use_devfreq_for_calc
 CREATE PERFETTO TABLE _skip_devfreq_for_calc AS
 SELECT
   FALSE AS devfreq_necessary
@@ -217,7 +193,6 @@ FROM _use_devfreq AS d
 JOIN _wattson_device AS device
   ON d.device != device.name;
 
--- Devices that require idle state mapping
 CREATE PERFETTO TABLE _idle_state_map AS
 WITH
   data(device, nominal_idle, override_idle) AS (
@@ -233,7 +208,6 @@ SELECT
   *
 FROM data;
 
--- idle_mapping override filtered for device
 CREATE PERFETTO TABLE _idle_state_map_override AS
 SELECT
   nominal_idle,
@@ -242,8 +216,6 @@ FROM _idle_state_map AS idle_map
 JOIN _wattson_device AS device
   ON idle_map.device = device.name;
 
--- Get the device specific deepest idle state if defined, otherwise use 1 as the
--- deepest idle state
 CREATE PERFETTO TABLE _deepest_idle AS
 SELECT
   coalesce((

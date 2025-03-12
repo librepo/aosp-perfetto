@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.frames.timeline;
 
 INCLUDE PERFETTO MODULE slices.with_context;
@@ -180,13 +165,6 @@ RIGHT JOIN _event_seq_to_input_event_id
 JOIN _input_read_time
   ON _input_read_time.input_event_id = _event_seq_to_input_event_id.input_event_id;
 
--- All input events with round trip latency breakdown. Input delivery is socket based and every
--- input event sent from the OS needs to be ACK'ed by the app. This gives us 4 subevents to measure
--- latencies between:
--- 1. Input dispatch event sent from OS.
--- 2. Input dispatch event received in app.
--- 3. Input ACK event sent from app.
--- 4. Input ACk event received in OS.
 CREATE PERFETTO TABLE android_input_events (
   -- Duration from input dispatch to input received.
   dispatch_latency_dur DURATION,
@@ -312,7 +290,6 @@ JOIN finish_ack
 LEFT JOIN _first_non_dropped_frame_after_input AS frame
   ON frame.event_seq = dispatch.event_seq;
 
--- Key events processed by the Android framework (from android.input.inputevent data source).
 CREATE PERFETTO VIEW android_key_events (
   -- ID of the trace entry
   id LONG,
@@ -331,7 +308,6 @@ SELECT
   arg_set_id
 FROM __intrinsic_android_key_events;
 
--- Motion events processed by the Android framework (from android.input.inputevent data source).
 CREATE PERFETTO VIEW android_motion_events (
   -- ID of the trace entry
   id LONG,
@@ -350,7 +326,6 @@ SELECT
   arg_set_id
 FROM __intrinsic_android_motion_events;
 
--- Input event dispatching information in Android (from android.input.inputevent data source).
 CREATE PERFETTO VIEW android_input_event_dispatch (
   -- ID of the trace entry
   id LONG,

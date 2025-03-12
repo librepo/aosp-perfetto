@@ -1,24 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE android.startup.startups;
 
--- Time elapsed between the latest user start
--- and the specific end event
--- like package startup(ex carlauncher) or previous user stop.
 CREATE PERFETTO TABLE android_auto_multiuser_timing (
   -- Id of the started android user
   event_start_user_id STRING,
@@ -78,7 +59,6 @@ FROM (
 JOIN auto_multiuser_user_start AS b
   ON a.event_end_time > b.user_start_time;
 
--- Previous user(user 10) total CPU time
 CREATE PERFETTO VIEW _android_auto_user_10_total_cpu_time AS
 SELECT
   sum(dur) AS total_cpu_time,
@@ -98,7 +78,6 @@ WHERE
 GROUP BY
   event_end_name;
 
--- Previous user(user 10) total memory usage
 CREATE PERFETTO VIEW _android_auto_user_10_total_memory AS
 WITH
   filtered_process AS (
@@ -150,7 +129,6 @@ FROM per_process_allocations
 GROUP BY
   event_end_name;
 
--- This table extends `android_auto_multiuser_timing` table with previous user resource usage.
 CREATE PERFETTO VIEW android_auto_multiuser_timing_with_previous_user_resource_usage (
   -- Start user id
   event_start_user_id STRING,

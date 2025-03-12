@@ -1,26 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed ON an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE graphs.scan;
 
--- Given a table containing a "tree-ified" heap graph object table (i.e.
--- by using a dominator tree or shortest path algorithm), computes a hash of
--- the path from the root to each node in the graph based on class names.
---
--- This allows an SQL aggregation of all nodes which have the same hash to
--- build a "class-tree" instead of the object tree.
 CREATE PERFETTO MACRO _heap_graph_type_path_hash(
     tab TableOrSubquery
 )
@@ -75,10 +54,6 @@ RETURNS TableOrSubquery AS
     id
 );
 
--- Given a table containing heap graph tree-table with path hashes computed
--- (see _heap_graph_type_path_hash macro), aggregates together all nodes
--- with the same hash and also splits out "native size" as a separate node under
--- the nodes which contain the native size.
 CREATE PERFETTO MACRO _heap_graph_path_hash_aggregate(
     tab TableOrSubquery
 )
@@ -137,12 +112,6 @@ RETURNS TableOrSubquery AS
     path_hash
 );
 
--- Given a table containing heap graph tree-table aggregated by path hashes
--- (see _heap_graph_path_hash_aggregate) computes the "class tree" by converting
--- the path hashes to ids.
---
--- Note that |tab| *must* be a Perfetto (e.g. not a subquery) for this macro
--- to work.
 CREATE PERFETTO MACRO _heap_graph_path_hashes_to_class_tree(
     tab TableOrSubquery
 )

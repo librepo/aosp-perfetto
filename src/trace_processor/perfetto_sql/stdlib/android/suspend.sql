@@ -1,24 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
--- Table of suspended and awake slices.
---
--- Selects either the minimal or full ftrace source depending on what's
--- available, marks suspended periods, and complements them to give awake
--- periods.
 CREATE PERFETTO TABLE android_suspend_state (
   -- Timestamp
   ts TIMESTAMP,
@@ -110,11 +89,6 @@ FROM suspend_slice
 ORDER BY
   ts;
 
--- Order by will cause Perfetto table to index by ts.;
-
--- Extracts the duration without counting CPU suspended time from an event.
--- This is the same as converting an event duration from wall clock to monotonic clock.
--- If there was no CPU suspend, the result is same as |dur|.
 CREATE PERFETTO FUNCTION _extract_duration_without_suspend(
     -- Timestamp of event.
     ts TIMESTAMP,

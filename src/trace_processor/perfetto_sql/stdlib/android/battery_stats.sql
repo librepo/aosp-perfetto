@@ -1,19 +1,3 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
--- Converts a battery_stats counter value to human readable string.
 CREATE PERFETTO FUNCTION android_battery_stats_counter_to_string(
     -- The counter track name (e.g. 'battery_stats.audio').
     track STRING,
@@ -149,9 +133,6 @@ SELECT
     ELSE cast_string!($value)
   END;
 
--- View of human readable battery stats counter-based states. These are recorded
--- by BatteryStats as a bitmap where each 'category' has a unique value at any
--- given time.
 CREATE PERFETTO VIEW android_battery_stats_state (
   -- Start of the new barrary state.
   ts TIMESTAMP,
@@ -179,23 +160,6 @@ JOIN counter_track
 WHERE
   counter_track.name GLOB 'battery_stats.*';
 
--- View of slices derived from battery_stats events. Battery stats records all
--- events as instants, however some may indicate whether something started or
--- stopped with a '+' or '-' prefix. Events such as jobs, top apps, foreground
--- apps or long wakes include these details and allow drawing slices between
--- instant events found in a trace.
---
--- For example, we may see an event like the following on 'battery_stats.top':
---
---     -top=10215:"com.google.android.apps.nexuslauncher"
---
--- This view will find the associated start ('+top') with the matching suffix
--- (everything after the '=') to construct a slice. It computes the timestamp
--- and duration from the events and extract the details as follows:
---
---     track_name='battery_stats.top'
---     str_value='com.google.android.apps.nexuslauncher'
---     int_value=10215
 CREATE PERFETTO VIEW android_battery_stats_event_slices (
   -- Start of a new battery state.
   ts TIMESTAMP,

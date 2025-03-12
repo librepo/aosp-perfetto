@@ -1,21 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE prelude.after_eof.views;
 
--- Lists all metrics built-into trace processor.
 CREATE PERFETTO VIEW trace_metrics (
   -- The name of the metric.
   name STRING
@@ -24,10 +8,6 @@ SELECT
   name
 FROM _trace_metrics;
 
--- Definition of `trace_bounds` table. The values are being filled by Trace
--- Processor when parsing the trace.
--- It is recommended to depend on the `trace_start()` and `trace_end()`
--- functions rather than directly on `trace_bounds`.
 CREATE PERFETTO VIEW trace_bounds (
   -- First ts in the trace.
   start_ts TIMESTAMP,
@@ -39,10 +19,6 @@ SELECT
   end_ts
 FROM _trace_bounds;
 
--- Tracks are a fundamental concept in trace processor and represent a
--- "timeline" for events of the same type and with the same context. See
--- https://perfetto.dev/docs/analysis/trace-processor#tracks for a more
--- detailed explanation, with examples.
 CREATE PERFETTO VIEW track (
   -- Unique identifier for this track. Identical to |track_id|, prefer using
   -- |track_id| instead.
@@ -84,7 +60,6 @@ SELECT
   machine_id
 FROM __intrinsic_track;
 
--- Contains information about the CPUs on the device this trace was taken on.
 CREATE PERFETTO VIEW cpu (
   -- Unique identifier for this CPU. Identical to |ucpu|, prefer using |ucpu|
   -- instead.
@@ -121,8 +96,6 @@ FROM __intrinsic_cpu
 WHERE
   cpu IS NOT NULL;
 
--- Contains the frequency values that the CPUs on the device are capable of
--- running at.
 CREATE PERFETTO VIEW cpu_available_frequencies (
   -- Unique identifier for this cpu frequency.
   id ID,
@@ -144,12 +117,6 @@ SELECT
   ucpu
 FROM __intrinsic_cpu_freq;
 
--- This table holds slices with kernel thread scheduling information. These
--- slices are collected when the Linux "ftrace" data source is used with the
--- "sched/switch" and "sched/wakeup*" events enabled.
---
--- The rows in this table will always have a matching row in the |thread_state|
--- table with |thread_state.state| = 'Running'
 CREATE PERFETTO VIEW sched_slice (
   --  Unique identifier for this scheduling slice.
   id ID,
@@ -188,7 +155,6 @@ SELECT
   ucpu
 FROM __intrinsic_sched_slice;
 
--- Shorter alias for table `sched_slice`.
 CREATE PERFETTO VIEW sched (
   -- Alias for `sched_slice.id`.
   id ID,
@@ -214,11 +180,6 @@ SELECT
   ts + dur AS ts_end
 FROM sched_slice;
 
--- This table contains the scheduling state of every thread on the system during
--- the trace.
---
--- The rows in this table which have |state| = 'Running', will have a
--- corresponding row in the |sched_slice| table.
 CREATE PERFETTO VIEW thread_state (
   -- Unique identifier for this thread state.
   id ID,
@@ -263,10 +224,6 @@ SELECT
   ucpu
 FROM __intrinsic_thread_state;
 
--- Contains all the ftrace events in the trace. This table exists only for
--- debugging purposes and should not be relied on in production usecases (i.e.
--- metrics, standard library etc). Note also that this table might be empty if
--- raw ftrace parsing has been disabled.
 CREATE PERFETTO VIEW ftrace_event (
   -- Unique identifier for this ftrace event.
   id ID,
@@ -299,8 +256,6 @@ SELECT
   ucpu
 FROM __intrinsic_ftrace_event;
 
--- This table is deprecated. Use `ftrace_event` instead which contains the same
--- rows; this table is simply a (badly named) alias.
 CREATE PERFETTO VIEW raw (
   -- Unique identifier for this raw event.
   id ID,
@@ -327,7 +282,6 @@ SELECT
   *
 FROM ftrace_event;
 
--- Tracks which are associated to a single thread.
 CREATE PERFETTO TABLE thread_track (
   -- Unique identifier for this thread track.
   id ID(track.id),
@@ -366,7 +320,6 @@ JOIN args AS a
 WHERE
   t.event_type = 'slice' AND a.key = 'utid';
 
--- Tracks which are associated to a single process.
 CREATE PERFETTO TABLE process_track (
   -- Unique identifier for this process track.
   id ID(track.id),
@@ -405,7 +358,6 @@ JOIN args AS a
 WHERE
   t.event_type = 'slice' AND a.key = 'upid';
 
--- Tracks which are associated to a single CPU.
 CREATE PERFETTO TABLE cpu_track (
   -- Unique identifier for this cpu track.
   id ID(track.id),
@@ -444,12 +396,6 @@ JOIN args AS a
 WHERE
   t.event_type = 'slice' AND a.key = 'cpu';
 
--- Table containing tracks which are loosely tied to a GPU.
---
--- NOTE: this table is deprecated due to inconsistency of it's design with
--- other track tables (e.g. not having a GPU column, mixing a bunch of different
--- tracks which are barely related). Please use the track table directly
--- instead.
 CREATE PERFETTO TABLE gpu_track (
   -- Unique identifier for this cpu track.
   id ID(track.id),
@@ -496,7 +442,6 @@ FROM __intrinsic_track
 WHERE
   type IN ('drm_vblank', 'drm_sched_ring', 'drm_fence', 'mali_mcu_state', 'gpu_render_stage', 'vulkan_events', 'gpu_log', 'graphics_frame_event');
 
--- Tracks containing counter-like events.
 CREATE PERFETTO VIEW counter_track (
   -- Unique identifier for this cpu counter track.
   id ID(track.id),
@@ -540,7 +485,6 @@ FROM __intrinsic_track
 WHERE
   event_type = 'counter';
 
--- Tracks containing counter-like events associated to a CPU.
 CREATE PERFETTO TABLE cpu_counter_track (
   -- Unique identifier for this cpu counter track.
   id ID(track.id),
@@ -585,7 +529,6 @@ JOIN args
 WHERE
   args.key = 'cpu';
 
--- Tracks containing counter-like events associated to a GPU.
 CREATE PERFETTO TABLE gpu_counter_track (
   -- Unique identifier for this gpu counter track.
   id ID(track.id),
@@ -630,7 +573,6 @@ JOIN args
 WHERE
   args.key = 'gpu';
 
--- Tracks containing counter-like events associated to a process.
 CREATE PERFETTO TABLE process_counter_track (
   -- Unique identifier for this process counter track.
   id ID(track.id),
@@ -675,7 +617,6 @@ JOIN args
 WHERE
   args.key = 'upid';
 
--- Tracks containing counter-like events associated to a thread.
 CREATE PERFETTO TABLE thread_counter_track (
   -- Unique identifier for this thread counter track.
   id ID(track.id),
@@ -720,7 +661,6 @@ JOIN args
 WHERE
   args.key = 'utid';
 
--- Tracks containing counter-like events collected from Linux perf.
 CREATE PERFETTO TABLE perf_counter_track (
   -- Unique identifier for this thread counter track.
   id ID(track.id),
@@ -769,7 +709,6 @@ FROM counter_track AS ct
 WHERE
   ct.type = 'perf_counter';
 
--- Alias of the `counter` table.
 CREATE PERFETTO VIEW counters (
   -- Alias of `counter.id`.
   id ID,
@@ -796,7 +735,6 @@ JOIN counter_track AS t
 ORDER BY
   ts;
 
--- Table containing graphics frame events on Android.
 CREATE PERFETTO VIEW frame_slice (
   -- Alias of `slice.id`.
   id ID(slice.id),
@@ -848,7 +786,6 @@ JOIN track AS t
 WHERE
   t.type = 'graphics_frame_event';
 
--- Table containing graphics frame events on Android.
 CREATE PERFETTO VIEW gpu_slice (
   -- Alias of `slice.id`.
   id ID(slice.id),
@@ -921,8 +858,6 @@ JOIN track AS t
 WHERE
   t.type IN ('gpu_render_stage', 'vulkan_events', 'gpu_log');
 
--- This table contains information on the expected timeline of either a display
--- frame or a surface frame.
 CREATE PERFETTO TABLE expected_frame_timeline_slice (
   -- Alias of `slice.id`.
   id ID(slice.id),
@@ -971,9 +906,6 @@ JOIN process_track AS t
 WHERE
   t.type = 'android_expected_frame_timeline';
 
--- This table contains information on the actual timeline and additional
--- analysis related to the performance of either a display frame or a surface
--- frame.
 CREATE PERFETTO TABLE actual_frame_timeline_slice (
   -- Alias of `slice.id`.
   id ID(slice.id),

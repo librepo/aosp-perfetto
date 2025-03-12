@@ -1,22 +1,5 @@
--- Copyright 2025 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE counters.intervals;
 
--- Light idle states. This is the state machine that quickly detects the
--- device is unused and restricts background activity.
--- See https://developer.android.com/training/monitoring-device-state/doze-standby
 CREATE PERFETTO TABLE android_light_idle_state (
   -- ID
   id LONG,
@@ -67,9 +50,6 @@ SELECT
   END AS light_idle_state
 FROM counter_leading_intervals!(_counter);
 
--- Deep idle states. This is the state machine that more slowly detects deeper
--- levels of device unuse and restricts background activity further.
--- See https://developer.android.com/training/monitoring-device-state/doze-standby
 CREATE PERFETTO TABLE android_deep_idle_state (
   -- ID
   id LONG,

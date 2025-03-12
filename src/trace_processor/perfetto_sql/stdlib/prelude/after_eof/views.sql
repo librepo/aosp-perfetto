@@ -1,21 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE prelude.after_eof.casts;
 
--- Counters are values put into tracks during parsing of the trace.
 CREATE PERFETTO VIEW counter (
   -- Unique id of a counter value
   id ID,
@@ -36,8 +20,6 @@ SELECT
   arg_set_id
 FROM __intrinsic_counter;
 
--- Contains slices from userspace which explains what threads were doing
--- during the trace.
 CREATE PERFETTO VIEW slice (
   -- The id of the slice.
   id ID,
@@ -93,8 +75,6 @@ SELECT
   id AS slice_id
 FROM __intrinsic_slice;
 
--- Contains instant events from userspace which indicates what happened at a
--- single moment in time.
 CREATE PERFETTO VIEW instant (
   -- The timestamp of the instant.
   ts TIMESTAMP,
@@ -115,7 +95,6 @@ FROM slice
 WHERE
   dur = 0;
 
--- Alternative alias of table `slice`.
 CREATE PERFETTO VIEW slices (
   -- Alias of `slice.id`.
   id JOINID(slice.id),
@@ -156,7 +135,6 @@ SELECT
   *
 FROM slice;
 
--- Contains information of threads seen during the trace.
 CREATE PERFETTO VIEW thread (
   -- The id of the thread. Prefer using `utid` instead.
   id ID,
@@ -192,7 +170,6 @@ SELECT
   *
 FROM __intrinsic_thread;
 
--- Contains information of processes seen during the trace.
 CREATE PERFETTO VIEW process (
   -- The id of the process. Prefer using `upid` instead.
   id ID,
@@ -234,10 +211,6 @@ SELECT
   *
 FROM __intrinsic_process;
 
--- Arbitrary key-value pairs which allow adding metadata to other, strongly
--- typed tables.
--- Note: for a given row, only one of |int_value|, |string_value|, |real_value|
--- will be non-null.
 CREATE PERFETTO VIEW args (
   -- The id of the arg.
   id ID,
@@ -283,7 +256,6 @@ SELECT
   END AS display_value
 FROM __intrinsic_args;
 
--- Contains the Linux perf sessions in the trace.
 CREATE PERFETTO VIEW perf_session (
   -- The id of the perf session. Prefer using `perf_session_id` instead.
   id LONG,
@@ -297,9 +269,6 @@ SELECT
   id AS perf_session_id
 FROM __intrinsic_perf_session;
 
--- Log entries from Android logcat.
---
--- NOTE: this table is not sorted by timestamp.
 CREATE PERFETTO VIEW android_logs (
   -- Which row in the table the log corresponds to.
   id ID,

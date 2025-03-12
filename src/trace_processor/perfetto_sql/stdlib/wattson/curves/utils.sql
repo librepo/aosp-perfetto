@@ -1,23 +1,7 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE wattson.curves.device;
 
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
--- 1D LUT
 CREATE PERFETTO TABLE _filtered_curves_1d_raw AS
 SELECT
   cp.policy,
@@ -63,7 +47,6 @@ FROM _filtered_curves_1d_raw;
 
 CREATE PERFETTO INDEX freq_1d ON _filtered_curves_1d(policy, freq_khz, idle);
 
--- 2D LUT; with dependency on another CPU
 CREATE PERFETTO TABLE _filtered_curves_2d_raw AS
 SELECT
   cp.policy AS other_policy,
@@ -114,7 +97,6 @@ FROM _filtered_curves_2d_raw;
 
 CREATE PERFETTO INDEX freq_2d ON _filtered_curves_2d(freq_khz, other_policy, other_freq_khz, idle);
 
--- L3 cache LUT
 CREATE PERFETTO TABLE _filtered_curves_l3_raw AS
 SELECT
   cp.policy AS other_policy,

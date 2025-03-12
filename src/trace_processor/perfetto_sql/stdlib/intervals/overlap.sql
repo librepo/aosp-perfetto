@@ -1,25 +1,5 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE intervals.intersect;
 
--- Compute the distribution of the overlap of the given intervals over time.
---
--- Each interval is a (ts, dur) pair and the overlap represented as a (ts, value)
--- counter, with the value corresponding to the number of intervals that overlap
--- the given timestamp and interval until the next timestamp.
 CREATE PERFETTO MACRO intervals_overlap_count(
     -- Table or subquery containing interval data.
     segments TableOrSubquery,
@@ -76,13 +56,6 @@ RETURNS TableOrSubquery AS
     ts
 );
 
--- Compute the distribution of the overlap of the given intervals over time from
--- slices in a same group.
---
--- Each interval is a (ts, dur, group) triple and the overlap represented as a
--- (ts, value, group) counter, with the value corresponding to the number of
--- intervals that belong to the same group and overlap the given timestamp and
--- interval until the next timestamp.
 CREATE PERFETTO MACRO intervals_overlap_count_by_group(
     -- Table or subquery containing interval data.
     segments TableOrSubquery,
@@ -149,9 +122,6 @@ RETURNS TableOrSubquery AS
     ts
 );
 
--- Returns whether |intervals| contains any overlapping intervals. Useful for
--- checking if provided table/subquery can be used for intervals_intersect
--- macro.
 CREATE PERFETTO MACRO _intervals_overlap_in_table(
     -- Table/subquery of intervals with |ts| and |dur| columns.
     intervals TableOrSubquery
@@ -183,10 +153,6 @@ RETURNS Expr AS
   FROM filtered
 );
 
--- Merges a |roots_table| and |children_table| into one table. See _intervals_flatten
--- that accepts the output of this macro to flatten intervals.
-
--- See: _intervals_merge_root_and_children_by_intersection.
 CREATE PERFETTO MACRO _intervals_merge_root_and_children(
     -- Table or subquery containing all the root intervals: (id, ts, dur).
     -- Note that parent_id is not necessary in this table as it will be NULL anyways.
@@ -255,12 +221,6 @@ RETURNS TableOrSubquery AS
     USING (root_id)
 );
 
--- Merges a |roots_table| and |children_table| into one table. See _intervals_flatten
--- that accepts the output of this macro to flatten intervals.
-
--- This is very similar to _intervals_merge_root_and_children but there is no explicit
--- root_id shared between the root and the children. Instead an _interval_intersect is
--- used to derive the root and child relationships.
 CREATE PERFETTO MACRO _intervals_merge_root_and_children_by_intersection(
     -- Table or subquery containing all the root intervals: (id, ts, dur).
     -- Note that parent_id is not necessary in this table as it will be NULL anyways.
@@ -308,15 +268,6 @@ RETURNS TableOrSubQuery AS
     ON _roots.id = id_1
 );
 
--- Partition and flatten a hierarchy of intervals into non-overlapping intervals where
--- each resulting interval is the leaf in the hierarchy at any given time. The result also
--- denotes the 'self-time' of each interval.
---
--- Each interval is a (root_id, root_ts, root_dur, id, parent_id, ts, dur) and the overlap is
--- represented as a (root_id, id, parent_id, ts, dur).
--- Note that, children intervals must not be longer than any ancestor interval.
--- See _intervals_merge_root_and_children that can be used to generate input to this macro
--- from two different root and children tables.
 CREATE PERFETTO MACRO _intervals_flatten(
     children_with_roots_table TableOrSubquery
 )

@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.startup.startups;
 
 INCLUDE PERFETTO MODULE android.frames.timeline;
@@ -53,11 +38,6 @@ LEFT JOIN fallback AS f
     j.upid IS NULL AND j.startup_id = f.startup_id
   );
 
--- Get Time To Initial Display of the startup calculated as time between the
--- startup started and the first frame that was started by Choreographer on the
--- UI thread of the startup finished drawing.
--- TTID (https://developer.android.com/topic/performance/vitals/launch-time#time-initial)
--- Googlers: see go/android-performance-metrics-glossary for details.
 CREATE PERFETTO TABLE _ttid AS
 WITH
   frames_with_upid AS (
@@ -100,12 +80,6 @@ JOIN slice
     slice.id = draw_frame_id
   );
 
--- Get Time To Full Display of the startup calculated as time between the
--- startup started and the first frame that was started by Choreographer after
--- or containing the `reportFullyDrawn()` slice on the UI thread of the startup
--- finished drawing.
--- TTFD (https://developer.android.com/topic/performance/vitals/launch-time#retrieve-TTFD)
--- Googlers: see go/android-performance-metrics-glossary for details.
 CREATE PERFETTO TABLE _ttfd AS
 -- First `reportFullyDrawn` slice for each startup.
 WITH
@@ -173,14 +147,6 @@ JOIN slice
     slice.id = draw_frame_id
   );
 
--- Startup metric defintions, which focus on the observable time range:
--- TTID - Time To Initial Display
--- * https://developer.android.com/topic/performance/vitals/launch-time#time-initial
--- * end of first RenderThread.DrawFrame - bindApplication
--- TTFD - Time To Full Display
--- * https://developer.android.com/topic/performance/vitals/launch-time#retrieve-TTFD
--- * end of next RT.DrawFrame, after reportFullyDrawn called - bindApplication
--- Googlers: see go/android-performance-metrics-glossary for details.
 CREATE PERFETTO TABLE android_startup_time_to_display (
   -- Startup id.
   startup_id LONG,

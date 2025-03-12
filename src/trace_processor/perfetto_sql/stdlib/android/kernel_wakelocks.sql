@@ -1,18 +1,3 @@
--- Copyright 2025 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE android.suspend;
 
 CREATE PERFETTO TABLE _android_kernel_wakelocks_base AS
@@ -45,10 +30,6 @@ FROM raw;
 
 CREATE VIRTUAL TABLE _android_kernel_wakelocks_joined USING span_join (_android_kernel_wakelocks_base partitioned name_int, android_suspend_state);
 
--- Table of kernel (or native) wakelocks with held duration.
---
--- Subtracts suspended time from each period to calculate the
--- fraction of awake time for which the wakelock was held.
 CREATE PERFETTO TABLE android_kernel_wakelocks (
   -- Timestamp.
   ts TIMESTAMP,

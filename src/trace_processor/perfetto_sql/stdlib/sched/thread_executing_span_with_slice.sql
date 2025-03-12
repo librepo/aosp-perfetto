@@ -1,19 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE slices.flat_slices;
 
 INCLUDE PERFETTO MODULE sched.thread_executing_span;
@@ -136,7 +120,6 @@ JOIN _wakeup_graph AS root_id_graph
 ORDER BY
   cr.ts;
 
--- Limited thread_state view that will later be span joined with the |_thread_executing_span_graph|.
 CREATE PERFETTO VIEW _span_thread_state_view AS
 SELECT
   id AS thread_state_id,
@@ -149,7 +132,6 @@ SELECT
   cpu
 FROM thread_state;
 
--- Limited slice_view that will later be span joined with the critical path.
 CREATE PERFETTO VIEW _span_slice_view AS
 SELECT
   slice_id,
@@ -160,7 +142,6 @@ SELECT
   utid
 FROM _slice_flattened;
 
--- thread state span joined with slice.
 CREATE VIRTUAL TABLE _span_thread_state_slice_sp USING SPAN_LEFT_JOIN (
     _span_thread_state_view PARTITIONED utid,
     _span_slice_view PARTITIONED utid);
@@ -214,11 +195,8 @@ JOIN _critical_path_all AS cr
 JOIN _span_thread_state_slice AS th
   ON th.id = raw.th_id;
 
--- Flattened slices span joined with their thread_states. This contains the 'self' information
--- without 'critical_path' (blocking) information.
 CREATE VIRTUAL TABLE _self_sp USING SPAN_LEFT_JOIN (thread_state PARTITIONED utid, _slice_flattened PARTITIONED utid);
 
--- Limited view of |_self_sp|.
 CREATE PERFETTO VIEW _self_view AS
 SELECT
   id AS self_thread_state_id,
@@ -234,25 +212,10 @@ SELECT
   depth AS self_slice_depth
 FROM _self_sp;
 
--- Self and critical path span join. This contains the union of the time intervals from the following:
---  a. Self slice stack + thread_state.
---  b. Critical path stack + thread_state.
 CREATE VIRTUAL TABLE _self_and_critical_path_sp USING SPAN_JOIN (
     _self_view PARTITIONED root_utid,
     _critical_path_thread_state_slice PARTITIONED root_utid);
 
--- Returns a view of |_self_and_critical_path_sp| unpivoted over the following columns:
--- self thread_state.
--- self blocked_function (if one exists).
--- self process_name (enabled with |enable_process_name|).
--- self thread_name (enabled with |enable_thread_name|).
--- self slice_stack (enabled with |enable_self_slice|).
--- critical_path thread_state.
--- critical_path process_name.
--- critical_path thread_name.
--- critical_path slice_stack (enabled with |enable_critical_path_slice|).
--- running cpu (if one exists).
--- A 'stack' is the group of resulting unpivoted rows sharing the same timestamp.
 CREATE PERFETTO FUNCTION _critical_path_stack(
     root_utid JOINID(thread.id),
     ts TIMESTAMP,
@@ -632,10 +595,6 @@ FROM merged
 WHERE
   id IS NOT NULL;
 
--- Critical path stack of thread_executing_spans with the following entities in the critical path
--- stacked from top to bottom: self thread_state, self blocked_function, self process_name,
--- self thread_name, slice stack, critical_path thread_state, critical_path process_name,
--- critical_path thread_name, critical_path slice_stack, running_cpu.
 CREATE PERFETTO FUNCTION _thread_executing_span_critical_path_stack(
     -- Thread utid to filter critical paths to.
     root_utid JOINID(thread.id),
@@ -666,7 +625,6 @@ SELECT
   *
 FROM _critical_path_stack($root_utid, $ts, $dur, 1, 1, 1, 1);
 
--- Returns a pprof aggregation of the stacks in |_critical_path_stack|.
 CREATE PERFETTO FUNCTION _critical_path_graph(
     graph_title STRING,
     root_utid JOINID(thread.id),
@@ -740,7 +698,6 @@ SELECT
   experimental_profile(stack, 'duration', 'ns', dur) AS pprof
 FROM stacks;
 
--- Returns a pprof aggreagation of the stacks in |_thread_executing_span_critical_path_stack|
 CREATE PERFETTO FUNCTION _thread_executing_span_critical_path_graph(
     -- Descriptive name for the graph.
     graph_title STRING,

@@ -1,26 +1,7 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE time.conversion;
 
 INCLUDE PERFETTO MODULE android.frames.timeline;
 
--- `actual_frame_timeline_slice` returns the same slice name for different layer IDs or tracks.
--- This happens because there can be multiple slices associated with a single frame_id.
--- We are interested in unique names(frame_id) and the respective counts.
--- This is a legacy table which is moved to this file because the android_frames_overrun table depends on it.
 CREATE PERFETTO TABLE _frame_id_count_in_actual_timeline AS
 SELECT
   cast_int!(name) AS frame_id,
@@ -33,10 +14,6 @@ FROM actual_frame_timeline_slice
 GROUP BY
   1;
 
--- `expected_frame_timeline_slice` returns the same slice name for different tracks.
--- This happens because there can be multiple slices associated with a single frame_id.
--- We are interested in unique names(frame_id) and the respective counts.
--- This is a legacy table which is moved to this file because the android_frames_overrun table depends on it.
 CREATE PERFETTO TABLE _frame_id_count_in_expected_timeline AS
 SELECT
   cast_int!(name) AS frame_id,
@@ -46,14 +23,6 @@ FROM expected_frame_timeline_slice
 GROUP BY
   1;
 
--- The amount by which each frame missed of hit its deadline. Negative if the
--- deadline was not missed. Frames are considered janky if `overrun` is
--- positive.
--- Calculated as the difference between the end of the
--- `expected_frame_timeline_slice` and `actual_frame_timeline_slice` for the
--- frame.
--- Availability: from S (API 31).
--- For Googlers: more details in go/android-performance-metrics-glossary.
 CREATE PERFETTO TABLE android_frames_overrun (
   -- Frame id.
   frame_id LONG,
@@ -80,7 +49,6 @@ JOIN slice AS exp_slice
     exp.id = exp_slice.id
   );
 
--- How much time did the frame's Choreographer callbacks take.
 CREATE PERFETTO TABLE android_frames_ui_time (
   -- Frame id
   frame_id LONG,
@@ -94,12 +62,6 @@ FROM android_frames_choreographer_do_frame AS f
 JOIN slice
   USING (id);
 
--- App Vsync delay for a frame. The time between the VSYNC-app signal and the
--- start of Choreographer work.
--- Calculated as time difference between the actual frame start (from
--- `actual_frame_timeline_slice`) and start of the `Choreographer#doFrame`
--- slice.
--- For Googlers: more details in go/android-performance-metrics-glossary.
 CREATE PERFETTO TABLE android_app_vsync_delay_per_frame (
   -- Frame id
   frame_id LONG,
@@ -134,12 +96,6 @@ JOIN slice AS act
     f.actual_frame_timeline_id = act.id
   );
 
--- How much time did the frame take across the UI Thread + RenderThread.
--- Calculated as sum of `app VSYNC delay` `Choreographer#doFrame` slice
--- duration and summed durations of all `DrawFrame` slices associated with this
--- frame.
--- Availability: from N (API 24).
--- For Googlers: more details in go/android-performance-metrics-glossary.
 CREATE PERFETTO TABLE android_cpu_time_per_frame (
   -- Frame id
   frame_id LONG,
@@ -190,9 +146,6 @@ JOIN slice AS do_frame
     f.do_frame_id = do_frame.id
   );
 
--- CPU time of frames which don't have `android_cpu_time_per_frame` available.
--- Calculated as UI time of the frame + 5ms.
--- For Googlers: more details in go/android-performance-metrics-glossary.
 CREATE PERFETTO TABLE _cpu_time_per_frame_fallback (
   -- Frame id.
   frame_id LONG,
@@ -215,9 +168,6 @@ FROM _cpu_time_per_frame_fallback AS f
 LEFT JOIN android_cpu_time_per_frame AS r
   USING (frame_id);
 
--- Aggregated stats of the frame.
---
--- For Googlers: more details in go/android-performance-metrics-glossary.
 CREATE PERFETTO TABLE android_frame_stats (
   -- Frame id.
   frame_id LONG,

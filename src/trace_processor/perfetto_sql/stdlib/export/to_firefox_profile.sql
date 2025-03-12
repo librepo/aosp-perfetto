@@ -1,20 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
--- Returns an instance of `RawMarkerTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
 CREATE PERFETTO FUNCTION _export_firefox_thread_markers()
 RETURNS STRING AS
 SELECT
@@ -29,8 +12,6 @@ SELECT
     'length', 0
   );
 
--- Returns an empty instance of `NativeSymbolTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
 CREATE PERFETTO FUNCTION _export_firefox_native_symbol_table()
 RETURNS STRING AS
 SELECT
@@ -42,8 +23,6 @@ SELECT
     'length', 0
   );
 
--- Returns an empty instance of `ResourceTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
 CREATE PERFETTO FUNCTION _export_firefox_resource_table()
 RETURNS STRING AS
 SELECT
@@ -55,8 +34,6 @@ SELECT
     'type', json_array()
   );
 
--- Materialize this intermediate table and sort by `callsite_id` to speedup the
--- generation of the stack_table further down.
 CREATE PERFETTO TABLE _export_to_firefox_table AS
 WITH
   symbol AS (
@@ -156,9 +133,6 @@ ORDER BY
   utid,
   id;
 
--- Returns an instance of `SamplesTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_samples_table(
     utid JOINID(thread.id)
 )
@@ -189,9 +163,6 @@ SELECT
   )
 FROM samples_table;
 
--- Returns an instance of `StackTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_stack_table(
     utid JOINID(thread.id)
 )
@@ -245,9 +216,6 @@ SELECT
   )
 FROM stack_table;
 
--- Returns an instance of `FrameTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_frame_table(
     utid JOINID(thread.id)
 )
@@ -286,7 +254,6 @@ SELECT
   )
 FROM frame_table;
 
--- Returns an array of strings for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_string_array(
     utid JOINID(thread.id)
 )
@@ -304,9 +271,6 @@ SELECT
   json_group_array(str ORDER BY idx)
 FROM string_table;
 
--- Returns an instance of `FuncTable` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_func_table(
     utid JOINID(thread.id)
 )
@@ -339,9 +303,6 @@ SELECT
   )
 FROM func_table;
 
--- Returns an instance of `Thread` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for the given `utid`.
 CREATE PERFETTO FUNCTION _export_firefox_thread(
     utid JOINID(thread.id)
 )
@@ -382,17 +343,12 @@ JOIN process
 WHERE
   utid = $utid;
 
--- Returns an array of `Thread` instances as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- for each thread present in the trace.
 CREATE PERFETTO FUNCTION _export_firefox_threads()
 RETURNS STRING AS
 SELECT
   json_group_array(json(_export_firefox_thread(utid)))
 FROM thread;
 
--- Returns an instance of `ProfileMeta` as defined in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
 CREATE PERFETTO FUNCTION _export_firefox_meta()
 RETURNS STRING AS
 SELECT
@@ -446,17 +402,6 @@ SELECT
     'sampleUnits', json_object('time', 'ms', 'eventDelay', 'ms', 'threadCPUDelta', 'µs')
   );
 
--- Dumps all trace data as a Firefox profile json string
--- See `Profile` in
--- https://github.com/firefox-devtools/profiler/blob/main/src/types/profile.js
--- Also
--- https://firefox-source-docs.mozilla.org/tools/profiler/code-overview.html
---
--- You would probably want to download the generated json and then open at
--- https://https://profiler.firefox.com
--- You can easily do this from the UI via the following SQL
--- `SELECT CAST(export_to_firefox_profile() AS BLOB) AS profile;`
--- The result will have a link for you to download this json as a file.
 CREATE PERFETTO FUNCTION export_to_firefox_profile()
 -- Json profile
 RETURNS STRING AS

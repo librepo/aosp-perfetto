@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.startup.startups;
 
 INCLUDE PERFETTO MODULE intervals.overlap;
@@ -21,8 +6,6 @@ INCLUDE PERFETTO MODULE slices.hierarchy;
 
 INCLUDE PERFETTO MODULE slices.with_context;
 
--- Maps slice names with common prefixes to a static string key.
--- Returns NULL if there's no mapping.
 CREATE PERFETTO FUNCTION _normalize_android_string(
     name STRING
 )
@@ -71,7 +54,6 @@ SELECT
     ELSE NULL
   END AS name;
 
--- Derives a startup reason from a slice name and some thread_state columns.
 CREATE PERFETTO FUNCTION _startup_breakdown_reason(
     name STRING,
     state STRING,
@@ -90,8 +72,6 @@ SELECT
     ELSE $state
   END AS name;
 
--- List of startups with unique ids for each possible upid. The existing
--- startup_ids are not necessarily unique (because of multiuser).
 CREATE PERFETTO TABLE _startup_root_slices AS
 SELECT
   (
@@ -117,7 +97,6 @@ WHERE
 ORDER BY
   ts;
 
--- All relevant startup slices normalized with _normalize_android_string.
 CREATE PERFETTO TABLE _startup_normalized_slices AS
 WITH
   relevant_startup_slices AS (
@@ -147,15 +126,11 @@ FROM _slice_remove_nulls_and_reparent
 JOIN thread_slice
   USING (id);
 
--- Subset of _startup_normalized_slices that occurred during any app startups on the main thread.
--- Their timestamps and durations are chopped to fit within the respective app startup duration.
 CREATE PERFETTO TABLE _startup_slices_breakdown AS
 SELECT
   *
 FROM _intervals_merge_root_and_children_by_intersection !(_startup_root_slices, _startup_normalized_slices, utid);
 
--- Flattened slice version of _startup_slices_breakdown. This selects the leaf slice at every region
--- of the slice stack.
 CREATE PERFETTO TABLE _startup_flat_slices_breakdown AS
 SELECT
   i.ts,
@@ -167,7 +142,6 @@ FROM _intervals_flatten !(_startup_slices_breakdown) AS i
 JOIN _startup_normalized_slices AS s
   USING (id);
 
--- Subset of thread_states that occurred during any app startups on the main thread.
 CREATE PERFETTO TABLE _startup_thread_states_breakdown AS
 SELECT
   i.ts,
@@ -183,19 +157,10 @@ FROM _intervals_merge_root_and_children_by_intersection!(_startup_root_slices,
 JOIN thread_state AS t
   USING (id);
 
--- Intersection of _startup_flat_slices_breakdown and _startup_thread_states_breakdown.
--- A left intersection is used since some parts of the slice stack may not have any slices
--- but will have thread states.
 CREATE VIRTUAL TABLE _startup_thread_states_and_slices_breakdown_sp USING SPAN_LEFT_JOIN (
     _startup_thread_states_breakdown PARTITIONED root_id,
     _startup_flat_slices_breakdown PARTITIONED root_id);
 
--- Blended thread state and slice breakdown blocking app startups.
---
--- Each row blames a unique period during an app startup with a reason
--- derived from the slices and thread states on the main thread.
---
--- Some helpful events to enables are binder transactions, ART, am and view.
 CREATE PERFETTO TABLE android_startup_opinionated_breakdown (
   -- Startup id.
   startup_id JOINID(android_startups.startup_id),

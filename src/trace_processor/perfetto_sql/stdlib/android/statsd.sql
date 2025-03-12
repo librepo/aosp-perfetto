@@ -1,22 +1,3 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
--- Statsd atoms.
---
--- A subset of the slice table containing statsd atom instant events.
 CREATE PERFETTO VIEW android_statsd_atoms (
   -- Unique identifier for this slice.
   id LONG,
@@ -71,11 +52,6 @@ JOIN track
 WHERE
   track.name = 'Statsd Atoms';
 
--- Information about Perfetto triggers, extracted from statsd atoms, which
--- happened during the trace.
---
--- This requires the `android.statsd` data-source to be enabled and the
--- `ATOM_PERFETTO_TRIGGER` push atom to be configured.
 CREATE PERFETTO TABLE _android_statsd_perfetto_triggers (
   -- Timestamp of the trigger.
   ts TIMESTAMP,

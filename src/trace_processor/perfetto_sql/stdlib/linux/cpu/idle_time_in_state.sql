@@ -1,22 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
 INCLUDE PERFETTO MODULE time.conversion;
 
--- Percentage counter information for sysfs cpuidle states.
--- For each state per cpu, report the incremental time spent in one state,
--- divided by time spent in all states, between two timestamps.
 CREATE PERFETTO TABLE linux_per_cpu_idle_time_in_state_counters (
   -- Timestamp.
   ts TIMESTAMP,
@@ -106,9 +89,6 @@ GROUP BY
   cpu,
   machine_id;
 
--- Percentage counter information for sysfs cpuidle states.
--- For each state across all CPUs, report the incremental time spent in one
--- state, divided by time spent in all states, between two timestamps.
 CREATE PERFETTO TABLE linux_cpu_idle_time_in_state_counters (
   -- Timestamp.
   ts TIMESTAMP,

@@ -1,19 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the 'License');
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an 'AS IS' BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
--- Raw ftrace events
 CREATE PERFETTO TABLE _raw_dmabuf_events AS
 SELECT
   (
@@ -32,7 +16,6 @@ JOIN counter AS c
 WHERE
   tt.name = 'mem.dma_heap_change';
 
--- gralloc binder reply slices
 CREATE PERFETTO TABLE _gralloc_binders AS
 WITH
   gralloc_threads AS (
@@ -59,7 +42,6 @@ JOIN flow
 WHERE
   gralloc_slice.name = 'binder reply';
 
--- Match gralloc thread allocations to inbound binders
 CREATE PERFETTO TABLE _attributed_dmabufs AS
 SELECT
   r.inode,
@@ -97,8 +79,6 @@ ORDER BY
   ts DESC
 LIMIT 1;
 
--- Track dmabuf allocations, re-attributing gralloc allocations to their source
--- (if binder transactions to gralloc are recorded).
 CREATE PERFETTO TABLE android_dmabuf_allocs (
   -- timestamp of the allocation
   ts TIMESTAMP,

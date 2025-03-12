@@ -1,23 +1,7 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE intervals.intersect;
 
 INCLUDE PERFETTO MODULE wattson.curves.estimates;
 
--- Get slice info of threads/processes
 CREATE PERFETTO TABLE _thread_process_slices AS
 SELECT
   sched.ts,
@@ -31,7 +15,6 @@ JOIN sched
 WHERE
   dur > 0;
 
--- Helper macro so Perfetto tables can be used with interval intersect
 CREATE PERFETTO MACRO _ii_table(
     tab TableOrSubquery
 )
@@ -43,7 +26,6 @@ RETURNS TableOrSubquery AS
   FROM $tab
 );
 
--- Get slices only where there is transition from deep idle to active
 CREATE PERFETTO TABLE _idle_exits AS
 SELECT
   ts,
@@ -54,8 +36,6 @@ FROM _adjusted_deep_idle
 WHERE
   idle = -1 AND dur > 0;
 
--- Gets the slices where the CPU transitions from deep idle to active, and the
--- associated thread that causes the idle exit
 CREATE PERFETTO TABLE _idle_w_threads AS
 WITH
   _ii_idle_threads AS (
@@ -152,8 +132,6 @@ JOIN last_swapper_slice AS swapper_info
 WHERE
   ts = next_ts;
 
--- Interval intersect with the estimate power track, so that each slice can be
--- attributed to the power of the CPU in that time duration
 CREATE PERFETTO TABLE _idle_transition_cost AS
 SELECT
   ii.ts,
@@ -192,9 +170,6 @@ JOIN _idle_w_threads AS threads
 JOIN _system_state_mw AS power
   ON power._auto_id = id_1;
 
--- Macro for easily filtering idle attribution to a specified time window. This
--- information can then further be filtered by specific CPU and GROUP BY on
--- either utid or upid
 CREATE PERFETTO FUNCTION _filter_idle_attribution(
     ts TIMESTAMP,
     dur LONG

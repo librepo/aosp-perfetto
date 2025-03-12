@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.suspend;
 
 INCLUDE PERFETTO MODULE intervals.intersect;
@@ -27,7 +12,6 @@ INCLUDE PERFETTO MODULE wattson.curves.utils;
 
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
--- Helper macro to do pivot function without policy information
 CREATE PERFETTO MACRO _stats_wo_policy_subquery(
     cpu Expr,
     curve_col ColumnName,
@@ -47,7 +31,6 @@ RETURNS TableOrSubquery AS
     cpu = $cpu
 );
 
--- Helper macro to do pivot function with policy information
 CREATE PERFETTO MACRO _stats_w_policy_subquery(
     cpu Expr,
     policy_col ColumnName,
@@ -151,17 +134,12 @@ FROM _interval_intersect!(
   ()
 ) AS ii;
 
--- SPAN OUTER JOIN because sometimes CPU4/5/6/7 are empty tables
 CREATE VIRTUAL TABLE _stats_cpu01234567_suspend USING SPAN_OUTER_JOIN (_stats_cpu0123_suspend, _stats_cpu4567);
 
--- Combine system state so that it has idle, freq, and L3 hit info.
 CREATE VIRTUAL TABLE _idle_freq_l3_hit_slice USING SPAN_OUTER_JOIN (_stats_cpu01234567_suspend, _arm_l3_hit_rate);
 
--- Combine system state so that it has idle, freq, L3 hit, and L3 miss info.
 CREATE VIRTUAL TABLE _idle_freq_l3_hit_l3_miss_slice USING SPAN_OUTER_JOIN (_idle_freq_l3_hit_slice, _arm_l3_miss_rate);
 
--- Does calculations for CPUs that are independent of other CPUs or frequencies
--- This is the last generic table before going to device specific table calcs
 CREATE PERFETTO TABLE _w_independent_cpus_calc AS
 SELECT
   base.ts,

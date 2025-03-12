@@ -1,19 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 CREATE PERFETTO FUNCTION _extract_freezer_pid(
     name STRING
 )
@@ -21,12 +5,6 @@ RETURNS LONG AS
 SELECT
   cast_int!(reverse(str_split(reverse(str_split($name, ' ', 1)), ':', 0)));
 
--- Converts a pid to a upid using the timestamp of occurence of an event from
--- |pid| to disambiguate duplicate pids.
---
--- This is still best effort because it relies on having information about
--- process start and end in the trace. In the edge case that we are missing this,
--- it best effort returns the last upid.
 CREATE PERFETTO FUNCTION _pid_to_upid(
     -- Pid to convert from.
     pid LONG,
@@ -53,8 +31,6 @@ ORDER BY
   upid DESC
 LIMIT 1;
 
--- Translate unfreeze reason from INT to STRING.
--- See: frameworks/proto_logging/stats/atoms.proto
 CREATE PERFETTO FUNCTION _translate_unfreeze_reason(
     reason LONG
 )
@@ -122,7 +98,6 @@ SELECT
     ELSE NULL
   END;
 
--- All frozen processes and their frozen duration.
 CREATE PERFETTO TABLE android_freezer_events (
   -- Upid of frozen process
   upid JOINID(process.id),

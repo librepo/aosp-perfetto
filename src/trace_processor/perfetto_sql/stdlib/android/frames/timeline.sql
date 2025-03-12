@@ -1,25 +1,7 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE slices.with_context;
 
 INCLUDE PERFETTO MODULE android.frames.timeline_maxsdk28;
 
--- Parses the slice name to fetch `frame_id` from `slice` table.
--- Use with caution. Slice names are a flaky source of ids and the resulting
--- table might require some further operations.
 CREATE PERFETTO FUNCTION _get_frame_table_with_id(
     -- String just before id.
     glob_str STRING
@@ -57,7 +39,6 @@ FROM all_found
 WHERE
   frame_id != 0;
 
--- All of the `Choreographer#doFrame` slices with their frame id.
 CREATE PERFETTO TABLE android_frames_choreographer_do_frame (
   -- Choreographer#doFrame slice. Slice with the name "Choreographer#doFrame
   -- {frame id}".
@@ -82,10 +63,6 @@ SELECT
 -- observed it added after the frame ID (b/303823815).
 FROM _get_frame_table_with_id('Choreographer#doFrame*');
 
--- All of the `DrawFrame` slices with their frame id and render thread.
--- There might be multiple DrawFrames slices for a single vsync (frame id).
--- This happens when we are drawing multiple layers (e.g. status bar and
--- notifications).
 CREATE PERFETTO TABLE android_frames_draw_frame (
   -- DrawFrame slice. Slice with the name "DrawFrame {frame id}".
   id ID(slice.id),
@@ -104,7 +81,6 @@ SELECT
   upid
 FROM _get_frame_table_with_id('DrawFrame*');
 
--- Fetch distinct actual frames per layer per process.
 CREATE PERFETTO TABLE _distinct_layer_actual_timeline_slice_per_process AS
 SELECT
   cast_int!(name) AS frame_id,
@@ -116,7 +92,6 @@ SELECT
   upid
 FROM actual_frame_timeline_slice;
 
--- Fetch distinct expected frames per process.
 CREATE PERFETTO TABLE _distinct_from_expected_timeline_slice_per_process AS
 SELECT
   cast_int!(name) AS frame_id,
@@ -124,11 +99,6 @@ SELECT
   id
 FROM expected_frame_timeline_slice;
 
--- TODO(b/384322064) Match actual timeline slice with correct draw frame using layer name.
--- All slices related to one frame. Aggregates `Choreographer#doFrame`,
--- `actual_frame_timeline_slice` and `expected_frame_timeline_slice` slices.
--- This table differs slightly from the android_frames table, as it
--- captures the layer_id for each actual timeline slice too.
 CREATE PERFETTO TABLE android_frames_layers (
   -- Frame id.
   frame_id LONG,
@@ -251,8 +221,6 @@ WHERE
     "maxsdk28"
   );
 
--- Table based on the android_frames_layers table. It aggregates time, duration and counts
--- information across different layers for a given frame_id in a given process.
 CREATE PERFETTO TABLE android_frames (
   -- Frame id.
   frame_id LONG,
@@ -309,8 +277,6 @@ GROUP BY
   frame_id,
   upid;
 
--- Returns first frame after the provided timestamp. The returning table has at
--- most one row.
 CREATE PERFETTO FUNCTION android_first_frame_after(
     -- Timestamp.
     ts TIMESTAMP

@@ -1,26 +1,9 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.suspend;
 
 INCLUDE PERFETTO MODULE time.conversion;
 
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
--- Creates the hotplug slice(s) for each CPU defined to be the region when CPU
--- is off
 CREATE PERFETTO TABLE _cpu_hotplug_offline AS
 WITH
   is_different_cpu AS (
@@ -68,8 +51,6 @@ SELECT
   iif(is_different_cpu AND dur < time_from_us(100), FALSE, is_different_cpu) AS is_different_cpu
 FROM transitions_dur;
 
--- Fill gaps from beginning of trace to end of trace so that this table can be
--- used by interval_intersect().
 CREATE PERFETTO TABLE _gapless_hotplug_slices AS
 WITH
   filled_gaps AS (
@@ -118,8 +99,6 @@ ORDER BY
   cpu,
   ts;
 
--- Copies suspend state to each CPU defined, so that the suspend state can be
--- partitioned by cpu during interval_intersect()
 CREATE PERFETTO TABLE _gapless_suspend_slices AS
 SELECT
   cpu,

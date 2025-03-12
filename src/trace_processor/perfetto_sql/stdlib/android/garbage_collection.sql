@@ -1,27 +1,9 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE android.startup.startups;
 
 INCLUDE PERFETTO MODULE intervals.intersect;
 
 INCLUDE PERFETTO MODULE slices.with_context;
 
--- Collect all GC slices. There's typically one enclosing slice but sometimes the
--- CompactionPhase is outside the nesting and we need to include that.
 CREATE PERFETTO VIEW _gc_slice AS
 WITH
   concurrent AS (
@@ -71,7 +53,6 @@ FROM concurrent
 WHERE
   gc_name GLOB '*concurrent*GC';
 
--- Extract the heap counter into <ts, dur, upid>
 CREATE PERFETTO VIEW _gc_heap_counter AS
 SELECT
   c.ts,
@@ -86,10 +67,6 @@ INNER JOIN process
 WHERE
   t.name = 'Heap size (KB)';
 
--- Find the last heap counter after the GC slice dur. This is the best effort to find the
--- final heap size after GC. The algorithm is like so:
--- 1. Merge end_ts of the GC events with the start_ts of the heap counters.
--- 2. Find the heap counter value right after each GC event.
 CREATE PERFETTO VIEW _gc_slice_with_final_heap AS
 WITH
   slice_and_heap AS (
@@ -127,11 +104,8 @@ FROM _gc_slice
 LEFT JOIN slice_with_last_heap
   USING (gc_id);
 
--- Span join with all the other heap counters to find the overall min and max heap size.
 CREATE VIRTUAL TABLE _gc_slice_heap_sp USING SPAN_JOIN (_gc_slice_with_final_heap PARTITIONED upid, _gc_heap_counter PARTITIONED upid);
 
--- Aggregate the min and max heap across the GC event, taking into account the last heap size
--- derived earlier.
 CREATE PERFETTO TABLE _gc_slice_heap AS
 SELECT
   gc_ts AS ts,
@@ -168,10 +142,8 @@ FROM _gc_slice_heap_sp
 GROUP BY
   gc_id;
 
--- Span join GC events with thread states to breakdown the time spent.
 CREATE VIRTUAL TABLE _gc_slice_heap_thread_state_sp USING SPAN_LEFT_JOIN (_gc_slice_heap PARTITIONED utid, thread_state PARTITIONED utid);
 
--- All Garbage collection events with a breakdown of the time spent and heap reclaimed.
 CREATE PERFETTO TABLE android_garbage_collection_events (
   -- Tid of thread running garbage collection.
   tid LONG,
@@ -262,10 +234,6 @@ FROM agg_events
 GROUP BY
   gc_id;
 
--- A window of the trace to use for GC stats.
--- We can't reliably use trace_dur(), because often it spans far outside the
--- range of relevant data. Instead pick the window based on when we have
--- 'Heap size (KB)' data available.
 CREATE PERFETTO TABLE _gc_stats_window AS
 SELECT
   min(ts) AS gc_stats_window_start,
@@ -277,8 +245,6 @@ LEFT JOIN process_counter_track AS t
 WHERE
   t.name = 'Heap size (KB)';
 
--- Count heap allocations by summing positive changes to the 'Heap size (KB)'
--- counter.
 CREATE PERFETTO TABLE _gc_heap_allocated AS
 SELECT
   upid,
@@ -296,8 +262,6 @@ LEFT JOIN process_counter_track AS t
 WHERE
   t.name = 'Heap size (KB)';
 
--- Intersection of startup events and gcs, for understanding what GCs are
--- happining during app startup.
 CREATE PERFETTO TABLE _gc_during_android_startup AS
 WITH
   startups_for_intersect AS (
@@ -324,11 +288,6 @@ SELECT
   id_1 AS gc_id
 FROM _interval_intersect!((startups_for_intersect, gcs_for_intersect), ());
 
--- Estimate heap utilization across the trace.
--- We weight the utilization by gc_period, which is meant to represent the time
--- since the previous GC. We approximate gc_period as time to the start of the
--- process or metrics utilization in case there is no previous GC for the
--- process.
 CREATE PERFETTO TABLE _gc_heap_utilization AS
 WITH
   -- The first GC for a process doesn't have a previous GC to calculate
@@ -378,9 +337,6 @@ WHERE
 GROUP BY
   upid;
 
--- Summary stats about how garbage collection is behaving for a process,
--- including causes, costs and other information relevant for tuning the
--- garbage collector.
 CREATE PERFETTO TABLE _android_garbage_collection_process_stats (
   -- Upid of process the stats are for.
   upid JOINID(process.id),
@@ -513,9 +469,6 @@ FROM pre_normalized_stats
 JOIN normalized_stats
   USING (upid);
 
--- Summary stats about how garbage collection is behaving across the device,
--- including causes, costs and other information relevant for tuning the
--- garbage collector.
 CREATE PERFETTO TABLE _android_garbage_collection_stats (
   -- The start of the window of time that the stats cover in the trace.
   ts TIMESTAMP,

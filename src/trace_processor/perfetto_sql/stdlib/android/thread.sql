@@ -1,36 +1,3 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
--- Standardizes an Android thread name by extracting its core identifier to make it
--- possible to aggregate by name.
---
--- Removes extra parts of a thread name, like identifiers, leaving only the main prefix.
--- Splits the name at ('-', '[', ':' , ' ').
---
--- Some Examples:
---   Given thread_name = "RenderThread-1[123]",
---   returns "RenderThread".
---
---   Given thread_name = "binder:5543_E"
---   returns "binder".
---
---   Given thread_name = "pool-3-thread-5",
---   returns "pool".
---
---   Given thread_name = "MainThread",
---   returns "MainThread".
 CREATE PERFETTO FUNCTION android_standardize_thread_name(
     -- The full android thread name to be processed.
     thread_name STRING
@@ -44,7 +11,6 @@ SELECT
     ELSE str_split(str_split(str_split(str_split($thread_name, "-", 0), "[", 0), ":", 0), " ", 0)
   END;
 
--- Per process stats of threads created in a process
 CREATE PERFETTO FUNCTION _android_thread_creation_spam(
     -- Minimum duration between creating and destroying a thread before their the
     -- thread creation event is considered. If NULL, considers all thread creations.

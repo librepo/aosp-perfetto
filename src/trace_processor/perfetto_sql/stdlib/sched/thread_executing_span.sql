@@ -1,19 +1,3 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE graphs.critical_path;
 
 INCLUDE PERFETTO MODULE graphs.search;
@@ -22,23 +6,6 @@ INCLUDE PERFETTO MODULE intervals.overlap;
 
 INCLUDE PERFETTO MODULE intervals.intersect;
 
--- A 'thread_executing_span' is thread_state span starting with a runnable slice
--- until the next runnable slice that's woken up by a process (as opposed
--- to an interrupt). Note that within a 'thread_executing_span' we can have sleep
--- spans blocked on an interrupt.
--- We consider the id of this span to be the id of the first thread_state in the span.
-
---
--- Finds all runnable states that are woken up by a process.
---
--- We achieve this by checking that the |thread_state.irq_context|
--- value is NOT 1. In otherwords, it is either 0 or NULL. The NULL check
--- is important to support older Android versions.
---
--- On older versions of Android (<U). We don't have IRQ context information,
--- so this table might contain wakeups from interrupt context, consequently, the
--- wakeup graph generated might not be accurate.
---
 CREATE PERFETTO TABLE _runnable_state AS
 SELECT
   thread_state.id,
@@ -57,7 +24,6 @@ FROM thread_state
 WHERE
   thread_state.dur != -1 AND thread_state.waker_id IS NOT NULL;
 
--- Similar to |_runnable_state| but finds the first runnable state at thread.
 CREATE PERFETTO TABLE _first_runnable_state AS
 WITH
   first_state AS (
@@ -86,8 +52,6 @@ JOIN first_state
 WHERE
   thread_state.dur != -1 AND thread_state.state = 'R';
 
---
--- Finds all sleep states including interruptible (S) and uninterruptible (D).
 CREATE PERFETTO TABLE _sleep_state AS
 SELECT
   thread_state.id,
@@ -102,9 +66,6 @@ WHERE
     state = 'S' OR state = 'D' OR state = 'I'
   );
 
---
--- Finds the last execution for every thread to end executing_spans without a Sleep.
---
 CREATE PERFETTO TABLE _thread_end_ts AS
 SELECT
   max(ts) + dur AS end_ts,
@@ -115,7 +76,6 @@ WHERE
 GROUP BY
   utid;
 
--- Similar to |_sleep_state| but finds the first sleep state in a thread.
 CREATE PERFETTO TABLE _first_sleep_state AS
 SELECT
   min(s.id) AS id,
@@ -132,33 +92,6 @@ JOIN _runnable_state AS r
 GROUP BY
   s.utid;
 
---
--- Finds all neighbouring ('Sleeping', 'Runnable') thread_states pairs from the same thread.
--- More succintly, pairs of S[n-1]-R[n] where R is woken by a process context and S is an
--- interruptible or uninterruptible sleep state.
---
--- This is achieved by joining the |_runnable_state|.ts with the
--- |_sleep_state|.|ts + dur|.
---
--- With the S-R pairs of a thread, we can re-align to [R-S) intervals with LEADS and LAGS.
---
--- Given the following thread_states on a thread:
--- S0__|R0__Running0___|S1__|R1__Running1___|S2__|R2__Running2__S2|.
---
--- We have 3 thread_executing_spans: [R0, S0), [R1, S1), [R2, S2).
---
--- We define the following markers in this table:
---
--- prev_id          = R0_id.
---
--- prev_end_ts      = S0_ts.
--- state            = 'S' or 'D'.
--- blocked_function = <kernel blocking function>
---
--- id               = R1_id.
--- ts               = R1_ts.
---
--- end_ts           = S1_ts.
 CREATE PERFETTO TABLE _wakeup AS
 WITH
   all_wakeups AS (
@@ -199,8 +132,6 @@ FROM all_wakeups
 LEFT JOIN _thread_end_ts AS thread_end
   USING (utid);
 
--- Mapping from running thread state to runnable
--- TODO(zezeozue): Switch to use `sched_previous_runnable_on_thread`.
 CREATE PERFETTO TABLE _wakeup_map AS
 WITH
   x AS (
@@ -244,9 +175,6 @@ WHERE
 ORDER BY
   waker_id;
 
---
--- Builds the waker and prev relationships for all thread_executing_spans.
---
 CREATE PERFETTO TABLE _wakeup_graph AS
 WITH
   _wakeup_events AS (
@@ -283,7 +211,6 @@ FROM _wakeup_events
 ORDER BY
   id;
 
--- View of all the edges for the userspace critical path.
 CREATE PERFETTO VIEW _wakeup_userspace_edges AS
 SELECT
   id AS source_node_id,
@@ -291,7 +218,6 @@ SELECT
   id - coalesce(iif(is_idle_reason_self, prev_id, waker_id), id) AS edge_weight
 FROM _wakeup_graph;
 
--- View of all the edges for the kernel critical path.
 CREATE PERFETTO VIEW _wakeup_kernel_edges AS
 SELECT
   id AS source_node_id,
@@ -299,7 +225,6 @@ SELECT
   id - coalesce(waker_id, id) AS edge_weight
 FROM _wakeup_graph;
 
--- View of the relevant timestamp and intervals for all nodes in the critical path.
 CREATE PERFETTO VIEW _wakeup_intervals AS
 SELECT
   id,
@@ -308,8 +233,6 @@ SELECT
   idle_dur
 FROM _wakeup_graph;
 
--- Converts a table with <ts, dur, utid> columns to a unique set of wakeup roots <id> that
--- completely cover the time intervals.
 CREATE PERFETTO MACRO _intervals_to_roots(
     _source_table TableOrSubQuery,
     _node_table TableOrSubQuery
@@ -390,10 +313,6 @@ RETURNS TableOrSubQuery AS
     AND _interval_to_root_nodes.utid = _bound.utid
 );
 
--- Adjusts the userspace critical path such that any interval that includes a kernel stall
--- gets the next id, the root id of the kernel critical path. This ensures that the merge
--- step associates the userspace critical path and kernel critical path on the same interval
--- correctly.
 CREATE PERFETTO MACRO _critical_path_userspace_adjusted(
     _critical_path_table TableOrSubQuery,
     _node_table TableOrSubQuery
@@ -415,8 +334,6 @@ RETURNS TableOrSubQuery AS
     USING (id)
 );
 
--- Adjusts the start and end of the kernel critical path such that it is completely bounded within
--- its corresponding userspace critical path.
 CREATE PERFETTO MACRO _critical_path_kernel_adjusted(
     _userspace_critical_path_table TableOrSubQuery,
     _kernel_critical_path_table TableOrSubQuery,
@@ -438,8 +355,6 @@ RETURNS TableOrSubQuery AS
     AND userspace_cr.root_id = kernel_cr.root_id
 );
 
--- Merge the kernel and userspace critical path such that the corresponding kernel critical path
--- has priority over userpsace critical path it overlaps.
 CREATE PERFETTO MACRO _critical_path_merged(
     _userspace_critical_path_table TableOrSubQuery,
     _kernel_critical_path_table TableOrSubQuery,
@@ -504,12 +419,6 @@ RETURNS TableOrSubQuery AS
     flat.ts
 );
 
--- Generates the critical path for only the set of roots <id> passed in.
--- _intervals_to_roots can be used to generate root ids from a given time interval.
--- This can be used to genrate the critical path over sparse regions of a trace, e.g
--- binder transactions. It might be more efficient to generate the _critical_path
--- for the entire trace, see _thread_executing_span_critical_path_all, but for a
--- per-process susbset of binder txns for instance, this is likely faster.
 CREATE PERFETTO MACRO _critical_path_by_roots(
     _roots_table TableOrSubQuery,
     _node_table TableOrSubQuery
@@ -561,10 +470,6 @@ RETURNS TableOrSubQuery AS
     $_node_table)
 );
 
--- Generates the critical path for only the time intervals for the utids given.
--- Currently expensive because of naive interval_intersect implementation.
--- Prefer _critical_paths_by_roots for performance. This is useful for a small
--- set of intervals, e.g app startups in a trace.
 CREATE PERFETTO MACRO _critical_path_by_intervals(
     _intervals_table TableOrSubQuery,
     _node_table TableOrSubQuery
@@ -627,9 +532,6 @@ RETURNS TableOrSubQuery AS
     ON _intervals.id = ii.id_1
 );
 
--- Generates the critical path for a given utid over the <ts, dur> interval.
--- The duration of a thread executing span in the critical path is the range between the
--- start of the thread_executing_span and the start of the next span in the critical path.
 CREATE PERFETTO FUNCTION _thread_executing_span_critical_path(
     -- Utid of the thread to compute the critical path for.
     root_utid JOINID(thread.id),

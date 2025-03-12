@@ -1,26 +1,9 @@
---
--- Copyright 2022 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE android.process_metadata;
 
 INCLUDE PERFETTO MODULE android.suspend;
 
 INCLUDE PERFETTO MODULE slices.flow;
 
--- Count Binder transactions per process.
 CREATE PERFETTO VIEW android_binder_metrics_by_process (
   -- Name of the process that started the binder transaction.
   process_name STRING,
@@ -203,8 +186,6 @@ WHERE
 
 CREATE PERFETTO INDEX _oom_score_idx ON _oom_score(upid, ts);
 
--- Breakdown synchronous binder transactions per txn.
--- It returns data about the client and server ends of every binder transaction.
 CREATE PERFETTO VIEW _sync_binder_metrics_by_txn AS
 SELECT
   binder.*,
@@ -238,13 +219,6 @@ CREATE VIRTUAL TABLE _sp_binder_txn_thread_state USING SPAN_JOIN (_binder_txn PA
 
 CREATE VIRTUAL TABLE _sp_binder_reply_thread_state USING SPAN_JOIN (_binder_reply PARTITIONED utid, thread_state PARTITIONED utid);
 
--- Aggregated thread_states on the client and server side per binder txn
--- This builds on the data from |_sync_binder_metrics_by_txn| and
--- for each end (client and server) of the transaction, it returns
--- the aggregated sum of all the thread state durations.
--- The |thread_state_type| column represents whether a given 'aggregated thread_state'
--- row is on the client or server side. 'binder_txn' is client side and 'binder_reply'
--- is server side.
 CREATE PERFETTO VIEW android_sync_binder_thread_state_by_txn (
   -- slice id of the binder txn
   binder_txn_id LONG,
@@ -303,13 +277,6 @@ GROUP BY
   thread_state_type,
   thread_state;
 
--- Aggregated blocked_functions on the client and server side per binder txn
--- This builds on the data from |_sync_binder_metrics_by_txn| and
--- for each end (client and server) of the transaction, it returns
--- the aggregated sum of all the kernel blocked function durations.
--- The |thread_state_type| column represents whether a given 'aggregated blocked_function'
--- row is on the client or server side. 'binder_txn' is client side and 'binder_reply'
--- is server side.
 CREATE PERFETTO VIEW android_sync_binder_blocked_functions_by_txn (
   -- slice id of the binder txn
   binder_txn_id LONG,
@@ -445,8 +412,6 @@ JOIN process AS reply_process
 WHERE
   binder_reply.name = 'binder async rcv';
 
--- Breakdown asynchronous binder transactions per txn.
--- It returns data about the client and server ends of every binder transaction async.
 CREATE PERFETTO VIEW _async_binder_metrics_by_txn AS
 SELECT
   binder.*,
@@ -460,8 +425,6 @@ LEFT JOIN _oom_score AS server_oom
   ON binder.server_upid = server_oom.upid
   AND binder.server_ts BETWEEN server_oom.ts AND server_oom.end_ts;
 
--- Breakdown binder transactions per txn.
--- It returns data about the client and server ends of every binder transaction async.
 CREATE PERFETTO TABLE android_binder_txns (
   -- Fully qualified name of the binder endpoint if existing.
   aidl_name STRING,
@@ -558,10 +521,6 @@ LEFT JOIN android_process_metadata AS client_process_metadata
 LEFT JOIN android_process_metadata AS server_process_metadata
   ON all_binder.server_upid = server_process_metadata.upid;
 
--- Returns a DAG of all outgoing binder txns from a process.
--- The roots of the graph are the threads making the txns and the graph flows from:
--- thread -> server_process -> AIDL interface -> AIDL method.
--- The weights of each node represent the wall execution time in the server_process.
 CREATE PERFETTO FUNCTION android_binder_outgoing_graph(
     -- Upid of process to generate an outgoing graph for.
     upid JOINID(process.id)
@@ -612,10 +571,6 @@ SELECT
   experimental_profile(stack, 'duration', 'ns', server_dur) AS pprof
 FROM aidl_names;
 
--- Returns a DAG of all incoming binder txns from a process.
--- The roots of the graph are the clients making the txns and the graph flows from:
--- client_process -> AIDL interface -> AIDL method.
--- The weights of each node represent the wall execution time in the server_process.
 CREATE PERFETTO FUNCTION android_binder_incoming_graph(
     -- Upid of process to generate an incoming graph for.
     upid JOINID(process.id)
@@ -658,9 +613,6 @@ SELECT
   experimental_profile(stack, 'duration', 'ns', server_dur) AS pprof
 FROM aidl_names;
 
--- Returns a graph of all binder txns in a trace.
--- The nodes are client_process and server_process.
--- The weights of each node represent the wall execution time in the server_process.
 CREATE PERFETTO FUNCTION android_binder_graph(
     -- Matches txns from client_processes greater than or equal to the OOM score.
     min_client_oom_score LONG,

@@ -1,26 +1,9 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE slices.with_context;
 
 INCLUDE PERFETTO MODULE android.binder;
 
 INCLUDE PERFETTO MODULE graphs.search;
 
--- Details of all Service#onBind dispatched events.
 CREATE PERFETTO TABLE _bind_dispatch AS
 WITH
   next_sibling AS MATERIALIZED (
@@ -58,7 +41,6 @@ FROM service
 WHERE
   bind_seq_name GLOB 'requestServiceBinding*' AND name = 'binder transaction async';
 
--- Details of all Service#onBind received events.
 CREATE PERFETTO TABLE _bind_receive AS
 SELECT
   id,
@@ -74,7 +56,6 @@ FROM slice
 WHERE
   name GLOB 'serviceBind:*';
 
--- All service bindings from client app to server app.
 CREATE PERFETTO TABLE android_service_bindings (
   -- OOM score of client process making the binding.
   client_oom_score LONG,

@@ -1,36 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
-
 INCLUDE PERFETTO MODULE graphs.search;
 
--- Computes critical paths, the dependency graph of a task.
--- The critical path is a set of edges reachable from a root node with the sum of the edge
--- weights just exceeding the root node capacity. This ensures that the tasks in the critical path
--- completely 'covers' the root capacity.
--- Typically, every node represents a point in time on some task where it transitioned from
--- idle to active state.
---
--- Example usage on traces with Linux sched information:
--- ```
--- -- Compute the userspace critical path from every task sleep.
--- SELECT * FROM
---   critical_path_intervals!(
---   _wakeup_userspace_edges,
---   (SELECT id AS root_node_id, prev_id - id FROM _wakeup_graph WHERE prev_id IS NOT NULL));
--- ```
 CREATE PERFETTO MACRO _critical_path(
     -- A table/view/subquery corresponding to a directed graph on which the
     -- reachability search should be performed. This table must have the columns
@@ -97,7 +66,6 @@ RETURNS TableOrSubQuery AS
   FROM graph_reachable_weight_bounded_dfs !(_graph, _roots, 1) AS cr
 );
 
--- Flattens overlapping tasks within a critical path and flattens overlapping critical paths.
 CREATE PERFETTO MACRO _critical_path_to_intervals(
     critical_path_table TableOrSubquery,
     node_table TableOrSubquery
@@ -136,19 +104,6 @@ RETURNS TableOrSubquery AS
     min(idle_end_ts, cr_end_ts) - ts > 0
 );
 
--- Computes critical paths, the dependency graph of a task and returns a flattened view suitable
--- for displaying in a UI track without any overlapping intervals.
--- See the _critical_path MACRO above.
---
--- Example usage on traces with Linux sched information:
--- ```
--- -- Compute the userspace critical path from every task sleep.
--- SELECT * FROM
---   critical_path_intervals!(
---   _wakeup_userspace_edges,
---   (SELECT id AS root_node_id, prev_id - id FROM _wakeup_graph WHERE prev_id IS NOT NULL),
---  _wakeup_intervals);
--- ```
 CREATE PERFETTO MACRO _critical_path_intervals(
     -- A table/view/subquery corresponding to a directed graph on which the
     -- reachability search should be performed. This table must have the columns

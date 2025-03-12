@@ -1,21 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
---
 INCLUDE PERFETTO MODULE slices.with_context;
 
--- All process starts.
 CREATE PERFETTO VIEW _proc_start AS
 SELECT
   ts,
@@ -25,7 +9,6 @@ FROM thread_slice
 WHERE
   name GLOB 'Start proc:*' AND process_name = 'system_server';
 
--- Broadcast, service and activity cold starts.
 CREATE PERFETTO TABLE _cold_start AS
 WITH
   lifecycle_slice AS (
@@ -79,7 +62,6 @@ FROM cold_start
 WHERE
   bind_app_name = 'bindApplication';
 
--- Join Broadcast, service and activity cold starts with process starts.
 CREATE PERFETTO VIEW _cold_proc_start AS
 SELECT
   cold_start.*,
@@ -93,7 +75,6 @@ JOIN _proc_start AS proc_start
 GROUP BY
   cold_start.upid;
 
--- Provider cold starts.
 CREATE PERFETTO TABLE _provider_start AS
 WITH
   provider_start AS (
@@ -113,7 +94,6 @@ FROM provider_start
 JOIN thread_slice
   ON id = bind_app_id;
 
--- Join Provider cold starts with process starts.
 CREATE PERFETTO VIEW _provider_proc_start AS
 SELECT
   cold_start.*,
@@ -127,8 +107,6 @@ JOIN _proc_start AS proc_start
 GROUP BY
   cold_start.upid;
 
--- All app cold starts with information about their cold start reason:
--- broadcast, service, activity or provider.
 CREATE PERFETTO TABLE android_app_process_starts (
   -- Slice id of the bindApplication slice in the app. Uniquely identifies a process start.
   start_id LONG,

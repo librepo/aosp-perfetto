@@ -1,27 +1,9 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed ON an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.memory.heap_graph.excluded_refs;
 
 INCLUDE PERFETTO MODULE android.memory.heap_graph.helpers;
 
 INCLUDE PERFETTO MODULE graphs.search;
 
--- Converts the heap graph into a tree by performing a BFS on the graph from
--- the roots. This basically ends up with all paths being the shortest path
--- from the root to the node (with lower ids being picked in the case of ties).
 CREATE PERFETTO TABLE _heap_graph_object_min_depth_tree AS
 SELECT
   node_id AS id,

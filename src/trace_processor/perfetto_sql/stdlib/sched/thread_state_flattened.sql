@@ -1,28 +1,7 @@
---
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE slices.flat_slices;
 
--- Create a table which joins the thread state across the flattened slices.
 CREATE VIRTUAL TABLE __span_joined_thread USING SPAN_JOIN (_slice_flattened PARTITIONED utid, thread_state PARTITIONED utid);
 
--- Get the thread state breakdown of a flattened slice from its slice id.
--- This table pivoted and summed for better visualization and aggregation.
--- The concept of a "flat slice" is to take the data in the slice table and
--- remove all notion of nesting. For more information, read the description
--- of _slice_flattened.
 CREATE PERFETTO FUNCTION _get_flattened_thread_state(
     -- Id of the slice of interest.
     slice_id JOINID(slice.id),
@@ -116,11 +95,6 @@ WHERE
     FROM interesting_slice
   );
 
--- Get the thread state breakdown of a flattened slice from slice id.
--- This table pivoted and summed for better visualization and aggragation.
--- The concept of a "flat slice" is to take the data in the slice table and
--- remove all notion of nesting. For more information, read the description
--- of _slice_flattened.
 CREATE PERFETTO FUNCTION _get_flattened_thread_state_aggregated(
     -- Slice id.
     slice_id JOINID(slice.id),

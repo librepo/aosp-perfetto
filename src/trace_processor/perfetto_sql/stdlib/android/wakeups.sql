@@ -1,24 +1,5 @@
--- Copyright 2025 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.suspend;
 
--- Table of parsed wakeup / suspend failure events with suspend backoff.
---
--- Certain wakeup events may have multiple causes. When this occurs we
--- split those causes into multiple rows in this table with the same ts
--- and raw_wakeup values.
 CREATE PERFETTO TABLE android_wakeups (
   -- Timestamp.
   ts TIMESTAMP,

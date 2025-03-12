@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE counters.intervals;
 
 INCLUDE PERFETTO MODULE android.battery.charging_states;
@@ -125,17 +110,6 @@ JOIN android_charging_states AS c
 JOIN android_screen_state AS s
   ON s.id = ii.id_1;
 
--- This table returns constraint changes that a
--- job will go through in a single trace.
---
--- Values in this table are derived from the the `ScheduledJobStateChanged`
--- atom. This table differs from the
--- `android_job_scheduler_with_screen_charging_states` in this module
--- (`android.job_scheduler_states`) by only having job constraint information.
---
--- See documentation for the `android_job_scheduler_with_screen_charging_states`
--- for how tables in this module differ from `android_job_scheduler_events`
--- table in the `android.job_scheduler` module and how to populate this table.
 CREATE PERFETTO TABLE android_job_scheduler_states (
   -- Unique identifier for job scheduler state.
   id ID,
@@ -247,27 +221,6 @@ SELECT
   lead_public_stop_reason AS public_stop_reason
 FROM _job_started;
 
--- This table returns the constraint, charging,
--- and screen state changes that a job will go through
--- in a single trace.
---
--- Values from this table are derived from
--- the `ScheduledJobStateChanged` atom. This differs from the
--- `android_job_scheduler_events` table in the `android.job_scheduler` module
--- which is derived from ATrace the system server category
--- (`atrace_categories: "ss"`).
---
--- This also differs from the `android_job_scheduler_states` in this module
--- (`android.job_scheduler_states`) by providing charging and screen state
--- changes.
---
--- To populate this table, enable the Statsd Tracing Config with the
--- ATOM_SCHEDULED_JOB_STATE_CHANGED push atom id.
--- https://perfetto.dev/docs/reference/trace-config-proto#StatsdTracingConfig
---
--- This table is preferred over `android_job_scheduler_events`
--- since it contains more information and should be used whenever
--- `ATOM_SCHEDULED_JOB_STATE_CHANGED` is available in a trace.
 CREATE PERFETTO TABLE android_job_scheduler_with_screen_charging_states (
   -- Timestamp of job.
   ts TIMESTAMP,

@@ -1,29 +1,5 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the 'License');
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an 'AS IS' BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE callstacks.stack_profile;
 
--- Table containing all the timestamped samples of CPU profiling which occurred
--- during the trace.
---
--- Currently, this table is backed by the following data sources:
---  * Linux perf
---  * macOS instruments
---  * Chrome CPU profiling
---  * Legacy V8 CPU profiling
---  * Profiling data in Gecko traces
 CREATE PERFETTO TABLE cpu_profiling_samples (
   -- The id of the sample.
   id LONG,
@@ -92,15 +68,6 @@ FROM _callstacks_for_callsites!((
 ORDER BY
   id;
 
--- Table summarising the callstacks captured during any CPU profiling which
--- occurred during the trace.
---
--- Specifically, this table returns a tree containing all the callstacks seen
--- during the trace with `self_count` equal to the number of samples with that
--- frame as the leaf and `cumulative_count` equal to the number of samples with
--- the frame anywhere in the tree.
---
--- The data sources supported are the same as the `cpu_profiling_samples` table.
 CREATE PERFETTO TABLE cpu_profiling_summary_tree (
   -- The id of the callstack; by callstack we mean a unique set of frames up to
   -- the root frame.

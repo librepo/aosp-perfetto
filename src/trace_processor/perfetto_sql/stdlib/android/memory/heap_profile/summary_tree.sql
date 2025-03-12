@@ -1,18 +1,3 @@
---
--- Copyright 2024 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the 'License');
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an 'AS IS' BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE callstacks.stack_profile;
 
 CREATE PERFETTO TABLE _android_heap_profile_raw_callstacks AS
@@ -76,12 +61,6 @@ FROM _graph_aggregating_scan!(
   )
 ) AS a;
 
--- Table summarising the amount of memory allocated by each
--- callstack as seen by Android native heap profiling (i.e.
--- profiling information collected by heapprofd).
---
--- Note: this table collapses data from all processes together
--- into a single table.
 CREATE PERFETTO TABLE android_heap_profile_summary_tree (
   -- The id of the callstack. A callstack in this context
   -- is a unique set of frames up to the root.

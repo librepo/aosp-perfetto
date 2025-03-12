@@ -1,18 +1,3 @@
---
--- Copyright 2019 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
-
 INCLUDE PERFETTO MODULE android.process_metadata;
 
 INCLUDE PERFETTO MODULE android.startup.startups_maxsdk28;
@@ -98,8 +83,6 @@ WHERE
     FROM version
   ) = 33;
 
--- Create a table containing only the slices which are necessary for determining
--- whether a startup happened.
 CREATE PERFETTO TABLE _startup_indicator_slices AS
 SELECT
   ts,
@@ -124,10 +107,6 @@ JOIN _startup_indicator_slices AS s
 WHERE
   t.utid = $utid AND s.ts >= $start_ts AND s.ts < $end_ts AND s.name = $name;
 
--- Maps a startup to the set of processes that handled the activity start.
---
--- The vast majority of cases should be a single process. However it is
--- possible that the process dies during the activity startup and is respawned.
 CREATE PERFETTO TABLE android_startup_processes (
   -- Startup id.
   startup_id LONG,
@@ -198,8 +177,6 @@ FROM startup_with_type
 WHERE
   startup_type IS NOT NULL;
 
--- All activity startups in the trace by startup id.
--- Populated by different scripts depending on the platform version/contents.
 CREATE PERFETTO VIEW android_startups (
   -- Startup id.
   startup_id ID,
@@ -227,8 +204,6 @@ LEFT JOIN android_startup_processes AS p
 GROUP BY
   r.startup_id;
 
--- Maps a startup to the set of threads on processes that handled the
--- activity start.
 CREATE PERFETTO VIEW android_startup_threads (
   -- Startup id.
   startup_id LONG,
@@ -265,14 +240,6 @@ JOIN android_startup_processes
 JOIN thread
   USING (upid);
 
----
---- Functions
----
-
--- All the slices for all startups in trace.
---
--- Generally, this view should not be used. Instead, use one of the view functions related
--- to the startup slices which are created from this table.
 CREATE PERFETTO VIEW android_thread_slices_for_all_startups (
   -- Timestamp of startup.
   startup_ts TIMESTAMP,
@@ -322,7 +289,6 @@ JOIN slice
 WHERE
   slice.ts BETWEEN st.ts AND st.ts + st.dur;
 
--- Given a startup id and GLOB for a slice name, returns matching slices with data.
 CREATE PERFETTO FUNCTION android_slices_for_startup_and_slice_name(
     -- Startup id.
     startup_id LONG,
@@ -357,7 +323,6 @@ FROM android_thread_slices_for_all_startups
 WHERE
   startup_id = $startup_id AND slice_name GLOB $slice_name;
 
--- A Perfetto view that lists matching slices for class loading during app startup.
 CREATE PERFETTO VIEW android_class_loading_for_startup (
   -- Id of the slice.
   slice_id JOINID(slice.id),
@@ -389,7 +354,6 @@ FROM android_thread_slices_for_all_startups
 WHERE
   slice_name GLOB "L*;";
 
--- Returns binder transaction slices for a given startup id with duration over threshold.
 CREATE PERFETTO FUNCTION android_binder_transaction_slices_for_startup(
     -- Startup id.
     startup_id LONG,
@@ -427,9 +391,6 @@ WHERE
   AND slice_name GLOB "binder transaction"
   AND slice_dur > $threshold;
 
--- Returns duration of startup for slice name.
---
--- Sums duration of all slices of startup with provided name.
 CREATE PERFETTO FUNCTION android_sum_dur_for_startup_and_slice(
     -- Startup id.
     startup_id LONG,
@@ -444,9 +405,6 @@ FROM android_thread_slices_for_all_startups
 WHERE
   startup_id = $startup_id AND slice_name GLOB $slice_name;
 
--- Returns duration of startup for slice name on main thread.
---
--- Sums duration of all slices of startup with provided name only on main thread.
 CREATE PERFETTO FUNCTION android_sum_dur_on_main_thread_for_startup_and_slice(
     -- Startup id.
     startup_id LONG,

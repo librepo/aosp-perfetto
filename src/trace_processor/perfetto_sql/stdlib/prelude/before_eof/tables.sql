@@ -19,5 +19,4 @@ CREATE TABLE _trace_metrics (
   name STRING
 );
 
--- Helper table to generate a time-interval.
 CREATE VIRTUAL TABLE window USING window ();
