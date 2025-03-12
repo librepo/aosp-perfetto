@@ -16,8 +16,12 @@
 
 #include "perfetto/ext/base/scoped_mmap.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <optional>
 #include <utility>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
 
@@ -145,20 +149,23 @@ ScopedMmap ReadMmapFilePart(const char* fname, size_t length) {
   return ScopedMmap::FromHandle(OpenFileForMmap(fname), length);
 }
 
-ScopedMmap ReadMmapWholeFile(const char* fname) {
-  ScopedPlatformHandle file = OpenFileForMmap(fname);
+ScopedMmap ReadMmapWholeFile(ScopedPlatformHandle file) {
   if (!file) {
-    return ScopedMmap();
+    return {};
   }
   std::optional<uint64_t> file_size = GetFileSize(file.get());
   if (!file_size.has_value()) {
-    return ScopedMmap();
+    return {};
   }
-  size_t size = static_cast<size_t>(*file_size);
+  auto size = static_cast<size_t>(*file_size);
   if (static_cast<uint64_t>(size) != *file_size) {
-    return ScopedMmap();
+    return {};
   }
   return ScopedMmap::FromHandle(std::move(file), size);
+}
+
+ScopedMmap ReadMmapWholeFile(const char* fname) {
+  return ReadMmapWholeFile(OpenFileForMmap(fname));
 }
 
 }  // namespace perfetto::base

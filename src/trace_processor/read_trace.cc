@@ -15,6 +15,8 @@
  */
 
 #include "perfetto/trace_processor/read_trace.h"
+
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -23,6 +25,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "perfetto/trace_processor/trace_processor.h"
@@ -36,6 +39,12 @@
 
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <io.h>  // For dup()
+#else
+#include <unistd.h>  // For dup()
+#endif
 
 namespace perfetto::trace_processor {
 namespace {
@@ -78,6 +87,15 @@ base::Status ReadTrace(
     const char* filename,
     const std::function<void(uint64_t parsed_size)>& progress_callback) {
   RETURN_IF_ERROR(ReadTraceUnfinalized(tp, filename, progress_callback));
+  return tp->NotifyEndOfFile();
+}
+
+base::Status ReadTrace(
+    TraceProcessor* tp,
+    int fd,
+    const std::function<void(uint64_t parsed_size)>& progress_callback) {
+  RETURN_IF_ERROR(
+      ReadTraceUnfinalized(tp, base::ScopedFile(dup(fd)), progress_callback));
   return tp->NotifyEndOfFile();
 }
 
