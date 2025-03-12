@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bca295_12e37f55",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-12T09:45:24Z",
+      "side": 1,
+      "message": "That\u0027s not needed?",
+      "range": {
+        "startLine": 252,
+        "startChar": 27,
+        "endLine": 252,
+        "endChar": 32
+      },
+      "revId": "e05ba7a197349ca788ba4d9be5e0249b6945537b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
