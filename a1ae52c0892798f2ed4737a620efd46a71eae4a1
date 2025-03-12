@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572a2234_e2c262f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-03-12T00:25:56Z",
+      "side": 1,
+      "message": "This patch should still apply regardless of how the counters are collected, as long as the name is in the same perf_event format `cstate_pkg/*` etc.",
+      "revId": "a1ae52c0892798f2ed4737a620efd46a71eae4a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
