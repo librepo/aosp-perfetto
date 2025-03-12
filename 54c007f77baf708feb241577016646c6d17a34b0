@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f3408c5_91081bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-12T01:40:08Z",
+      "side": 1,
+      "message": "FYI: Looking at adapting this patch, but it\u0027s a bit more complicated given that selinux is involved and the sysfs handling is restricted to exactly one case (format file mapping `event` id onto `config`).\n\nI might reach out over email/buganizer to double-check how necessary the dynamic pmu lookup is, before committing to landing this.",
+      "revId": "54c007f77baf708feb241577016646c6d17a34b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a423206b_496563f2",
         "filename": "protos/perfetto/common/perf_events.proto",
         "patchSetId": 3
