@@ -16,6 +16,23 @@
       "message": "https://r.android.com/3526350",
       "revId": "54c007f77baf708feb241577016646c6d17a34b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a423206b_496563f2",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-03-12T00:31:41Z",
+      "side": 1,
+      "message": "Just wanted to note that some PMU events might have additional files \ne.g. for RAPL `power`\n`/sys/bus/event_source/devices/power/events/energy-gpu.scale`\n`/sys/bus/event_source/devices/power/events/energy-gpu.unit`\n\nSo I left this message proto more flexible to add fields. \nI was expected user to provide the `scale` or `unit` file suffixes, and since they are single-unit metrics maybe they can be reported in perfEventDefaults.",
+      "revId": "54c007f77baf708feb241577016646c6d17a34b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
