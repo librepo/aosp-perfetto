@@ -31,8 +31,8 @@ export default class implements PerfettoPlugin {
       aggregation: {
         columns: [
           'server_process',
-          '(IFNULL(interface, "unknown"))',
-          '(IFNULL(method_name, "unknown"))',
+          'interface',
+          'aidl_name',
           '(client_process || ":" || client_upid)',
           '(client_thread || ":" ||  client_utid)',
         ],
@@ -41,7 +41,7 @@ export default class implements PerfettoPlugin {
         tableName: 'android_binder_txns',
       },
       slice: {
-        columns: ['(IFNULL(aidl_name, "unknown"))'],
+        columns: ['(client_process || ":" || client_upid)'],
         tableName: 'android_binder_txns',
         tsCol: 'client_ts',
         durCol: 'client_dur',
