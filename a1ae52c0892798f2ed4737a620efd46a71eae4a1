@@ -16,6 +16,68 @@
       "message": "This patch should still apply regardless of how the counters are collected, as long as the name is in the same perf_event format `cstate_pkg/*` etc.",
       "revId": "a1ae52c0892798f2ed4737a620efd46a71eae4a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d36ca1_389d73bf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_package.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-03-12T00:27:05Z",
+      "side": 1,
+      "message": "Note: both are collected as nanoseconds so no need to further transform them",
+      "fixSuggestions": [
+        {
+          "fixId": "9861a39f_cfdff101",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_package.sql",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  -- Incremental time spent in this state (residency), in nanoseconds.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_package.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  -- Time this cpu spent in any state, in nanoseconds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1ae52c0892798f2ed4737a620efd46a71eae4a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18daff1a_6709b97c",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2025-03-12T00:27:05Z",
+      "side": 1,
+      "message": "Feel free to adjust Titles as you see fit.",
+      "revId": "a1ae52c0892798f2ed4737a620efd46a71eae4a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
