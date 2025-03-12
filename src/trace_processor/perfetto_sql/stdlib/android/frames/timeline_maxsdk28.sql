@@ -27,6 +27,8 @@ CREATE PERFETTO TABLE _frames_maxsdk_28 (
   -- Duration of the frame, defined as the duration until the last
   -- "DrawFrame" of this frame finishes.
   dur DURATION,
+  -- End timestamp of the frame as defined by the sum of start timestamp as duration.
+  ts_end TIMESTAMP,
   -- Slice with name "Choreographer#doFrame" corresponding to this frame.
   do_frame_id JOINID(slice.id),
   -- Slice with name "DrawFrame" corresponding to this frame. Fetched as one
@@ -73,30 +75,32 @@ WITH
       id,
       ts,
       dur,
-      ts + dur AS ts_end,
+      ts + dur AS df_ts_end,
       utid,
       upid
     FROM thread_slice
     WHERE
       name = 'DrawFrame'
   )
-SELECT
-  row_number() OVER () AS frame_id,
-  do.ts,
-  max(draw.ts_end) OVER (PARTITION BY do.id) - do.ts AS dur,
-  do.id AS do_frame_id,
-  draw.id AS draw_frame_id,
-  draw.utid AS render_thread_utid,
-  do.utid AS ui_thread_utid,
-  do.upid AS upid,
-  process.name AS process_name,
-  "maxsdk28" AS sdk
-FROM do_frames AS do
-JOIN draw_frames AS draw
+SELECT *,
+       (ts + dur) AS ts_end
+FROM (
+  SELECT
+    row_number() OVER () AS frame_id,
+    do.ts,
+    max(draw.df_ts_end) OVER (PARTITION BY do.id) - do.ts AS dur,
+    do.id AS do_frame_id,
+    draw.id AS draw_frame_id,
+    draw.utid AS render_thread_utid,
+    do.utid AS ui_thread_utid,
+    do.upid AS upid,
+    process.name AS process_name,
+    "maxsdk28" AS sdk
+  FROM do_frames AS do
+  JOIN draw_frames AS draw
   ON (
-    do.upid = draw.upid AND draw.ts >= do.ts AND draw.ts < next_do_frame
-  )
-JOIN process
-  USING (upid)
-ORDER BY
-  do.ts;
+      do.upid = draw.upid AND draw.ts >= do.ts AND draw.ts < next_do_frame
+     )
+  JOIN process USING (upid)
+  ORDER BY do.ts
+);
