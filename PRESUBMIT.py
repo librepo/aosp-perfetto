@@ -88,7 +88,8 @@ def CheckChange(input, output):
   results += RunAndReportIfLong(CheckAmalgamatedPythonTools, input, output)
   results += RunAndReportIfLong(CheckChromeStdlib, input, output)
   results += RunAndReportIfLong(CheckAbsolutePathsInGn, input, output)
-  results += RunAndReportIfLong(CheckStdlibFormatting, input, output)
+  # TODO(crbug.com/402699165): Fix comment handling and re-enable.
+  # results += RunAndReportIfLong(CheckStdlibFormatting, input, output)
   return results
 
 
