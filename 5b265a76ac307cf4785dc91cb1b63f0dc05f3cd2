@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4625affe_c108f717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-03-12T06:01:54Z",
+      "side": 1,
+      "message": "Division of the buffer is more about the number of trace writers than the number of threads in traced_probes. traced_probes has multiple trace writer instances running on the same thread, and each trace writer can request a chunk. That\u0027s why it runs a single thread but still can stall in requesting a new chunk.\n\ntraced_relay doesn\u0027t care about (and is unaware of) the underlyng chunk data. It just adds the client identity with machine_id_hint initially for a client connection and then forward what\u0027s on the socket as-is bidirectionally. The chunks in the CommitDataRequest is opaque to traced_relay.",
+      "parentUuid": "a714e46e_061a8c72",
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31378928_4609bcef",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
@@ -193,6 +211,30 @@
       "side": 1,
       "message": "@chinglinyu@google.com could you expand on the TODO? Can we simply remove it?",
       "parentUuid": "b536b271_4795ee84",
+      "range": {
+        "startLine": 361,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "5b265a76ac307cf4785dc91cb1b63f0dc05f3cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ae6a3f_ed8496aa",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2025-03-12T06:01:54Z",
+      "side": 1,
+      "message": "use_shmem_emulation is be negotiated with the tracing service because clients don\u0027t know if emulation mode is enabled. shmem emulation mode is sent as a response message on the producer port:  https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/ipc/producer_port.proto;l\u003d192;drc\u003d7dc76e13a117cf32663d3e6258ec679f5f05213c.  \n\nI was thinking about making the shmem buffer size configurable on the service side as an optional feature. That\u0027s the rationale of the TODO. The feature is not implemented. Just remove it when we increase the buffer size to fix in this bug.",
+      "parentUuid": "eb935418_6afc2140",
       "range": {
         "startLine": 361,
         "startChar": 20,
