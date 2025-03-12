@@ -34,6 +34,24 @@
       "parentUuid": "12cc9e75_7630e2db",
       "revId": "4d8599bc8c9262ed4b0cafcc4ec41058ea882122",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69adf0ea_0341839b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-03-12T12:28:12Z",
+      "side": 1,
+      "message": "I see your comment on the bug now, let\u0027s continue there",
+      "parentUuid": "55f862b8_47ca3820",
+      "revId": "4d8599bc8c9262ed4b0cafcc4ec41058ea882122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
