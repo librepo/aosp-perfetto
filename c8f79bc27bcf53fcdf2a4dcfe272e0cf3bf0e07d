@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f428c97_f29bb970",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-13T10:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cca63e_17bd0468",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 15
+      },
+      "revId": "c8f79bc27bcf53fcdf2a4dcfe272e0cf3bf0e07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12689da1_13241c5d",
@@ -159,6 +183,30 @@
           ]
         }
       ],
+      "revId": "c8f79bc27bcf53fcdf2a4dcfe272e0cf3bf0e07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c40c940_873746d1",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-13T10:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12689da1_13241c5d",
+      "range": {
+        "startLine": 629,
+        "startChar": 32,
+        "endLine": 643,
+        "endChar": 15
+      },
       "revId": "c8f79bc27bcf53fcdf2a4dcfe272e0cf3bf0e07d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
