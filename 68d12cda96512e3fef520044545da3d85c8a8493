@@ -60,6 +60,30 @@
       ],
       "revId": "68d12cda96512e3fef520044545da3d85c8a8493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c6f32f_e0c3edbf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2025-03-13T13:39:32Z",
+      "side": 1,
+      "message": "Yes, it is done already in multiple tables in the stdlib.",
+      "parentUuid": "60dd4c91_9fc1f534",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 19
+      },
+      "revId": "68d12cda96512e3fef520044545da3d85c8a8493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
