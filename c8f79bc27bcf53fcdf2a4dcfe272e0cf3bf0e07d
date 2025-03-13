@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cca63e_17bd0468",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-13T09:24:23Z",
+      "side": 1,
+      "message": "No no the whole execute callback should be made async",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa263a8d_f287c6bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 562,
+                "startChar": 0,
+                "endLine": 571,
+                "endChar": 0
+              },
+              "replacement": "          trace.navigate(`#!/heap_graph_object_references?path_hash\u003d${value}`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 579,
+                "startChar": 0,
+                "endLine": 588,
+                "endChar": 0
+              },
+              "replacement": "          trace.navigate(`#!/heap_graph_incoming_references?path_hash\u003d${value}`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 605,
+                "endChar": 0
+              },
+              "replacement": "          trace.navigate(`#!/heap_graph_outgoing_references?path_hash\u003d${value}`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 613,
+                "startChar": 0,
+                "endLine": 625,
+                "endChar": 0
+              },
+              "replacement": "          trace.navigate(`#!/heap_graph_retained_object_counts?path_hash\u003d${value}`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 633,
+                "startChar": 0,
+                "endLine": 645,
+                "endChar": 0
+              },
+              "replacement": "          trace.navigate(`#!/heap_graph_retaining_object_counts?path_hash\u003d${value}`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8f79bc27bcf53fcdf2a4dcfe272e0cf3bf0e07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12689da1_13241c5d",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-13T09:24:23Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 629,
+        "startChar": 32,
+        "endLine": 643,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fbcb954_313791be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 634,
+                "startChar": 0,
+                "endLine": 636,
+                "endChar": 0
+              },
+              "replacement": "              CREATE OR REPLACE PERFETTO VIEW _heap_graph_retained_object_counts AS\n              SELECT * FROM _heap_graph_retained_object_count_agg!(${value});\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 642,
+                "startChar": 0,
+                "endLine": 643,
+                "endChar": 0
+              },
+              "replacement": "              table: getHeapGraphRetainedObjectCountsView(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8f79bc27bcf53fcdf2a4dcfe272e0cf3bf0e07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
