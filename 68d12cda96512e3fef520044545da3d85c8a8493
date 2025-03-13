@@ -84,6 +84,148 @@
       },
       "revId": "68d12cda96512e3fef520044545da3d85c8a8493",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169ad8f0_f608da29",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-13T13:40:41Z",
+      "side": 1,
+      "message": "Why not do ts + dur as ts_end here?",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bcf289b_dcb60462",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "  -- End timestamp of the frame. End of the frame as defined by the sum of start timestamp and\n  -- duration of the frame.\n  ts_end TIMESTAMP,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "  max(frames_layers.ts + frames_layers.dur) AS ts_end,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68d12cda96512e3fef520044545da3d85c8a8493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3cf297_a5b777e2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-13T13:40:41Z",
+      "side": 1,
+      "message": "Any reason tod o this here intead of in the wrapping table?",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db68682e_89540b43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    max(draw.ts + draw.dur) OVER (PARTITION BY do.id) - do.ts AS dur,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68d12cda96512e3fef520044545da3d85c8a8493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
