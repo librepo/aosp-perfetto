@@ -33,7 +33,7 @@ SELECT RUN_METRIC(
 DROP VIEW IF EXISTS wattson_trace_threads_output;
 CREATE PERFETTO VIEW wattson_trace_threads_output AS
 SELECT AndroidWattsonTasksAttributionMetric(
-  'metric_version', 4,
+  'metric_version', 5,
   'power_model_version', 1,
   'period_info', (
     SELECT RepeatedField(
