@@ -205,13 +205,32 @@ RETURNS TABLE (
   upid JOINID(process.id),
   cpu LONG
 ) AS
+-- Give the negative sum of idle costs to the swapper thread, which by
+-- definition has a utid = 0, upid = 0, and by definition will not be defined
+WITH
+  base AS (
+    SELECT
+      cost.estimated_mw * cost.dur / 1e9 AS idle_cost_mws,
+      cost.utid,
+      cost.upid,
+      cost.cpu
+    FROM _interval_intersect_single!(
+    $ts, $dur, _ii_table!(_idle_transition_cost)
+  ) AS ii
+    JOIN _idle_transition_cost AS cost
+      ON cost._auto_id = id
+  )
 SELECT
-  cost.estimated_mw * cost.dur / 1e9 AS idle_cost_mws,
-  cost.utid,
-  cost.upid,
-  cost.cpu
-FROM _interval_intersect_single!(
-  $ts, $dur, _ii_table!(_idle_transition_cost)
-) AS ii
-JOIN _idle_transition_cost AS cost
-  ON cost._auto_id = id;
+  idle_cost_mws,
+  utid,
+  upid,
+  cpu
+FROM base
+UNION ALL
+SELECT
+  -1 * sum(idle_cost_mws) as idle_cost_mws,
+  0 as utid,
+  0 as upid,
+  cpu
+FROM base
+GROUP BY cpu;
