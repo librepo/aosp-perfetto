@@ -40,6 +40,71 @@
       ],
       "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aef96f6_21170000",
+        "filename": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-03-14T21:00:45Z",
+      "side": 1,
+      "message": "Couldn\u0027t there be more than one period of the same name in a trace? That\u0027s where the id would be helpful?",
+      "parentUuid": "2cb324a4_4a2d09db",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c68e2e_9db23fb0",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-03-14T21:00:45Z",
+      "side": 1,
+      "message": "Weren\u0027t we bumping this up only when we change or remove existing properties/nodes?",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c014c3e_b33d8440",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  \u0027metric_version\u0027, 4,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
