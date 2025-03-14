@@ -20,6 +20,7 @@ import {createHeapProfileTrack} from './heap_profile_track';
 import {TrackNode} from '../../public/workspace';
 import {createPerfettoTable} from '../../trace_processor/sql_utils';
 import ProcessThreadGroupsPlugin from '../dev.perfetto.ProcessThreadGroups';
+import SqlModulesPlugin from '../dev.perfetto.SqlModules';
 
 function getUriForTrack(upid: number): string {
   return `/process_${upid}/heap_profile`;
@@ -27,7 +28,7 @@ function getUriForTrack(upid: number): string {
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.HeapProfile';
-  static readonly dependencies = [ProcessThreadGroupsPlugin];
+  static readonly dependencies = [ProcessThreadGroupsPlugin, SqlModulesPlugin];
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     const it = await ctx.engine.query(`
@@ -94,7 +95,14 @@ export default class implements PerfettoPlugin {
           kind: HEAP_PROFILE_TRACK_KIND,
           upid,
         },
-        track: createHeapProfileTrack(ctx, uri, tableName, upid, incomplete),
+        track: createHeapProfileTrack(
+          ctx,
+          uri,
+          tableName,
+          upid,
+          incomplete,
+          ctx.plugins.getPlugin(SqlModulesPlugin).getSqlModules(),
+        ),
       });
       const group = ctx.plugins
         .getPlugin(ProcessThreadGroupsPlugin)
