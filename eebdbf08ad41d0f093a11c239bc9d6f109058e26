@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d0bfc5_ada53a0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-14T14:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d0727d_a957105b",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "eebdbf08ad41d0f093a11c239bc9d6f109058e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cea5e9f0_345f9244",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-03-14T13:41:29Z",
       "side": 1,
       "message": "nit ws",
+      "range": {
+        "startLine": 1093,
+        "startChar": 74,
+        "endLine": 1093,
+        "endChar": 75
+      },
+      "revId": "eebdbf08ad41d0f093a11c239bc9d6f109058e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0429928_5f410c98",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-14T14:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea5e9f0_345f9244",
       "range": {
         "startLine": 1093,
         "startChar": 74,
