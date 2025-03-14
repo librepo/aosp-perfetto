@@ -46,6 +46,11 @@ export interface SqlTableConfig {
     column: TableColumn,
     columnAlias: string,
   ) => m.Children;
+  // For additional context menu items to add to cells
+  readonly addContextMenuItems?: (
+    value: SqlValue,
+    column: TableColumn,
+  ) => m.Child[];
   // For additional filter actions
   readonly extraAddFilterActions?: (
     op: string,
@@ -61,6 +66,7 @@ function renderCell(
   column: TableColumn,
   row: Row,
   state: SqlTableState,
+  addContextMenuItems?: (value: SqlValue, column: TableColumn) => m.Child[],
 ): m.Children {
   const {columns} = state.getCurrentRequest();
   const sqlValue = row[columns[sqlColumnId(column.column)]];
@@ -72,7 +78,25 @@ function renderCell(
     additionalValues[key] = row[columns[sqlColumnId(col)]];
   }
 
-  return column.renderCell(sqlValue, getTableManager(state), additionalValues);
+  // If there are additional context menu items, create them
+  const additionalItems = addContextMenuItems
+    ? addContextMenuItems(sqlValue, column)
+    : undefined;
+
+  if (additionalItems !== undefined) {
+    console.log(additionalItems[0]);
+  } else {
+    console.log('zim undefined additional items');
+  }
+
+  // Most column types will use renderStandardCell internally, which we've modified
+  // to accept additionalItems. Pass it as an additional parameter
+  return column.renderCell(
+    sqlValue,
+    getTableManager(state),
+    additionalValues,
+    additionalItems, // New parameter
+  );
 }
 
 export function columnTitle(column: TableColumn): string {
@@ -321,7 +345,8 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
               this.state.getCurrentRequest().columns[sqlColumnId(column.column)]
             ],
         ),
-        render: (row: Row) => renderCell(column, row, this.state),
+        render: (row: Row) =>
+          renderCell(column, row, this.state, attrs.addContextMenuItems),
       };
     });
 

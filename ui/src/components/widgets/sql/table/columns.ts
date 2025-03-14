@@ -69,8 +69,22 @@ export class StandardColumn implements TableColumn {
     private params?: StandardColumnParams,
   ) {}
 
-  renderCell(value: SqlValue, tableManager?: TableManager): m.Children {
-    return renderStandardCell(value, this.column, tableManager);
+  renderCell(
+    value: SqlValue,
+    tableManager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue}, // This parameter is missing in your code
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
+    console.log('zim standard column');
+    if (additionalContextMenuItems !== undefined) {
+      console.log(additionalContextMenuItems);
+    }
+    return renderStandardCell(
+      value,
+      this.column,
+      tableManager,
+      additionalContextMenuItems,
+    );
   }
 
   initialColumns(): TableColumn[] {

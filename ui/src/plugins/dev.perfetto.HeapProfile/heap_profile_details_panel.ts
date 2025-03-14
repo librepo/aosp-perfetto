@@ -14,6 +14,9 @@
 
 import m from 'mithril';
 
+import {MenuItem} from '../../widgets/menu';
+import {columnTitle} from '../../components/widgets/sql/table/table_column';
+import {Icons} from '../../base/semantic_icons';
 import {assertExists, assertFalse} from '../../base/logging';
 import {extensions} from '../../components/extensions';
 import {runQuery} from '../../components/query_table/queries';
@@ -473,6 +476,7 @@ function getHeapGraphObjectReferencesView(): SqlTableDescription {
   return {
     name: `_heap_graph_object_references`,
     columns: [
+      new StandardColumn('id'),
       new StandardColumn('path_hash'),
       new StandardColumn('outgoing_reference_count'),
       new StandardColumn('incoming_reference_count'),
@@ -557,17 +561,34 @@ function getHeapGraphOptionalActions(
     {
       name: 'Open tab with objects',
       execute: (kv: ReadonlyMap<string, string>) => {
+        console.log('zim open tab');
         const value = kv.get('path_hash_stable');
         if (value !== undefined) {
-          extensions.addLegacySqlTableTab(trace, {
-            table: getHeapGraphObjectReferencesView(),
-            filters: [
-              {
-                op: (cols) => `${cols[0]} IN (${value})`,
-                columns: ['path_hash'],
-              },
-            ],
-          });
+          extensions.addLegacySqlTableTab(
+            trace,
+            {
+              table: getHeapGraphObjectReferencesView(),
+              filters: [
+                {
+                  op: (cols) => `${cols[0]} IN (${value})`,
+                  columns: ['path_hash'],
+                },
+              ],
+            },
+            (value, column) => {
+              return [
+                m(MenuItem, {
+                  icon: Icons.ExternalLink,
+                  label: 'Drill down',
+                  onclick: () => {
+                    console.log(
+                      `Drilling down on ${columnTitle(column)}: ${value}`,
+                    );
+                  },
+                }),
+              ];
+            },
+          );
         }
       },
     },

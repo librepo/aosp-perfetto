@@ -58,11 +58,13 @@ export interface TableColumn<
    * @param value The value to be rendered.
    * @param tableManager Optional table manager to allow interaction with the table (e.g. adding filters).
    * @param supportingValues Optional additional values needed to render the cell.
+   * @param additionalContextMenuItems Optional additional context menu items to be displayed for this cell.
    */
   renderCell(
     value: SqlValue,
     tableManager?: TableManager,
     supportingValues?: {[key in keyof SupportingColumns]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
   ): m.Children;
 
   // A set of columns to be added when opening this table.
