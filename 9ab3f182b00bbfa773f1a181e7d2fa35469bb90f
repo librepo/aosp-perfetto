@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb82d82_56825d0e",
+        "filename": "src/trace_processor/read_trace_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-14T11:06:58Z",
+      "side": 1,
+      "message": "Can you link to the heading title please?",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12a20d67_fba0397c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/read_trace_internal.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "          \"https://perfetto.dev/docs/faq#trace-processor-cannot-open-trace-file\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ab3f182b00bbfa773f1a181e7d2fa35469bb90f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
