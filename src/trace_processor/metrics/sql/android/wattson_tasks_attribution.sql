@@ -132,7 +132,7 @@ SELECT
   ) as estimated_mw,
   COALESCE(idle_cost_mws, 0) as idle_cost_mws,
   thread_name,
-  process_name,
+  COALESCE(process_name, '') as process_name,
   tid,
   pid,
   period_id
