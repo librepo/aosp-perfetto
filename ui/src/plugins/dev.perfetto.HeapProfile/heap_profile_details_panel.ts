@@ -14,6 +14,11 @@
 
 import m from 'mithril';
 
+import {MenuItem} from '../../widgets/menu';
+import {columnTitle} from '../../components/widgets/sql/table/table_column';
+import {Icons} from '../../base/semantic_icons';
+import {SqlModules} from '../dev.perfetto.SqlModules/sql_modules';
+import {TableColumn} from '../../components/widgets/sql/table/table_column';
 import {assertExists, assertFalse} from '../../base/logging';
 import {createPerfettoTable} from '../../trace_processor/sql_utils';
 import {extensions} from '../../components/extensions';
@@ -31,7 +36,7 @@ import {
   TrackEventDetailsPanelSerializeArgs,
 } from '../../public/details_panel';
 import {Trace} from '../../public/trace';
-import {NUM} from '../../trace_processor/query_result';
+import {SqlValue, NUM} from '../../trace_processor/query_result';
 import {Button} from '../../widgets/button';
 import {Intent} from '../../widgets/common';
 import {DetailsShell} from '../../widgets/details_shell';
@@ -90,8 +95,9 @@ export class HeapProfileFlamegraphDetailsPanel
     private upid: number,
     profileType: ProfileType,
     ts: time,
+    sqlModules: SqlModules,
   ) {
-    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid, sqlModules);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -184,6 +190,7 @@ function flamegraphMetrics(
   type: ProfileType,
   ts: time,
   upid: number,
+  sqlModules: SqlModules,
 ): ReadonlyArray<QueryFlamegraphMetric> {
   switch (type) {
     case ProfileType.NATIVE_HEAP_PROFILE:
@@ -295,8 +302,16 @@ function flamegraphMetrics(
               isVisible: false,
             },
           ],
-          optionalNodeActions: getHeapGraphNodeOptionalActions(trace, false),
-          optionalRootActions: getHeapGraphRootOptionalActions(trace, false),
+          optionalNodeActions: getHeapGraphNodeOptionalActions(
+            trace,
+            false,
+            sqlModules,
+          ),
+          optionalRootActions: getHeapGraphRootOptionalActions(
+            trace,
+            false,
+            sqlModules,
+          ),
         },
         {
           name: 'Object Count',
@@ -328,8 +343,16 @@ function flamegraphMetrics(
               isVisible: false,
             },
           ],
-          optionalNodeActions: getHeapGraphNodeOptionalActions(trace, false),
-          optionalRootActions: getHeapGraphRootOptionalActions(trace, false),
+          optionalNodeActions: getHeapGraphNodeOptionalActions(
+            trace,
+            false,
+            sqlModules,
+          ),
+          optionalRootActions: getHeapGraphRootOptionalActions(
+            trace,
+            false,
+            sqlModules,
+          ),
         },
         {
           name: 'Dominated Object Size',
@@ -366,8 +389,16 @@ function flamegraphMetrics(
               isVisible: false,
             },
           ],
-          optionalNodeActions: getHeapGraphNodeOptionalActions(trace, true),
-          optionalRootActions: getHeapGraphRootOptionalActions(trace, true),
+          optionalNodeActions: getHeapGraphNodeOptionalActions(
+            trace,
+            true,
+            sqlModules,
+          ),
+          optionalRootActions: getHeapGraphRootOptionalActions(
+            trace,
+            true,
+            sqlModules,
+          ),
         },
         {
           name: 'Dominated Object Count',
@@ -399,8 +430,16 @@ function flamegraphMetrics(
               isVisible: false,
             },
           ],
-          optionalNodeActions: getHeapGraphNodeOptionalActions(trace, true),
-          optionalRootActions: getHeapGraphRootOptionalActions(trace, true),
+          optionalNodeActions: getHeapGraphNodeOptionalActions(
+            trace,
+            true,
+            sqlModules,
+          ),
+          optionalRootActions: getHeapGraphRootOptionalActions(
+            trace,
+            true,
+            sqlModules,
+          ),
         },
       ];
     case ProfileType.PERF_SAMPLE:
@@ -500,6 +539,7 @@ function getHeapGraphObjectReferencesView(
   return {
     name: `_heap_graph${tableModifier(isDominator)}object_references`,
     columns: [
+      new StandardColumn('id'),
       new StandardColumn('path_hash'),
       new StandardColumn('outgoing_reference_count'),
       new StandardColumn('class_name'),
@@ -602,6 +642,7 @@ function getHeapGraphDuplicateObjectsView(
 function getHeapGraphNodeOptionalActions(
   trace: Trace,
   isDominator: boolean,
+  sqlModules: SqlModules,
 ): ReadonlyArray<FlamegraphOptionalAction> {
   return [
     {
@@ -622,11 +663,43 @@ function getHeapGraphNodeOptionalActions(
           const macroExpr = `_heap_graph_object_references_agg!(${macroArgs})`;
           const statement = `CREATE OR REPLACE PERFETTO TABLE ${tableName} AS SELECT * FROM ${macroExpr};`;
 
-          // Create view to be returned
           await trace.engine.query(statement);
-          extensions.addLegacySqlTableTab(trace, {
-            table: getHeapGraphObjectReferencesView(isDominator),
-          });
+          extensions.addLegacySqlTableTab(
+            trace,
+            {
+              table: getHeapGraphObjectReferencesView(isDominator),
+              filters: [
+                {
+                  op: (cols) => `${cols[0]} IN (${value})`,
+                  columns: ['path_hash'],
+                },
+              ],
+            },
+            (value, column) => {
+              return [
+                drillDown(
+                  trace,
+                  sqlModules,
+                  column,
+                  value,
+                  'Inspect outgoing references',
+                  'heap_graph_reference',
+                  'id',
+                  'owner_id',
+                ),
+                drillDown(
+                  trace,
+                  sqlModules,
+                  column,
+                  value,
+                  'Inspect incoming references',
+                  'heap_graph_reference',
+                  'id',
+                  'owned_id',
+                ),
+              ];
+            },
+          );
         }
       },
     },
@@ -756,6 +829,7 @@ function getHeapGraphNodeOptionalActions(
 function getHeapGraphRootOptionalActions(
   trace: Trace,
   isDominator: boolean,
+  _sqlModules: SqlModules,
 ): ReadonlyArray<FlamegraphOptionalAction> {
   return [
     {
@@ -790,4 +864,62 @@ function pathHashesToTableStatement(commaSeparatedValues: string): string {
   // Join with commas and create the complete WITH clause
   const valuesClause = `values${wrappedValues.join(', ')}`;
   return `WITH temp_table(path_hash) AS (${valuesClause}) SELECT * FROM temp_table`;
+}
+
+function drillDown(
+  trace: Trace,
+  sqlModules: SqlModules,
+  column: TableColumn,
+  value: SqlValue,
+  label: string,
+  table_name: string,
+  columnValue: string,
+  columnFilterName: string,
+): m.Child {
+  if (columnTitle(column) !== columnValue) {
+    return null;
+  }
+  return m(MenuItem, {
+    icon: Icons.ExternalLink,
+    label: label,
+    onclick: () => {
+      console.log(`Drilling down on ${columnTitle(column)}: ${value}`);
+      const module = sqlModules.getModuleForTable(table_name);
+      if (module === undefined) {
+        return;
+      }
+
+      const sqlTable = module.getSqlTableDescription(table_name);
+      if (sqlTable === undefined) {
+        return;
+      }
+
+      extensions.addLegacySqlTableTab(
+        trace,
+        {
+          table: sqlTable,
+          filters: [
+            {
+              op: (cols) => `${cols[0]} = ${value}`,
+              columns: [columnFilterName],
+            },
+          ],
+        },
+        (value, column) => {
+          return [
+            drillDown(
+              trace,
+              sqlModules,
+              column,
+              value,
+              'Inspect object',
+              table_name,
+              'owned_id',
+              'owner_id',
+            ),
+          ];
+        },
+      );
+    },
+  });
 }
