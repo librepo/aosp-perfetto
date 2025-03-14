@@ -185,6 +185,7 @@ export function renderStandardCell(
   value: SqlValue,
   column: SqlColumn,
   tableManager: TableManager | undefined,
+  additionalContextMenuItems?: m.Child[],
 ): m.Children {
   if (tableManager === undefined) {
     return displayValue(value);
@@ -194,6 +195,15 @@ export function renderStandardCell(
     column,
     tableManager,
   );
+
+  // Add any additional context menu items if provided
+  if (
+    additionalContextMenuItems !== undefined &&
+    additionalContextMenuItems.length > 0
+  ) {
+    contextMenuItems.push(...additionalContextMenuItems);
+  }
+
   return m(
     PopupMenu,
     {

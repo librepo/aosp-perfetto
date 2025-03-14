@@ -69,8 +69,18 @@ export class StandardColumn implements TableColumn {
     private params?: StandardColumnParams,
   ) {}
 
-  renderCell(value: SqlValue, tableManager?: TableManager): m.Children {
-    return renderStandardCell(value, this.column, tableManager);
+  renderCell(
+    value: SqlValue,
+    tableManager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
+    return renderStandardCell(
+      value,
+      this.column,
+      tableManager,
+      additionalContextMenuItems,
+    );
   }
 
   initialColumns(): TableColumn[] {
@@ -81,12 +91,22 @@ export class StandardColumn implements TableColumn {
 export class TimestampColumn implements TableColumn {
   constructor(public readonly column: SqlColumn) {}
 
-  renderCell(value: SqlValue, tableManager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    tableManager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     if (typeof value === 'number') {
       value = BigInt(Math.round(value));
     }
     if (typeof value !== 'bigint') {
-      return renderStandardCell(value, this.column, tableManager);
+      return renderStandardCell(
+        value,
+        this.column,
+        tableManager,
+        additionalContextMenuItems,
+      );
     }
     return m(Timestamp, {
       ts: Time.fromRaw(value),
@@ -100,12 +120,22 @@ export class TimestampColumn implements TableColumn {
 export class DurationColumn implements TableColumn {
   constructor(public column: SqlColumn) {}
 
-  renderCell(value: SqlValue, tableManager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    tableManager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     if (typeof value === 'number') {
       value = BigInt(Math.round(value));
     }
     if (typeof value !== 'bigint') {
-      return renderStandardCell(value, this.column, tableManager);
+      return renderStandardCell(
+        value,
+        this.column,
+        tableManager,
+        additionalContextMenuItems,
+      );
     }
 
     return m(DurationWidget, {
@@ -123,11 +153,21 @@ export class SliceIdColumn implements TableColumn {
     private params?: IdColumnParams,
   ) {}
 
-  renderCell(value: SqlValue, manager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    manager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     const id = value;
 
     if (!manager || id === null) {
-      return renderStandardCell(id, this.column, manager);
+      return renderStandardCell(
+        id,
+        this.column,
+        manager,
+        additionalContextMenuItems,
+      );
     }
 
     return m(SliceRef, {
@@ -162,11 +202,21 @@ export class SliceIdColumn implements TableColumn {
 export class SchedIdColumn implements TableColumn {
   constructor(public readonly column: SqlColumn) {}
 
-  renderCell(value: SqlValue, manager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    manager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     const id = value;
 
     if (!manager || id === null) {
-      return renderStandardCell(id, this.column, manager);
+      return renderStandardCell(
+        id,
+        this.column,
+        manager,
+        additionalContextMenuItems,
+      );
     }
     if (typeof id !== 'bigint') return wrongTypeError('id', this.column, id);
 
@@ -181,11 +231,21 @@ export class SchedIdColumn implements TableColumn {
 export class ThreadStateIdColumn implements TableColumn {
   constructor(public readonly column: SqlColumn) {}
 
-  renderCell(value: SqlValue, manager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    manager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     const id = value;
 
     if (!manager || id === null) {
-      return renderStandardCell(id, this.column, manager);
+      return renderStandardCell(
+        id,
+        this.column,
+        manager,
+        additionalContextMenuItems,
+      );
     }
     if (typeof id !== 'bigint') return wrongTypeError('id', this.column, id);
 
@@ -203,11 +263,21 @@ export class ThreadIdColumn implements TableColumn {
     private params?: IdColumnParams,
   ) {}
 
-  renderCell(value: SqlValue, manager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    manager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     const utid = value;
 
     if (!manager || utid === null) {
-      return renderStandardCell(utid, this.column, manager);
+      return renderStandardCell(
+        utid,
+        this.column,
+        manager,
+        additionalContextMenuItems,
+      );
     }
 
     if (typeof utid !== 'bigint') {
@@ -270,11 +340,21 @@ export class ProcessIdColumn implements TableColumn {
     private params?: IdColumnParams,
   ) {}
 
-  renderCell(value: SqlValue, manager?: TableManager): m.Children {
+  renderCell(
+    value: SqlValue,
+    manager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
     const upid = value;
 
     if (!manager || upid === null) {
-      return renderStandardCell(upid, this.column, manager);
+      return renderStandardCell(
+        upid,
+        this.column,
+        manager,
+        additionalContextMenuItems,
+      );
     }
 
     if (typeof upid !== 'bigint') {
@@ -378,6 +458,7 @@ class ArgColumn implements TableColumn<{type: SqlColumn}> {
     value: SqlValue,
     tableManager?: TableManager,
     values?: {type: SqlValue},
+    additionalContextMenuItems?: m.Child[],
   ): m.Children {
     // If the value is NULL, then filters can check for id column for better performance.
     if (value === null) {
@@ -392,6 +473,7 @@ class ArgColumn implements TableColumn<{type: SqlColumn}> {
         value,
         this.getRawColumn('int_value'),
         tableManager,
+        additionalContextMenuItems,
       );
     }
     if (values?.type === 'string') {
@@ -399,6 +481,7 @@ class ArgColumn implements TableColumn<{type: SqlColumn}> {
         value,
         this.getRawColumn('string_value'),
         tableManager,
+        additionalContextMenuItems,
       );
     }
     if (values?.type === 'real') {
@@ -406,17 +489,33 @@ class ArgColumn implements TableColumn<{type: SqlColumn}> {
         value,
         this.getRawColumn('real_value'),
         tableManager,
+        additionalContextMenuItems,
       );
     }
-    return renderStandardCell(value, this.column, tableManager);
+    return renderStandardCell(
+      value,
+      this.column,
+      tableManager,
+      additionalContextMenuItems,
+    );
   }
 }
 
 export class ArgSetIdColumn implements TableColumn {
   constructor(public readonly column: SqlColumn) {}
 
-  renderCell(value: SqlValue, tableManager: TableManager): m.Children {
-    return renderStandardCell(value, this.column, tableManager);
+  renderCell(
+    value: SqlValue,
+    tableManager?: TableManager,
+    _supportingValues?: {[key: string]: SqlValue},
+    additionalContextMenuItems?: m.Child[],
+  ): m.Children {
+    return renderStandardCell(
+      value,
+      this.column,
+      tableManager,
+      additionalContextMenuItems,
+    );
   }
 
   listDerivedColumns(manager: TableManager) {
