@@ -22,6 +22,30 @@
       },
       "revId": "803ac8c18df9723f8561ff3d66d36488b6729fc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbd19d6_fc49b499",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2025-03-14T20:38:24Z",
+      "side": 1,
+      "message": "It is actually 0. We can edit the commit text if it\u0027s not clear. When a thread never wakes up a CPU, it\u0027s never in the table that we generate when computing idle transition costs. A thread that never wakes up a CPU by definition has 0 mW idle wakeup costs.",
+      "parentUuid": "080570f3_bf181642",
+      "range": {
+        "startLine": 133,
+        "startChar": 26,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "803ac8c18df9723f8561ff3d66d36488b6729fc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
