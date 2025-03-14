@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94c2e11_fb1600ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-14T10:23:06Z",
+      "side": 1,
+      "message": "I can either add a faq entry or put this into error. I think FAQ would be nicer.",
+      "revId": "abef14ed742bdc9026a0e4e70f09b8e6f480166c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
