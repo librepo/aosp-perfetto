@@ -20,6 +20,7 @@ import {Button, ButtonBar} from '../../widgets/button';
 import {DetailsShell} from '../../widgets/details_shell';
 import {Popup, PopupPosition} from '../../widgets/popup';
 import {AddDebugTrackMenu} from '../tracks/add_debug_track_menu';
+import {SqlValue} from '../../trace_processor/sql_utils';
 import {SqlTableState} from '../widgets/sql/table/state';
 import {SqlTable} from '../widgets/sql/table/table';
 import {SqlTableDescription} from '../widgets/sql/table/table_description';
@@ -40,30 +41,47 @@ export interface AddSqlTableTabParams {
   table: SqlTableDescription;
   filters?: Filter[];
   imports?: string[];
+  addContextMenuItems?: (value: SqlValue, column: TableColumn) => m.Child[];
 }
 
 export function addLegacyTableTab(
   trace: Trace,
   config: AddSqlTableTabParams,
+  addContextMenuItems?: (value: SqlValue, column: TableColumn) => m.Child[],
 ): void {
   addSqlTableTabWithState(
     new SqlTableState(trace, config.table, {
       filters: new Filters(config.filters),
       imports: config.imports,
     }),
+    addContextMenuItems,
   );
 }
 
-function addSqlTableTabWithState(state: SqlTableState) {
-  addEphemeralTab('sqlTable', new LegacySqlTableTab(state));
+function addSqlTableTabWithState(
+  state: SqlTableState,
+  addContextMenuItems?: (value: SqlValue, column: TableColumn) => m.Child[],
+) {
+  addEphemeralTab(
+    'sqlTable',
+    new LegacySqlTableTab(state, addContextMenuItems),
+  );
 }
 
 class LegacySqlTableTab implements Tab {
-  constructor(private readonly state: SqlTableState) {
+  constructor(
+    private readonly state: SqlTableState,
+    addContextMenuItems?: (value: SqlValue, column: TableColumn) => m.Child[],
+  ) {
+    this.addContextMenuItems = addContextMenuItems;
     this.selected = state;
   }
 
   private selected: SqlTableState | PivotTableState;
+  private addContextMenuItems?: (
+    value: SqlValue,
+    column: TableColumn,
+  ) => m.Child[];
 
   private pivots: PivotTableState[] = [];
 
@@ -196,6 +214,10 @@ class LegacySqlTableTab implements Tab {
         m(SqlTable, {
           state: this.state,
           addColumnMenuItems: this.tableMenuItems.bind(this),
+          addContextMenuItems:
+            this.addContextMenuItems === undefined
+              ? undefined
+              : this.addContextMenuItems.bind(this),
         }),
       this.selected instanceof PivotTableState &&
         m(PivotTable, {

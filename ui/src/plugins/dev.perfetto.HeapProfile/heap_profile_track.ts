@@ -16,6 +16,7 @@ import {Time} from '../../base/time';
 import {DatasetSliceTrack} from '../../components/tracks/dataset_slice_track';
 import {Trace} from '../../public/trace';
 import {SourceDataset} from '../../trace_processor/dataset';
+import {SqlModules} from '../dev.perfetto.SqlModules/sql_modules';
 import {LONG, NUM, STR} from '../../trace_processor/query_result';
 import {
   HeapProfileFlamegraphDetailsPanel,
@@ -28,6 +29,7 @@ export function createHeapProfileTrack(
   tableName: string,
   upid: number,
   heapProfileIsIncomplete: boolean,
+  sqlModules: SqlModules,
 ) {
   return new DatasetSliceTrack({
     trace,
@@ -49,6 +51,7 @@ export function createHeapProfileTrack(
         upid,
         type,
         ts,
+        sqlModules,
       );
     },
     tooltip: (row) => {
