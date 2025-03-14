@@ -77,6 +77,8 @@ default_targets = [
     '//src/trace_redaction:trace_redactor',
     '//src/java_sdk/main:perfetto_java_sdk_app',
     '//src/java_sdk/test:perfetto_java_sdk_instrumentation_test',
+    '//src/android_sdk/java/main:perfetto_trace_lib',
+    '//src/android_sdk/java/test:perfetto_trace_instrumentation_test',
     '//test/cts:perfetto_cts_deps',
     '//test/cts:perfetto_cts_jni_deps',
     '//test:perfetto_gtest_logcat_printer',
@@ -425,8 +427,9 @@ def enable_bionic_libc_platform_headers_on_android(module):
 
 
 def enable_android_test_common(module):
-  module.static_libs.add("junit")
-  module.static_libs.add("androidx.test.runner")
+  module.static_libs.add('junit')
+  module.static_libs.add('truth')
+  module.static_libs.add('androidx.test.runner')
 
 # Android equivalents for third-party libraries that the upstream project
 # depends on.
