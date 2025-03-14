@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb875ef_9b7b4dd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-14T13:41:29Z",
+      "side": 1,
+      "message": "Also heap_graph_object",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "eebdbf08ad41d0f093a11c239bc9d6f109058e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea5e9f0_345f9244",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-14T13:41:29Z",
+      "side": 1,
+      "message": "nit ws",
+      "range": {
+        "startLine": 1093,
+        "startChar": 74,
+        "endLine": 1093,
+        "endChar": 75
+      },
+      "revId": "eebdbf08ad41d0f093a11c239bc9d6f109058e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
