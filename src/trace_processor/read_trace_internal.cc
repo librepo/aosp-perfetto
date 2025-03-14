@@ -102,7 +102,10 @@ base::Status ReadTraceUnfinalized(
   if (bytes_read == 0) {
     base::ScopedFile fd(base::OpenFile(filename, O_RDONLY));
     if (!fd)
-      return base::ErrStatus("Could not open trace file (path: %s)", filename);
+      return base::ErrStatus(
+          "Could not open trace file (path: %s). Next steps are described in "
+          "https://perfetto.dev/docs/faq",
+          filename);
     RETURN_IF_ERROR(
         ReadTraceUsingRead(tp, *fd, &bytes_read, progress_callback));
   }

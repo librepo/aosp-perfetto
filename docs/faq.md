@@ -68,3 +68,12 @@ format. A reference guide for this is available
 Use the [Tracing SDK](/docs/instrumentation/tracing-sdk.md#system-mode) in
 "system mode". All processes will connect to `traced` over a socket and traced
 will emit one trace with all processes.
+
+## Why do I get "Could not read trace file" error when trying to open the trace with Trace Processor?
+
+The error "Could not open trace file" happens due to one of the following cases:
+- The trace does not exist at the path.
+- The user the Trace Processor is running as does not have permissions to
+access the trace. For example, if the file is owned by root but you are
+running as your own user.
+- The trace is corrupt.
