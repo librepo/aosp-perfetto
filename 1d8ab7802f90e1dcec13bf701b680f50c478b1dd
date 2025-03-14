@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5906a50_1127dc14",
+        "filename": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-03-14T22:37:37Z",
+      "side": 1,
+      "message": "Also we still need `period_id` to maintain backwards compatability with people/teams that parse this field. Adding `period_name` as a new field allows us to make changes without disrupting their workflow.",
+      "parentUuid": "2cb324a4_4a2d09db",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70c68e2e_9db23fb0",
         "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
         "patchSetId": 3
@@ -103,6 +127,30 @@
           ]
         }
       ],
+      "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eae8073_1ead3494",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup_threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2025-03-14T22:37:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "70c68e2e_9db23fb0",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 21
+      },
       "revId": "1d8ab7802f90e1dcec13bf701b680f50c478b1dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
