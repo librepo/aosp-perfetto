@@ -14,6 +14,10 @@
 
 import m from 'mithril';
 
+import {MenuItem} from '../../widgets/menu';
+import {columnTitle} from '../../components/widgets/sql/table/table_column';
+import {Icons} from '../../base/semantic_icons';
+import {SqlModules} from '../dev.perfetto.SqlModules/sql_modules';
 import {assertExists, assertFalse} from '../../base/logging';
 import {extensions} from '../../components/extensions';
 import {runQuery} from '../../components/query_table/queries';
@@ -89,8 +93,9 @@ export class HeapProfileFlamegraphDetailsPanel
     private upid: number,
     profileType: ProfileType,
     ts: time,
+    sqlModules: SqlModules,
   ) {
-    const metrics = flamegraphMetrics(trace, profileType, ts, upid);
+    const metrics = flamegraphMetrics(trace, profileType, ts, upid, sqlModules);
     this.serialization = {
       schema: FLAMEGRAPH_STATE_SCHEMA,
       state: Flamegraph.createDefaultState(metrics),
@@ -183,6 +188,7 @@ function flamegraphMetrics(
   type: ProfileType,
   ts: time,
   upid: number,
+  sqlModules: SqlModules,
 ): ReadonlyArray<QueryFlamegraphMetric> {
   switch (type) {
     case ProfileType.NATIVE_HEAP_PROFILE:
@@ -293,7 +299,7 @@ function flamegraphMetrics(
               mergeAggregation: 'CONCAT_WITH_COMMA',
             },
           ],
-          optionalActions: getHeapGraphOptionalActions(trace),
+          optionalActions: getHeapGraphOptionalActions(trace, sqlModules),
         },
         {
           name: 'Object Count',
@@ -324,7 +330,7 @@ function flamegraphMetrics(
               mergeAggregation: 'CONCAT_WITH_COMMA',
             },
           ],
-          optionalActions: getHeapGraphOptionalActions(trace),
+          optionalActions: getHeapGraphOptionalActions(trace, sqlModules),
         },
         {
           name: 'Dominated Object Size',
@@ -473,6 +479,7 @@ function getHeapGraphObjectReferencesView(): SqlTableDescription {
   return {
     name: `_heap_graph_object_references`,
     columns: [
+      new StandardColumn('id'),
       new StandardColumn('path_hash'),
       new StandardColumn('outgoing_reference_count'),
       new StandardColumn('incoming_reference_count'),
@@ -552,6 +559,7 @@ function getHeapGraphRetainedObjectCountsView(): SqlTableDescription {
 
 function getHeapGraphOptionalActions(
   trace: Trace,
+  sqlModules: SqlModules,
 ): ReadonlyArray<FlamegraphOptionalAction> {
   return [
     {
@@ -559,15 +567,56 @@ function getHeapGraphOptionalActions(
       execute: (kv: ReadonlyMap<string, string>) => {
         const value = kv.get('path_hash_stable');
         if (value !== undefined) {
-          extensions.addLegacySqlTableTab(trace, {
-            table: getHeapGraphObjectReferencesView(),
-            filters: [
-              {
-                op: (cols) => `${cols[0]} IN (${value})`,
-                columns: ['path_hash'],
-              },
-            ],
-          });
+          extensions.addLegacySqlTableTab(
+            trace,
+            {
+              table: getHeapGraphObjectReferencesView(),
+              filters: [
+                {
+                  op: (cols) => `${cols[0]} IN (${value})`,
+                  columns: ['path_hash'],
+                },
+              ],
+            },
+            (value, column) => {
+              return [
+                m(MenuItem, {
+                  icon: Icons.ExternalLink,
+                  label: 'Drill down',
+                  onclick: () => {
+                    if (columnTitle(column) == 'id') {
+                      const table = 'heap_graph_reference';
+                      console.log(
+                        `Drilling down on ${columnTitle(column)}: ${value}`,
+                      );
+                      const module = sqlModules.getModuleForTable(table);
+                      if (module === undefined) {
+                        console.log('zim module not defined');
+                        return;
+                      }
+
+                      const sqlTable = module.getSqlTableDescription(table);
+                      if (sqlTable === undefined) {
+                        console.log('zim table not defined');
+                        return;
+                      }
+
+                      console.log('zim add legacy table');
+                      extensions.addLegacySqlTableTab(trace, {
+                        table: sqlTable,
+                        filters: [
+                          {
+                            op: (cols) => `${cols[0]} = ${value}`,
+                            columns: ['owner_id'],
+                          },
+                        ],
+                      });
+                    }
+                  },
+                }),
+              ];
+            },
+          );
         }
       },
     },

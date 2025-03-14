@@ -59,6 +59,7 @@ FROM _heap_graph_path_hashes_to_class_tree!(_heap_graph_path_hashes_aggregated);
 
 CREATE PERFETTO VIEW _heap_graph_object_references AS
 SELECT
+  o.id,
   path_hash,
   count(DISTINCT outgoing.id) AS outgoing_reference_count,
   count(DISTINCT incoming.id) AS incoming_reference_count,
