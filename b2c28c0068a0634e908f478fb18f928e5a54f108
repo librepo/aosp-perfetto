@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b524dbe7_f9bfe93c",
+        "filename": "ui/src/plugins/org.kernel.Wattson/process_aggregator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-17T14:35:48Z",
+      "side": 1,
+      "message": "Create perfetto view. Normal view is strictly worse than perfetto view",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "b2c28c0068a0634e908f478fb18f928e5a54f108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5b67ea_7f74730f",
+        "filename": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-17T14:35:48Z",
+      "side": 1,
+      "message": "very unsafe name. Place name new objects in a way, that there is low risk of someone else creating table like that. maybe `wattson_plugin_per_thread_idle_cost`. Please do it with all outside of stdlib (ui) tables/views. We should have enforced this sooner, I\u0027m sorry for the mess",
+      "range": {
+        "startLine": 58,
+        "startChar": 39,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7edbd71d_36d70a15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "      CREATE OR REPLACE PERFETTO TABLE wattson_plugin_ui_selection_window AS\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "      DROP TABLE IF EXISTS wattson_plugin_windowed_summary;\n      CREATE VIRTUAL TABLE wattson_plugin_windowed_summary\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "        SPAN_JOIN(wattson_plugin_ui_selection_window, _sched_w_thread_process_package_summary);\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "      CREATE OR REPLACE PERFETTO TABLE wattson_plugin_per_thread_idle_cost AS\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "        CREATE OR REPLACE PERFETTO VIEW wattson_plugin_windowed_summary_per_cpu${cpu} AS\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "        FROM wattson_plugin_windowed_summary WHERE cpu \u003d ${cpu};\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "        CREATE OR REPLACE PERFETTO VIEW wattson_plugin_per_cpu${cpu}_curve AS\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "        DROP TABLE IF EXISTS wattson_plugin_windowed_thread_curve${cpu};\n        CREATE VIRTUAL TABLE wattson_plugin_windowed_thread_curve${cpu}\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "          SPAN_JOIN(wattson_plugin_per_cpu${cpu}_curve, wattson_plugin_windowed_summary_per_cpu${cpu});\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "        CREATE OR REPLACE PERFETTO VIEW wattson_plugin_total_per_cpu${cpu} AS\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "        FROM wattson_plugin_windowed_thread_curve${cpu}\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "    let query \u003d `CREATE OR REPLACE PERFETTO TABLE wattson_plugin_unioned_per_cpu_total AS `;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "      query +\u003d `SELECT * from wattson_plugin_total_per_cpu${cpu}\\n`;\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      WITH wattson_plugin_base AS (\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "        FROM wattson_plugin_unioned_per_cpu_total\n        LEFT JOIN wattson_plugin_per_thread_idle_cost USING (utid)\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "      wattson_plugin_secondary AS (\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "        FROM wattson_plugin_base\n"
+            },
+            {
+              "path": "ui/src/plugins/org.kernel.Wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "        from wattson_plugin_base INNER JOIN wattson_plugin_secondary\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b2c28c0068a0634e908f478fb18f928e5a54f108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
