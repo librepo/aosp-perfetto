@@ -563,7 +563,6 @@ bool TrackEventTracker::IsTrackHierarchyValid(uint64_t uuid) {
     }
     auto* reservation_ptr = reserved_descriptor_tracks_.Find(current_uuid);
     if (!reservation_ptr) {
-      PERFETTO_ELOG("Missing uuid in hierarchy for track %" PRIu64, uuid);
       return false;
     }
     seen[i] = current_uuid;
