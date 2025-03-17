@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a803c4_95e446ec",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/idle_attribution.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-17T14:32:07Z",
+      "side": 1,
+      "message": "JOINID(cpu.id)?",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "b6c6b01a8e45a9db9c4f0fc6ecaf0702b7bdff5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
