@@ -139,6 +139,8 @@ const char* TraceTypeToString(TraceType trace_type) {
       return "gecko";
     case kArtMethodTraceType:
       return "art_method";
+    case kArtHprofTraceType:
+      return "art_hprof";
     case kPerfTextTraceType:
       return "perf_text";
     case kUnknownTraceType:

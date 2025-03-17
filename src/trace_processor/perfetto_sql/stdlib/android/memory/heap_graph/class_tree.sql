@@ -58,7 +58,8 @@ SELECT
 FROM _heap_graph_path_hashes_to_class_tree!(_heap_graph_path_hashes_aggregated);
 
 CREATE PERFETTO MACRO _heap_graph_object_references_agg(
-    path_hashes TableOrSubquery
+    path_hashes TableOrSubquery,
+    path_hash_value Expr
 )
 RETURNS TableOrSubquery AS
 (
@@ -77,6 +78,8 @@ RETURNS TableOrSubquery AS
     ON outgoing.owner_id = o.id
   JOIN heap_graph_reference AS incoming
     ON incoming.owned_id = o.id
+  WHERE
+    path_hash IN ($path_hash_value)
   GROUP BY
     o.id,
     path_hash
@@ -85,7 +88,8 @@ RETURNS TableOrSubquery AS
 );
 
 CREATE PERFETTO MACRO _heap_graph_incoming_references_agg(
-    path_hashes TableOrSubquery
+    path_hashes TableOrSubquery,
+    path_hash_value Expr
 )
 RETURNS TableOrSubquery AS
 (
@@ -104,10 +108,13 @@ RETURNS TableOrSubquery AS
     ON h.id = dst.id
   JOIN heap_graph_class AS c
     ON src.type_id = c.id
+  WHERE
+    path_hash IN ($path_hash_value)
 );
 
 CREATE PERFETTO MACRO _heap_graph_outgoing_references_agg(
-    path_hashes TableOrSubquery
+    path_hashes TableOrSubquery,
+    path_hash_value Expr
 )
 RETURNS TableOrSubquery AS
 (
@@ -126,6 +133,8 @@ RETURNS TableOrSubquery AS
     ON dst.id = r.owned_id
   JOIN heap_graph_class AS c
     ON dst.type_id = c.id
+  WHERE
+    path_hash IN ($path_hash_value)
 );
 
 CREATE PERFETTO MACRO _heap_graph_retained_object_count_agg(
