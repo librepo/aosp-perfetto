@@ -22,6 +22,30 @@
       },
       "revId": "312ea0184784f577b54525f780bf83e16301d583",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eadba3b_7e5cf815",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1874250
+      },
+      "writtenOn": "2025-03-17T22:36:46Z",
+      "side": 0,
+      "message": "Ah, so it\u0027s a symptom of data loss? Do you have a suggestion for retaining the information of the log message without having it be so spammy when it happens?",
+      "parentUuid": "425f9632_cc868ab9",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 74
+      },
+      "revId": "312ea0184784f577b54525f780bf83e16301d583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
