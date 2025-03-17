@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb91f36c_083212cb",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-17T14:30:27Z",
+      "side": 1,
+      "message": "Please don\u0027t use `window` as it\u0027s a keyword and some things might break in unexpected ways",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "785b510f_a82518e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  w.period_id\nFROM {{window_table}} AS w\nCROSS JOIN _filter_idle_attribution(w.ts, w.dur) AS cost\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6718d6552ad8e96c15154e0644d39b96a5b23e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
