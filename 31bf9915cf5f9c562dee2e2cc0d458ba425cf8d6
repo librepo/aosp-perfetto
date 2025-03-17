@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bb56dd_6c36fbac",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/tasks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3742113
+      },
+      "writtenOn": "2025-03-17T19:20:23Z",
+      "side": 1,
+      "message": "Seems formatting got enabled for this file now. I reviewed the changes here within possible.",
+      "revId": "31bf9915cf5f9c562dee2e2cc0d458ba425cf8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
