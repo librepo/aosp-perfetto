@@ -18,7 +18,7 @@ import {
   MetricHandler,
 } from './metricUtils';
 import {Trace} from '../../../public/trace';
-import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
+import {addJankCUJDebugTrack, addLatencyCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
 import {addDebugSliceTrack} from '../../../components/tracks/debug_tracks';
 
 class BlockingCallMetricHandler implements MetricHandler {
@@ -59,8 +59,10 @@ class BlockingCallMetricHandler implements MetricHandler {
   }
 
   private pinSingleCuj(ctx: Trace, metricData: BlockingCallMetricData) {
-    const trackName = `Jank CUJ: ${metricData.cujName}`;
-    addJankCUJDebugTrack(ctx, trackName, metricData.cujName);
+    const jankTrackName = `Jank CUJ: ${metricData.cujName}`;
+    addJankCUJDebugTrack(ctx, jankTrackName, metricData.cujName);
+    const latencyTrackName = `Latency CUJ: ${metricData.cujName}`;
+    addLatencyCUJDebugTrack(ctx, latencyTrackName, metricData.cujName);
   }
 
   private blockingCallTrackConfig(metricData: BlockingCallMetricData) {
