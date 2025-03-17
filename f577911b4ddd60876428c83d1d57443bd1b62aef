@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1c27d6_2670ca0c",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-17T14:29:32Z",
+      "side": 1,
+      "message": "Please add a comment for why this is valid. Also, maybe it would be better (cleaner) to make sure that you only do this for swapper threads? And maybe not empty but \u0027N/A\u0027 or \u0027NULL\u0027 or sth like that",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c316495_8b863490",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "  -- Wattson does not attribute power to swapper, so we set the process name to empty string\n  -- to avoid confusion.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f577911b4ddd60876428c83d1d57443bd1b62aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
