@@ -46,6 +46,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86143bf_39ba32c1",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-17T13:54:28Z",
+      "side": 1,
+      "message": "MakePerfCounter returns nullopt if the config-supplied option doesn\u0027t look valid/known by the implementation.\n\nIf we find an error in the config, we tend to reject the whole data source instead of trying to gracefully degrade (imo that\u0027s usually a recipe for misleading/why-is-this-absent data questions that waste devs\u0027 time).",
+      "parentUuid": "de434c75_adcd9907",
+      "revId": "5e41e1ad0608a55b18a53a2bfdd321c88bfed38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f328c31_9bc9929e",
@@ -87,6 +105,24 @@
           ]
         }
       ],
+      "revId": "5e41e1ad0608a55b18a53a2bfdd321c88bfed38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a0b658_90859801",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-17T13:54:28Z",
+      "side": 1,
+      "message": "I believe we don\u0027t have a preference. The nested::namespace::declarations are a c++17 syntax, and we only migrated in 2022. So most code is on the older syntax because there\u0027s no urgency in converting existing uses.\n\nYou can see some newer code using the nested syntax:\nhttps://cs.android.com/search?q\u003dnamespace.*::.*::%20file:%5Eexternal%2Fperfetto\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain",
+      "parentUuid": "8f328c31_9bc9929e",
       "revId": "5e41e1ad0608a55b18a53a2bfdd321c88bfed38d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
