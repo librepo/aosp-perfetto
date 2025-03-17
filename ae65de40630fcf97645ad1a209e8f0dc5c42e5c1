@@ -22,6 +22,30 @@
       },
       "revId": "ae65de40630fcf97645ad1a209e8f0dc5c42e5c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede59cfd_4637fef2",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-17T13:52:21Z",
+      "side": 1,
+      "message": "It\u0027s inconsistent with the codestyle of the rest of TP and Perfetto.",
+      "parentUuid": "3eb063b2_bed5f3a4",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "ae65de40630fcf97645ad1a209e8f0dc5c42e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
