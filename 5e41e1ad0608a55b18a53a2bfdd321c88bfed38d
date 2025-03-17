@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de434c75_adcd9907",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-03-17T13:09:53Z",
+      "side": 1,
+      "message": "Not sure about perf/followers events semantic, why do we do `return std::nullopt;` if there is no follower instead of doing \u0027continue\u0027 in the loop?\n\n(I see that this is not a new code, and probably it works as inteded, but still)",
+      "fixSuggestions": [
+        {
+          "fixId": "01a4d062_be85e5b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 366,
+                "endChar": 0
+              },
+              "replacement": "    auto follower_counter \u003d\n        MakePerfCounter(tracepoint_id_lookup, event.name(), event).value_or(PerfCounter());\n    if (follower_counter.type \u003d\u003d PerfCounter::Type::kUnknown) {\n      return std::nullopt;  // unknown follower event\n"
+            },
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "    followers.push_back(std::move(follower_counter));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e41e1ad0608a55b18a53a2bfdd321c88bfed38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f328c31_9bc9929e",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-03-17T13:09:53Z",
+      "side": 1,
+      "message": "Minor: we don\u0027t usally collapse namespaces, should we keep them \n```\nnamespace perfetto {\nnamespace profiling {\n``` \nas we do in other places?",
+      "fixSuggestions": [
+        {
+          "fixId": "070ae856_90174b66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto {\nnamespace profiling {\n"
+            },
+            {
+              "path": "src/profiling/perf/event_config.h",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace profiling\n}  // namespace perfetto\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e41e1ad0608a55b18a53a2bfdd321c88bfed38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
