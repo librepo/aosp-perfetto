@@ -56,7 +56,7 @@ export class WattsonPackageSelectionAggregator
         ROUND(SUM(dur) / 1000000.0, 3) as dur_ms,
         uid,
         package_name
-      FROM _unioned_per_cpu_total
+      FROM wattson_plugin_unioned_per_cpu_total
       GROUP BY uid;
     `);
 
