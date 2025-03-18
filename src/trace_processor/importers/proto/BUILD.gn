@@ -18,6 +18,7 @@ source_set("minimal") {
   sources = [
     "active_chrome_processes_tracker.cc",
     "active_chrome_processes_tracker.h",
+    "android_kernel_wakelocks_state.h",
     "args_parser.cc",
     "args_parser.h",
     "chrome_string_lookup.cc",
