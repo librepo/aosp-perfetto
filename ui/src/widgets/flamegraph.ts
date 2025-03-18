@@ -82,6 +82,12 @@ interface ZoomRegion {
 
 export interface FlamegraphOptionalAction {
   readonly name: string;
+  execute?: (kv: ReadonlyMap<string, string>) => void;
+  readonly subActions?: FlamegraphOptionalSubAction[];
+}
+
+export interface FlamegraphOptionalSubAction {
+  readonly name: string;
   execute: (kv: ReadonlyMap<string, string>) => void;
 }
 
@@ -715,6 +721,8 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
             });
           },
         }),
+        // Fixed implementation for the nested popup menu
+
         // Only render the PopupMenu if there are actions available
         actions !== undefined && actions.length > 0
           ? m(
@@ -726,18 +734,57 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
                 }),
                 position: PopupPosition.Bottom,
               },
-              actions.map((action) =>
-                m(MenuItem, {
-                  label: `${action.name}`,
-                  onclick: () => {
-                    const reducedProperties: ReadonlyMap<string, string> =
-                      new Map(
-                        [...properties].map(([key, {value}]) => [key, value]),
-                      );
-                    action.execute(reducedProperties);
-                  },
-                }),
-              ),
+              actions.map((action) => {
+                // If the action has sub-actions, create a nested structure
+                if (action.subActions && action.subActions.length > 0) {
+                  // The parent menu item itself has no onclick handler
+                  // The PopupMenu itself handles showing the submenu
+                  return m(
+                    MenuItem,
+                    {
+                      label: action.name,
+                      // No onclick handler for parent menu items
+                    },
+                    // Directly render sub-actions as children of the MenuItem
+                    action.subActions.map((subAction) =>
+                      m(MenuItem, {
+                        label: subAction.name,
+                        onclick: () => {
+                          const reducedProperties: ReadonlyMap<string, string> =
+                            new Map(
+                              [...properties].map(([key, {value}]) => [
+                                key,
+                                value,
+                              ]),
+                            );
+                          subAction.execute(reducedProperties);
+                          this.tooltipPos = undefined; // Close tooltip after action
+                        },
+                      }),
+                    ),
+                  );
+                } else if (action.execute) {
+                  // For actions without sub-actions but with execute function, create a simple menu item
+                  return m(MenuItem, {
+                    label: action.name,
+                    onclick: () => {
+                      const reducedProperties: ReadonlyMap<string, string> =
+                        new Map(
+                          [...properties].map(([key, {value}]) => [key, value]),
+                        );
+                      action.execute!(reducedProperties);
+                      this.tooltipPos = undefined; // Close tooltip after action
+                    },
+                  });
+                } else {
+                  // For actions without sub-actions and without execute function,
+                  // create a disabled menu item or handle as appropriate
+                  return m(MenuItem, {
+                    label: action.name,
+                    disabled: true,
+                  });
+                }
+              }),
             )
           : null,
       ),
