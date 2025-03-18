@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80875842_3f6742dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T11:18:14Z",
+      "side": 1,
+      "message": "note you can also just run the command \"pin jank metric\" (or similar) from the PinAndroidPerfMetrics plugin (ctrl+shift+P to find it), without the need to change the url :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7c6838_76768bc4",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T11:18:14Z",
+      "side": 1,
+      "message": "nit: add what the return type means",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1bb3198e_19e4fc85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": " * @returns Returns true if the track was added, false otherwise\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": " * @returns Returns true if the track was added, false otherwise\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9cf684_0f94c390",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T11:18:14Z",
+      "side": 1,
+      "message": "are the blocking calls during a latency cuj actually pinned after this change, or is only the CUJ pinned? It seems here we\u0027re only considering jank cujs for blocking calls",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f74dd9_278367fe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T11:18:14Z",
+      "side": 1,
+      "message": "Could you add a todo to refactor this after the CUJ tables are in the stdlib? I think this can be made much cleaner when we\u0027ll have a table with the list of all cujs, and the type for each one (either jank or latency). Once we have that, we can just match the name with the one of that table, we can avoid having separate methods.\n\nFor now, it\u0027s ok to keep it like this",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a4cd04b_5ce7dde2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "    // TODO: b/296349525 - Refactor this after the CUJ tables are in the stdlib\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
