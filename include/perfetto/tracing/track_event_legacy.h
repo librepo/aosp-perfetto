@@ -32,7 +32,7 @@
 #endif
 
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__GNUC__)
 #pragma GCC system_header
 #endif
 
