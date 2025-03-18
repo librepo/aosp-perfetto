@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e154acd1_625d08e3",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2025-03-18T06:48:59Z",
+      "side": 1,
+      "message": "can we simply add new methods here to pin the additional jank and latency CUJ tracks ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eca9d51e_ff05ed2d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {CujMetricData, MetricHandler, MetricType} from \u0027./metricUtils\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {addJankCUJDebugTrack, addLatencyCUJDebugTrack} from \u0027../../dev.perfetto.AndroidCujs/cujActions\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    const matcher \u003d /perfetto_cuj_(?\u003cprocess\u003e.*)-(?\u003ccujName\u003e.*)-.*-(?\u003cmetricType\u003e.*).*/;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "      metricType: match.groups.metricType,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    if (metricData.metricType \u003d\u003d\u003d MetricType.JANK) {\n      this.pinSingleCuj(ctx, metricData.cujName);\n    } else if (metricData.metricType \u003d\u003d\u003d MetricType.LATENCY) {\n      this.pinSingleCuj(ctx, metricData.cujName);\n    }\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "    if (metricData.metricType \u003d\u003d\u003d MetricType.JANK) {\n      const trackName \u003d `Jank CUJ: ${cujName}`;\n      addJankCUJDebugTrack(ctx, trackName, cujName);\n    } else if (metricData.metricType \u003d\u003d\u003d MetricType.LATENCY) {\n      const trackName \u003d `Latency CUJ: ${cujName}`;\n      addLatencyCUJDebugTrack(ctx, trackName, cujName);\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8a3db55c27340b9c543b735853284126f29cb26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
