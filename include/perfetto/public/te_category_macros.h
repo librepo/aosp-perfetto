@@ -59,10 +59,6 @@
 // it would expand to zero arguments, because the behavior is compiler
 // dependent.
 
-#if defined(__GNUC__)
-#pragma GCC system_header
-#endif
-
 #define PERFETTO_I_TE_CAT_DESCRIPTION_GET(D, ...) D
 #define PERFETTO_I_TE_CAT_DESCRIPTION_CALL(MACRO, ARGS) MACRO ARGS
 #define PERFETTO_I_TE_CAT_DESCRIPTION(D, ...) \
