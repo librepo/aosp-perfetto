@@ -16,6 +16,7 @@
 
 #ifndef SRC_TRACE_PROCESSOR_UTIL_SQL_ARGUMENT_H_
 #define SRC_TRACE_PROCESSOR_UTIL_SQL_ARGUMENT_H_
+
 #include <optional>
 
 #include "perfetto/base/status.h"
