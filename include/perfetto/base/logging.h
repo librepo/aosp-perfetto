@@ -24,11 +24,6 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
 
-#if defined(__GNUC__) || defined(__clang__)
-// Ignore GCC warning about a missing argument for a variadic macro parameter.
-#pragma GCC system_header
-#endif
-
 #if PERFETTO_BUILDFLAG(PERFETTO_FORCE_DCHECK_ON)
 #define PERFETTO_DCHECK_IS_ON() 1
 #elif PERFETTO_BUILDFLAG(PERFETTO_FORCE_DCHECK_OFF)
