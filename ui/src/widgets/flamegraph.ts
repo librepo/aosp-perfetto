@@ -82,6 +82,12 @@ interface ZoomRegion {
 
 export interface FlamegraphOptionalAction {
   readonly name: string;
+  execute?: (kv: ReadonlyMap<string, string>) => void;
+  readonly subActions?: FlamegraphOptionalSubAction[];
+}
+
+export interface FlamegraphOptionalSubAction {
+  readonly name: string;
   execute: (kv: ReadonlyMap<string, string>) => void;
 }
 
@@ -715,31 +721,7 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
             });
           },
         }),
-        // Only render the PopupMenu if there are actions available
-        actions !== undefined && actions.length > 0
-          ? m(
-              PopupMenu,
-              {
-                trigger: m(Button, {
-                  icon: 'menu',
-                  compact: true,
-                }),
-                position: PopupPosition.Bottom,
-              },
-              actions.map((action) =>
-                m(MenuItem, {
-                  label: `${action.name}`,
-                  onclick: () => {
-                    const reducedProperties: ReadonlyMap<string, string> =
-                      new Map(
-                        [...properties].map(([key, {value}]) => [key, value]),
-                      );
-                    action.execute(reducedProperties);
-                  },
-                }),
-              ),
-            )
-          : null,
+        this.renderActionsMenu(actions, properties),
       ),
     );
   }
@@ -748,6 +730,88 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
     return this.attrs.metrics.find(
       (x) => x.name === this.attrs.state.selectedMetricName,
     );
+  }
+
+  private renderActionsMenu(
+    actions: ReadonlyArray<FlamegraphOptionalAction>,
+    properties: ReadonlyMap<string, FlamegraphPropertyDefinition>,
+  ) {
+    if (actions.length === 0) {
+      return null;
+    }
+
+    return m(
+      PopupMenu,
+      {
+        trigger: m(Button, {
+          icon: 'menu',
+          compact: true,
+        }),
+        position: PopupPosition.Bottom,
+      },
+      actions.map((action) => this.renderMenuItem(action, properties)),
+    );
+  }
+
+  private renderMenuItem(
+    action: FlamegraphOptionalAction,
+    properties: ReadonlyMap<string, FlamegraphPropertyDefinition>,
+  ) {
+    if (this.hasSubActions(action)) {
+      return this.renderParentMenuItem(action, properties);
+    } else if (action.execute) {
+      return this.renderExecutableMenuItem(action, properties);
+    } else {
+      return this.renderDisabledMenuItem(action);
+    }
+  }
+
+  private hasSubActions(action: FlamegraphOptionalAction): boolean {
+    return !!action.subActions && action.subActions.length > 0;
+  }
+
+  private renderParentMenuItem(
+    action: FlamegraphOptionalAction,
+    properties: ReadonlyMap<string, FlamegraphPropertyDefinition>,
+  ) {
+    return m(
+      MenuItem,
+      {
+        label: action.name,
+        // No onclick handler for parent menu items
+      },
+      // Directly render sub-actions as children of the MenuItem
+      action.subActions!.map((subAction) =>
+        this.renderExecutableMenuItem(subAction, properties),
+      ),
+    );
+  }
+
+  private renderExecutableMenuItem(
+    action: FlamegraphOptionalAction | FlamegraphOptionalSubAction,
+    properties: ReadonlyMap<string, FlamegraphPropertyDefinition>,
+  ) {
+    return m(MenuItem, {
+      label: action.name,
+      onclick: () => {
+        const reducedProperties = this.createReducedProperties(properties);
+        action.execute!(reducedProperties);
+        this.tooltipPos = undefined; // Close tooltip after action
+      },
+    });
+  }
+
+  private renderDisabledMenuItem(action: FlamegraphOptionalAction) {
+    return m(MenuItem, {
+      label: action.name,
+      disabled: true,
+    });
+  }
+
+  private createReducedProperties(
+    properties: ReadonlyMap<string, FlamegraphPropertyDefinition>,
+  ): ReadonlyMap<string, string> {
+    return new Map([...properties].map(([key, {value}]) => [key, value]));
   }
 }
 
