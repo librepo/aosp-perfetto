@@ -255,9 +255,15 @@ constexpr bool IsDynamicCategory(const ::perfetto::DynamicCategory&) {
 #define PERFETTO_TRACK_EVENT_STATIC_STORAGE() \
   PERFETTO_TRACK_EVENT_STATIC_STORAGE_IN_NAMESPACE(perfetto)
 
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+// Fix 'error: #pragma system_header ignored in main file' in Google3.
+#pragma GCC diagnostic ignored "-Wpragma-system-header-outside-header"
+
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
-#if defined(__GNUC__) || defined(__clang__)
 #pragma GCC system_header
+
+#pragma GCC diagnostic pop
 #endif
 
 // Begin a slice under |category| with the title |name|. Both strings must be
