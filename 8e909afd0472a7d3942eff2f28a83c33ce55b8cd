@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d226cb_e3b3bf9b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T15:20:32Z",
+      "side": 1,
+      "message": "nit: let\u0027s write a bit more details, otherwise we might forget what we meant by \"refactor\" here. Let\u0027s also add that we\u0027ll be able to get the CUJ from a single table, and we don\u0027t need to first try to pin a jank one than a latency one",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9ae9862_a85bc456",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    // TODO: b/296349525 - Refactor once jank tables are migrated to stdlib.\n    // We\u0027ll be able to get the CUJ from a single table, and we don\u0027t need to first try to\n    // pin a jank track and then a latency track.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e909afd0472a7d3942eff2f28a83c33ce55b8cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
