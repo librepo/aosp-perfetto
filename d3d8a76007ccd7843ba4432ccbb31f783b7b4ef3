@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c759c9_95354cdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-18T09:57:09Z",
+      "side": 1,
+      "message": "VIEW vs PERFETTO view makes no difference in perf, they are both the same. Good for consistency though.",
+      "revId": "d3d8a76007ccd7843ba4432ccbb31f783b7b4ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
