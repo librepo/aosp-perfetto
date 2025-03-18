@@ -146,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28161bc_f00ae273",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-18T14:32:14Z",
+      "side": 1,
+      "message": "ok we can keep also the metric pinning for blocking calls metrics in another cl (maybe specify this is left out in the commit message)",
+      "parentUuid": "06345cda_7cf02e03",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92f74dd9_278367fe",
