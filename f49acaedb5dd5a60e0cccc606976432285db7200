@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8035dc62_3ba1685b",
+        "filename": "ui/src/components/query_flamegraph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-18T23:43:30Z",
+      "side": 1,
+      "message": "This comment seems the inverse of the field name?",
+      "range": {
+        "startLine": 92,
+        "startChar": 52,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b54aae3d_84ef1498",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_flamegraph.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  // Optional actions to be taken on the flamegraph nodes. Accessible from the\n"
+            },
+            {
+              "path": "ui/src/components/query_flamegraph.ts",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  // Optional actions to be taken on the flamegraph root. Accessible from the\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f49acaedb5dd5a60e0cccc606976432285db7200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413461b5_72b26ce6",
+        "filename": "ui/src/components/query_flamegraph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-18T23:43:30Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 99,
+        "startChar": 52,
+        "endLine": 99,
+        "endChar": 57
+      },
+      "revId": "f49acaedb5dd5a60e0cccc606976432285db7200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b07dc6_fe60b109",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-18T23:43:30Z",
+      "side": 1,
+      "message": "I think there needs to be some better name here. I would not understand what this means.",
+      "range": {
+        "startLine": 736,
+        "startChar": 13,
+        "endLine": 736,
+        "endChar": 23
+      },
+      "revId": "f49acaedb5dd5a60e0cccc606976432285db7200",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
