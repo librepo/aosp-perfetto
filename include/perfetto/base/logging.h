@@ -24,7 +24,7 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__GNUC__)
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
 #pragma GCC system_header
 #endif
