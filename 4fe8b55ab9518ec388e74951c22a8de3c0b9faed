@@ -70,6 +70,30 @@
       },
       "revId": "4fe8b55ab9518ec388e74951c22a8de3c0b9faed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d684053_40643765",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2025-03-18T22:29:23Z",
+      "side": 1,
+      "message": "OK, I\u0027ve add clang check in all these places.",
+      "parentUuid": "ec26252e_5aff5d5f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "4fe8b55ab9518ec388e74951c22a8de3c0b9faed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
