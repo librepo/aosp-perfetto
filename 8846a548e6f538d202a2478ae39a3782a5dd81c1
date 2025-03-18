@@ -105,6 +105,30 @@
       },
       "revId": "8846a548e6f538d202a2478ae39a3782a5dd81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6c33e8_2d6c0cfc",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2025-03-18T06:04:15Z",
+      "side": 1,
+      "message": "Unlikely but i\u0027m not sure. Let\u0027s confirm this in the chat. But if that happens, i think it should be fine as long as it is pinned in any of the track instead of pinning the same CUJ twice in different tracks.",
+      "parentUuid": "ae54c9bf_3c1ccf1d",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "8846a548e6f538d202a2478ae39a3782a5dd81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
