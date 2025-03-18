@@ -1,0 +1,23 @@
+import("../../../gn/perfetto.gni")
+import("../../../gn/perfetto_android_sdk.gni")
+
+source_set("perfetto_jni_src") {
+  sources = [
+    "com_google_perfetto_sdk_PerfettoTrace.cc",
+    "com_google_perfetto_sdk_PerfettoTrackEventExtra.cc",
+    "com_google_perfetto_sdk_PerfettoTrackEventExtra.h",
+  ]
+  deps = [ "../../../gn:default_deps" ]
+}
+
+perfetto_android_jni_library("perfetto_jni") {
+  deps = [
+    ":perfetto_jni_src",
+    "../../../gn:default_deps",
+    "../../shared_lib:libperfetto_c",
+    "../nativehelper:nativehelper",
+    "../perfetto_sdk_for_jni:perfetto_sdk_for_jni",
+  ]
+  binary_name = "libperfetto_jni_lib.so"
+  bazel_linkopts = "-llog"
+}
