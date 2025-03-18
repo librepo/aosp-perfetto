@@ -81,6 +81,30 @@
       ],
       "revId": "8846a548e6f538d202a2478ae39a3782a5dd81c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae54c9bf_3c1ccf1d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-18T05:58:19Z",
+      "side": 1,
+      "message": "Absolutely, though is it possible for a CUJ to be classified as latency and jank both, in a single trace?",
+      "parentUuid": "6df0155d_d2fd1d1a",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "8846a548e6f538d202a2478ae39a3782a5dd81c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
