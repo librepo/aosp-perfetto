@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e35018_7ade1299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-18T08:51:06Z",
+      "side": 1,
+      "message": "Just had to update (pretty much all) the screenshots. PTAnL, thanks!",
+      "revId": "d83fd45795d4446f24041c39cc476c02fbb371b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
