@@ -22,6 +22,12 @@ echo "skipping build + test runs"
 exit 0
 fi
 
+readonly adb_tool="buildtools/android_sdk/platform-tools/adb"
+
+# Run the emulator earlier so by the time we build it's booted.
+# This is just an optimization to remove bubbles in the pipeline.
+tools/run_android_emulator --pid /tmp/emulator.pid -v &
+
 BAZEL_DISK_CACHE_FOLDER="/ci/cache/bazel-disk-cache-$(hostname)"
 readonly BAZEL_DISK_CACHE_FOLDER
 # Cleanup the cache if any of the two conditions are true.
@@ -39,6 +45,12 @@ tools/bazel build //:all ${BAZEL_DISK_CACHE_FLAGS} --verbose_failures
 # shellcheck disable=SC2086
 tools/bazel build //python:all ${BAZEL_DISK_CACHE_FLAGS} --verbose_failures
 
+${adb_tool} wait-for-device
+
+readonly TEST_FLAGS="--test_output=all --test_lang_filters=android_instrumentation"
+# shellcheck disable=SC2086
+tools/bazel test //:all ${TEST_FLAGS} ${BAZEL_DISK_CACHE_FLAGS} --verbose_failures
+
 # Smoke test that processes run without crashing.
 ./bazel-bin/traced &
 ./bazel-bin/traced_probes &
@@ -54,3 +66,5 @@ tools/test_gen_amalgamated.py
 
 # Print the size of the bazel cache to make sure it won't grow infinitely.
 du -sh "${BAZEL_DISK_CACHE_FOLDER}"
+
+test -f /tmp/emulator.pid && kill -9 "$(cat /tmp/emulator.pid)"; true
