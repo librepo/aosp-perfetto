@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7fbafec_cb891e2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-18T14:30:15Z",
+      "side": 1,
+      "message": "Ah, good to know!",
+      "parentUuid": "80875842_3f6742dd",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb7c6838_76768bc4",
         "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
         "patchSetId": 4
@@ -88,6 +112,30 @@
       "writtenOn": "2025-03-18T11:18:14Z",
       "side": 1,
       "message": "are the blocking calls during a latency cuj actually pinned after this change, or is only the CUJ pinned? It seems here we\u0027re only considering jank cujs for blocking calls",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "f27aae64f7432b0d218f2503a75dbd32c1f9a324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06345cda_7cf02e03",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-18T14:30:15Z",
+      "side": 1,
+      "message": "This CL only fixes pinning the CUJ. Blocking calls during CUJs are not pinned. Perhaps we can do something similar to change 3547899, at the end of pinSingleCuj in pinBlockingCall.ts.",
+      "parentUuid": "aa9cf684_0f94c390",
       "range": {
         "startLine": 214,
         "startChar": 0,
