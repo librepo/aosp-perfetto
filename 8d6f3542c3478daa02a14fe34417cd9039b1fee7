@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175a8b78_899c6946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2025-03-19T15:49:14Z",
+      "side": 1,
+      "message": "@natanieljr@google.com are we sure a sync is set up to copy over the protos? Should we wait for ag/31944968 to merge to confirm if we need this change?",
+      "revId": "8d6f3542c3478daa02a14fe34417cd9039b1fee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
