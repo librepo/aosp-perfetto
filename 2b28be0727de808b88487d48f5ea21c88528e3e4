@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43421794_62ec0485",
+        "filename": "ui/src/components/tracks/breakdown_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-19T12:56:29Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 285,
+        "startChar": 3,
+        "endLine": 285,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a61c8cbc_8d6105e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/tracks/breakdown_tracks.ts",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b28be0727de808b88487d48f5ea21c88528e3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
