@@ -16,6 +16,172 @@
       "message": "PTAL, thanks!",
       "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722812d3_427d5269",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-19T17:49:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t global consts be at the top of the file?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4738a01_ed1a684e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_table/query_table.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "const ROWS_PER_PAGE \u003d 50;\n\n"
+            },
+            {
+              "path": "ui/src/components/query_table/query_table.ts",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1146945_d3d5a9d1",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-19T17:49:52Z",
+      "side": 1,
+      "message": "Why do you do this?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097322b0_cae0674b",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-19T17:49:52Z",
+      "side": 1,
+      "message": "It\u0027s complicated enought that you can just make a constant val based on this, with a good name",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9283b40e_1bb6f523",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_table/query_table.ts",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "      this.pageNumber \u003d Math.min(\n        this.pageNumber,\n        Math.floor((resp.rows.length - 1) / ROWS_PER_PAGE),\n      );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ada060_ff5f64ed",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-19T17:49:52Z",
+      "side": 1,
+      "message": "Please create a constant out of it. Or a function",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54eda7a8_a20ddebb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_table/query_table.ts",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "      const maxPage \u003d Math.floor((resp.rows.length - 1) / ROWS_PER_PAGE);\n      if (this.pageNumber \u003e maxPage) {\n        this.pageNumber \u003d maxPage;\n"
+            },
+            {
+              "path": "ui/src/components/query_table/query_table.ts",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "        disabled: this.pageNumber \u003d\u003d\u003d Math.floor((resp.rows.length - 1) / ROWS_PER_PAGE),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
