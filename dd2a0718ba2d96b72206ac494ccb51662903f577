@@ -50,6 +50,87 @@
       ],
       "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1890a7_e527afdd",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T01:24:37Z",
+      "side": 1,
+      "message": "We very very very much avoid using string stream. It toally blows up the binary size of TP unnecessarily, Similarily with this get_time API, I\u0027m certain it will add non-trivial bloat.\n\nCan we just parse manually?",
+      "range": {
+        "startLine": 183,
+        "startChar": 56,
+        "endLine": 185,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f3296c6_70205379",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/ext/base/time.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "    base::StringView date_str \u003d svs.NextToken();\n    base::StringView ms_part_str \u003d date_str.substr(date_str.find(\u0027.\u0027) + 1);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "    // Parse the date string\n    base::Time date_time \u003d base::ParseTime(\"%Y-%m-%d %H:%M:%S\", date_str);\n    if (date_time.is_null()) {\n      return;\n    }\n    int64_t tz_adjusted_ts_ms \u003d date_time.ToUnixTimestamp() * 1000ll;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
