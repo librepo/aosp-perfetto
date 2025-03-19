@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5804f560_5c2e7d49",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T16:10:54Z",
+      "side": 1,
+      "message": "interval_remove_overlap (we prefix with interval to avoid name clashes).",
+      "range": {
+        "startLine": 475,
+        "startChar": 22,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a32be0ac_30a3a928",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 476,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO interval_remove_overlap(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ceb76ce359a647c844f39936d9128d443f54ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf132a0_676bf66e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T16:10:54Z",
+      "side": 1,
+      "message": "We\u0027ve moved away from having these (I know the above do it but we don\u0027t do that anymore) to just aliasing in the passed in query itself.",
+      "range": {
+        "startLine": 477,
+        "startChar": 30,
+        "endLine": 481,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1222f869_fb2149d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 477,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "    intervals TableOrSubquery)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": "        intervals_overlap_count !($intervals, ts, (dur + 0))\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 511,
+                "startChar": 0,
+                "endLine": 512,
+                "endChar": 0
+              },
+              "replacement": "        ts - IIF(value \u003d 0, 0, 0) AS ts,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ceb76ce359a647c844f39936d9128d443f54ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
