@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75a9530_e3f3b4fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-19T20:37:30Z",
+      "side": 1,
+      "message": "Just FYI, this CL is now practically useless.\nI\u0027m in the process of rewriting completely the CI and moving over to GitHub actions.\nWe\u0027ll have to figure out how do this under GH actions",
+      "revId": "88e6ec164423ca5e4c52fbe3a49474dbfcfc7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5af0ad1_52072530",
