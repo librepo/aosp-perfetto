@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eda4589_0dc9c3eb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T17:29:22Z",
+      "side": 1,
+      "message": "Please run tools/format_stdlib to format this code.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 60
+      },
+      "revId": "21d11eddbe33a4b85b6794b7ae0ff21db4ea4436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
