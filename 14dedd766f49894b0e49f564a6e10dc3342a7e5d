@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "571ade6c_73e17eba",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-03-19T17:03:14Z",
+      "side": 1,
+      "message": "I think this is still needed if we want the else { return false; } block at the bottom to only be able to trigger when these top conditions are not true.",
+      "parentUuid": "84796c50_505efb7e",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 8
+      },
+      "revId": "14dedd766f49894b0e49f564a6e10dc3342a7e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79c4ead5_f116120c",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8cb6ac3_efeb5ed4",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-03-19T17:03:14Z",
+      "side": 1,
+      "message": "Can you elaborate on why this is not needed? I think this one is still needed as there will be no value returned otherwise, since i remove the top level return.",
+      "parentUuid": "79c4ead5_f116120c",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 5
+      },
+      "revId": "14dedd766f49894b0e49f564a6e10dc3342a7e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c1e04fb_cd25f07c",
         "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-19T14:03:42Z",
       "side": 1,
       "message": "Do we need the else here?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 3
+      },
+      "revId": "14dedd766f49894b0e49f564a6e10dc3342a7e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7233580_1cd503b6",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_event_parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-03-19T17:03:14Z",
+      "side": 1,
+      "message": "My original goal was to not have any top-level return value, such that if any if block did not specify a true/false value then it would trigger a compiler error instead of falling back on the top level return value.\n\nThis is done in an aim to turn bugs like the one i\u0027m trying to fix in this CL into compiler errors instead of runtime issues.",
+      "parentUuid": "9c1e04fb_cd25f07c",
       "range": {
         "startLine": 349,
         "startChar": 0,
