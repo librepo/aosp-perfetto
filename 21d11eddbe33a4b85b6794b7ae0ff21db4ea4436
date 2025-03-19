@@ -22,6 +22,30 @@
       },
       "revId": "21d11eddbe33a4b85b6794b7ae0ff21db4ea4436",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ca799b_fd2e9f6e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-19T17:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eda4589_0dc9c3eb",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 60
+      },
+      "revId": "21d11eddbe33a4b85b6794b7ae0ff21db4ea4436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
