@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659d1d29_fd32492d",
+        "filename": "src/android_sdk/java/main/com/google/perfetto/sdk/PerfettoTrace.java",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T20:57:41Z",
+      "side": 1,
+      "message": "Can we please use dev.perfetto? I think it\u0027s best if \"Google\" does not appear in AOSP.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72f30a95_24ea5d49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/android_sdk/java/main/com/google/perfetto/sdk/PerfettoTrace.java",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "package dev.perfetto.sdk;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23633fd2d3a17c82bb192e26f021ea8524d82187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
