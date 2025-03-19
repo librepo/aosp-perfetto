@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581f105c_88932194",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-19T01:16:59Z",
+      "side": 1,
+      "message": "nit: Maybe (capital)",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a40001bb_067d673e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    MaybeSetTzOffsetFromAlarmService(line);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "void AndroidDumpstateReader::MaybeSetTzOffsetFromAlarmService(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
