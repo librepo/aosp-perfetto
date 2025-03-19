@@ -36,8 +36,8 @@ RUN set -ex; \
     clang++-8 --version; \
     java --version; \
     pip3 install protobuf pandas grpcio; \
-    groupadd -g 1337 perfetto; \
-    useradd -d /ci/ramdisk -u 1337 -g perfetto perfetto; \
+    groupadd -g 1001 perfetto; \
+    useradd -d /ci/ramdisk -u 1001 -g perfetto perfetto; \
     apt-get -y autoremove; \
     rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*;
 
@@ -56,15 +56,25 @@ RUN set -ex; \
                fonts-thai-tlwg fonts-kacst fonts-freefont-ttf
 
 # Cleanup to reduce image size
-RUN     apt-get -y autoremove; \
-        rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
-        rm -rf /root/.cache/;
+RUN apt-get -y autoremove; \
+    rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
+    rm -rf /root/.cache/;
 
-COPY testrunner.sh /ci/testrunner.sh
 COPY init.sh /ci/init.sh
 RUN chmod -R a+rx /ci/
+
+USER perfetto:perfetto
+
+# Download GitHub Actions runner
+RUN set -ex; \
+    mkdir ~/actions-runner; \
+    cd ~/actions-runner; \
+    RUNNER_VERSION=$(curl -s https://api.github.com/repos/actions/runner/releases/latest | jq -r '.tag_name'); \
+    curl -o actions-runner.tar.gz -L "https://github.com/actions/runner/releases/download/\${RUNNER_VERSION}/actions-runner-linux-x64-\${RUNNER_VERSION:1}.tar.gz"; \
+    tar xzf actions-runner.tar.gz;
+
+USER root:root
 
 VOLUME [ "/ci/cache", "/ci/ramdisk", "/ci/artifacts" ]
 ENTRYPOINT [ "tini", "-g", "--" ]
 CMD [ "bash", "/ci/init.sh" ]
-

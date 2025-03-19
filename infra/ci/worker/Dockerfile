@@ -24,24 +24,22 @@ RUN pip3 install oauth2client httplib2 google-auth google-cloud requests;
 COPY tmp/config.py /home/perfetto/config.py
 COPY tmp/common_utils.py /home/perfetto/common_utils.py
 COPY artifacts_uploader.py /home/perfetto/
-COPY perf_metrics_uploader.py /home/perfetto/
-COPY run_job.py /home/perfetto/
 COPY worker.py /home/perfetto/
 
 # Allow the worker to spawn new docker containers (for the jobs' sandboxes).
-# This makes the worker container highly priviledged (effectiveely can run  any
+# This makes the worker container highly priviledged (effectiveely can run any
 # commands on the GCE vm). The worker container is trusted and must never run
-# code from a tryjob (which instead is run into the sandbox containers).
+# code from a GitHub action (which instead is run into the sandbox containers).
 RUN set -e; \
     echo 'root ALL=(ALL) ALL' /etc/sudoers; \
-    echo 'perfetto ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers; \
-    addgroup -S --gid 1337 perfetto; \
-    adduser -S --uid 1337 -h /home/perfetto perfetto perfetto; \
-    chown perfetto.perfetto -R /home/perfetto; \
-    chmod -R 755 /home/perfetto;
+    echo 'worker ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers; \
+    addgroup -S --gid 1001 worker; \
+    adduser -S --uid 1001 -h /home/worker worker worker; \
+    chown worker.worker -R /home/worker; \
+    chmod -R 755 /home/worker;
 
-USER perfetto:perfetto
-WORKDIR /home/perfetto
+USER worker:worker
+WORKDIR /home/worker
 
 ENTRYPOINT [ "tini", "--" ]
-CMD [ "python3", "/home/perfetto/worker.py" ]
+CMD [ "python3", "/home/worker/worker.py" ]

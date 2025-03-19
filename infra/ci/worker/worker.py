@@ -12,9 +12,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-''' Worker main loop. Pulls jobs from the DB and runs them in the sandbox
+''' Worker main loop.
 
-It also handles timeouts and graceful container termination.
+Runs a github action ephemeral runner in a nested  sandboxed docker container.
+It also handles graceful container termination.
 '''
 
 import logging
@@ -26,174 +27,91 @@ import threading
 import time
 import traceback
 
-from config import DB, JOB_TIMEOUT_SEC
-from common_utils import req, utc_now_iso, init_logging
-from common_utils import ConcurrentModificationError, SCOPES
+from config import DB, SANDBOX_IMG
 
 CUR_DIR = os.path.dirname(__file__)
-SCOPES.append('https://www.googleapis.com/auth/firebase.database')
-SCOPES.append('https://www.googleapis.com/auth/userinfo.email')
-WORKER_NAME = '%s-%s' % (os.getenv(
-    'WORKER_HOST', 'local').split('-')[-1], socket.gethostname())
+
+# The container name will be worker-N-sandbox.
+SANDBOX_NAME = socket.gethostname() + '-sandbox'
+
 sigterm = threading.Event()
 
 
-def try_acquire_job(job_id):
-  ''' Transactionally acquire the given job.
-
-  Returns the job JSON object if it managed to acquire and put it into the
-  STARTED state, None if another worker got there first.
-  '''
-  logging.debug('Trying to acquire job %s', job_id)
-
-  uri = '%s/jobs/%s.json' % (DB, job_id)
-  job, etag = req('GET', uri, req_etag=True)
-  if job['status'] != 'QUEUED':
-    return None  # Somebody else took it or the job is CANCELLED/INTERRUPTED
-  try:
-    job['status'] = 'STARTED'
-    job['time_started'] = utc_now_iso()
-    job['worker'] = WORKER_NAME
-    req('PUT', uri, body=job, etag=etag)
-    return job
-  except ConcurrentModificationError:
-    return None
-
-
-def make_worker_obj(status, job_id=None):
-  return {
-      'job_id': job_id,
-      'status': status,
-      'last_update': utc_now_iso(),
-      'host': os.getenv('WORKER_HOST', '')
-  }
-
-
 def worker_loop():
-  ''' Pulls a job from the queue and runs it invoking run_job.py  '''
-  uri = '%s/jobs_queued.json?orderBy="$key"&limitToLast=100' % DB
-  jobs = req('GET', uri)
-  if not jobs:
-    return
+  # Remove stale jobs, if any.
+  subprocess.call(['sudo', 'docker', 'rm', '-f', SANDBOX_NAME])
 
-  # Work out the worker number from the hostname. We try to distribute the load
-  # (via the time.sleep below) so that we fill first all the worker-1 of each
-  # vm, then worker-2 and so on. This is designed so that if there is only one
-  # CL (hence N jobs) in the queue, each VM gets only one job, maximizing the
-  # cpu efficiency of each VM.
-  try:
-    worker_num = int(socket.gethostname().split('-')[-1])
-  except ValueError:
-    worker_num = 1
+  cmd = [
+      'sudo', 'docker', 'run', '--rm', '--name', SANDBOX_NAME, '--hostname',
+      SANDBOX_NAME, '--cap-add', 'SYS_PTRACE', '--tmpfs', '/tmp:exec'
+  ]
+  # Propagate PERFETTO_ environment variables
+  for kv in [kv for kv in os.environ.items() if kv[0].startswith('PERFETTO_')]:
+    cmd += ['--env', '%s=%s' % kv]
 
-  # Transactionally acquire a job. Deal with races (two workers trying to
-  # acquire the same job).
-  job = None
-  job_id = None
-  for job_id in sorted(jobs.keys(), reverse=True):
-    job = try_acquire_job(job_id)
-    if job is not None:
-      break
-    time.sleep(worker_num)
-  if job is None:
-    logging.error('Failed to acquire a job')
-    return
+  # We use the tmpfs mount created by gce-startup-script.sh, if present. The
+  # problem is that Docker doesn't allow to both override the tmpfs-size and
+  # prevent the "-o noexec". In turn the default tmpfs-size depends on the host
+  # phisical memory size.
+  if os.getenv('SANDBOX_TMP'):
+    cmd += ['-v', '%s:/ci/ramdisk' % os.getenv('SANDBOX_TMP')]
+  else:
+    cmd += ['--tmpfs', '/ci/ramdisk:exec']
 
-  logging.info('Starting job %s', job_id)
+  # Rationale for the conditional branches below: when running in the real GCE
+  # environment, the gce-startup-script.sh mounts these directories in the right
+  # locations, so that they are shared between all workers.
+  # When running the worker container outside of GCE (i.e.for local testing) we
+  # leave these empty. The VOLUME directive in the dockerfile will cause docker
+  # to automatically mount a scratch volume for those.
+  # This is so that the CI containers can be tested without having to do the
+  # work that gce-startup-script.sh does.
+  if os.getenv('SHARED_WORKER_CACHE'):
+    cmd += ['--volume=%s:/ci/cache' % os.getenv('SHARED_WORKER_CACHE')]
 
-  # Update the db, move the job to the running queue.
-  patch_obj = {
-      'jobs_queued/' + job_id: {},  # = DELETE
-      'jobs_running/' + job_id: {
-          'worker': WORKER_NAME
-      },
-      'workers/' + WORKER_NAME: make_worker_obj('RUNNING', job_id=job_id)
-  }
-  req('PATCH', '%s.json' % DB, body=patch_obj)
+  artifacts_dir = None
+  if os.getenv('ARTIFACTS_DIR'):
+    artifacts_dir = os.path.join(os.getenv('ARTIFACTS_DIR'), job_id)
+    subprocess.call(['sudo', 'rm', '-rf', artifacts_dir])
+    os.mkdir(artifacts_dir)
+    cmd += ['--volume=%s:/ci/artifacts' % artifacts_dir]
 
-  cmd = [os.path.join(CUR_DIR, 'run_job.py'), job_id]
+  cmd += os.getenv('SANDBOX_NETWORK_ARGS', '').split()
+  cmd += [SANDBOX_IMG]
 
-  # Propagate the worker's PERFETTO_  vars and merge with the job-specific vars.
-  env = dict(os.environ, **{k: str(v) for (k, v) in job['env'].items()})
-  job_runner = subprocess.Popen(cmd, env=env)
+  # This spawns the sandbox that runs one ephemeral GitHub Action job and
+  # terminates when done.
+  subprocess.call()
 
-  # Run the job in a python subprocess, to isolate the main loop from logs
-  # uploader failures.
-  res = None
-  cancelled = False
-  timed_out = False
-  time_started = time.time()
-  time_last_db_poll = time_started
-  polled_status = 'STARTED'
-  while res is None:
-    time.sleep(0.25)
-    res = job_runner.poll()
-    now = time.time()
-    if now - time_last_db_poll > 10:  # Throttle DB polling.
-      polled_status = req('GET', '%s/jobs/%s/status.json' % (DB, job_id))
-      time_last_db_poll = now
-    if now - time_started > JOB_TIMEOUT_SEC:
-      logging.info('Job %s timed out, terminating', job_id)
-      timed_out = True
-      job_runner.terminate()
-    if (sigterm.is_set() or polled_status != 'STARTED') and not cancelled:
-      logging.info('Job %s cancelled, terminating', job_id)
-      cancelled = True
-      job_runner.terminate()
-
-  status = ('INTERRUPTED' if sigterm.is_set() else 'CANCELLED' if cancelled else
-            'TIMED_OUT' if timed_out else 'COMPLETED' if res == 0 else 'FAILED')
-  logging.info('Job %s %s with code %s', job_id, status, res)
-
-  # Update the DB, unless the job has been cancelled. The "is not None"
-  # condition deals with a very niche case, that is, avoid creating a partial
-  # job entry after doing a full clear of the DB (which is super rare, happens
-  # only when re-deploying the CI).
-  if polled_status is not None:
-    patch = {
-        'jobs/%s/status' % job_id: status,
-        'jobs/%s/exit_code' % job_id: {} if res is None else res,
-        'jobs/%s/time_ended' % job_id: utc_now_iso(),
-        'jobs_running/%s' % job_id: {},  # = DELETE
-    }
-    req('PATCH', '%s.json' % (DB), body=patch)
+  if artifacts_dir:
+    artifacts_uploader = os.path.join(CUR_DIR, 'artifacts_uploader.py')
+    cmd = ['setsid', artifacts_uploader, '--rm']
+    subprocess.call(cmd)
 
 
 def sig_handler(_, __):
   logging.warning('Interrupted by signal, exiting worker')
+  subprocess.call(['sudo', 'docker', 'kill', SANDBOX_NAME])
   sigterm.set()
 
 
 def main():
-  init_logging()
+  logging.basicConfig(
+      format='%(levelname)-8s %(asctime)s %(message)s',
+      level=logging.DEBUG if os.getenv('VERBOSE') else logging.INFO,
+      datefmt=r'%Y-%m-%d %H:%M:%S')
   logging.info('Worker started')
   signal.signal(signal.SIGTERM, sig_handler)
   signal.signal(signal.SIGINT, sig_handler)
 
   while not sigterm.is_set():
-    logging.debug('Starting poll cycle')
     try:
       worker_loop()
-      req('PUT',
-          '%s/workers/%s.json' % (DB, WORKER_NAME),
-          body=make_worker_obj('IDLE'))
     except:
       logging.error('Exception in worker loop:\n%s', traceback.format_exc())
     if sigterm.is_set():
       break
-
-    # Synchronize sleeping with the wall clock. This is so all VMs wake up at
-    # the same time. See comment on distributing load above in this file.
-    poll_time_sec = 5
-    time.sleep(poll_time_sec - (time.time() % poll_time_sec))
-
-  # The use case here is the VM being terminated by the GCE infrastructure.
-  # We mark the worker as terminated and the job as cancelled so we don't wait
-  # forever for it.
-  logging.warning('Exiting the worker loop, got signal: %s', sigterm.is_set())
-  req('PUT',
-      '%s/workers/%s.json' % (DB, WORKER_NAME),
-      body=make_worker_obj('TERMINATED'))
+    time.sleep(1)
 
 
 if __name__ == '__main__':
