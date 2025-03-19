@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b696ac60_dd025bcd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-19T16:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5804f560_5c2e7d49",
+      "range": {
+        "startLine": 475,
+        "startChar": 22,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "revId": "7ceb76ce359a647c844f39936d9128d443f54ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf132a0_676bf66e",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "7ceb76ce359a647c844f39936d9128d443f54ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057cc4d8_5d25d459",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-19T16:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf132a0_676bf66e",
+      "range": {
+        "startLine": 477,
+        "startChar": 30,
+        "endLine": 481,
+        "endChar": 26
+      },
       "revId": "7ceb76ce359a647c844f39936d9128d443f54ce0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
