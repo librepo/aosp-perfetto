@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "410e2cd3_ec31e0e2",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-19T18:25:41Z",
+      "side": 1,
+      "message": "It put it near where it\u0027s used. Not sure about the TS standards on this. I don\u0027t mind moving it.",
+      "parentUuid": "722812d3_427d5269",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1146945_d3d5a9d1",
@@ -82,6 +106,30 @@
       "writtenOn": "2025-03-19T17:49:52Z",
       "side": 1,
       "message": "Why do you do this?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb15797f_e2d796db",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-19T18:25:41Z",
+      "side": 1,
+      "message": "I didn\u0027t touch this, but it\u0027s done so all the methods of this class can access the trace object via this.trace, rather than having to have it passed in to each function.\n\nIt makes me slightly uncomfortable because it means the trace object is cached the first time this component is rendered and any changes are ignored, but in practice the trace object very rarely changes anyway, and when it does the entire UI is basicaully torn down and built back up again so it\u0027s a non-issue \u0026 common practice throughout the UI.",
+      "parentUuid": "e1146945_d3d5a9d1",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -133,6 +181,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94350244_b079a771",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-19T18:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097322b0_cae0674b",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 76
+      },
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55ada060_ff5f64ed",
@@ -180,6 +252,30 @@
           ]
         }
       ],
+      "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f78deb_1cc6f2b4",
+        "filename": "ui/src/components/query_table/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-19T18:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55ada060_ff5f64ed",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 60
+      },
       "revId": "680b6cb754cee5d3338419d1bd51b1c1744da655",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
