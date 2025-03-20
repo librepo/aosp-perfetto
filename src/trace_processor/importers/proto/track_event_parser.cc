@@ -1573,7 +1573,21 @@ void TrackEventParser::ParseTrackDescriptor(
     const StringId name_id =
         context_->process_track_translation_table->TranslateName(raw_name_id);
     tracks->FindById(*track_id)->set_name(name_id);
+  }  
+  
+  // Extract description from the track descriptor
+  ::protozero::ConstChars description = {nullptr, 0};
+  if (decoder.has_description()) {
+    description = decoder.description();
   }
+
+  if (description.data) {
+    auto* tracks = context_->storage->mutable_track_table();
+    const StringId description_id = 
+      context_->storage->InternString(description);
+    tracks->FindById(*track_id)->set_description(description_id);
+  }
+
 }
 
 UniquePid TrackEventParser::ParseProcessDescriptor(

@@ -42,6 +42,7 @@ export default class implements PerfettoPlugin {
         g.parent_id as parentId,
         g.is_counter AS isCounter,
         g.name,
+        g.description,
         g.unit,
         g.builtin_counter_type as builtinCounterType,
         g.has_data AS hasData,
@@ -63,6 +64,7 @@ export default class implements PerfettoPlugin {
       parentId: NUM_NULL,
       isCounter: NUM,
       name: STR_NULL,
+      description: STR_NULL,
       unit: STR_NULL,
       builtinCounterType: STR_NULL,
       hasData: NUM,
@@ -85,6 +87,7 @@ export default class implements PerfettoPlugin {
         parentId,
         isCounter,
         name,
+        description,
         unit,
         builtinCounterType,
         hasData,
@@ -116,6 +119,11 @@ export default class implements PerfettoPlugin {
         tid,
         pid,
       });
+      const trackDescription = getTrackDescription({
+        description,
+        name,
+        kind,
+      });
       const uri = `/track_event_${trackIds[0]}`;
       if (hasData && isCounter) {
         // Don't show any builtin counter.
@@ -127,6 +135,7 @@ export default class implements PerfettoPlugin {
         ctx.tracks.registerTrack({
           uri,
           title,
+          description: trackDescription,
           tags: {
             kind,
             trackIds: [trackIds[0]],
@@ -147,6 +156,7 @@ export default class implements PerfettoPlugin {
         ctx.tracks.registerTrack({
           uri,
           title,
+          description: trackDescription,
           tags: {
             kind,
             trackIds: trackIds,
@@ -167,6 +177,7 @@ export default class implements PerfettoPlugin {
       );
       const node = new TrackNode({
         title,
+        description: trackDescription,
         sortOrder: orderId,
         isSummary: hasData === 0,
         uri: uri,
@@ -209,4 +220,28 @@ export default class implements PerfettoPlugin {
     }
     return node;
   }
+}
+
+export function getTrackDescription(
+  args: Partial<{
+    description: string | null;
+    name: string | null;
+    kind: string;
+  }>,
+): string {
+  const {description, name, kind} = args;
+
+  const hasDescription =
+    description !== undefined &&
+    description !== null &&
+    description !== '[NULL]';
+
+  if (hasDescription) {
+    return description;
+  } else if (name) {
+    return `No description for ${name}`;
+  } else if (kind) {
+    return `No description for ${kind} track`;
+  }
+  return 'No description available';
 }
