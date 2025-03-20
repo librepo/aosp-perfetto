@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c6d95c_5965fd81",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-20T21:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bd57d0_fb537b8d",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "417cd20e_6da36b22",
@@ -169,6 +193,54 @@
       "range": {
         "startLine": 197,
         "startChar": 9,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6941ecc6_1802da28",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-20T21:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a31f158c_7aedf0c4",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553bfb44_ab28f15f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-20T21:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417cd20e_6da36b22",
+      "range": {
+        "startLine": 197,
+        "startChar": 13,
         "endLine": 197,
         "endChar": 15
       },

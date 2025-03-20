@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d1a278_ab88336a",
+        "filename": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-20T21:11:15Z",
+      "side": 1,
+      "message": "I interpreted dur to mean how long does this group last. The exception was that I set the dur to 0 if the interval with that id is closing at that ts.\n\nWDYT?",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8823c86f_81e1eb4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "        60,10,4,1\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "        110,10,5,0\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "        150,10,6,2\n        200,10,7,3\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "        210,10,8,3\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "        220,10,9,4\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "        310,10,11,5\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
