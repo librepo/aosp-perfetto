@@ -491,23 +491,16 @@ function buildFilterSqlClause(filters: Filter[]) {
 function filterToSql(filter: Filter) {
   const {columnName, value} = filter;
 
-  const filterValue: ColumnType | undefined = toSqlValue(value);
+  let filterValue: ColumnType | undefined;
+  if (value !== undefined) {
+    if (Number.isNaN(Number.parseFloat(value))) {
+      filterValue = sqliteString(value);
+    } else if (!Number.isInteger(Number.parseFloat(value))) {
+      filterValue = Number(value);
+    } else {
+      filterValue = BigInt(value);
+    }
+  }
+
   return `${columnName} = ${filterValue === undefined ? '' : filterValue}`;
-}
-
-function toSqlValue(input: string | undefined): string | number | bigint {
-  if (input === undefined || !input.trim()) {
-    return '';
-  }
-
-  const num = Number(input);
-  if (!isNaN(num) && String(num) == input.trim()) {
-    return num;
-  }
-
-  try {
-    return BigInt(input);
-  } catch {
-    return sqliteString(input);
-  }
 }
