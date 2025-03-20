@@ -50,6 +50,8 @@ CREATE PERFETTO VIEW track (
   -- Name of the track; can be null for some types of tracks (e.g. thread
   -- tracks).
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -77,6 +79,7 @@ CREATE PERFETTO VIEW track (
 SELECT
   id,
   name,
+  description,
   type,
   dimension_arg_set_id,
   parent_id,
@@ -333,6 +336,8 @@ CREATE PERFETTO TABLE thread_track (
   id ID(track.id),
   -- Name of the track.
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -355,6 +360,7 @@ CREATE PERFETTO TABLE thread_track (
 SELECT
   t.id,
   t.name,
+  t.description,
   t.type,
   t.parent_id,
   t.source_arg_set_id,
@@ -372,6 +378,8 @@ CREATE PERFETTO TABLE process_track (
   id ID(track.id),
   -- Name of the track.
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -394,6 +402,7 @@ CREATE PERFETTO TABLE process_track (
 SELECT
   t.id,
   t.name,
+  t.description,
   t.type,
   t.parent_id,
   t.source_arg_set_id,
