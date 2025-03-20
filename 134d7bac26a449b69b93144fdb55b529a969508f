@@ -16,6 +16,134 @@
       "message": "I’ve implemented the changes to add descriptions for counters and tracks in the UI, based on the discussion in issue #1048. This should improve readability and help users better interpret trace data, especially when dealing with complex performance analysis.\n\nWould you have a chance to review the changes when you get a moment? I’d appreciate any feedback you have. Thanks!\nhttps://github.com/google/perfetto/issues/1048",
       "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f462374a_bd426f89",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T22:51:49Z",
+      "side": 1,
+      "message": "THis should be happening in track_event_tracker not here. We should be adding it as part of the args of the track.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 2,
+        "endLine": 1589,
+        "endChar": 3
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1cc934_8c399930",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T22:51:49Z",
+      "side": 1,
+      "message": "Please don\u0027t change the track tables, add it as an arg.",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60ea3b6_2328d217",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/track_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T22:51:49Z",
+      "side": 1,
+      "message": "The description should be extracted from the source_arg_set_id not added to the track table.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39ac51f1_2242614e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/track_event.sql",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  min(extract_arg(track.source_arg_set_id, \u0027description\u0027)) AS description,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7ef8b2_a0d0c147",
+        "filename": "ui/src/public/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T22:51:49Z",
+      "side": 1,
+      "message": "This comment is not accurate. It\u0027s displayed in the details panel, not when the track is visible.",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "103c816d_10ce92ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/track.ts",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  // Human readable description. Displayed in the details panel.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
