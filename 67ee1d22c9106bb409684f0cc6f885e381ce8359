@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff049b1c_9324cba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2025-03-20T07:34:55Z",
+      "side": 1,
+      "message": "LGTM. @nicomazz@google.com as mentioned in b/345413445#comment10, instead of introducing a new url parameter, we\u0027re now pinning the Jank and Latency CUJs when a metric is provided. Let us know if this is fine with you.",
+      "revId": "67ee1d22c9106bb409684f0cc6f885e381ce8359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
