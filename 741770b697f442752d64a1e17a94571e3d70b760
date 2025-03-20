@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e7a78d_2a71698d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:38:37Z",
+      "side": 1,
+      "message": "Fine for TP parts, will leave to steve for UI.",
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5304d8_8ffc38a2",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa194dc_2bde8300",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:38:37Z",
+      "side": 1,
+      "message": "@stevegolton@google.com for thoughts. Do we want to have some table in TP we read this from?",
+      "parentUuid": "db5304d8_8ffc38a2",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
