@@ -607,8 +607,14 @@ function getHeapGraphNodeOptionalActions(
       execute: async (kv: ReadonlyMap<string, string>) => {
         const value = kv.get('path_hash_stable');
         if (value !== undefined) {
+          const pathHashTableName = await createFilteredPathHashTable(
+            trace,
+            isDominator,
+            value,
+          );
+
           const viewName = `_heap_graph${tableModifier(isDominator)}object_references`;
-          const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${value}`;
+          const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${pathHashTableName}`;
           const macroExpr = `_heap_graph_object_references_agg!(${macroArgs})`;
           const statement = `CREATE OR REPLACE PERFETTO VIEW ${viewName} AS SELECT * FROM ${macroExpr};`;
 
@@ -631,8 +637,14 @@ function getHeapGraphNodeOptionalActions(
           execute: async (kv: ReadonlyMap<string, string>) => {
             const value = kv.get('path_hash_stable');
             if (value !== undefined) {
+              const pathHashTableName = await createFilteredPathHashTable(
+                trace,
+                isDominator,
+                value,
+              );
+
               const viewName = `_heap_graph${tableModifier(isDominator)}incoming_references`;
-              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${value}`;
+              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${pathHashTableName}`;
               const macroExpr = `_heap_graph_incoming_references_agg!(${macroArgs})`;
               const statement = `CREATE OR REPLACE PERFETTO VIEW ${viewName} AS SELECT * FROM ${macroExpr};`;
 
@@ -649,8 +661,14 @@ function getHeapGraphNodeOptionalActions(
           execute: async (kv: ReadonlyMap<string, string>) => {
             const value = kv.get('path_hash_stable');
             if (value !== undefined) {
+              const pathHashTableName = await createFilteredPathHashTable(
+                trace,
+                isDominator,
+                value,
+              );
+
               const viewName = `_heap_graph${tableModifier(isDominator)}outgoing_references`;
-              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${value}`;
+              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${pathHashTableName}`;
               const macroExpr = `_heap_graph_outgoing_references_agg!(${macroArgs})`;
               const statement = `CREATE OR REPLACE PERFETTO VIEW ${viewName} AS SELECT * FROM ${macroExpr};`;
 
@@ -675,8 +693,14 @@ function getHeapGraphNodeOptionalActions(
           execute: async (kv: ReadonlyMap<string, string>) => {
             const value = kv.get('path_hash_stable');
             if (value !== undefined) {
+              const pathHashTableName = await createFilteredPathHashTable(
+                trace,
+                isDominator,
+                value,
+              );
+
               const viewName = `_heap_graph${tableModifier(isDominator)}retained_object_counts`;
-              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${value}`;
+              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${pathHashTableName}`;
               const macroExpr = `_heap_graph_retained_object_count_agg!(${macroArgs})`;
               const statement = `CREATE OR REPLACE PERFETTO VIEW ${viewName} AS SELECT * FROM ${macroExpr};`;
 
@@ -693,8 +717,14 @@ function getHeapGraphNodeOptionalActions(
           execute: async (kv: ReadonlyMap<string, string>) => {
             const value = kv.get('path_hash_stable');
             if (value !== undefined) {
+              const pathHashTableName = await createFilteredPathHashTable(
+                trace,
+                isDominator,
+                value,
+              );
+
               const viewName = `_heap_graph${tableModifier(isDominator)}retaining_object_counts`;
-              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${value}`;
+              const macroArgs = `_heap_graph${tableModifier(isDominator)}path_hashes, ${pathHashTableName}`;
               const macroExpr = `_heap_graph_retaining_object_count_agg!(${macroArgs})`;
               const statement = `CREATE OR REPLACE PERFETTO VIEW ${viewName} AS SELECT * FROM ${macroExpr};`;
 
@@ -736,4 +766,36 @@ function getHeapGraphRootOptionalActions(
 
 function tableModifier(isDominator: boolean): string {
   return isDominator ? '_dominator_' : '_';
+}
+
+function pathHashesToTableStatement(
+  tableName: string,
+  commaSeparatedValues: string,
+): string {
+  // Split the string by commas and trim whitespace
+  const individualValues = commaSeparatedValues.split(',').map((v) => v.trim());
+
+  // Wrap each value with parentheses
+  const wrappedValues = individualValues.map((value) => `(${value})`);
+
+  // Join with commas and create the complete WITH clause
+  const valuesClause = `values${wrappedValues.join(', ')}`;
+  return `CREATE OR REPLACE PERFETTO TABLE ${tableName} AS
+          WITH temp_table(path_hash) AS (${valuesClause})
+          SELECT * FROM temp_table
+         `;
+}
+
+async function createFilteredPathHashTable(
+  trace: Trace,
+  isDominator: boolean,
+  commaSeparatedValues: string,
+) {
+  const pathHashTableName = `_heap_graph${tableModifier(isDominator)}filtered_path_hashes`;
+  const pathHashTableStatement = pathHashesToTableStatement(
+    pathHashTableName,
+    commaSeparatedValues,
+  );
+  trace.engine.query(pathHashTableStatement);
+  return pathHashTableName;
 }
