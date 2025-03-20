@@ -16,6 +16,23 @@
       "message": "Hmmmmm seems like the CI is still not happy :/",
       "revId": "51a13da6da7e13826e55d2f4d3c4d88a60ab057d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18f8e63_e8e86c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-20T23:59:04Z",
+      "side": 1,
+      "message": "This has broken ci.perfetto.dev\n\n\nCan we revert plz?",
+      "revId": "51a13da6da7e13826e55d2f4d3c4d88a60ab057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
