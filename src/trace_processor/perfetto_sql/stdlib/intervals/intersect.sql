@@ -113,3 +113,86 @@ RETURNS TableOrSubquery AS
     ()
   )
 );
+
+
+-- Given a list of intervals (ts, dur), this macro generates a list of interval
+-- end points as well as the intervals that intersect with those points.
+--
+-- e.g. input (10, 20), (20, 25)
+--
+--         10      30
+--        A |-------|
+--             B|----------|
+--             20         45
+--
+-- would generate the output
+--
+--  ts, id
+--  10, A
+--  20, A
+--  20, B
+--  30, A
+--  30, B
+--  45, B
+--
+-- Runtime is O(n log n + m), where n is the number of intervals and m
+-- is the size of the output.
+CREATE OR REPLACE PERFETTO MACRO intersect_list(
+  intervals TableOrSubquery)
+RETURNS TableOrSubquery
+AS
+(
+  WITH RECURSIVE
+    _end_points AS (
+      SELECT
+        ts,
+        id,
+        TRUE AS is_start
+      FROM $intervals
+      UNION
+      SELECT
+        ts + dur,
+        id,
+        FALSE AS is_start
+      FROM $intervals
+    ),
+    _ordered_end_points AS (
+      SELECT
+        *,
+        ROW_NUMBER() OVER (ORDER BY ts) AS seq_num
+      FROM _end_points
+      ORDER BY ts
+    ),
+    -- Algorithm: Consider endpoints from left to right (increasing seq_num).
+    -- As we scan, we keep a set of open intervals:
+    --    + if a new interval opens at ts, add it to the set
+    --    + if a current interval closes at ts, remove it from the set
+    -- At each timestamp (start or end), we record this set of open intervals
+    scan(seq_num, ts, id) AS (
+      -- Base case: we open intervals
+      SELECT
+        seq_num,
+        ts,
+        id
+      FROM _ordered_end_points
+      WHERE is_start
+      UNION
+      -- Recursive: look at intervals from previous sequence number
+      -- and keep all that remain open
+      SELECT
+        cur.seq_num,
+        cur.ts,
+        prev.id
+      FROM
+        _ordered_end_points cur
+      JOIN
+        scan prev ON (cur.seq_num = prev.seq_num + 1)
+      WHERE
+        prev.id <> cur.id
+      -- this order by makes the join more efficient
+      ORDER BY seq_num ASC
+    )
+  SELECT ts, id FROM scan
+  UNION
+  SELECT ts, id FROM _ordered_end_points WHERE NOT is_start
+ );
