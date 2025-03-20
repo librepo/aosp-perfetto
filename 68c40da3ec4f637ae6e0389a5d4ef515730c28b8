@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bd57d0_fb537b8d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:43:17Z",
+      "side": 1,
+      "message": "interval_self_intersect.",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea1c8e4a_1161056c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "CREATE OR REPLACE PERFETTO MACRO interval_self_intersect(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417cd20e_6da36b22",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:43:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also have the group_id as I indicated in the bug?",
+      "range": {
+        "startLine": 197,
+        "startChar": 13,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f409f4ac_503d587a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "--  ts, id, group_id\n--  10, A, 0\n--  20, A, 0\n--  20, B, 1\n--  30, A, 0\n--  30, B, 1\n--  45, B, 1\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "  intervals TableOrSubquery,\n  group_id Expr)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "        $group_id AS group_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "        $group_id AS group_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "        id,\n        group_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "        prev.id,\n        prev.group_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  SELECT ts, id, group_id FROM scan\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "  SELECT ts, id, group_id FROM _ordered_end_points WHERE NOT is_start\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31f158c_7aedf0c4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:43:17Z",
+      "side": 1,
+      "message": "I think you need dur here, I don\u0027t think it\u0027s too useful without it.",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "68c40da3ec4f637ae6e0389a5d4ef515730c28b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
