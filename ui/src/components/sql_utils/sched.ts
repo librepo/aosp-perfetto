@@ -135,7 +135,7 @@ export async function getSchedWakeupInfo(
 ): Promise<SchedWakeupInfo | undefined> {
   const prevRunnable = await getThreadStateFromConstraints(engine, {
     filters: [
-      'state = "R"',
+      '(state = "R" or state = "W")',
       `ts + dur = ${sched.ts}`,
       `utid = ${sched.thread.utid}`,
       `(irq_context is null or irq_context = 0)`,
