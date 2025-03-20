@@ -12,36 +12,54 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# docker:stable is an Alpine-based distro.
-FROM docker:stable
+FROM debian:bookworm
 
-RUN apk update && apk add python3 py-pip sudo tini
-RUN pip3 install oauth2client httplib2 google-auth google-cloud requests;
+RUN set -ex; \
+    export DEBIAN_FRONTEND=noninteractive; \
+    apt-get update; \
+    apt-get -y install ca-certificates curl gnupg lsb-release sudo tini \
+            python3 python3-jwt python3-requests python3-oauth2client \
+            python3-httplib2 python3-google-auth python3-google-auth-oauthlib \
+            python3-googleapi
 
+# Install docker
+RUN curl -fsSL https://download.docker.com/linux/debian/gpg | \
+    gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg; \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \
+    https://download.docker.com/linux/debian $(lsb_release -cs) stable" | \
+    tee /etc/apt/sources.list.d/docker.list > /dev/null; \
+    apt-get update && apt-get install -y docker-ce docker-ce-cli containerd.io
+
+
+# Install gcloud
+RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
+    gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg; \
+    echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" \
+    | tee -a /etc/apt/sources.list.d/google-cloud-sdk.list; \
+    apt-get update && apt-get install -y google-cloud-cli
 
 # Unfortunately Docker doesn't allow to copy a file from ../. So we copy instead
 # the config files into tmp/ from the Makefile that runs docker build.
-COPY tmp/config.py /home/perfetto/config.py
-COPY tmp/common_utils.py /home/perfetto/common_utils.py
-COPY artifacts_uploader.py /home/perfetto/
-COPY perf_metrics_uploader.py /home/perfetto/
-COPY run_job.py /home/perfetto/
-COPY worker.py /home/perfetto/
+COPY tmp/config.py /home/worker/config.py
+COPY tmp/common_utils.py /home/worker/common_utils.py
+COPY artifacts_uploader.py /home/worker/
+COPY worker.py /home/worker/
+COPY get_github_token.py /home/worker/
 
 # Allow the worker to spawn new docker containers (for the jobs' sandboxes).
-# This makes the worker container highly priviledged (effectiveely can run  any
+# This makes the worker container highly priviledged (effectiveely can run any
 # commands on the GCE vm). The worker container is trusted and must never run
-# code from a tryjob (which instead is run into the sandbox containers).
+# code from a GitHub action (which instead is run into the sandbox containers).
 RUN set -e; \
     echo 'root ALL=(ALL) ALL' /etc/sudoers; \
-    echo 'perfetto ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers; \
-    addgroup -S --gid 1337 perfetto; \
-    adduser -S --uid 1337 -h /home/perfetto perfetto perfetto; \
-    chown perfetto.perfetto -R /home/perfetto; \
-    chmod -R 755 /home/perfetto;
+    echo 'worker ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers; \
+    groupadd -g 1091 worker; \
+    useradd -d /home/worker -u 1091 -g worker worker; \
+    chown worker:worker -R /home/worker; \
+    chmod -R 755 /home/worker;
 
-USER perfetto:perfetto
-WORKDIR /home/perfetto
+USER worker:worker
+WORKDIR /home/worker
 
 ENTRYPOINT [ "tini", "--" ]
-CMD [ "python3", "/home/perfetto/worker.py" ]
+CMD [ "python3", "/home/worker/worker.py" ]

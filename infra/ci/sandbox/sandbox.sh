@@ -13,11 +13,28 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Performs initialization that requires root, then runs the test as non-root.
+# Performs initialization that requires root, then runs the GitHub action runner
+# as non-root.
 
-set -eux
+set -eu
 chmod 777 /ci/cache /ci/artifacts
 chown perfetto.perfetto /ci/ramdisk
 cd /ci/ramdisk
 ls -A1 | xargs rm -rf
-exec sudo -u perfetto -g perfetto -EH bash /ci/testrunner.sh
+
+cat << EOF > /ci/run.sh
+cd /opt/github-action-runner
+
+# Configure the runner (replace with org or repo URL as required)
+./config.sh --unattended --ephemeral --replace \
+            --url "https://github.com/$GITHUB_REPO" \
+            --token "$GITHUB_TOKEN"
+
+# Run the GitHub Action Runner
+GITHUB_TOKEN="" ./run.sh
+
+EOF
+
+chmod 755 /ci/run.sh
+
+exec sudo -u perfetto -g perfetto -EH /ci/run.sh
