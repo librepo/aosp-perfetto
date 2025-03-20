@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072ddfba_d3c3b265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-20T19:05:05Z",
+      "side": 1,
+      "message": "I think to do better I would need the equivalent of a set (log n add or remove). It would be asymptotically the same (linear in output size), but much better in practice.\n\nI tested and this could do\n+ 100,000 intervals with 10 intersections per end-point or\n+ 1,000,000 intervals with 2 intersections per end-point\nin about 10 seconds in browser on my cloudtop.",
+      "revId": "d2880400a675f3bed9dbe07f7f154cdb8d66919c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
