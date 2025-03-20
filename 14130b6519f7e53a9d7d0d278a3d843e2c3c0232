@@ -90,6 +90,30 @@
       ],
       "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9012ee1f_9f44e9e6",
+        "filename": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T22:53:09Z",
+      "side": 1,
+      "message": "I would prefer to make all the group members have the same id. We can have an extra column of the \"id that closes the interval\" if that is important (I\u0027m not sure it is but I could be persuaded with an example).",
+      "parentUuid": "34d1a278_ab88336a",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
