@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cd8886_41b105bd",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1014369
+      },
+      "writtenOn": "2025-03-20T09:37:15Z",
+      "side": 1,
+      "message": "This was missed in the CL referenced in the commit message.",
+      "range": {
+        "startLine": 641,
+        "startChar": 10,
+        "endLine": 645,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14e28978_342c9623",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc",
+              "range": {
+                "startLine": 640,
+                "startChar": 0,
+                "endLine": 646,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9622e32fdfcdcd509dcf117b862e61623e5b9102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
