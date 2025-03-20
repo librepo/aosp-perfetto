@@ -16,6 +16,80 @@
       "message": "PTAL, thanks!",
       "revId": "dfdd928769077058e8aae1fd36fa4f758f473961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c107383_1bc88580",
+        "filename": "ui/src/components/query_table/queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-20T11:58:34Z",
+      "side": 1,
+      "message": "I know it is an old implementation, but why not list of lists, with a list of strings for columns additionally, rather than dicts? This implementation is very memory heavy",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43919b89_81eb0785",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/components/query_table/queries.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": " * where each row contains a list of values.\n"
+            },
+            {
+              "path": "ui/src/components/query_table/queries.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "      const row: Row \u003d columns.map((colName) \u003d\u003e iter.get(colName) \u003d\u003d\u003d null ? \u0027NULL\u0027 : iter.get(colName));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfdd928769077058e8aae1fd36fa4f758f473961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5845f3_2cadcbc1",
+        "filename": "ui/src/components/query_table/queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-20T11:58:34Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "dfdd928769077058e8aae1fd36fa4f758f473961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8eba87d_5f2e56c3",
+        "filename": "ui/src/components/query_table/queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-20T11:58:34Z",
+      "side": 0,
+      "message": "We don\u0027t want this anymore? There is a difference between NULLs and \u0027NULL\u0027s and I assumed we can do a lot with not losing this information in the future. Plus sometimes people are converting NULLs to \u0027NULLs\u0027 in SQL and we will lose this knowledge. Plus, strings behave differently then NULLs in sqlite so if someone made a mess with \u0027NULL\u0027 strings, they might get very confused",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "2d5d152b83e07cb3e8bb865527a8e4bea4e93b50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
