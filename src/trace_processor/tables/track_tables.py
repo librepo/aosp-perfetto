@@ -34,6 +34,7 @@ TRACK_TABLE = Table(
     sql_name="__intrinsic_track",
     columns=[
         C("name", CppString()),
+        C("description", CppOptional(CppString())),
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),

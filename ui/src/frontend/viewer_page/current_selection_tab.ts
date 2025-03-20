@@ -167,6 +167,7 @@ export class CurrentSelectionTab
               m(
                 Tree,
                 m(TreeNode, {left: 'Name', right: track.title}),
+                m(TreeNode, {left: 'Description', right: track.description}),
                 m(TreeNode, {left: 'URI', right: track.uri}),
                 m(TreeNode, {left: 'Plugin ID', right: track.pluginId}),
                 m(

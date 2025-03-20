@@ -21,6 +21,7 @@ WITH
     SELECT
       t.id,
       t.name,
+      t.description,
       t.parent_id,
       extract_arg(t.source_arg_set_id, 'child_ordering') AS ordering,
       extract_arg(t.source_arg_set_id, 'sibling_order_rank') AS rank
@@ -31,6 +32,7 @@ WITH
 SELECT
   t.id,
   t.name,
+  t.description,
   t.parent_id,
   p.ordering AS parent_ordering,
   coalesce(t.rank, 0) AS rank
@@ -110,6 +112,7 @@ SELECT
   track.parent_id,
   track.type GLOB '*counter*' AS is_counter,
   track.name,
+  track.description,
   min(counter_track.unit) AS unit,
   min(extract_arg(track.source_arg_set_id, 'builtin_counter_type')) AS builtin_counter_type,
   max(m.id IS NOT NULL) AS has_data,
@@ -130,6 +133,7 @@ GROUP BY
   coalesce('Tp' || track.parent_id, 'Pr' || upid, 'Th' || utid),
   is_counter,
   track.name,
+  track.description,
   -- Don't merge tracks by name which have children or are counters.
   iif(NOT c.id IS NULL OR is_counter, track.id, NULL)
 ORDER BY
