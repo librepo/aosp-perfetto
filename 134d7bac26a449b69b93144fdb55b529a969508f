@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02256462_a9adacac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-03-20T20:18:18Z",
+      "side": 1,
+      "message": "I’ve implemented the changes to add descriptions for counters and tracks in the UI, based on the discussion in issue #1048. This should improve readability and help users better interpret trace data, especially when dealing with complex performance analysis.\n\nWould you have a chance to review the changes when you get a moment? I’d appreciate any feedback you have. Thanks!\nhttps://github.com/google/perfetto/issues/1048",
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
