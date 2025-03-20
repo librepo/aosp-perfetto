@@ -16,6 +16,47 @@
       "message": "Galeria",
       "revId": "4ca968d76f566c3dda3084a6f8e34bf18b7bc3f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5e31eb_236fc52a",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-20T19:44:17Z",
+      "side": 1,
+      "message": "You\u0027re missing `buffers`. This is a malformed config atm AFAIK.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8bd6e17_4f20a7c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "persistent_cfg.pbtxt",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "buffers {\n  fill_policy: RING_BUFFER\n  size_kb: 2048\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ca968d76f566c3dda3084a6f8e34bf18b7bc3f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
