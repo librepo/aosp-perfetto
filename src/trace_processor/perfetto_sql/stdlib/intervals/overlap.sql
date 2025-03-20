@@ -501,7 +501,7 @@ RETURNS TableOrSubquery AS
       WHERE
         -- start of merged intervals
         prev_value = 0
-        -- end of merged intervals
+        -- end of merged intervals 
         OR value = 0
     ),
     _together AS (
