@@ -113,3 +113,99 @@ RETURNS TableOrSubquery AS
     ()
   )
 );
+
+-- Given a list of intervals (ts, dur), this macro generates a list of interval
+-- end points as well as the intervals that intersect with those points.
+--
+-- e.g. input (10, 20), (20, 25)
+--
+--         10      30
+--        A |-------|
+--             B|----------|
+--             20         45
+--
+-- would generate the output
+--
+--  ts, dur, group_id, id
+--  10, 10,  1,        A
+--  20, 10,  2,        A
+--  20, 10,  2,        B
+--  30, 0,   3,        A
+--  30, 15,  3,        B
+--  45, 0,   4,        B
+--
+-- Runtime is O(n log n + m), where n is the number of intervals and m
+-- is the size of the output.
+CREATE OR REPLACE PERFETTO MACRO interval_self_intersect(
+  intervals TableOrSubquery)
+RETURNS TableOrSubquery
+AS
+(
+  WITH RECURSIVE
+    _end_points AS (
+      SELECT
+        ts,
+        id,
+        TRUE AS is_start
+      FROM $intervals
+      UNION
+      SELECT
+        ts + dur,
+        id,
+        FALSE AS is_start
+      FROM $intervals
+    ),
+    _ordered_end_points AS (
+      SELECT
+        *,
+        LEAD(ts, 1, NULL) OVER (ORDER BY ts) AS next_ts
+      FROM _end_points
+      ORDER BY ts
+    ),
+    _group_ids AS (
+       SELECT
+         ts,
+         ROW_NUMBER() OVER (ORDER BY ts) AS group_id
+       FROM _ordered_end_points
+       GROUP BY ts
+    ),
+    _ordered_end_points_w_group_id AS (
+      SELECT *
+      FROM _ordered_end_points
+      JOIN _group_ids USING (ts)
+    ),
+    -- Algorithm: Consider endpoints from left to right (increasing group_id).
+    -- As we scan, we keep a set of open intervals:
+    --    + if a new interval opens at ts, add it to the set
+    --    + if a current interval closes at ts, remove it from the set
+    -- At each timestamp (start or end), we record this set of open intervals
+    scan(group_id, ts, dur, id) AS (
+      -- Base case: we open intervals
+      SELECT
+        group_id,
+        ts,
+        IFNULL(next_ts - ts, 0) AS dur,
+        id
+      FROM _ordered_end_points_w_group_id
+      WHERE is_start = 1
+      UNION
+      -- Recursive: look at intervals from previous sequence number
+      -- and keep all that remain open
+      SELECT
+        cur.group_id,
+        cur.ts,
+        IFNULL(next_ts - cur.ts, 0) AS dur,
+        prev.id
+      FROM
+        _ordered_end_points_w_group_id cur
+      JOIN
+        scan prev ON (cur.group_id = prev.group_id + 1)
+      WHERE
+        prev.id <> cur.id
+      -- this order by makes the join more efficient
+      ORDER BY group_id ASC
+  )
+  SELECT ts, dur, group_id, id FROM scan
+  UNION
+  SELECT ts, 0 AS dur, group_id, id FROM _ordered_end_points_w_group_id WHERE is_start = 0
+ );
