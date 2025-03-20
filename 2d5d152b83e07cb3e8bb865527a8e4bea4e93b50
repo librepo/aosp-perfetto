@@ -22,6 +22,30 @@
       },
       "revId": "2d5d152b83e07cb3e8bb865527a8e4bea4e93b50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19804ab_48d5743b",
+        "filename": "ui/src/components/query_table/queries.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-20T12:13:52Z",
+      "side": 0,
+      "message": "This is literally the reason why I want folks to avoid using this function - hence why I\u0027m doing the rename.\n\nThis function was originally designed to process a query into the correct data format for the QueryResultsTable, but it has since been abused because it\u0027s called `runQuery()` so folks just picked it up and started using it to get query data, but kept getting tripped up by it\u0027s subtleties.\n\nMost of the time you want to use engine.query(), which is what the vast majory of users currently use.\n\nI\u0027ve put some work in recently to remove really inappropriate uses of `runQuery()`.\n\nBesides, no one was using this `convertNullsToString` option any more - hence why I removed it.",
+      "parentUuid": "c8eba87d_5f2e56c3",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "2d5d152b83e07cb3e8bb865527a8e4bea4e93b50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
