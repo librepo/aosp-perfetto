@@ -100,6 +100,7 @@ constexpr auto kCounterBlueprint = tracks::CounterBlueprint(
 FuchsiaTraceParser::FuchsiaTraceParser(TraceProcessorContext* context)
     : context_(context),
       weight_id_(context->storage->InternString("weight")),
+      waker_id_(context->storage->InternString("waker")),
       incoming_weight_id_(context->storage->InternString("incoming_weight")),
       outgoing_weight_id_(context->storage->InternString("outgoing_weight")),
       running_string_id_(context->storage->InternString("Running")),
@@ -676,6 +677,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
           }
 
           int32_t waking_weight = 0;
+          Thread* waker_thread = nullptr;
 
           for (const auto& arg : *maybe_args) {
             if (arg.name == weight_id_) {
@@ -686,12 +688,26 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
                 return;
               }
               waking_weight = arg.value.Int32();
+            } else if (arg.name == waker_id_) {
+              if (arg.value.Type() !=
+                  fuchsia_trace_utils::ArgValue::ArgType::kKoid) {
+                context_->storage->IncrementStats(
+                    stats::fuchsia_invalid_event_arg_type);
+                return;
+              }
+              waker_thread = &GetThread(arg.value.Koid());
+            } else if (arg.name == StringPool::Id::Null()) {
+              context_->storage->IncrementStats(
+                  stats::fuchsia_invalid_event_arg_name);
+            } else {
+              context_->storage->IncrementStats(
+                  stats::fuchsia_unknown_event_arg);
             }
           }
 
           const bool waking_is_idle = waking_weight == kIdleWeight;
           if (!waking_is_idle) {
-            Wake(&waking_thread, ts, cpu);
+            Wake(&waking_thread, ts, cpu, waker_thread);
           }
           break;
         }
@@ -798,7 +814,10 @@ void FuchsiaTraceParser::SwitchTo(Thread* thread,
   thread->last_state_row = state_row_number;
 }
 
-void FuchsiaTraceParser::Wake(Thread* thread, int64_t ts, uint32_t cpu) {
+void FuchsiaTraceParser::Wake(Thread* thread,
+                              int64_t ts,
+                              uint32_t cpu,
+                              Thread* waker) {
   TraceStorage* storage = context_->storage.get();
   ProcessTracker* procs = context_->process_tracker.get();
 
@@ -823,6 +842,19 @@ void FuchsiaTraceParser::Wake(Thread* thread, int64_t ts, uint32_t cpu) {
   state_row.dur = -1;
   state_row.state = waking_string_id_;
   state_row.utid = utid;
+  if (waker) {
+    state_row.waker_utid =
+        procs->UpdateThread(static_cast<uint32_t>(waker->info.tid),
+                            static_cast<uint32_t>(waker->info.pid));
+
+    if (waker->last_state_row.has_value()) {
+      auto waker_row = waker->last_state_row->ToRowReference(
+          storage->mutable_thread_state_table());
+      if (waker_row.state() == running_string_id_) {
+        state_row.waker_id = std::make_optional(waker_row.id());
+      }
+    }
+  }
   auto state_row_number =
       storage->mutable_thread_state_table()->Insert(state_row).row_number;
   thread->last_state_row = state_row_number;
