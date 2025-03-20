@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+-- sqlformat file off
+
 INCLUDE PERFETTO MODULE intervals.intersect;
 
 -- Compute the distribution of the overlap of the given intervals over time.
