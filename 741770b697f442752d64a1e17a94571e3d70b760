@@ -81,6 +81,30 @@
       },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a063faa3_9658abc2",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-21T13:41:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the problem enough to know whether this makes sense or not. From the UI point of view this seems fine.\n\n@lalitm@google.com what would the extra table look like?",
+      "parentUuid": "afa194dc_2bde8300",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
