@@ -57,6 +57,30 @@
       ],
       "revId": "4ca968d76f566c3dda3084a6f8e34bf18b7bc3f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df99023_55a6c9e5",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2025-03-21T09:25:13Z",
+      "side": 1,
+      "message": "Doh! Nice catch. I thought I tried it out but must have been something else. Now it works.",
+      "parentUuid": "aa5e31eb_236fc52a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "4ca968d76f566c3dda3084a6f8e34bf18b7bc3f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
