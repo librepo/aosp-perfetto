@@ -107,6 +107,87 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad914432_744f026f",
+        "filename": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-21T13:44:42Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother with all of this - just set the description to undefined if it\u0027s missing in the table.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8296557_de1828cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "          description: description ?? undefined,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "          description: description ?? undefined,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "        description: description ?? undefined,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d7ef8b2_a0d0c147",
         "filename": "ui/src/public/track.ts",
         "patchSetId": 2
@@ -142,6 +223,29 @@
           ]
         }
       ],
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cb83bc_e765fa41",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-21T13:44:42Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to duplicate the desrctiption field here - it\u0027s already in the `Track` interface, which should be enough.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 24
+      },
       "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
