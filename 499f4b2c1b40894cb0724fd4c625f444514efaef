@@ -108,6 +108,30 @@
       },
       "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54af0ab5_76aefc5b",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-21T13:51:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2910a024_1f5eafd9",
+      "range": {
+        "startLine": 794,
+        "startChar": 91,
+        "endLine": 799,
+        "endChar": 45
+      },
+      "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
