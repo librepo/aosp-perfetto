@@ -39,6 +39,30 @@
       },
       "revId": "658eb4a43e654176655754186ca9296c1309a7c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a99833_844aafef",
+        "filename": "ui/src/plugins/dev.perfetto.Thread/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-21T13:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f33185_3d6f170c",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "658eb4a43e654176655754186ca9296c1309a7c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
