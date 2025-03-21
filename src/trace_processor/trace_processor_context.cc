@@ -56,7 +56,7 @@ TraceProcessorContext::TraceProcessorContext(const InitArgs& args)
   machine_tracker = std::make_unique<MachineTracker>(this, args.raw_machine_id);
   if (!machine_id()) {
     multi_machine_trace_manager =
-        std::make_unique<MultiMachineTraceManager>(this);
+        std::make_shared<MultiMachineTraceManager>(this);
   }
   track_tracker = std::make_unique<TrackTracker>(this);
   track_compressor = std::make_unique<TrackCompressor>(this);

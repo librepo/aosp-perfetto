@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/flat_hash_map.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -62,6 +63,20 @@ class MultiMachineTraceManager {
 
   explicit MultiMachineTraceManager(TraceProcessorContext* default_context);
   ~MultiMachineTraceManager();
+
+  // In rare cases, we need to reference the default context when parsing remote
+  // machine traces. Example: dropping ftrace data before tracing started. The
+  // metadata is in host CLOCK_BOOTTIME. A remote machine ftrace parser needs to
+  // convert to trace time in the host clock tracker.
+  TraceProcessorContext* default_context() const { return default_context_; }
+
+  // Need to destroy non-default TraceProcessorContext instances explicitly
+  // since TraceProcessorContext holds share_ptr to this class. Destroying the
+  // default context isn't enough for freeing up resource and trigger flushes
+  // to the storage.
+  void DestroyContexts();
+
+  void SetTraceTimeClock(ClockTracker::ClockId clock_id);
 
   // Get or create an instance of ProtoTraceReader for parsing the trace packets
   // with the RawMachineId from the trace packet.

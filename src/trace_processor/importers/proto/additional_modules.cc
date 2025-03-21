@@ -68,7 +68,7 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new EtwModuleImpl(context));
   context->etw_module = static_cast<EtwModule*>(context->modules.back().get());
 
-  if (context->multi_machine_trace_manager) {
+  if (!context->machine_id() && context->multi_machine_trace_manager) {
     context->multi_machine_trace_manager->EnableAdditionalModules(
         RegisterAdditionalModules);
   }

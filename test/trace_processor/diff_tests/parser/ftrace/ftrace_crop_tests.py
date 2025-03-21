@@ -177,3 +177,214 @@ class FtraceCrop(TestSuite):
         6,1100,100,42,"two:6"
         6,1200,-1,43,"three:6"
         """))
+
+  # Test ftrace events crops when primary trace clock is CLOCK_MONOTONIC.
+  # tracing_started_ns (in CLOCK_BOOTTIME) needs to be converted to crop
+  # correctly.
+  def test_crop_monotonic_primary_trace_clock(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        # Primary trace clock is MONOTONIC and MONOTONIC is 4000 ns behind
+        # BOOTTIME.
+        packet {
+          clock_snapshot {
+            primary_trace_clock: BUILTIN_CLOCK_MONOTONIC
+            clocks {
+              clock_id: 6
+              timestamp: 5000
+            }
+            clocks {
+              clock_id: 3
+              timestamp: 1000
+            }
+          }
+        }
+        # Tracing is started at BOOTTIME = 6000.
+        packet {
+          timestamp: 6000
+          trusted_packet_sequence_id: 1
+          service_event {
+            tracing_started: true
+          }
+        }
+        # Ftrace uses BOOTTIME, but will be converted to MONOTONIC with delta ==
+        # -4000.
+        packet {
+          ftrace_events {
+            cpu: 1
+            previous_bundle_end_timestamp: 0
+            event {
+              timestamp: 7000
+              pid: 0
+              sched_wakeup {
+                comm: "StackSamplingPr"
+                pid: 58040
+                prio: 120
+                target_cpu: 1
+              }
+            }
+            event {
+              timestamp: 8000
+              pid: 0
+              cpu_idle {
+                state: 0
+                cpu_id: 1
+              }
+            }
+            event {
+              timestamp: 9000
+              pid: 0
+              sched_wakeup {
+                comm: "StackSamplingPr"
+                pid: 58040
+                prio: 120
+                target_cpu: 1
+              }
+            }
+          }
+        }
+        """),
+        query="""
+        select ts, name, ucpu
+        from ftrace_event
+        """,
+        # Timestamp of the events will be 3000, 4000, 5000 and should not be
+        # cropped by tracing_started time (BOOTTIME: 6000, MONOTONIC: 2000).
+        out=Csv("""
+        "ts","name","ucpu"
+        3000,"sched_wakeup",1
+        4000,"cpu_idle",1
+        5000,"sched_wakeup",1
+        """))
+
+  # Test ftrace events crops when primary trace clock is CLOCK_MONOTONIC.
+  # Clock conversion needs to happen on the host clock domain.
+  def test_crop_monotonic_primary_trace_clock_machine_id(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          # Calculated clock offsets: BOOTTIME: 0, MONOTONIC: -500 (remote
+          # MONOTONIC is 500 smaller).
+          machine_id: 1001
+          remote_clock_sync {
+            synced_clocks {
+              client_clocks {
+                clocks {
+                  clock_id: 6
+                  timestamp: 5000
+                }
+                clocks {
+                  clock_id: 3
+                  timestamp: 1500
+                }
+              }
+              host_clocks {
+                clocks {
+                  clock_id: 6
+                  timestamp: 5100
+                }
+                clocks {
+                  clock_id: 3
+                  timestamp: 1100
+                }
+              }
+            }
+            synced_clocks {
+              client_clocks {
+                clocks {
+                  clock_id: 6
+                  timestamp: 5200
+                }
+                clocks {
+                  clock_id: 3
+                  timestamp: 1700
+                }
+              }
+              host_clocks {
+                clocks {
+                  clock_id: 6
+                  timestamp: 5300
+                }
+                clocks {
+                  clock_id: 3
+                  timestamp: 1300
+                }
+              }
+            }
+          }
+        }
+        # Primary trace clock is MONOTONIC and MONOTONIC is 4000 ns behind
+        # BOOTTIME.
+        packet {
+          clock_snapshot {
+            primary_trace_clock: BUILTIN_CLOCK_MONOTONIC
+            clocks {
+              clock_id: 6
+              timestamp: 5000
+            }
+            clocks {
+              clock_id: 3
+              timestamp: 1000
+            }
+          }
+        }
+        # Tracing is started at BOOTTIME = 6000, MONOTONIC = 2000.
+        packet {
+          timestamp: 6000
+          trusted_packet_sequence_id: 1
+          service_event {
+            tracing_started: true
+          }
+        }
+        # Ftrace uses BOOTTIME, but will be converted to MONOTONIC with delta ==
+        # -3500 (on the client) and then delta == -500 to the host.
+        packet {
+          ftrace_events {
+            cpu: 1
+            previous_bundle_end_timestamp: 0
+            event {
+              # Remote BOOTIME 7000 will be converted to remote MONOTONIC
+              # (-3500) and then to host MONOTONIC (-500).
+              timestamp: 7000
+              pid: 0
+              sched_wakeup {
+                comm: "StackSamplingPr"
+                pid: 58040
+                prio: 120
+                target_cpu: 1
+              }
+            }
+            event {
+              timestamp: 8000
+              pid: 0
+              cpu_idle {
+                state: 0
+                cpu_id: 1
+              }
+            }
+            event {
+              timestamp: 9000
+              pid: 0
+              sched_wakeup {
+                comm: "StackSamplingPr"
+                pid: 58040
+                prio: 120
+                target_cpu: 1
+              }
+            }
+          }
+          machine_id: 1001
+        }
+        """),
+        query="""
+        select ts, name, ucpu
+        from ftrace_event
+        """,
+        # Timestamp of the events will be 3000, 4000, 5000 and should not be
+        # cropped by tracing_started time (BOOTTIME: 6000, MONOTONIC: 2000).
+        out=Csv("""
+        "ts","name","ucpu"
+        3000,"sched_wakeup",4097
+        4000,"cpu_idle",4097
+        5000,"sched_wakeup",4097
+        """))

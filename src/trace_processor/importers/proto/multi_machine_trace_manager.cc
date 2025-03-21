@@ -58,6 +58,8 @@ std::unique_ptr<TraceProcessorContext> MultiMachineTraceManager::CreateContext(
   new_context->process_tracker->SetPidZeroIsUpidZeroIdleProcess();
   new_context->proto_trace_parser.reset(
       new ProtoTraceParserImpl(new_context.get()));
+  new_context->multi_machine_trace_manager =
+      default_context_->multi_machine_trace_manager;
 
   return new_context;
 }
@@ -65,6 +67,19 @@ std::unique_ptr<TraceProcessorContext> MultiMachineTraceManager::CreateContext(
 void MultiMachineTraceManager::EnableAdditionalModules(
     ProtoImporterModuleFactory factory) {
   additional_modules_factory_ = factory;
+}
+
+void MultiMachineTraceManager::DestroyContexts() {
+  remote_machine_contexts_.Clear();
+}
+
+void MultiMachineTraceManager::SetTraceTimeClock(
+    ClockTracker::ClockId clock_id) {
+  for (auto it = remote_machine_contexts_.GetIterator(); it; ++it) {
+    auto* context = it.value().context.get();
+    PERFETTO_DCHECK(context && context->clock_tracker);
+    context->clock_tracker->SetTraceTimeClock(clock_id);
+  }
 }
 
 ProtoTraceReader* MultiMachineTraceManager::GetOrCreateReader(

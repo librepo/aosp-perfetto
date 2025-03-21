@@ -29,6 +29,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
@@ -44,6 +45,7 @@
 #include "src/trace_processor/importers/ftrace/rss_stat_tracker.h"
 #include "src/trace_processor/importers/ftrace/thermal_tracker.h"
 #include "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h"
+#include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -322,6 +324,9 @@ class FtraceParser {
                        uint32_t cpu,
                        protozero::ConstBytes blob);
   void ParseCpuhpExit(int64_t ts, protozero::ConstBytes blob);
+
+  base::StatusOr<int64_t> ConvertMetadataTsToTraceTime(
+      metadata::KeyId event_key);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;

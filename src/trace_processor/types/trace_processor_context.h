@@ -209,7 +209,7 @@ class TraceProcessorContext {
   std::optional<MachineId> machine_id() const;
 
   // Manages the contexts for reading trace data emitted from remote machines.
-  std::unique_ptr<MultiMachineTraceManager> multi_machine_trace_manager;
+  std::shared_ptr<MultiMachineTraceManager> multi_machine_trace_manager;
 };
 
 }  // namespace perfetto::trace_processor

@@ -408,8 +408,12 @@ base::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
   std::vector<ClockTracker::ClockTimestamp> clock_timestamps;
   protos::pbzero::ClockSnapshot::Decoder evt(blob.data, blob.size);
   if (evt.primary_trace_clock()) {
-    context_->clock_tracker->SetTraceTimeClock(
-        static_cast<ClockTracker::ClockId>(evt.primary_trace_clock()));
+    auto trace_clock_id =
+        static_cast<ClockTracker::ClockId>(evt.primary_trace_clock());
+    context_->clock_tracker->SetTraceTimeClock(trace_clock_id);
+    if (context_->multi_machine_trace_manager) {
+      context_->multi_machine_trace_manager->SetTraceTimeClock(trace_clock_id);
+    }
   }
   for (auto it = evt.clocks(); it; ++it) {
     protos::pbzero::ClockSnapshot::Clock::Decoder clk(*it);

@@ -136,6 +136,7 @@ base::Status TraceProcessorStorageImpl::NotifyEndOfFile() {
 void TraceProcessorStorageImpl::DestroyContext() {
   TraceProcessorContext context;
   context.storage = std::move(context_.storage);
+  context_.multi_machine_trace_manager->DestroyContexts();
 
   // TODO(b/309623584): Decouple from storage and remove from here. This
   // function should only move storage and delete everything else.

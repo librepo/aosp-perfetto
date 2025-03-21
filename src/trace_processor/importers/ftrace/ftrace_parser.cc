@@ -40,6 +40,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
@@ -59,6 +60,7 @@
 #include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
 #include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
 #include "src/trace_processor/importers/i2c/i2c_tracker.h"
+#include "src/trace_processor/importers/proto/multi_machine_trace_manager.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
@@ -71,6 +73,7 @@
 #include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/types/version_number.h"
 
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/trace/ftrace/android_fs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/bcl_exynos.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
@@ -1447,9 +1450,7 @@ void FtraceParser::MaybeOnFirstFtraceEvent() {
               : metadata::tracing_started_ns;
 
       drop_ftrace_data_before_ts_ =
-          context_->metadata_tracker->GetMetadata(event_key)
-              .value_or(SqlValue::Long(0))
-              .AsLong();
+          ConvertMetadataTsToTraceTime(event_key).value();
       break;
     }
   }
@@ -1477,10 +1478,8 @@ void FtraceParser::MaybeOnFirstFtraceEvent() {
     }
     case SoftDropFtraceDataBefore::kAllPerCpuBuffersValid: {
       soft_drop_ftrace_data_before_ts_ =
-          context_->metadata_tracker
-              ->GetMetadata(metadata::ftrace_latest_data_start_ns)
-              .value_or(SqlValue::Long(0))
-              .AsLong();
+          ConvertMetadataTsToTraceTime(metadata::ftrace_latest_data_start_ns)
+              .value();
       break;
     }
   }
@@ -4111,5 +4110,21 @@ void FtraceParser::ParseCpuhpExit(int64_t ts, protozero::ConstBytes blob) {
   TrackId track_id = context_->track_tracker->InternTrack(
       kCpuHpBlueprint, tracks::Dimensions(cpuhp_event.cpu()));
   context_->slice_tracker->End(ts, track_id);
+}
+
+base::StatusOr<int64_t> FtraceParser::ConvertMetadataTsToTraceTime(
+    metadata::KeyId event_key) {
+  auto* default_context =
+      context_->multi_machine_trace_manager
+          ? context_->multi_machine_trace_manager->default_context()
+          : context_;
+  // Timestamps in metadata use CLOCK_BOOTTIME. Convert it if necessary.
+  auto metadata_clock_id = perfetto::protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
+  return default_context->clock_tracker
+      ->ToTraceTime(metadata_clock_id,
+                    default_context->metadata_tracker->GetMetadata(event_key)
+                        .value_or(SqlValue::Long(0))
+                        .AsLong())
+      .value();
 }
 }  // namespace perfetto::trace_processor
