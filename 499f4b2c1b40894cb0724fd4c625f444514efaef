@@ -84,6 +84,30 @@
       },
       "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2910a024_1f5eafd9",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-21T13:13:28Z",
+      "side": 1,
+      "message": "We need some better APIs in table builder to take disposables correctly. But fine for now.",
+      "parentUuid": "6166c418_dbf63d02",
+      "range": {
+        "startLine": 794,
+        "startChar": 91,
+        "endLine": 799,
+        "endChar": 45
+      },
+      "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
