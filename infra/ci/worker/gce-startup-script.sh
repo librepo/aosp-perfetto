@@ -27,6 +27,9 @@ SANDBOX_IMG=$(curl --silent --fail -H'Metadata-Flavor:Google' $URL)
 URL="$ATTRS/worker-img"
 WORKER_IMG=$(curl --silent --fail -H'Metadata-Flavor:Google' $URL)
 
+# We largely use tmpfs for checkout + build + cache. Add swap so we can exceed
+# physical ram. It's still faster than operating on a real filesystem because in
+# most cases we make very limited use of swap.
 for SSD in /dev/nvme0n*; do
 mkswap $SSD
 swapon -p -1 $SSD
@@ -84,7 +87,8 @@ docker run -d \
   --env SANDBOX_TMP="$SANDBOX_TMP" \
   --env WORKER_HOST="$(hostname)" \
   --name worker-$i \
-  --hostname worker-$i \
+  --hostname $(hostname)-worker-$i \
+  --privileged \
   --log-driver gcplogs \
   $WORKER_IMG
 done

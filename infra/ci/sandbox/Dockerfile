@@ -30,16 +30,12 @@ RUN set -ex; \
                        openjdk-11-jdk; \
     apt-get -y install libc++-8-dev libc++abi-8-dev clang-8; \
     update-alternatives --install /usr/bin/python python /usr/bin/python3.7 1; \
+    pip3 install protobuf pandas grpcio; \
     gcc-8 --version; \
     g++-8 --version; \
     clang-8 --version; \
     clang++-8 --version; \
-    java --version; \
-    pip3 install protobuf pandas grpcio; \
-    groupadd -g 1337 perfetto; \
-    useradd -d /ci/ramdisk -u 1337 -g perfetto perfetto; \
-    apt-get -y autoremove; \
-    rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*;
+    java --version;
 
 # Chrome/puppeteer deps.
 RUN set -ex; \
@@ -55,16 +51,32 @@ RUN set -ex; \
                xdg-utils fonts-liberation fonts-ipafont-gothic fonts-wqy-zenhei \
                fonts-thai-tlwg fonts-kacst fonts-freefont-ttf
 
-# Cleanup to reduce image size
-RUN     apt-get -y autoremove; \
-        rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
-        rm -rf /root/.cache/;
+RUN set -ex; \
+    export DEBIAN_FRONTEND=noninteractive; \
+    apt-get -y install jq python3-jwt python3-requests
 
-COPY testrunner.sh /ci/testrunner.sh
-COPY init.sh /ci/init.sh
+
+RUN set -ex; \
+    mkdir -p /ci; \
+    groupadd -g 1001 perfetto; \
+    useradd -m -d /ci/ramdisk -u 1001 -g perfetto perfetto; \
+    apt-get -y autoremove; \
+    rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
+    rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
+    rm -rf /root/.cache/;
+
+COPY sandbox.sh /ci/sandbox.sh
 RUN chmod -R a+rx /ci/
+
+# Download GitHub Actions runner
+RUN set -ex; \
+    mkdir /opt/github-action-runner; \
+    cd /opt/github-action-runner; \
+    RUNNER_URL=$(curl -s https://api.github.com/repos/actions/runner/releases/latest | jq -r .assets[].browser_download_url | grep "linux-x64"); \
+    curl -o actions-runner.tar.gz -L "$RUNNER_URL"; \
+    tar xzf actions-runner.tar.gz; \
+    rm -f actions-runner.tar.gz;
 
 VOLUME [ "/ci/cache", "/ci/ramdisk", "/ci/artifacts" ]
 ENTRYPOINT [ "tini", "-g", "--" ]
-CMD [ "bash", "/ci/init.sh" ]
-
+CMD [ "bash", "/ci/sandbox.sh" ]
