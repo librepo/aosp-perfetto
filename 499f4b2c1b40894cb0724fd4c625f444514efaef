@@ -60,6 +60,30 @@
       ],
       "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6166c418_dbf63d02",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2025-03-21T13:11:17Z",
+      "side": 1,
+      "message": "Tried that (I guess createPerfettoTable with disposable was what you meant?). But the table seems to go out of scope before the legacy table renders it which forced me to switch the legacy table to use a materialized table instead of view. Not sure if this is fine or if you have some other suggestion?\n\nNote that the materialized table will always be a filtered result so we don\u0027t materialize any data that can be in the order of all objects.",
+      "parentUuid": "0106dd47_d4369854",
+      "range": {
+        "startLine": 794,
+        "startChar": 91,
+        "endLine": 799,
+        "endChar": 45
+      },
+      "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
