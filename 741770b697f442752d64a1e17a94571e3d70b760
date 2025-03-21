@@ -105,6 +105,30 @@
       },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a335e7_4d786a6b",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-21T13:43:37Z",
+      "side": 1,
+      "message": "Basically just a list of stats you want to treat as waking related. Really depends on how much you want to hardcode this sort of thing in UI vs push down to TP.\n\nI just feel quite uncomfortable for this to live in core.",
+      "parentUuid": "a063faa3_9658abc2",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
