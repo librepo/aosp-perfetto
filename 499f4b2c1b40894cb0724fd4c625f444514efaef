@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0106dd47_d4369854",
+        "filename": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-21T12:34:00Z",
+      "side": 1,
+      "message": "There\u0027s a table builder API, I would suggest using that.",
+      "range": {
+        "startLine": 794,
+        "startChar": 91,
+        "endLine": 799,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eecd68d1_683d7607",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "import {SqlTableBuilder} from \u0027../../components/widgets/sql/table/table_builder\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 770,
+                "startChar": 0,
+                "endLine": 788,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.HeapProfile/heap_profile_details_panel.ts",
+              "range": {
+                "startLine": 795,
+                "startChar": 0,
+                "endLine": 800,
+                "endChar": 0
+              },
+              "replacement": "  const tableBuilder \u003d new SqlTableBuilder(pathHashTableName);\n  tableBuilder.addColumns([new StandardColumn(\u0027path_hash\u0027)]);\n  tableBuilder.addValues(commaSeparatedValues.split(\u0027,\u0027).map((v) \u003d\u003e v.trim()));\n  trace.engine.query(tableBuilder.build());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "499f4b2c1b40894cb0724fd4c625f444514efaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
