@@ -272,7 +272,7 @@ docker run worker-N ...
 - It streams the container stdout/stderr to the DB.
 - It upload the build artifacts to GCS.
 
-### [testrunner.sh](/infra/ci/sandbox/testrunner.sh)
+### testrunner.sh
 
 - It is pinned in the container image. Does NOT depend on the particular
   revision being tested.

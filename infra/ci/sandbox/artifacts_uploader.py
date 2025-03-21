@@ -49,9 +49,9 @@ def get_http_obj():
   return tls.http
 
 
-def upload_one_file(fpath):
+def upload_one_file(fpath, base):
   http = get_http_obj()
-  relpath = os.path.relpath(fpath, os.getenv('ARTIFACTS_DIR'))
+  relpath = os.path.relpath(fpath, base)
   logging.debug('Uploading %s', relpath)
   assert (os.path.exists(fpath))
   fsize = os.path.getsize(fpath)
@@ -71,9 +71,9 @@ def upload_one_file(fpath):
   return fsize
 
 
-def upload_one_file_with_retries(fpath):
+def upload_one_file_with_retries(fpath, base):
   for retry in [0.5, 1.5, 3]:
-    res = upload_one_file(fpath)
+    res = upload_one_file(fpath, base)
     if res >= 0:
       return res
     logging.warning('Upload of %s failed, retrying in %s seconds', fpath, retry)
@@ -88,15 +88,6 @@ def list_files(path):
         yield fpath
 
 
-def scan_and_upload_perf_folder(job_id, dirpath):
-  perf_folder = os.path.join(dirpath, 'perf')
-  if not os.path.isdir(perf_folder):
-    return
-  uploader = os.path.join(CUR_DIR, 'perf_metrics_uploader.py')
-  for path in list_files(perf_folder):
-    subprocess.call([uploader, '--job-id', job_id, path])
-
-
 def main():
   init_logging()
   signal.alarm(WATCHDOG_SEC)
@@ -105,13 +96,12 @@ def main():
   parser = argparse.ArgumentParser()
   parser.add_argument('--rm', action='store_true', help='Removes the directory')
   parser.add_argument(
-      '--job-id',
+      '--dir',
       type=str,
       required=True,
-      help='The Perfetto CI job ID to tie this upload to')
+      help='The directory containing the artifacts')
   args = parser.parse_args()
-  job_id = args.job_id
-  dirpath = os.path.join(os.getenv('ARTIFACTS_DIR', default=os.curdir), job_id)
+  dirpath = args.dir
   if not os.path.isdir(dirpath):
     logging.error('Directory not found: %s', dirpath)
     return 1
@@ -126,15 +116,14 @@ def main():
   failures = 0
   files = list_files(dirpath)
   pool = ThreadPool(processes=10)
-  for upl_size in pool.imap_unordered(upload_one_file_with_retries, files):
+  upload_fn = lambda x: upload_one_file_with_retries(x, dirpath)
+  for upl_size in pool.imap_unordered(upload_fn, files):
     uploads += 1 if upl_size >= 0 else 0
     failures += 1 if upl_size < 0 else 0
     total_size += max(upl_size, 0)
 
   logging.info('Uploaded artifacts for %s: %d files, %s failures, %d KB',
-               job_id, uploads, failures, total_size / 1e3)
-
-  scan_and_upload_perf_folder(job_id, dirpath)
+               dirpath, uploads, failures, total_size / 1e3)
 
   if args.rm:
     subprocess.call(['sudo', 'rm', '-rf', dirpath])
