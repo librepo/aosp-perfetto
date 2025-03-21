@@ -18,6 +18,7 @@ import {PerfettoPlugin} from '../../public/plugin';
 import {createQuerySliceTrack} from '../../components/tracks/query_slice_track';
 import {TrackNode} from '../../public/workspace';
 import {optimizationsTrack} from './optimizations';
+import {slowReasonsTrack} from './slowReasons';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.AndroidStartup';
@@ -63,6 +64,12 @@ export default class implements PerfettoPlugin {
     trackNode.addChildLast(trackBreakdownNode);
     if (!!optimizations) {
       trackNode.addChildLast(optimizations);
+    }
+    const slowReasons = await slowReasonsTrack(ctx);
+    ctx.workspace.addChildInOrder(trackNode);
+    trackNode.addChildLast(trackBreakdownNode);
+    if (!!slowReasons) {
+      trackNode.addChildLast(slowReasons);
     }
   }
 
