@@ -129,6 +129,30 @@
       },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6e13ec_77d3a2d2",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-21T14:03:55Z",
+      "side": 1,
+      "message": "I talked with Lalit offline. The CpuSlices plugin is really oriented towards Linux, or traces that look and quack like Linux.\n\nThe ideal scenario is that you instead create a new `dev.fuchsia.CpuSlices` plugin, copy the entire CpuSlices plugin, and gate on the trace being a fuschia trace in the metadata table. We can then work on extracting out some of the more common bits of code to avoid duplication.\n\nThe function in question `getSchedWakeupInfo` isn\u0027t currently in the CpuSlices plugin, it lives in components. However, this should be moved into CpuSlices as it\u0027s only used by this plugin anyway.\n\nI realise this is a big ask. Happy to discuss futher if needs be.",
+      "parentUuid": "f4a335e7_4d786a6b",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
