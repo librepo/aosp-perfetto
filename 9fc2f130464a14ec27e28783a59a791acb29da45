@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "9fc2f130464a14ec27e28783a59a791acb29da45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17783e41_78c316c5",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-21T16:53:42Z",
+      "side": 1,
+      "message": "I think the correct fix is actually on the to_ftrace.cc side where you want to emit it as iowait.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "781de2ed_faf722b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "    auto io_wait \u003d base::StringToInt32(args[\"iowait\"]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9fc2f130464a14ec27e28783a59a791acb29da45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
