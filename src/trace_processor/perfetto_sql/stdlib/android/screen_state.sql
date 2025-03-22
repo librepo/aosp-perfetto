@@ -117,11 +117,7 @@ WHERE
 UNION
 -- Unknown period until the first counter.
 SELECT
-  (
-    SELECT
-      max(id) + 1
-    FROM screen_state_span
-  ) AS id,
+  1,
   trace_start() AS ts,
   (
     SELECT
