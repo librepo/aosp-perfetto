@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48679093_80027c62",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T17:15:20Z",
+      "side": 1,
+      "message": "I don\u0027t really condone this way of adding parsing (resytheisesing fake packets because you are doing custom timestamp parsing). I know we do it for power rails but that was a calculated choice because power rails cannot go more frequent than once every 100ms and there\u0027s only ~10-20 rails or so.\n\nI don\u0027t think you have the same guarantees at all but it\u0027s up to you.\n\nThe correct way to do this is plumb things properly as we do for ftrace, turning them into structs and preserving them through sorting queues.",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adfdc6a4_524c7038",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "      ParseWakelockBundle(ts, decoder.app_wakelock_bundle(),\n                          decoder.interned_data());\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "void AppWakelockModule::ParseWakelockBundle(\n    int64_t ts,\n    const AppWakelockBundle::Decoder\u0026 event,\n    const protos::pbzero::InternedData::Decoder\u0026 interned_data) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "  std::size_t cookie \u003d 0;\n  if (info.has_tag()) {\n    cookie \u003d info.tag();\n  }\n  cookie \u003d base::Hasher::Combine(cookie, info.flags(), info.owner_pid(),\n                                 info.owner_uid(), info.work_uid());\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05905108_a24a5beb",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T17:15:20Z",
+      "side": 1,
+      "message": "Can we avoid the double copy? Seems a bit wasteful. Feel free to make changes to HeapBuffered if necessary.",
+      "range": {
+        "startLine": 152,
+        "startChar": 50,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81c33f67_9cca7175",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "    packet_buffer_.set_timestamp(static_cast\u003cuint64_t\u003e(real_ts));\n    auto* event \u003d packet_buffer_.set_app_wakelock_bundle();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  context_-\u003esorter-\u003ePushTracePacket(timestamp, std::move(state),\n                                   std::move(packet_buffer_));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
