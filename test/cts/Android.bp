@@ -12,7 +12,6 @@ cc_test {
   team: "trendy_team_perfetto",
   srcs: [
     "device_feature_test_cts.cc",
-    "heapprofd_java_test_cts.cc",
     "heapprofd_test_cts.cc",
     "producer_to_consumer_integrationtest_cts.cc",
     "traced_perf_test_cts.cc",
@@ -40,10 +39,8 @@ cc_test {
   ],
   test_suites: [
     "cts",
-    "mts-art",
     "vts10",
     "general-tests",
-    "mcts-art",
   ],
   compile_multilib: "both",
   multilib: {
@@ -61,13 +58,21 @@ cc_test {
         ":CtsPerfettoProducerApp",
         ":CtsPerfettoReleaseApp",
         ":CtsPerfettoDebuggableApp",
-        "perfetto_device_preparer.sh",
+        ":perfetto_device_preparer_sh",
   ],
   stl: "libc++_static",
   // This test is also run via Mainline Testing against the ART Mainline
   // Module, which is updatable since Android 12 (API level 31).
+  // TODO(rsavitski): is this still necessary with the MTS tests split off into
+  // their own target?
   min_sdk_version: "31",
   defaults: [
     "perfetto_defaults",
   ],
+}
+
+filegroup {
+  name: "perfetto_device_preparer_sh",
+  srcs: ["perfetto_device_preparer.sh"],
+  path: ".",
 }
