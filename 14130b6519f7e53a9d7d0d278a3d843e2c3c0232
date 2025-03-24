@@ -114,6 +114,30 @@
       },
       "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abffc55f_1333f834",
+        "filename": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T15:40:05Z",
+      "side": 1,
+      "message": "\u003e I would prefer to make all the group members have the same id. \n\nJust wanted to clarify because \"same id\" confused me a bit.\n\nAll intervals containing TS 60 do have the same group_id (4). What changed is that interval ID 1 now has duration 0 because it ends at TS 60. \n\nI\u0027m interpreting the intervals as closed (containing both endpoints). I think this is what people want.\n\nLMK if you still want me to revert to previous behaviour --- all intervals in the same group are marked with the same duration.",
+      "parentUuid": "9012ee1f_9f44e9e6",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
