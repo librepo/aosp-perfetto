@@ -162,6 +162,30 @@
       },
       "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52020393_e7e91459",
+        "filename": "test/trace_processor/diff_tests/stdlib/intervals/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T18:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f13990_544ecf8a",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "revId": "14130b6519f7e53a9d7d0d278a3d843e2c3c0232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
