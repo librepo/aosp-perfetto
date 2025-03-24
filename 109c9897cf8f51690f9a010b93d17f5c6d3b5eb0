@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fd9d1a1_9ef83554",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T19:12:51Z",
+      "side": 1,
+      "message": "\u003e These all have pretty high throughput (if that\u0027s the issue).\n\nThis is indeed the issue.\n\n\u003e This data source should actually be a bit lower frequency than rails, from field data it\u0027s on average around 2 events per second (vs 20 rails * 2hz \u003d 40/sec for rails in battery traces).\n\nAck.\n\n\u003e How important is adding a custom struct and piping through the sorter? If if I go that route - is it okay to read sequence state in Parse rather than Tokenize? Doing so would keep the data pushed to the sorter more compact.\n\nI would say it\u0027s definitely a big plus for performance but not essential. \n\nYou can read seq state during parsing as long as you do something similar to aosp/3548183 and store the interning maps in the custom state passed attached to the packet sequence state.",
+      "parentUuid": "c584103e_45cf0a2c",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05905108_a24a5beb",
         "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
         "patchSetId": 2
@@ -221,6 +245,30 @@
       "side": 1,
       "message": "Hmm, one option is to serialize into a TraceBlob, but HeapBuffered is part of protozero, TraceBlob is part of the trace_processor and there\u0027s no existing dependency between the two. Should I add one and do that?\n\nI could also add yet another ownership model to TraceBlob so we can std::move the vector into it? This isn\u0027t too bad, but it does add yet another ownership model.",
       "parentUuid": "05905108_a24a5beb",
+      "range": {
+        "startLine": 152,
+        "startChar": 50,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87544661_4d80c338",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T19:12:51Z",
+      "side": 1,
+      "message": "I was more thinking in protozero, you can just return a std::unique_ptr. TraceBlob supports taking ownership of a unique_ptr.",
+      "parentUuid": "0761aa24_cade7651",
       "range": {
         "startLine": 152,
         "startChar": 50,
