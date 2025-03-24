@@ -262,3 +262,45 @@ class StdlibIntervals(TestSuite):
         26,2
         30,4
         """))
+
+  def test_intersect_list(self):
+    return DiffTestBlueprint(
+        trace=TextProto(""),
+        query="""
+        INCLUDE PERFETTO MODULE intervals.intersect;
+
+        WITH
+          data(ts, dur, id) AS (
+            VALUES
+              (10, 100, 0),
+              (20, 40, 1),
+              (30, 120, 2),
+              (200, 10, 3),
+              (200, 20, 4),
+              (300, 10, 5)
+          )
+        SELECT *
+        FROM interval_self_intersect!(data);
+        """,
+        out=Csv("""
+        "ts","dur","group_id","id"
+        10,10,1,0
+        20,10,2,0
+        20,10,2,1
+        30,30,3,0
+        30,30,3,1
+        30,30,3,2
+        60,0,4,1
+        60,50,4,0
+        60,50,4,2
+        110,0,5,0
+        110,40,5,2
+        150,0,6,2
+        200,0,7,3
+        200,10,7,4
+        210,0,8,3
+        210,10,8,4
+        220,0,9,4
+        300,10,10,5
+        310,0,11,5
+        """))
