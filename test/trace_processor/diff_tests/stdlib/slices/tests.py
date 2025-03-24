@@ -55,10 +55,10 @@ class Slices(TestSuite):
     return DiffTestBlueprint(
         trace=Path('trace.py'),
         query="""
-        INCLUDE PERFETTO MODULE slices.slices;
+        INCLUDE PERFETTO MODULE slices.with_context;
 
         SELECT name, ts, dur, depth, thread_name, tid, process_name, pid
-        FROM _slice_with_thread_and_process_info;
+        FROM thread_or_process_slice;
       """,
         out=Csv("""
         "name","ts","dur","depth","thread_name","tid","process_name","pid"
