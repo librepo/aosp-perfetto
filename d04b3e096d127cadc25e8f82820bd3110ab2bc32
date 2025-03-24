@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8e37b4_bc1077f7",
+        "filename": "protos/perfetto/metrics/android/process_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-24T10:05:04Z",
+      "side": 1,
+      "message": "Rename to is_kernel_task here? Ditto for the rest",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "d04b3e096d127cadc25e8f82820bd3110ab2bc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bd8d48_ceb8888e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2025-03-24T10:05:04Z",
+      "side": 1,
+      "message": "rename to kernel_task here as well",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "d04b3e096d127cadc25e8f82820bd3110ab2bc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
