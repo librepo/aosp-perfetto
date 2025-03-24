@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ba87d4_c6705a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T19:07:33Z",
+      "side": 1,
+      "message": "Going from UNION \u003d\u003e UNION ALL changed the order of the rows. I think that is fine. I just had to add and ORDER BY to the related test.",
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba331b89_939e181a",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cae655_2a14e910",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T19:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba331b89_939e181a",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ffe466_64acae5e",
@@ -37,6 +78,30 @@
       "writtenOn": "2025-03-24T18:53:56Z",
       "side": 1,
       "message": "This can be optimized to be UNION ALL",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 7
+      },
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e5da7b_698f6455",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T19:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ffe466_64acae5e",
       "range": {
         "startLine": 210,
         "startChar": 2,
@@ -84,6 +149,30 @@
           ]
         }
       ],
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ede348_2180116e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1954081
+      },
+      "writtenOn": "2025-03-24T19:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba34534_aced6d79",
+      "range": {
+        "startLine": 504,
+        "startChar": 32,
+        "endLine": 504,
+        "endChar": 35
+      },
       "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
