@@ -43,6 +43,11 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();
+
+      // ZXF: inform parser
+      parser_.ParseDescriptors(ftrace_field,
+                               decoder.trusted_packet_sequence_id());
+
       return tokenizer_.TokenizeFtraceBundle(
           packet->slice(ftrace_field.data, ftrace_field.size),
           std::move(seq_state), decoder.trusted_packet_sequence_id());

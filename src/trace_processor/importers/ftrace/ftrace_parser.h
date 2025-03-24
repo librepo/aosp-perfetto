@@ -46,6 +46,7 @@
 #include "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/util/descriptors.h"
 
 namespace perfetto::trace_processor {
 
@@ -65,6 +66,8 @@ class FtraceParser {
   base::Status ParseInlineSchedWaking(uint32_t cpu,
                                       int64_t ts,
                                       const InlineSchedWaking& data);
+
+  void ParseDescriptors(protozero::ConstBytes, uint32_t packet_sequence_id);
 
  private:
   void ParseGenericFtrace(int64_t timestamp,
@@ -420,6 +423,8 @@ class FtraceParser {
     std::array<StringId, kMaxFtraceEventFields> field_name_ids;
   };
   std::vector<FtraceMessageStrings> ftrace_message_strings_;
+
+  // DescriptorPool
 
   struct MmEventCounterNames {
     MmEventCounterNames() = default;

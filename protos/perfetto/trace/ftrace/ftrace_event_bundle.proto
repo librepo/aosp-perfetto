@@ -129,6 +129,57 @@ message FtraceEventBundle {
   // oldest bundles can skew the first valid timestamp per cpu significantly.
   // Added in: perfetto v47.
   optional uint64 previous_bundle_end_timestamp = 10;
+
+  // // Option one:
+  // repeated bytes gen2 = 13;
+  //               {
+  //                gen_id // identifies descriptor
+  //                ts     // could make first for sorting?
+  //                pid
+  //                field1
+  //                field2
+  //               }
+  // // pro: lesser nesting overhead, close to best (without column-major encoding)
+  // // con: not a typical proto pattern, need to partially decode msg to know which descriptor to use.
+
+  // // Option two:
+  // FtraceEvent {
+  //   ts
+  //   pid
+  //   oneof {
+  //     unknown_msg = 1024; // tag is used as the descriptor identifier
+  //     unknown_msg = 1025;
+  //   }
+  // }
+  // // pro: keeps tokenizer and sorter unchanged, makes it easier to add packed delta timestamps & pids
+  // // con: * still paying the extra nesting.
+  //         * proto tools will always think the field is unrecognised due to lack of extension info.
+  //           OTOH it's clearer to the tools that the "unrecognised" field is of message type.
+  //         * potential clashes with "well-known" ftrace event fields.
+
+  // // Option three:
+  // FtraceEvent {
+  //   ts
+  //   pid
+  //   gen_id // explicit descriptor id
+  //   oneof {
+  //     bytes gen2 = 12; // always the same field id
+  //   }
+  // }
+  // // pro: no unrecognised fields in generic proto tool views
+  // // con: even more overhead per event, though typically a couple bytes over option two
+  //         (tag + varint <=127 for the gen_id, but shorter "event type" field tag)
+
+
+  // [!] It's worth not over-designing the density of this encoding (TP will need to support it
+  // forever) since a proper v2 rewrite is to migrate to column-major.
+
+
+  // Hacky option two:
+  // DescriptorProto
+  // TODO: doesn't describe the field id of the "extendee" to decode with a given DescriptorProto
+  //       so it should be an {id, desc} pair for a map-like structure.
+  repeated bytes generic_evt_descriptor = 12;
 }
 
 enum FtraceClock {

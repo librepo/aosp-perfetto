@@ -34,6 +34,10 @@
 namespace perfetto {
 namespace trace_processor {
 
+// Note to self: packed ts + pid would require the use of this + parser_types.h.
+// While full column-major ftrace would require some thinking to avoid having to
+// stick every destructured event here.
+
 // Helper class which stores tokenized objects while the corresponding events
 // are being sorted by TraceSorter.
 //

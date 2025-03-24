@@ -296,6 +296,7 @@ void FtraceTokenizer::TokenizeFtraceEvent(
     return;
   }
 
+  PERFETTO_LOG("Pushing ftrace event id %" PRIu64 "", event_id);
   context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event),
                                     std::move(state), context_->machine_id());
 }

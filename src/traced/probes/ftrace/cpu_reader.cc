@@ -43,6 +43,8 @@
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include "protos/perfetto/common/descriptor.gen.h"
+
 namespace perfetto {
 namespace {
 
@@ -349,6 +351,27 @@ void CpuReader::Bundler::FinalizeAndRunSymbolizer() {
   if (compact_sched_enabled_) {
     compact_sched_buf_->WriteAndReset(bundle_);
   }
+
+  // ZXF: add descriptor (hardcoded _exec for now).
+  // this describes the message, but not its field id within the enclosing
+  // message.
+  using protos::gen::FieldDescriptorProto;
+
+  protos::gen::DescriptorProto dp;
+  dp.set_name("sched_process_exec");
+
+  auto add_field_fn = [&dp](int id, const std::string& name,
+                            FieldDescriptorProto::Type type) {
+    auto* f = dp.add_field();
+    f->set_number(id);
+    f->set_name(name);
+    f->set_type(type);  // explains flavours of varint, e.g. sint vs int
+  };
+
+  add_field_fn(1, "filename", FieldDescriptorProto::TYPE_STRING);
+  add_field_fn(2, "pid", FieldDescriptorProto::TYPE_INT32);
+  add_field_fn(3, "old_pid", FieldDescriptorProto::TYPE_INT32);
+  bundle_->add_generic_evt_descriptor(dp.SerializeAsString());
 
   bundle_->Finalize();
   bundle_ = nullptr;
@@ -732,12 +755,25 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
     success &=
         ParseField(*common_pid_field, start, end, table, message, metadata);
 
+  // ZXF: local hack to divert "sched_process_exec"
+  if (PERFETTO_UNLIKELY(info.proto_field_id == 237)) {
+    PERFETTO_LOG("HIT");
+    static constexpr uint32_t kFakeExtId = 1024;
+    auto* pbBody = message->BeginNestedMessage<protozero::Message>(kFakeExtId);
+    for (const Field& field : info.fields) {
+      success &= ParseField(field, start, end, table, pbBody, metadata);
+    }
+    message->Finalize();
+    metadata->FinishEvent();
+    return success;
+  }
+
   protozero::Message* nested =
       message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
 
-  // Parse generic (not known at compile time) event.
   if (PERFETTO_UNLIKELY(info.proto_field_id ==
                         protos::pbzero::FtraceEvent::kGenericFieldNumber)) {
+    // Parse generic (not known at compile time) event.
     nested->AppendString(GenericFtraceEvent::kEventNameFieldNumber, info.name);
     for (const Field& field : info.fields) {
       auto* generic_field = nested->BeginNestedMessage<protozero::Message>(

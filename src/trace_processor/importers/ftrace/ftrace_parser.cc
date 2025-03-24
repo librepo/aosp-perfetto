@@ -39,6 +39,7 @@
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
@@ -733,6 +734,21 @@ base::Status FtraceParser::ParseFtraceStats(ConstBytes blob,
   return base::OkStatus();
 }
 
+// Should traced_probes guarantee that the same ftrace event has the same "fake
+// extension" field id across all bundles within a trace? Then we can reuse the
+// descriptor pools for the entire sequence.
+// ... Yes, we should.
+void FtraceParser::ParseDescriptors(protozero::ConstBytes bundle_bytes,
+                                    uint32_t /*packet_sequence_id*/) {
+  protos::pbzero::FtraceEventBundle_Decoder ftrace_bundle(bundle_bytes);
+  for (auto it = ftrace_bundle.generic_evt_descriptor(); it; ++it) {
+    // TODO:
+    // * build a DescriptorPool with a FtraceEvent descriptor
+    // * add in the bundled fake extension
+    // * build a ProtoToArgs parser out of the pool
+  }
+}
+
 base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                             int64_t ts,
                                             const TracePacketData& data) {
@@ -787,6 +803,12 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
 
     if (PkvmHypervisorCpuTracker::IsPkvmHypervisorEvent(fld.id())) {
       pkvm_hyp_cpu_tracker_.ParseHypEvent(cpu, ts, fld.id(), fld_bytes);
+    }
+
+    // ZXF: need to grab the ftrace descriptor corresponding to _THIS_ bundle.
+    // or the trace writer needs to keep a stable id->event_descriptor map for a
+    // DS (multi-machine complexity is out of scope)
+    if (fld.id() == 1024) {
     }
 
     switch (fld.id()) {
@@ -1537,6 +1559,7 @@ void FtraceParser::ParseTypedFtraceToRaw(
     return;
   }
 
+  // TODO: could migrate the script to generate actual FileDescriptorProto?
   FtraceMessageDescriptor* m = GetMessageDescriptorForId(ftrace_id);
   const auto& message_strings = ftrace_message_strings_[ftrace_id];
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
