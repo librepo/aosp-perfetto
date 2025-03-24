@@ -46,6 +46,30 @@
       },
       "revId": "6e290facb6b7da8e5bd512e61d7e6de215df9b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3d8a71_eb4198a7",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T17:55:48Z",
+      "side": 0,
+      "message": "Would be nice if we had a more meaningful dependency here. The fact that winscope pulls in everything is surprising to say the least.",
+      "parentUuid": "1781f489_d03cf07c",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 192,
+        "endChar": 45
+      },
+      "revId": "6e290facb6b7da8e5bd512e61d7e6de215df9b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
