@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba331b89_939e181a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T18:53:56Z",
+      "side": 1,
+      "message": "AFAIK, we can use UNION ALL here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ffe466_64acae5e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T18:53:56Z",
+      "side": 1,
+      "message": "This can be optimized to be UNION ALL",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 7
+      },
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba34534_aced6d79",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-24T18:53:56Z",
+      "side": 1,
+      "message": "nit: please run `tools/format_stdlib`. I fixed this bug.",
+      "range": {
+        "startLine": 504,
+        "startChar": 32,
+        "endLine": 504,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b85bb8d4_3826aeec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 504,
+                "startChar": 0,
+                "endLine": 505,
+                "endChar": 0
+              },
+              "replacement": "        -- end of merged intervals\n"
+            }
+          ]
+        }
+      ],
+      "revId": "286637eaf7b3c51cc23ac95ab77f2f400a00bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
