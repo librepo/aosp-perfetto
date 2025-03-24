@@ -156,12 +156,6 @@ base::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     return ParseRemoteClockSync(decoder.remote_clock_sync());
   }
 
-  if (decoder.has_service_event()) {
-    PERFETTO_DCHECK(decoder.has_timestamp());
-    int64_t ts = static_cast<int64_t>(decoder.timestamp());
-    return ParseServiceEvent(ts, decoder.service_event());
-  }
-
   if (decoder.has_extension_descriptor()) {
     return ParseExtensionDescriptor(decoder.extension_descriptor());
   }
@@ -621,53 +615,6 @@ std::optional<StringId> ProtoTraceReader::GetBuiltinClockNameOrNull(
     default:
       return std::nullopt;
   }
-}
-
-base::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
-  protos::pbzero::TracingServiceEvent::Decoder tse(blob);
-  if (tse.tracing_started()) {
-    context_->metadata_tracker->SetMetadata(metadata::tracing_started_ns,
-                                            Variadic::Integer(ts));
-  }
-  if (tse.tracing_disabled()) {
-    context_->metadata_tracker->SetMetadata(metadata::tracing_disabled_ns,
-                                            Variadic::Integer(ts));
-  }
-  if (tse.all_data_sources_started()) {
-    context_->metadata_tracker->SetMetadata(
-        metadata::all_data_source_started_ns, Variadic::Integer(ts));
-  }
-  if (tse.all_data_sources_flushed()) {
-    context_->metadata_tracker->AppendMetadata(
-        metadata::all_data_source_flushed_ns, Variadic::Integer(ts));
-    context_->sorter->NotifyFlushEvent();
-  }
-  if (tse.read_tracing_buffers_completed()) {
-    context_->sorter->NotifyReadBufferEvent();
-  }
-  if (tse.has_slow_starting_data_sources()) {
-    protos::pbzero::TracingServiceEvent::DataSources::Decoder msg(
-        tse.slow_starting_data_sources());
-    for (auto it = msg.data_source(); it; it++) {
-      protos::pbzero::TracingServiceEvent::DataSources::DataSource::Decoder
-          data_source(*it);
-      std::string formatted = data_source.producer_name().ToStdString() + " " +
-                              data_source.data_source_name().ToStdString();
-      context_->metadata_tracker->AppendMetadata(
-          metadata::slow_start_data_source,
-          Variadic::String(
-              context_->storage->InternString(base::StringView(formatted))));
-    }
-  }
-  if (tse.has_clone_started()) {
-    context_->storage->SetStats(stats::traced_clone_started_timestamp_ns, ts);
-  }
-  if (tse.has_buffer_cloned()) {
-    context_->storage->SetIndexedStats(
-        stats::traced_buf_clone_done_timestamp_ns,
-        static_cast<int>(tse.buffer_cloned()), ts);
-  }
-  return base::OkStatus();
 }
 
 void ProtoTraceReader::ParseTraceStats(ConstBytes blob) {
