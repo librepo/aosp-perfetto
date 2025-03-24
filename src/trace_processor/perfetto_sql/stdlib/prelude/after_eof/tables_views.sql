@@ -50,6 +50,8 @@ CREATE PERFETTO VIEW track (
   -- Name of the track; can be null for some types of tracks (e.g. thread
   -- tracks).
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -77,6 +79,7 @@ CREATE PERFETTO VIEW track (
 SELECT
   id,
   name,
+  extract_arg(source_arg_set_id, 'description') AS description,
   type,
   dimension_arg_set_id,
   parent_id,
@@ -333,6 +336,8 @@ CREATE PERFETTO TABLE thread_track (
   id ID(track.id),
   -- Name of the track.
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -355,6 +360,7 @@ CREATE PERFETTO TABLE thread_track (
 SELECT
   t.id,
   t.name,
+  extract_arg(t.source_arg_set_id, 'description') AS description,
   t.type,
   t.parent_id,
   t.source_arg_set_id,
@@ -372,6 +378,8 @@ CREATE PERFETTO TABLE process_track (
   id ID(track.id),
   -- Name of the track.
   name STRING,
+  -- Optional description of the track.
+  description STRING,
   -- The type of a track indicates the type of data the track contains.
   --
   -- Every track is uniquely identified by the the combination of the
@@ -394,6 +402,7 @@ CREATE PERFETTO TABLE process_track (
 SELECT
   t.id,
   t.name,
+  extract_arg(t.source_arg_set_id, 'description') AS description,
   t.type,
   t.parent_id,
   t.source_arg_set_id,
@@ -577,7 +586,7 @@ SELECT
   ct.source_arg_set_id,
   ct.machine_id,
   ct.unit,
-  ct.description,
+  extract_arg(ct.source_arg_set_id, 'description') AS description,
   args.int_value AS cpu
 FROM counter_track AS ct
 JOIN args
@@ -622,7 +631,7 @@ SELECT
   ct.source_arg_set_id,
   ct.machine_id,
   ct.unit,
-  ct.description,
+  extract_arg(ct.source_arg_set_id, 'description') AS description,
   args.int_value AS gpu_id
 FROM counter_track AS ct
 JOIN args
@@ -667,7 +676,7 @@ SELECT
   ct.source_arg_set_id,
   ct.machine_id,
   ct.unit,
-  ct.description,
+  extract_arg(ct.source_arg_set_id, 'description') AS description,
   args.int_value AS upid
 FROM counter_track AS ct
 JOIN args
@@ -712,7 +721,7 @@ SELECT
   ct.source_arg_set_id,
   ct.machine_id,
   ct.unit,
-  ct.description,
+  extract_arg(ct.source_arg_set_id, 'description') AS description,
   args.int_value AS utid
 FROM counter_track AS ct
 JOIN args
@@ -761,7 +770,7 @@ SELECT
   ct.source_arg_set_id,
   ct.machine_id,
   ct.unit,
-  ct.description,
+  extract_arg(ct.source_arg_set_id, 'description') AS description,
   extract_arg(ct.dimension_arg_set_id, 'perf_session_id') AS perf_session_id,
   extract_arg(ct.dimension_arg_set_id, 'cpu') AS cpu,
   extract_arg(ct.source_arg_set_id, 'is_timebase') AS is_timebase

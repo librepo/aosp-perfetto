@@ -68,6 +68,7 @@ class TrackEventTracker {
     std::optional<uint32_t> tid;
     int64_t min_timestamp = 0;
     StringId name = kNullStringId;
+    StringId description = kNullStringId;
     bool use_separate_track = false;
     bool is_counter = false;
 
@@ -147,6 +148,8 @@ class TrackEventTracker {
   void set_range_of_interest_us(int64_t range_of_interest_start_us) {
     range_of_interest_start_us_ = range_of_interest_start_us;
   }
+
+  void SetTrackDescription(uint64_t uuid, StringId description);
 
  private:
   class ResolvedDescriptorTrack {

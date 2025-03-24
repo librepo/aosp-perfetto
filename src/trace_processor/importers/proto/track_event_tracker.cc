@@ -543,6 +543,22 @@ void TrackEventTracker::AddTrackArgs(
     args.AddArg(sibling_order_rank_key_,
                 Variadic::Integer(*reservation.sibling_order_rank));
   }
+ 
+  if (!reservation.description.is_null()) {
+    static const StringId description_key =
+    context_->storage->InternString("description");
+    args.AddArg(description_key, Variadic::String(reservation.description));
+  }
+
+}
+
+void TrackEventTracker::SetTrackDescription(
+  uint64_t uuid, StringId description) {
+  DescriptorTrackReservation* reservation =
+  reserved_descriptor_tracks_.Find(uuid);
+  if (reservation) {
+  reservation->description = description;
+  }
 }
 
 bool TrackEventTracker::IsTrackHierarchyValid(uint64_t uuid) {

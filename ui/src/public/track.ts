@@ -95,6 +95,9 @@ export interface Track {
   // Human readable subtitle. Sometimes displayed if there is room.
   readonly subtitle?: string;
 
+  // Human readable description. Displayed in the details panel.
+  readonly description?: string;
+
   // Optional: A list of tags used for sorting, grouping and "chips".
   readonly tags?: TrackTags;
 

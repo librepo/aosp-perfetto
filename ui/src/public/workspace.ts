@@ -65,6 +65,7 @@ function createSessionUniqueId(): string {
 
 export interface TrackNodeArgs {
   title: string;
+  description: string;
   uri: string;
   headless: boolean;
   sortOrder: number;
@@ -87,6 +88,9 @@ export class TrackNode {
   // TODO(stevegolton): Make this optional, so that if we implement a string for
   // this track then we can implement it here as well.
   public title: string;
+
+  // A human readable string for this track - displayed in Track Details.
+  public description: string;
 
   // The URI of the track content to display here.
   public uri?: string;
@@ -127,6 +131,7 @@ export class TrackNode {
   constructor(args?: Partial<TrackNodeArgs>) {
     const {
       title = '',
+      description = '',
       uri,
       headless = false,
       sortOrder,
@@ -139,6 +144,7 @@ export class TrackNode {
     this.uri = uri;
     this.headless = headless;
     this.title = title;
+    this.description = description;
     this.sortOrder = sortOrder;
     this.isSummary = isSummary;
     this._collapsed = collapsed;
