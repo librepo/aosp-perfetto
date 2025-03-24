@@ -22,6 +22,30 @@
       },
       "revId": "6e290facb6b7da8e5bd512e61d7e6de215df9b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1781f489_d03cf07c",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2025-03-24T17:54:46Z",
+      "side": 0,
+      "message": "The `perfetto_winscope_filegroup_proto` includes non_minimal_source_set which has pretty much everything, including the new app wakelocks protos. I could look into renaming this, or adding one specific to the new protos if that makes sense?",
+      "parentUuid": "881295c5_06fc1660",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 192,
+        "endChar": 45
+      },
+      "revId": "6e290facb6b7da8e5bd512e61d7e6de215df9b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
