@@ -16,6 +16,24 @@
       "message": "LGTM. @nicomazz@google.com as mentioned in b/345413445#comment10, instead of introducing a new url parameter, we\u0027re now pinning the Jank and Latency CUJs when a metric is provided. Let us know if this is fine with you.",
       "revId": "67ee1d22c9106bb409684f0cc6f885e381ce8359",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c338ea99_16422ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2025-03-25T10:45:53Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "ff049b1c_9324cba7",
+      "revId": "67ee1d22c9106bb409684f0cc6f885e381ce8359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
