@@ -20,6 +20,7 @@ perfetto_sql_source_set("android") {
     "battery",
     "cpu",
     "dumpsys",
+    "cujs",
     "frames",
     "gpu",
     "memory",
