@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad639d5_f883f961",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "It\u0027s `.Is`, isn\u0027t it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7228db_3ae5a868",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "Do we really want to make it implicit? This is already not the most readable. Also, what happens to ab, is this still a usable typeset\u003cA, B\u003e?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600575f1_5bcf6562",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "Please also add usage example",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a034612c_c3d8bdc6",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "Did we create a concept of type list somewhere here?",
+      "range": {
+        "startLine": 135,
+        "startChar": 42,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8244d3df_77873e14",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "`Provided type not allowed ...`. I would try to add some additional keywords to word \"type\" as much as possible, for clarity",
+      "range": {
+        "startLine": 138,
+        "startChar": 34,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bae919f_352b3064",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "I mean, isn\u0027t this a PERFETTO_CHECK now?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c1c7bd_9cdd1f19",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T11:05:28Z",
+      "side": 1,
+      "message": "Please write why would someone want to use it",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 74
+      },
+      "revId": "f7f564fefb55105c123bd3a4732fe6a134a79ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
