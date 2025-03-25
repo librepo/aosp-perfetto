@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0196ed15_c12c0c4d",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T17:53:39Z",
+      "side": 1,
+      "message": "I think it would be clearer if written explicitly (can I even do this?)\n```\nABCSet abc(A{});\nabc.IsAnyOf\u003cTypeSet\u003cA, B\u003e\u003e();\nabc.IsAnyOf\u003cTypeSet\u003cA, B, C\u003e\u003e();\nabc.IsAnyOf\u003cTypeSet\u003cC\u003e\u003e();\n```\nAt least for me it was suprisingly difficult to parse, considering how simple it is.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "515197081fd08f4dca8800f76cadded6d92e7a3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e1d80b_7451bdf5",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-25T17:53:39Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 132,
+        "startChar": 43,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "515197081fd08f4dca8800f76cadded6d92e7a3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
