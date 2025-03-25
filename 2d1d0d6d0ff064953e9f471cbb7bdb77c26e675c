@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905f81db_b5aa420d",
+        "filename": "include/perfetto/protozero/scattered_heap_buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-25T15:50:06Z",
+      "side": 1,
+      "message": "SerializeAsUniquePtr?",
+      "range": {
+        "startLine": 163,
+        "startChar": 48,
+        "endLine": 163,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6dd62fc9_13a67cd4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/protozero/scattered_heap_buffer.h",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  std::pair\u003cstd::unique_ptr\u003cuint8_t[]\u003e, size_t\u003e StitchAs();\n"
+            },
+            {
+              "path": "include/perfetto/protozero/scattered_heap_buffer.h",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "  std::pair\u003cstd::unique_ptr\u003cuint8_t[]\u003e, size_t\u003e SerializeAs() {\n"
+            },
+            {
+              "path": "include/perfetto/protozero/scattered_heap_buffer.h",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "    return shb_.StitchAs();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d1d0d6d0ff064953e9f471cbb7bdb77c26e675c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac47295_fcc586e3",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-25T15:50:06Z",
+      "side": 1,
+      "message": "Do we want to solve this todo?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "2d1d0d6d0ff064953e9f471cbb7bdb77c26e675c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
