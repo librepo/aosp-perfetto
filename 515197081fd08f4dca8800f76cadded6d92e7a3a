@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "677ef1a1_d6dd43e1",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-25T21:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0196ed15_c12c0c4d",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "515197081fd08f4dca8800f76cadded6d92e7a3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6e1d80b_7451bdf5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-25T17:53:39Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 132,
+        "startChar": 43,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "515197081fd08f4dca8800f76cadded6d92e7a3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4f7a4e_b544fec7",
+        "filename": "src/trace_processor/dataframe/type_set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-25T21:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e1d80b_7451bdf5",
       "range": {
         "startLine": 132,
         "startChar": 43,
