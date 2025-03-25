@@ -170,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "469a95c0_61d3d7fc",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2025-03-25T14:24:32Z",
+      "side": 1,
+      "message": "Thanks for the details. Let me stick with this way for now and do some profiling. I think the statsd or network data source are likely better candidates for me to try this out on first.",
+      "parentUuid": "8fd9d1a1_9ef83554",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05905108_a24a5beb",
@@ -269,6 +293,30 @@
       "side": 1,
       "message": "I was more thinking in protozero, you can just return a std::unique_ptr. TraceBlob supports taking ownership of a unique_ptr.",
       "parentUuid": "0761aa24_cade7651",
+      "range": {
+        "startLine": 152,
+        "startChar": 50,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "109c9897cf8f51690f9a010b93d17f5c6d3b5eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72575c3a_c29fe054",
+        "filename": "src/trace_processor/importers/proto/app_wakelock_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2025-03-25T14:24:32Z",
+      "side": 1,
+      "message": "Done. AsArray was already taken, so I used AsRaw. Naming suggestions welcome.",
+      "parentUuid": "87544661_4d80c338",
       "range": {
         "startLine": 152,
         "startChar": 50,
