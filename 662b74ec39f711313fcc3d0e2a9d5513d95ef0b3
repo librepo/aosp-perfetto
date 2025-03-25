@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22155ad_84d4c21e",
+        "filename": "ui/src/core/router_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-25T09:03:45Z",
+      "side": 0,
+      "message": "I realise removing all these tests looks bad, but this CL changes `renderPageForCurrentRoute` to return arbitrary m.Children instead of a specific set of vnodes, which makes it difficult to assert on the result.\n\nThere are many ways to produce the same visible DOM with vastly different vnode trees, so unit testing mithril rendering functions like this IMO unnecesserially constrains the implementaiton.\n\nThe integration tests should effectively test for any regressions to page rendering.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "662b74ec39f711313fcc3d0e2a9d5513d95ef0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
