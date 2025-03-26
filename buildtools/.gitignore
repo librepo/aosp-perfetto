@@ -19,6 +19,7 @@
 /emulator/
 /googletest/
 /grpc/src/
+/jdk/
 /jsoncpp/
 /libbacktrace/
 /libbase/
