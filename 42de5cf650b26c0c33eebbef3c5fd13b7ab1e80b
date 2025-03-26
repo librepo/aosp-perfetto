@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1f9fe2_511fcbd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-26T19:08:02Z",
+      "side": 1,
+      "message": "two thigns:\n\n1. lalit is rewriting presubmits to be depot-tools free, so we should check with hi,\n\n2. In general I don\u0027t want to have everybody who pulls perfetto to pay the cost of downloading a full JVM, just so they can format java files. 95% of CLs will not be about java, and people shouldn\u0027t pay the cost of java if they don\u0027t care about that\n\nSo this stuff shoudl be way more conditional (e.g. you have to pass --java to install-build deps, and the presubmit should only kick in if you have downloaded --java or suggest you do so)",
+      "revId": "42de5cf650b26c0c33eebbef3c5fd13b7ab1e80b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
