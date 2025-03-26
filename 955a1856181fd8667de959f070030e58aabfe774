@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bf9ada_fd04707c",
+        "filename": "src/trace_processor/dataframe/impl/bytecode_instructions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df04e49d_84682655",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "955a1856181fd8667de959f070030e58aabfe774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96e816ae_2ffb9de2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-26T17:06:01Z",
       "side": 1,
       "message": "ClearSlab?",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 26
+      },
+      "revId": "955a1856181fd8667de959f070030e58aabfe774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231b951c_a3207c40",
+        "filename": "src/trace_processor/dataframe/impl/bytecode_instructions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T17:14:18Z",
+      "side": 1,
+      "message": "Removed entirely, we actually don\u0027t need this.",
+      "parentUuid": "96e816ae_2ffb9de2",
       "range": {
         "startLine": 134,
         "startChar": 7,
