@@ -2,3 +2,5 @@ clang-format/
 gn/
 ninja/
 pnpm/
+google-java-format/*
+!google-java-format/google-java-format
