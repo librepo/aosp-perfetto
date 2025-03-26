@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198fee53_d1fa8018",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:19:22Z",
+      "side": 1,
+      "message": "PERFETTO_ASSUME what. `_TRUE`? `_EXISTS`?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 19
+      },
+      "revId": "70ec7cede87e933b77fb8aa2a8be8d87ec6e7b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
