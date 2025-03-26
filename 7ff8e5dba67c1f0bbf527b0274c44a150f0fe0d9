@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f665926d_3f1aadc1",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T15:07:44Z",
+      "side": 1,
+      "message": "bit",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b739704_d5e1e2d4",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T15:07:44Z",
+      "side": 1,
+      "message": "bit",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f68444_b5decc72",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T15:07:44Z",
+      "side": 1,
+      "message": "bit",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0974dc4_6ceaff12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/dataframe/impl/bit_vector.h",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  // bit: The new boolean value.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ea47a2_164a23f7",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T15:07:44Z",
+      "side": 1,
+      "message": "index",
+      "range": {
+        "startLine": 124,
+        "startChar": 65,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5aa5289_50982e71",
+        "filename": "src/trace_processor/dataframe/impl/flex_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T15:07:44Z",
+      "side": 1,
+      "message": "CreateWithCapacity",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
