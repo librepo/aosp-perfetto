@@ -16,24 +16,21 @@
 
 package dev.perfetto.sdk.test;
 
-import static dev.perfetto.sdk.PerfettoTrace.Category;
-import dev.perfetto.sdk.*;
-
 import static com.google.common.truth.Truth.assertThat;
+
+import static dev.perfetto.sdk.PerfettoTrace.Category;
 
 import static perfetto.protos.ChromeLatencyInfoOuterClass.ChromeLatencyInfo.LatencyComponentType.COMPONENT_INPUT_EVENT_LATENCY_BEGIN_RWH;
 import static perfetto.protos.ChromeLatencyInfoOuterClass.ChromeLatencyInfo.LatencyComponentType.COMPONENT_INPUT_EVENT_LATENCY_SCROLL_UPDATE_ORIGINAL;
 
+import android.os.Process;
 import android.util.ArraySet;
 
-import android.os.Process;
-
-import androidx.test.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import dev.perfetto.sdk.*;
+
 import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -59,12 +56,10 @@ import perfetto.protos.TrackEventOuterClass.TrackEvent;
 
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 
 /**
- * This class is used to test the native tracing support. Run this test
- * while tracing on the emulator and then run traceview to view the trace.
+ * This class is used to test the native tracing support. Run this test while tracing on the
+ * emulator and then run traceview to view the trace.
  */
 @RunWith(AndroidJUnit4.class)
 public class PerfettoTraceTest {
@@ -75,8 +70,7 @@ public class PerfettoTraceTest {
     private static final String TAG = "PerfettoTraceTest";
     private static final String FOO = "foo";
     private static final String BAR = "bar";
-    private static final String TEXT_ABOVE_4K_SIZE =
-            new String(new char[8192]).replace('\0', 'a');
+    private static final String TEXT_ABOVE_4K_SIZE = new String(new char[8192]).replace('\0', 'a');
 
     private static final Category FOO_CATEGORY = new Category(FOO);
     private static final int MESSAGE = 1234567;
@@ -120,14 +114,15 @@ public class PerfettoTraceTest {
 
         boolean hasTrackEvent = false;
         boolean hasDebugAnnotations = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
                 event = packet.getTrackEvent();
 
                 if (TrackEvent.Type.TYPE_INSTANT.equals(event.getType())
-                        && event.getDebugAnnotationsCount() == 4 && event.getFlowIdsCount() == 1
+                        && event.getDebugAnnotationsCount() == 4
+                        && event.getFlowIdsCount() == 1
                         && event.getTerminatingFlowIdsCount() == 1) {
                     hasDebugAnnotations = true;
 
@@ -163,7 +158,6 @@ public class PerfettoTraceTest {
                 .usingNamedTrack(PerfettoTrace.getProcessTrackUuid(), FOO)
                 .emit();
 
-
         PerfettoTrace.end(FOO_CATEGORY)
                 .usingNamedTrack(PerfettoTrace.getThreadTrackUuid(Process.myTid()), "bar")
                 .emit();
@@ -172,7 +166,7 @@ public class PerfettoTraceTest {
 
         boolean hasTrackEvent = false;
         boolean hasTrackUuid = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -206,20 +200,15 @@ public class PerfettoTraceTest {
 
         PerfettoTrace.Session session = new PerfettoTrace.Session(true, traceConfig.toByteArray());
 
-        PerfettoTrace.begin(FOO_CATEGORY, "event")
-                .usingProcessNamedTrack(FOO)
-                .emit();
+        PerfettoTrace.begin(FOO_CATEGORY, "event").usingProcessNamedTrack(FOO).emit();
 
-
-        PerfettoTrace.end(FOO_CATEGORY)
-                .usingThreadNamedTrack(Process.myTid(), "bar")
-                .emit();
+        PerfettoTrace.end(FOO_CATEGORY).usingThreadNamedTrack(Process.myTid(), "bar").emit();
 
         Trace trace = Trace.parseFrom(session.close());
 
         boolean hasTrackEvent = false;
         boolean hasTrackUuid = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -262,7 +251,7 @@ public class PerfettoTraceTest {
         boolean hasTrackEvent = false;
         boolean hasCounterValue = false;
         boolean hasDoubleCounterValue = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -296,18 +285,19 @@ public class PerfettoTraceTest {
         PerfettoTrace.Session session = new PerfettoTrace.Session(true, traceConfig.toByteArray());
 
         PerfettoTrace.counter(FOO_CATEGORY, 16)
-                .usingCounterTrack(PerfettoTrace.getProcessTrackUuid(), FOO).emit();
+                .usingCounterTrack(PerfettoTrace.getProcessTrackUuid(), FOO)
+                .emit();
 
         PerfettoTrace.counter(FOO_CATEGORY, 3.14)
-                .usingCounterTrack(PerfettoTrace.getThreadTrackUuid(Process.myTid()),
-                                   "bar").emit();
+                .usingCounterTrack(PerfettoTrace.getThreadTrackUuid(Process.myTid()), "bar")
+                .emit();
 
         Trace trace = Trace.parseFrom(session.close());
 
         boolean hasTrackEvent = false;
         boolean hasCounterValue = false;
         boolean hasDoubleCounterValue = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -343,14 +333,15 @@ public class PerfettoTraceTest {
         PerfettoTrace.counter(FOO_CATEGORY, 16).usingProcessCounterTrack(FOO).emit();
 
         PerfettoTrace.counter(FOO_CATEGORY, 3.14)
-                .usingThreadCounterTrack(Process.myTid(), "bar").emit();
+                .usingThreadCounterTrack(Process.myTid(), "bar")
+                .emit();
 
         Trace trace = Trace.parseFrom(session.close());
 
         boolean hasTrackEvent = false;
         boolean hasCounterValue = false;
         boolean hasDoubleCounterValue = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -399,7 +390,7 @@ public class PerfettoTraceTest {
 
         boolean hasTrackEvent = false;
         boolean hasSourceLocation = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -445,7 +436,7 @@ public class PerfettoTraceTest {
 
         boolean hasTrackEvent = false;
         boolean hasSourceLocation = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -497,7 +488,7 @@ public class PerfettoTraceTest {
         boolean hasTrackEvent = false;
         boolean hasChromeLatencyInfo = false;
 
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -546,7 +537,7 @@ public class PerfettoTraceTest {
         boolean hasTrackEvent = false;
         boolean hasChromeLatencyInfo = false;
 
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -565,22 +556,18 @@ public class PerfettoTraceTest {
         Category barCategory = new Category(BAR);
         PerfettoTrace.Session session = new PerfettoTrace.Session(true, traceConfig.toByteArray());
 
-        PerfettoTrace.instant(barCategory, "event")
-                .addArg("before", 1)
-                .emit();
+        PerfettoTrace.instant(barCategory, "event").addArg("before", 1).emit();
         // 'var unused' suppress error-prone warning
         var unused = barCategory.register();
 
-        PerfettoTrace.instant(barCategory, "event")
-                .addArg("after", 1)
-                .emit();
+        PerfettoTrace.instant(barCategory, "event").addArg("after", 1).emit();
 
         byte[] traceBytes = session.close();
 
         Trace trace = Trace.parseFrom(traceBytes);
 
         boolean hasTrackEvent = false;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             TrackEvent event;
             if (packet.hasTrackEvent()) {
                 hasTrackEvent = true;
@@ -599,7 +586,7 @@ public class PerfettoTraceTest {
 
     private TrackEvent getTrackEvent(Trace trace, int idx) {
         int curIdx = 0;
-        for (TracePacket packet: trace.getPacketList()) {
+        for (TracePacket packet : trace.getPacketList()) {
             if (packet.hasTrackEvent()) {
                 if (curIdx++ == idx) {
                     return packet.getTrackEvent();
@@ -612,51 +599,44 @@ public class PerfettoTraceTest {
 
     private TraceConfig getTraceConfig(String cat) {
         BufferConfig bufferConfig = BufferConfig.newBuilder().setSizeKb(1024).build();
-        TrackEventConfig trackEventConfig = TrackEventConfig
-                .newBuilder()
-                .addEnabledCategories(cat)
-                .build();
-        DataSourceConfig dsConfig = DataSourceConfig
-                .newBuilder()
-                .setName("track_event")
-                .setTargetBuffer(0)
-                .setTrackEventConfig(trackEventConfig)
-                .build();
+        TrackEventConfig trackEventConfig =
+                TrackEventConfig.newBuilder().addEnabledCategories(cat).build();
+        DataSourceConfig dsConfig =
+                DataSourceConfig.newBuilder()
+                        .setName("track_event")
+                        .setTargetBuffer(0)
+                        .setTrackEventConfig(trackEventConfig)
+                        .build();
         DataSource ds = DataSource.newBuilder().setConfig(dsConfig).build();
-        TraceConfig traceConfig = TraceConfig
-                .newBuilder()
-                .addBuffers(bufferConfig)
-                .addDataSources(ds)
-                .build();
+        TraceConfig traceConfig =
+                TraceConfig.newBuilder().addBuffers(bufferConfig).addDataSources(ds).build();
         return traceConfig;
     }
 
     private TraceConfig getTriggerTraceConfig(String cat, String triggerName) {
         BufferConfig bufferConfig = BufferConfig.newBuilder().setSizeKb(1024).build();
-        TrackEventConfig trackEventConfig = TrackEventConfig
-                .newBuilder()
-                .addEnabledCategories(cat)
-                .build();
-        DataSourceConfig dsConfig = DataSourceConfig
-                .newBuilder()
-                .setName("track_event")
-                .setTargetBuffer(0)
-                .setTrackEventConfig(trackEventConfig)
-                .build();
+        TrackEventConfig trackEventConfig =
+                TrackEventConfig.newBuilder().addEnabledCategories(cat).build();
+        DataSourceConfig dsConfig =
+                DataSourceConfig.newBuilder()
+                        .setName("track_event")
+                        .setTargetBuffer(0)
+                        .setTrackEventConfig(trackEventConfig)
+                        .build();
         DataSource ds = DataSource.newBuilder().setConfig(dsConfig).build();
         Trigger trigger = Trigger.newBuilder().setName(triggerName).build();
-        TriggerConfig triggerConfig = TriggerConfig
-                .newBuilder()
-                .setTriggerMode(TriggerConfig.TriggerMode.STOP_TRACING)
-                .setTriggerTimeoutMs(1000)
-                .addTriggers(trigger)
-                .build();
-        TraceConfig traceConfig = TraceConfig
-                .newBuilder()
-                .addBuffers(bufferConfig)
-                .addDataSources(ds)
-                .setTriggerConfig(triggerConfig)
-                .build();
+        TriggerConfig triggerConfig =
+                TriggerConfig.newBuilder()
+                        .setTriggerMode(TriggerConfig.TriggerMode.STOP_TRACING)
+                        .setTriggerTimeoutMs(1000)
+                        .addTriggers(trigger)
+                        .build();
+        TraceConfig traceConfig =
+                TraceConfig.newBuilder()
+                        .addBuffers(bufferConfig)
+                        .addDataSources(ds)
+                        .setTriggerConfig(triggerConfig)
+                        .build();
         return traceConfig;
     }
 

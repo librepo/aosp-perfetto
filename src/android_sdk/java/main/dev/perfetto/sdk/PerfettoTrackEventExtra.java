@@ -30,9 +30,11 @@ import java.util.function.Supplier;
  * @hide
  */
 public final class PerfettoTrackEventExtra {
+
     private static final boolean DEBUG = false;
     private static final int DEFAULT_EXTRA_CACHE_SIZE = 5;
-    private static final Builder NO_OP_BUILDER = new Builder(/* extra= */ null, /* isCategoryEnabled= */ false);
+    private static final Builder NO_OP_BUILDER =
+            new Builder(/* extra= */ null, /* isCategoryEnabled= */ false);
     private static final ThreadLocal<PerfettoTrackEventExtra> sTrackEventExtra =
             new ThreadLocal<PerfettoTrackEventExtra>() {
                 @Override
@@ -61,35 +63,28 @@ public final class PerfettoTrackEventExtra {
             // do nothing
             return new NativeAllocationRegistry();
         }
+
         public void registerNativeAllocation(Object obj, long ptr) {
             // do nothing
         }
     }
 
-    /**
-     * Represents a native pointer to a Perfetto C SDK struct. E.g. PerfettoTeHlExtra.
-     */
+    /** Represents a native pointer to a Perfetto C SDK struct. E.g. PerfettoTeHlExtra. */
     public interface PerfettoPointer {
-        /**
-         * Returns the perfetto struct native pointer.
-         */
+        /** Returns the perfetto struct native pointer. */
         long getPtr();
     }
 
-    /**
-     * Container for {@link Field} instances.
-     */
+    /** Container for {@link Field} instances. */
     public interface FieldContainer {
-        /**
-         * Add {@link Field} to the container.
-         */
+        /** Add {@link Field} to the container. */
         void addField(PerfettoPointer field);
     }
 
     /**
      * RingBuffer implemented on top of a SparseArray.
      *
-     * Bounds a SparseArray with a FIFO algorithm.
+     * <p>Bounds a SparseArray with a FIFO algorithm.
      */
     private static final class RingBuffer<T> {
         private final int mCapacity;
@@ -144,9 +139,7 @@ public final class PerfettoTrackEventExtra {
         }
     }
 
-    /**
-     * Builder for Perfetto track event extras.
-     */
+    /** Builder for Perfetto track event extras. */
     public static final class Builder {
         // For performance reasons, we hold a reference to mExtra as a holder for
         // perfetto pointers being added. This way, we avoid an additional list to hold
@@ -207,9 +200,7 @@ public final class PerfettoTrackEventExtra {
             mTerminatingFlow = mExtra == null ? null : mExtra.getTerminatingFlow();
         }
 
-        /**
-         * Emits the track event.
-         */
+        /** Emits the track event. */
         public void emit() {
             if (!mIsCategoryEnabled) {
                 return;
@@ -222,9 +213,7 @@ public final class PerfettoTrackEventExtra {
             native_emit(mTraceType, mCategory.getPtr(), mEventName, mExtra.getPtr());
         }
 
-        /**
-         * Initialize the builder for a new trace event.
-         */
+        /** Initialize the builder for a new trace event. */
         public Builder init(int traceType, PerfettoTrace.Category category) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -244,17 +233,13 @@ public final class PerfettoTrackEventExtra {
             return initInternal(this, null);
         }
 
-        /**
-         * Sets the event name for the track event.
-         */
+        /** Sets the event name for the track event. */
         public Builder setEventName(String eventName) {
             mEventName = eventName;
             return this;
         }
 
-        /**
-         * Adds a debug arg with key {@code name} and value {@code val}.
-         */
+        /** Adds a debug arg with key {@code name} and value {@code val}. */
         public Builder addArg(String name, long val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -272,9 +257,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a debug arg with key {@code name} and value {@code val}.
-         */
+        /** Adds a debug arg with key {@code name} and value {@code val}. */
         public Builder addArg(String name, boolean val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -292,9 +275,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a debug arg with key {@code name} and value {@code val}.
-         */
+        /** Adds a debug arg with key {@code name} and value {@code val}. */
         public Builder addArg(String name, double val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -312,9 +293,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a debug arg with key {@code name} and value {@code val}.
-         */
+        /** Adds a debug arg with key {@code name} and value {@code val}. */
         public Builder addArg(String name, String val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -332,9 +311,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a flow with {@code id}.
-         */
+        /** Adds a flow with {@code id}. */
         public Builder setFlow(long id) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -347,9 +324,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a terminating flow with {@code id}.
-         */
+        /** Adds a terminating flow with {@code id}. */
         public Builder setTerminatingFlow(long id) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -363,8 +338,7 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Adds the events to a named track instead of the thread track where the
-         * event occurred.
+         * Adds the events to a named track instead of the thread track where the event occurred.
          */
         public Builder usingNamedTrack(long parentUuid, String name) {
             if (!mIsCategoryEnabled) {
@@ -406,8 +380,7 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Adds the events to a counter track instead. This is required for
-         * setting counter values.
+         * Adds the events to a counter track instead. This is required for setting counter values.
          */
         public Builder usingCounterTrack(long parentUuid, String name) {
             if (!mIsCategoryEnabled) {
@@ -427,8 +400,8 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Adds the events to a process scoped counter track instead. This is required for
-         * setting counter values.
+         * Adds the events to a process scoped counter track instead. This is required for setting
+         * counter values.
          */
         public Builder usingProcessCounterTrack(String name) {
             if (!mIsCategoryEnabled) {
@@ -438,8 +411,8 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Adds the events to a thread scoped counter track instead. This is required for
-         * setting counter values.
+         * Adds the events to a thread scoped counter track instead. This is required for setting
+         * counter values.
          */
         public Builder usingThreadCounterTrack(long tid, String name) {
             if (!mIsCategoryEnabled) {
@@ -448,10 +421,7 @@ public final class PerfettoTrackEventExtra {
             return usingCounterTrack(PerfettoTrace.getThreadTrackUuid(tid), name);
         }
 
-        /**
-         * Sets a long counter value on the event.
-         *
-         */
+        /** Sets a long counter value on the event. */
         public Builder setCounter(long val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -464,10 +434,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Sets a double counter value on the event.
-         *
-         */
+        /** Sets a double counter value on the event. */
         public Builder setCounter(double val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -480,9 +447,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a proto field with field id {@code id} and value {@code val}.
-         */
+        /** Adds a proto field with field id {@code id} and value {@code val}. */
         public Builder addField(long id, long val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -496,9 +461,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a proto field with field id {@code id} and value {@code val}.
-         */
+        /** Adds a proto field with field id {@code id} and value {@code val}. */
         public Builder addField(long id, double val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -512,9 +475,7 @@ public final class PerfettoTrackEventExtra {
             return this;
         }
 
-        /**
-         * Adds a proto field with field id {@code id} and value {@code val}.
-         */
+        /** Adds a proto field with field id {@code id} and value {@code val}. */
         public Builder addField(long id, String val) {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -529,12 +490,11 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Begins a proto field.
-         * Fields can be added from this point and there must be a corresponding
-         * {@link endProto}.
+         * Begins a proto field. Fields can be added from this point and there must be a
+         * corresponding {@link endProto}.
          *
-         * The proto field is a singleton and all proto fields get added inside the
-         * one {@link beginProto} and {@link endProto} within the {@link Builder}.
+         * <p>The proto field is a singleton and all proto fields get added inside the one {@link
+         * beginProto} and {@link endProto} within the {@link Builder}.
          */
         public Builder beginProto() {
             if (!mIsCategoryEnabled) {
@@ -548,9 +508,7 @@ public final class PerfettoTrackEventExtra {
             return mBuilderCache.get(sBuilderSupplier).initInternal(this, mProto);
         }
 
-        /**
-         * Ends a proto field.
-         */
+        /** Ends a proto field. */
         public Builder endProto() {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -562,9 +520,8 @@ public final class PerfettoTrackEventExtra {
         }
 
         /**
-         * Begins a nested proto field with field id {@code id}.
-         * Fields can be added from this point and there must be a corresponding
-         * {@link endNested}.
+         * Begins a nested proto field with field id {@code id}. Fields can be added from this point
+         * and there must be a corresponding {@link endNested}.
          */
         public Builder beginNested(long id) {
             if (!mIsCategoryEnabled) {
@@ -579,9 +536,7 @@ public final class PerfettoTrackEventExtra {
             return mBuilderCache.get(sBuilderSupplier).initInternal(this, field);
         }
 
-        /**
-         * Ends a nested proto field.
-         */
+        /** Ends a nested proto field. */
         public Builder endNested() {
             if (!mIsCategoryEnabled) {
                 return this;
@@ -591,7 +546,6 @@ public final class PerfettoTrackEventExtra {
             }
             return mParent;
         }
-
 
         private Builder initInternal(Builder parent, FieldContainer field) {
             mParent = parent;
@@ -604,7 +558,8 @@ public final class PerfettoTrackEventExtra {
         private void checkState() {
             if (mIsBuilt) {
                 throw new IllegalStateException(
-                    "This builder has already been used. Create a new builder for another event.");
+                        "This builder has already been used. Create a new builder for another"
+                                + " event.");
             }
         }
 
@@ -619,18 +574,19 @@ public final class PerfettoTrackEventExtra {
             checkState();
             if (mCurrentContainer == null) {
                 throw new IllegalStateException(
-                    "Field operations must be within beginProto/endProto block");
+                        "Field operations must be within beginProto/endProto block");
             }
         }
     }
 
-    /**
-     * Start a {@link Builder} to build a {@link PerfettoTrackEventExtra}.
-     */
+    /** Start a {@link Builder} to build a {@link PerfettoTrackEventExtra}. */
     public static Builder builder(boolean isCategoryEnabled) {
         if (isCategoryEnabled) {
-            return sTrackEventExtra.get().mBuilderCache.get(sBuilderSupplier)
-                .initInternal(null, null);
+            return sTrackEventExtra
+                    .get()
+                    .mBuilderCache
+                    .get(sBuilderSupplier)
+                    .initInternal(null, null);
         }
         return NO_OP_BUILDER;
     }
@@ -662,32 +618,24 @@ public final class PerfettoTrackEventExtra {
         mPtr = native_init();
     }
 
-    /**
-     * Returns the native pointer.
-     */
+    /** Returns the native pointer. */
     public long getPtr() {
         return mPtr;
     }
 
-    /**
-     * Adds a pointer representing a track event parameter.
-     */
+    /** Adds a pointer representing a track event parameter. */
     public void addPerfettoPointer(PerfettoPointer extra) {
         native_add_arg(mPtr, extra.getPtr());
         mPendingPointers.add(extra);
     }
 
-    /**
-     * Adds a pointer representing a track event parameter to the {@code container}.
-     */
+    /** Adds a pointer representing a track event parameter to the {@code container}. */
     public void addPerfettoPointer(FieldContainer container, PerfettoPointer extra) {
         container.addField(extra);
         mPendingPointers.add(extra);
     }
 
-    /**
-     * Resets the track event extra.
-     */
+    /** Resets the track event extra. */
     public void reset() {
         native_clear_args(mPtr);
         mPendingPointers.clear();
@@ -753,12 +701,16 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native void native_set_process_flow(long ptr, long type);
+
         @CriticalNative
         private static native void native_set_process_terminating_flow(long ptr, long id);
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
     }
@@ -790,8 +742,10 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(long id, String name, long parentUuid);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
     }
@@ -823,8 +777,10 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(String name, long parentUuid);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
     }
@@ -854,10 +810,13 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native void native_set_value(long ptr, long value);
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
     }
@@ -887,10 +846,13 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native void native_set_value(long ptr, double value);
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
     }
@@ -930,10 +892,13 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(String name);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_set_value(long ptr, long val);
     }
@@ -973,10 +938,13 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(String name);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_set_value(long ptr, boolean val);
     }
@@ -1016,10 +984,13 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(String name);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_set_value(long ptr, double val);
     }
@@ -1059,10 +1030,13 @@ public final class PerfettoTrackEventExtra {
 
         @FastNative
         private static native long native_init(String name);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @FastNative
         private static native void native_set_value(long ptr, String val);
     }
@@ -1100,12 +1074,16 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_add_field(long ptr, long extraPtr);
+
         @CriticalNative
         private static native void native_clear_fields(long ptr);
     }
@@ -1138,10 +1116,13 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_set_value(long ptr, long id, long val);
     }
@@ -1174,10 +1155,13 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_set_value(long ptr, long id, double val);
     }
@@ -1210,10 +1194,13 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @FastNative
         private static native void native_set_value(long ptr, long id, String val);
     }
@@ -1251,24 +1238,32 @@ public final class PerfettoTrackEventExtra {
 
         @CriticalNative
         private static native long native_init();
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
+
         @CriticalNative
         private static native void native_add_field(long ptr, long extraPtr);
+
         @CriticalNative
         private static native void native_set_id(long ptr, long id);
     }
 
     @CriticalNative
     private static native long native_init();
+
     @CriticalNative
     private static native long native_delete();
+
     @CriticalNative
     private static native void native_add_arg(long ptr, long extraPtr);
+
     @CriticalNative
     private static native void native_clear_args(long ptr);
+
     @FastNative
     private static native void native_emit(int type, long tag, String name, long ptr);
 }
