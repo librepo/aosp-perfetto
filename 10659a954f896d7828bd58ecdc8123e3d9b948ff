@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b78820_2d2e0599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-26T14:00:32Z",
+      "side": 1,
+      "message": "sec, tools/gen_c_protos might be unhappy",
+      "revId": "10659a954f896d7828bd58ecdc8123e3d9b948ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ff3900_64e93174",
