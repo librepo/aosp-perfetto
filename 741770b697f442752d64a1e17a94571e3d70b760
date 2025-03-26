@@ -177,6 +177,30 @@
       },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9450c598_4ee2e61e",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:26:04Z",
+      "side": 1,
+      "message": "\u003e Would you prefer me to put this CL into WIP state or is it okay for me to let this patch linger as-is until I get the next patch set uploaded?\n\nAs you prefer. WIP or linger is fine by me 😊",
+      "parentUuid": "6d1f4312_8efde22d",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
