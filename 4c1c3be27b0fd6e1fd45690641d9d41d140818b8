@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5fa36f_d215d737",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Please add a comment somewhere (short one) to why you are not using the standard bit vector implementation",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9c2841_3913329d",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "100 is not power of two",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f6d488_303186b6",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Maybe name it something else until we get rid of the other bit vector, for the readability sake",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40a8c1c_0f424652",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Isn\u0027t this quite a big limitation/thing to think about? If possible, please mention this in a name, or maybe provide a number that is supposed to be pow(2)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8764cc94_0d641531",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "It feels weird. Maybe not size but capacity or sth like that\n```\nsize_t size \u003d 8;\nauto bv \u003d BitVector::Alloc(size);\nbv.Size() \u003d\u003d 0;\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 61,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b96867_41491165",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Are you sure about the dcheck and not check here? It will be hit A LOT, and possibly not consistently, as values are often power of twos",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80382839_27ba0184",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "not append? You used the word add and append twice in a comment and I believe it is more aligned to how we are used to use BitVector",
+      "range": {
+        "startLine": 74,
+        "startChar": 30,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88520a41_f9f73ed7",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "maybe bit, not value? Value feels like it can be whatever, bit is 1/0. If you agree please change it in all subsequent `value` places",
+      "range": {
+        "startLine": 74,
+        "startChar": 45,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce15ac7b_13f4d6f7",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "I like idx, it adds readability for free. `i` is also usually index, but it sometimes feels more like an iterator val, rather than index",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d65ce2_31dcb954",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "If it\u0027s unset now (I undestand unset to be `0`), why do we need to provide the value? For performance of not having to add ifs in the user code?",
+      "range": {
+        "startLine": 92,
+        "startChar": 62,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ca4ec1_0d173fe1",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Are there any requirements for this? For example `i` under alloc value, or size?",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6619a0e8_9a26d362",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Unset? For consistency? I\u0027m still slightly confused about what is size, so I wouldn\u0027t understand if this changes size, if the name is `clear`",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 35
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e728789a_7ba74a61",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Position in the word or global? Maybe it should be more verbose considering how deep in the weeds this function feels",
+      "range": {
+        "startLine": 128,
+        "startChar": 75,
+        "endLine": 128,
+        "endChar": 76
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a593109_349426a4",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "`count_set_bits_in_word_until`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 32,
+        "endLine": 129,
+        "endChar": 54
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d41a0d9_55f0226d",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Can we please not template this function (it\u0027s very complicated) and just create two functions, one regular and next an inversion",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 11
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc4ae57_8e635684",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand this name. Can you use something more verbose? This function is complicated enough. What is wrong with the old BitVector naming?",
+      "range": {
+        "startLine": 145,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 57
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffab6f13_e2c14fb1",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "You need to explain somewhere what is size? Up to the last set bit? Up to the last manipulated bit? Can I resize, considering I allocated the space at the beginning?",
+      "range": {
+        "startLine": 182,
+        "startChar": 9,
+        "endLine": 182,
+        "endChar": 13
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8795da3_7bbde196",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "words_ please",
+      "range": {
+        "startLine": 190,
+        "startChar": 23,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d012520_aa8ae26a",
+        "filename": "src/trace_processor/dataframe/impl/flex_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "As before, I think CHECK is significantly better here",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c50d24_48ce3a1e",
+        "filename": "src/trace_processor/dataframe/impl/slab.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "Please add a check for PowerOfTwo",
+      "range": {
+        "startLine": 74,
+        "startChar": 35,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323b7104_e0250844",
+        "filename": "src/trace_processor/dataframe/impl/slab.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T11:41:24Z",
+      "side": 1,
+      "message": "capacity. For readability and concistency",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
