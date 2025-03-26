@@ -194,7 +194,7 @@ inline std::string ToString(const Bytecode& op) {
   case base::variant_index<bytecode::BytecodeVariant,   \
                            bytecode::__VA_ARGS__>():    \
     return std::string(#__VA_ARGS__) + ": " +           \
-           bytecode::__VA_ARGS__{op}.ToString();
+           bytecode::__VA_ARGS__{{op}}.ToString();
   switch (op.option) {
     PERFETTO_DATAFRAME_BYTECODE_LIST(PERFETTO_DATAFRAME_BYTECODE_CASE_TO_STRING)
     default:
