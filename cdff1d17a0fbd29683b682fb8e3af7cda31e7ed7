@@ -16,6 +16,24 @@
       "message": "Please wait for the Perfetto CI bot before submitting.",
       "revId": "cdff1d17a0fbd29683b682fb8e3af7cda31e7ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfcf9bfe_c5dbcd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2025-03-26T00:32:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a4ba93b_0fe13265",
+      "revId": "cdff1d17a0fbd29683b682fb8e3af7cda31e7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
