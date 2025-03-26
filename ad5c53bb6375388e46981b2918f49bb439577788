@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44412e6e_977273b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2025-03-26T09:01:50Z",
+      "side": 1,
+      "message": "document link probably missed here",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c98e3d0_977737a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2025-03-26T09:01:50Z",
+      "side": 1,
+      "message": "q) even for L\u003c*\u003e?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "971342b6_78e75f81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    -- Extracts \"CUJ_NAME\" from \"J\u003cCUJ_NAME\u003e\" or \"L\u003cCUJ_NAME\u003e\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eec0ce3_12849f64",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2025-03-26T09:01:50Z",
+      "side": 1,
+      "message": "can be removed?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "637f9a48_80c61cdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
