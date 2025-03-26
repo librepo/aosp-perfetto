@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf2d2cd_f267033f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T19:10:03Z",
+      "side": 1,
+      "message": "@primiano@google.com please review the diff between PS1 and PS2",
+      "revId": "cf043dda6de20d1726f41c1c9bb2bb5ffc4e2884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
