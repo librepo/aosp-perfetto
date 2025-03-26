@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4317bb9_add7598d",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "These \"aesthetics\" style properties should probably go into a scss file, but this is out of scope of this CL.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634ac259_52330c72",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "Nit: ReadonlyArray\u003cQueryNode\u003e",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a020dc29_6e58fb17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  readonly rootNodes: ReadonlyArray\u003cQueryNode\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8b9734_378e7528",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "Confusing name, this isn\u0027t a canvas",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d670e3_a2fff1a2",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "I think these event handlers could be registered via mithril. Something like this:\n\n```\nm(\u0027.query-canvas-container\u0027, {ondragover: () \u003d\u003e {...}, ondrop: () \u003d\u003e {...}});\n```\n\nI don\u0027t see any reason why they should be registered like this in the oncreate hook.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e69343_67ae0dcb",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "Magic numbers? And why are height and width maybe undefined?",
+      "range": {
+        "startLine": 105,
+        "startChar": 69,
+        "endLine": 105,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f4309ee_e09a44ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "const DEFAULT_NODE_WIDTH \u003d 50;\nconst DEFAULT_NODE_HEIGHT \u003d 50;\n\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "      const x \u003d\n        event.clientX - rect.left - (dragNodeLayout.width ?? DEFAULT_NODE_WIDTH) / 2;\n      const y \u003d\n        event.clientY - rect.top - (dragNodeLayout.height ?? DEFAULT_NODE_HEIGHT) / 2;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        x: Math.max(\n          0,\n          Math.min(x, rect.width - (dragNodeLayout.width ?? DEFAULT_NODE_WIDTH)),\n        ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "          Math.min(y, rect.height - (dragNodeLayout.height ?? DEFAULT_NODE_HEIGHT)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdce00c_bd431dd7",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "Nit: private",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9333c5_c93837f9",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-03-26T08:24:34Z",
+      "side": 1,
+      "message": "This should probably all be in a scss file",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0454b797_216b4ac1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ExplorePage/query_builder/builder.ts",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "          height: \u0027100%\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5eb911b90494f4b5f9df13c104b750a529093742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
