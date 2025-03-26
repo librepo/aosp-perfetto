@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb3ca75_85973eb4",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T16:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f665926d_3f1aadc1",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b739704_d5e1e2d4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-26T15:07:44Z",
       "side": 1,
       "message": "bit",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04f644e_c0da6d48",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T16:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b739704_d5e1e2d4",
       "range": {
         "startLine": 79,
         "startChar": 5,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89c3cf9_652c3f1b",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T16:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f68444_b5decc72",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76ea47a2_164a23f7",
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091d5d8b_5b2aa5c5",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T16:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ea47a2_164a23f7",
+      "range": {
+        "startLine": 124,
+        "startChar": 65,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5aa5289_50982e71",
@@ -124,6 +220,30 @@
       "writtenOn": "2025-03-26T15:07:44Z",
       "side": 1,
       "message": "CreateWithCapacity",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "7ff8e5dba67c1f0bbf527b0274c44a150f0fe0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87975b46_3d17aa82",
+        "filename": "src/trace_processor/dataframe/impl/flex_vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T16:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5aa5289_50982e71",
       "range": {
         "startLine": 52,
         "startChar": 33,
