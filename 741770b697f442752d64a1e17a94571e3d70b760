@@ -153,6 +153,30 @@
       },
       "revId": "741770b697f442752d64a1e17a94571e3d70b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1f4312_8efde22d",
+        "filename": "ui/src/components/sql_utils/sched.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1014369
+      },
+      "writtenOn": "2025-03-26T06:58:06Z",
+      "side": 1,
+      "message": "Okay, creating a new plugin for cpu slices makes sense. I\u0027ll look into that. Thanks for the pointers!\n\nWould you prefer me to put this CL into WIP state or is it okay for me to let this patch linger as-is until I get the next patch set uploaded?",
+      "parentUuid": "bf6e13ec_77d3a2d2",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "741770b697f442752d64a1e17a94571e3d70b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
