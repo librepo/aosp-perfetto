@@ -26,6 +26,102 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74063bd2_93b679a0",
+        "filename": "BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-26T10:40:16Z",
+      "side": 1,
+      "message": "nit: Move this above android_dumpsys_dumpsys to retain alphabetical ordering",
+      "range": {
+        "startLine": 3430,
+        "startChar": 0,
+        "endLine": 3430,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b19f2a9_5e978ce0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "BUILD",
+              "range": {
+                "startLine": 3429,
+                "startChar": 0,
+                "endLine": 3430,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "BUILD",
+              "range": {
+                "startLine": 3431,
+                "startChar": 0,
+                "endLine": 3431,
+                "endChar": 0
+              },
+              "replacement": "        \":src_trace_processor_perfetto_sql_stdlib_android_dumpsys_dumpsys\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd38af7_261888aa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-26T10:40:16Z",
+      "side": 1,
+      "message": "nit: Move this above dumpsys to retain alphabetical ordering",
+      "fixSuggestions": [
+        {
+          "fixId": "1099b435_7a5e414d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/BUILD.gn",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/BUILD.gn",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    \"dumpsys\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c98e3d0_977737a3",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
         "patchSetId": 3
@@ -95,6 +191,51 @@
                 "startLine": 65,
                 "startChar": 0,
                 "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e50525f_d89e7e3c",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3932464
+      },
+      "writtenOn": "2025-03-26T10:40:16Z",
+      "side": 1,
+      "message": "nit: Move this above diff_tests.stdlib.android.desktop_mode_tests import to retain alphabetical ordering",
+      "fixSuggestions": [
+        {
+          "fixId": "5e85fceb_a1539a6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/include_index.py",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "from diff_tests.stdlib.android.cujs_tests import Cujs\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/include_index.py",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
                 "endChar": 0
               },
               "replacement": ""
