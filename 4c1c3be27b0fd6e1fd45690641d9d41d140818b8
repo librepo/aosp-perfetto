@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "370f660d_06fed75b",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "The standard bitvector impl will be killed. It was a mistake to integrate counts into it. Not referencing because will be gone.",
+      "parentUuid": "ec5fa36f_d215d737",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9c2841_3913329d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "100 is not power of two",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d97c09_7aa8a452",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9c2841_3913329d",
       "range": {
         "startLine": 50,
         "startChar": 34,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a8a9b6_598a4243",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "I\u0027d rather not. It\u0027s in dataframe folder and namespace.",
+      "parentUuid": "86f6d488_303186b6",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f40a8c1c_0f424652",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "Isn\u0027t this quite a big limitation/thing to think about? If possible, please mention this in a name, or maybe provide a number that is supposed to be pow(2)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d9d2bb_3b76fa97",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "This is a low level thing which will only be used in the internals of dataframe.",
+      "parentUuid": "f40a8c1c_0f424652",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5d65c2_1a885f19",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "8764cc94_0d641531",
+      "range": {
+        "startLine": 64,
+        "startChar": 61,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b96867_41491165",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "Are you sure about the dcheck and not check here? It will be hit A LOT, and possibly not consistently, as values are often power of twos",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06d15cd_d421f76b",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "YHes I\u0027m sure.",
+      "parentUuid": "89b96867_41491165",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -185,6 +329,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c933829d_9f7aa9b5",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "80382839_27ba0184",
+      "range": {
+        "startLine": 74,
+        "startChar": 30,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9028055_bee13532",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88520a41_f9f73ed7",
+      "range": {
+        "startLine": 74,
+        "startChar": 45,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce15ac7b_13f4d6f7",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "I like idx, it adds readability for free. `i` is also usually index, but it sometimes feels more like an iterator val, rather than index",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd083e0a_a0f759a6",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Iterator is it. i is basically always index",
+      "parentUuid": "ce15ac7b_13f4d6f7",
       "range": {
         "startLine": 86,
         "startChar": 45,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9784a775_66a7f8f4",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Yes for performance.",
+      "parentUuid": "36d65ce2_31dcb954",
+      "range": {
+        "startLine": 92,
+        "startChar": 62,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ca4ec1_0d173fe1",
@@ -244,6 +484,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "Are there any requirements for this? For example `i` under alloc value, or size?",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed590a4_a3538b0d",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ca4ec1_0d173fe1",
       "range": {
         "startLine": 106,
         "startChar": 30,
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7005bf5_bbc6269f",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Set/clear is standard terminology",
+      "parentUuid": "6619a0e8_9a26d362",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 35
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e728789a_7ba74a61",
@@ -290,6 +578,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "Position in the word or global? Maybe it should be more verbose considering how deep in the weeds this function feels",
+      "range": {
+        "startLine": 128,
+        "startChar": 75,
+        "endLine": 128,
+        "endChar": 76
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcc9fb4_77187051",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e728789a_7ba74a61",
       "range": {
         "startLine": 128,
         "startChar": 75,
@@ -323,6 +635,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1528313f_08a4a765",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a593109_349426a4",
+      "range": {
+        "startLine": 129,
+        "startChar": 32,
+        "endLine": 129,
+        "endChar": 54
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d41a0d9_55f0226d",
@@ -336,6 +672,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "Can we please not template this function (it\u0027s very complicated) and just create two functions, one regular and next an inversion",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 11
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16da744_68bc222b",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Sorry but no, this makes both implementation and usage more complex.",
+      "parentUuid": "5d41a0d9_55f0226d",
       "range": {
         "startLine": 139,
         "startChar": 5,
@@ -369,6 +729,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb1e389_870f4a14",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "There is no BitVector algorithm for this.",
+      "parentUuid": "2fc4ae57_8e635684",
+      "range": {
+        "startLine": 145,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 57
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffab6f13_e2c14fb1",
@@ -382,6 +766,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "You need to explain somewhere what is size? Up to the last set bit? Up to the last manipulated bit? Can I resize, considering I allocated the space at the beginning?",
+      "range": {
+        "startLine": 182,
+        "startChar": 9,
+        "endLine": 182,
+        "endChar": 13
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b886b7_ff60cb87",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Changed alloc method name so this should be solved.",
+      "parentUuid": "ffab6f13_e2c14fb1",
       "range": {
         "startLine": 182,
         "startChar": 9,
@@ -415,6 +823,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26e1a57_d9e43501",
+        "filename": "src/trace_processor/dataframe/impl/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8795da3_7bbde196",
+      "range": {
+        "startLine": 190,
+        "startChar": 23,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d012520_aa8ae26a",
@@ -428,6 +860,30 @@
       "writtenOn": "2025-03-26T11:41:24Z",
       "side": 1,
       "message": "As before, I think CHECK is significantly better here",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732d5a51_96142516",
+        "filename": "src/trace_processor/dataframe/impl/flex_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d012520_aa8ae26a",
       "range": {
         "startLine": 74,
         "startChar": 4,
@@ -479,6 +935,54 @@
         "startChar": 42,
         "endLine": 74,
         "endChar": 46
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1532180f_cbc0f3dc",
+        "filename": "src/trace_processor/dataframe/impl/slab.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "No in this case it\u0027s a size because slabs don\u0027t have capacity vs size distinction.",
+      "parentUuid": "323b7104_e0250844",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363a1e63_b086b321",
+        "filename": "src/trace_processor/dataframe/impl/slab.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T12:05:33Z",
+      "side": 1,
+      "message": "Slab is not necessary.",
+      "parentUuid": "21c50d24_48ce3a1e",
+      "range": {
+        "startLine": 74,
+        "startChar": 35,
+        "endLine": 74,
+        "endChar": 41
       },
       "revId": "4c1c3be27b0fd6e1fd45690641d9d41d140818b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
