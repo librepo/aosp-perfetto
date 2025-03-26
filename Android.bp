@@ -2680,6 +2680,7 @@ cc_test {
         ":perfetto_src_shared_lib_test_utils",
         ":perfetto_src_trace_processor_containers_containers",
         ":perfetto_src_trace_processor_dataframe_dataframe",
+        ":perfetto_src_trace_processor_dataframe_impl_impl",
         ":perfetto_src_trace_processor_db_column_column",
         ":perfetto_src_trace_processor_db_compare",
         ":perfetto_src_trace_processor_db_db",
@@ -13197,11 +13198,17 @@ filegroup {
 // GN: //src/trace_processor/dataframe:dataframe
 filegroup {
     name: "perfetto_src_trace_processor_dataframe_dataframe",
+    srcs: [
+        "src/trace_processor/dataframe/dataframe.cc",
+    ],
 }
 
 // GN: //src/trace_processor/dataframe/impl:impl
 filegroup {
     name: "perfetto_src_trace_processor_dataframe_impl_impl",
+    srcs: [
+        "src/trace_processor/dataframe/impl/query_plan.cc",
+    ],
 }
 
 // GN: //src/trace_processor/dataframe/impl:unittests
@@ -13218,6 +13225,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_trace_processor_dataframe_unittests",
     srcs: [
+        "src/trace_processor/dataframe/dataframe_unittest.cc",
         "src/trace_processor/dataframe/type_set_unittest.cc",
     ],
 }
@@ -17518,6 +17526,7 @@ cc_binary {
         ":perfetto_src_protozero_text_to_proto_text_to_proto",
         ":perfetto_src_trace_processor_containers_containers",
         ":perfetto_src_trace_processor_dataframe_dataframe",
+        ":perfetto_src_trace_processor_dataframe_impl_impl",
         ":perfetto_src_trace_processor_db_column_column",
         ":perfetto_src_trace_processor_db_compare",
         ":perfetto_src_trace_processor_db_db",
@@ -17962,6 +17971,7 @@ cc_binary_host {
         ":perfetto_src_protozero_text_to_proto_text_to_proto",
         ":perfetto_src_trace_processor_containers_containers",
         ":perfetto_src_trace_processor_dataframe_dataframe",
+        ":perfetto_src_trace_processor_dataframe_impl_impl",
         ":perfetto_src_trace_processor_db_column_column",
         ":perfetto_src_trace_processor_db_compare",
         ":perfetto_src_trace_processor_db_db",
