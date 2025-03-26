@@ -39,6 +39,30 @@
       },
       "revId": "10659a954f896d7828bd58ecdc8123e3d9b948ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5cc028_45d07e2a",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2025-03-26T14:02:23Z",
+      "side": 1,
+      "message": "There are still direct references in InternedData below:\n\n```\n  // Executable files mapped into processes.\n  repeated Mapping mappings \u003d 19;\n  // Frames of callstacks of a program.\n  repeated Frame frames \u003d 6;\n  // A callstack of a program.\n  repeated Callstack callstacks \u003d 7;\n```",
+      "parentUuid": "47ff3900_64e93174",
+      "range": {
+        "startLine": 27,
+        "startChar": 65,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "10659a954f896d7828bd58ecdc8123e3d9b948ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
