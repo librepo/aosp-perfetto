@@ -148,3 +148,8 @@ message InternedData {
   // removed ProfiledFrameSymbols profiled_frame_symbols
   reserved 21;
 }
+
+message InternedString {
+  optional uint64 iid = 1;
+  optional bytes str = 2;
+}

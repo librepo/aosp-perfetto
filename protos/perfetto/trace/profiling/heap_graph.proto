@@ -19,6 +19,7 @@ syntax = "proto2";
 // TODO(fmayer): Remove this import once clients are migrated to the new
 // location.
 import public "protos/perfetto/trace/profiling/deobfuscation.proto";
+import "protos/perfetto/trace/interned_data/interned_data.proto";
 import "protos/perfetto/trace/profiling/profile_common.proto";
 
 // These messages encode a graph of objects that retain one another. Currently
