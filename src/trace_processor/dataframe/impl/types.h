@@ -137,7 +137,7 @@ struct FilterValueHandle {
 };
 
 // Result of casting a filter value for comparison during query execution.
-struct CastingResult {
+struct CastFilterValueResult {
   // Coerced value for Id columns.
   struct Id {
     uint32_t value;
