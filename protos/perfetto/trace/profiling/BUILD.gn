@@ -15,12 +15,25 @@
 import("../../../../gn/proto_library.gni")
 
 perfetto_proto_library("@TYPE@") {
-  deps = [ "../../common:@TYPE@" ]
+  deps = [
+    "../../common:@TYPE@",
+    "../interned_data:@TYPE@",
+  ]
+  # TODO(do not submit): public_deps not what we need here? Check gn --check
+  public_deps = [
+    ":profile_common_@TYPE@",
+  ]
   sources = [
     "deobfuscation.proto",
     "heap_graph.proto",
-    "profile_common.proto",
     "profile_packet.proto",
     "smaps.proto",
+  ]
+}
+
+# Break circular dependency through interned_data.proto
+perfetto_proto_library("profile_common_@TYPE@") {
+  sources = [
+    "profile_common.proto",
   ]
 }

@@ -12369,11 +12369,6 @@ message VulkanMemoryEvent {
 // should be used. If the intered fields are present in the
 // StreamingProfilePacket proto, then the intern tables included in all of the
 // previous InternedData message with same sequence ID should be used.
-// TODO(fmayer): Move to the intern tables to a common location.
-message InternedString {
-  optional uint64 iid = 1;
-  optional bytes str = 2;
-}
 
 // Source line info.
 message Line {
@@ -13888,6 +13883,11 @@ message InternedData {
   reserved 21;
 }
 
+message InternedString {
+  optional uint64 iid = 1;
+  optional bytes str = 2;
+}
+
 // End of protos/perfetto/trace/interned_data/interned_data.proto
 
 // Begin of protos/perfetto/trace/memory_graph.proto
@@ -14332,6 +14332,7 @@ message DeobfuscationMapping {
   optional int64 version_code = 2;
   repeated ObfuscatedClass obfuscated_classes = 3;
 }
+
 // End of protos/perfetto/trace/profiling/deobfuscation.proto
 
 // Begin of protos/perfetto/trace/profiling/heap_graph.proto

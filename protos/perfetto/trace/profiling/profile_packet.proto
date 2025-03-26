@@ -17,6 +17,7 @@
 syntax = "proto2";
 
 import "protos/perfetto/common/perf_events.proto";
+import "protos/perfetto/trace/interned_data/interned_data.proto";
 import "protos/perfetto/trace/profiling/profile_common.proto";
 
 package perfetto.protos;
