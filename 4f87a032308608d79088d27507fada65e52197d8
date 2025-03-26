@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee887e80_d804a2a7",
+        "filename": "src/trace_processor/dataframe/dataframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "column_specs",
+      "range": {
+        "startLine": 56,
+        "startChar": 52,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126ea09a_b96dca04",
+        "filename": "src/trace_processor/dataframe/dataframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "What should be done if there are too many filters?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c68fb9_76bb83b8",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this part is important",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cb460c_80c90194",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "Serialize returns std::string, but this one takes std::string_view",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750482a8_6f774cb9",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment adds much. I would rather explain here why we are providing the string_pool",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4783a1_16b50bf4",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "I mean, GetQueryPlan looks more sensible. The usage will be weird otherwise\n```\nQueryPlan qp \u003d PlanQuery()\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efac83e5_99ba2fe1",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "cols_used_bitmap. I can already see myself being confused by it, when it\u0027s cols_used",
+      "range": {
+        "startLine": 90,
+        "startChar": 47,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f88607_249607d4",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "kLeastPreferred works",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe65e9b2_e8a03dd9",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "Maybe SourceId or sth like that?",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09727588_8caf1f80",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "You need to explain somewhere what bound modifier is",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1eeb10d_85a08586",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "WHAT",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefe83c0_acb2705f",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "f, not c",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d6d608_cdec54fa",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "I\u0027m really not sure about shortening this name. The readability of this is already bad. You sure when people see Rw their brain goes into \"Read/write\"? Mine doesnt",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a5287b_59c1cc6e",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "Please don\u0027t use magic numbers",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00537eab_e6247ea9",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 127,
+        "startChar": 30,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2052760_c21547da",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "More like: Generates the bytecode for executing the query. The rest if information seems quite useless",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd19c2e_babcc659",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1506bd40_806dbd37",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "Looks like row map :)",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 145,
+        "endChar": 75
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e27c356_caeded8e",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "Maybe ApplyFilter? It looks weird and overloaded, because the usage will be `Filter(filters)`",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06810164_e11440ef",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T16:59:02Z",
+      "side": 1,
+      "message": "... an empty set. Use when a filter guarantees no matches.",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
