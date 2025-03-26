@@ -826,14 +826,22 @@ bool FtraceConfigMuxer::SetupConfig(FtraceConfigId id,
   // steering in the parser), and we don't want to remove functions midway
   // through a trace (but some might get added).
   if (request.enable_function_graph()) {
-    if (!current_state_.funcgraph_on && !ftrace_->ClearFunctionFilters())
+    if (!current_state_.funcgraph_on && !ftrace_->ClearFunctionFilters()) {
+      PERFETTO_PLOG("Failed to ClearFunctionFilters");
       return false;
-    if (!current_state_.funcgraph_on && !ftrace_->ClearFunctionGraphFilters())
+    }
+    if (!current_state_.funcgraph_on && !ftrace_->ClearFunctionGraphFilters()) {
+      PERFETTO_PLOG("Failed to ClearFunctionGraphFilters");
       return false;
-    if (!ftrace_->AppendFunctionFilters(request.function_filters()))
+    }
+    if (!ftrace_->AppendFunctionFilters(request.function_filters())) {
+      PERFETTO_PLOG("Failed to AppendFunctionFilters");
       return false;
-    if (!ftrace_->AppendFunctionGraphFilters(request.function_graph_roots()))
+    }
+    if (!ftrace_->AppendFunctionGraphFilters(request.function_graph_roots())) {
+      PERFETTO_PLOG("Failed to AppendFunctionGraphFilters");
       return false;
+    }
     if (!current_state_.funcgraph_on &&
         !ftrace_->SetCurrentTracer("function_graph")) {
       PERFETTO_LOG(
