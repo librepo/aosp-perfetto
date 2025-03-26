@@ -173,6 +173,26 @@ BUILD_DEPS_TOOLCHAIN_HOST = [
         'https://commondatastorage.googleapis.com/chromium-browser-clang/Win/clang-llvmorg-19-init-2941-ga0b3dbaf-22.tgz',
         'f627080ed53d4c156f089323e04fa3690c8bb459110b62cd1952b0e1f0755987',
         'windows', 'x64'),
+    Dependency(
+        'buildtools/jdk/jdk.tar.gz',
+        'https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_linux_hotspot_23.0.2_7.tar.gz',
+        '870ac8c05c6fe563e7a3878a47d0234b83c050e83651d2c47e8b822ec74512dd',
+        'linux', 'x64'),
+    Dependency(
+        'buildtools/jdk/jdk.tar.gz',
+        'https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_mac_hotspot_23.0.2_7.tar.gz',
+        '97fca2e90668351f248f149d4e96e16875094eba6716a8dd1dcf163be9e19085',
+        'darwin', 'x64'),
+    Dependency(
+        'buildtools/jdk/jdk.tar.gz',
+        'https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.2_7.tar.gz',
+        '749993e751f085c7ae713140066a90800075e4aeedfac50a5ed0c5457131c5a0',
+        'darwin', 'arm64'),
+    Dependency(
+        'third_party/google-java-format/cipd/google-java-format.jar',
+        'https://github.com/google/google-java-format/releases/download/v1.25.2/google-java-format-1.25.2-all-deps.jar',
+        '25157797a0a972c2290b5bc71530c4f7ad646458025e3484412a6e5a9b8c9aa6',
+        'all', 'all'),
 ]
 
 BUILD_DEPS_HOST = [
@@ -805,8 +825,13 @@ def Main():
       deps_updated |= CheckoutGitRepo(local_path, dep.source_url, dep.checksum,
                                       args.check_only)
       continue
-    is_compressed = any([local_path.endswith(ext) for ext in ['.zip', '.tgz', '.tbz2']])
-    compressed_target_dir = os.path.splitext(local_path)[0] if is_compressed else None
+    is_compressed = False
+    compressed_target_dir = None
+    for ext in ['.zip', '.tgz', '.tbz2', '.tar.gz']:
+      if local_path.endswith(ext):
+        compressed_target_dir = local_path[:-len(ext)] # '.removesuffix' method is python 3.9+
+        is_compressed = True
+        break
     compressed_dir_stamp = os.path.join(compressed_target_dir, '.stamp') if is_compressed else None
 
     if ((not is_compressed and HashLocalFile(local_path) == dep.checksum) or
@@ -842,6 +867,9 @@ def Main():
       if local_path.endswith('.tgz'):
         MkdirRecursive(compressed_target_dir)
         subprocess.check_call(['tar', '-oxf', local_path], cwd=compressed_target_dir)
+      elif local_path.endswith('.tar.gz'):
+        MkdirRecursive(compressed_target_dir)
+        subprocess.check_call(['tar', '-xzf', local_path], cwd=compressed_target_dir)
       elif local_path.endswith('.zip'):
         with zipfile.ZipFile(local_path, 'r') as zf:
           for info in zf.infolist():
