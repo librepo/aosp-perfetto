@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03593aa6_57faa1d4",
+        "filename": "src/trace_processor/dataframe/dataframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee887e80_d804a2a7",
+      "range": {
+        "startLine": 56,
+        "startChar": 52,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126ea09a_b96dca04",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32ab974e_ba4aef28",
+        "filename": "src/trace_processor/dataframe/dataframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "SQLite won\u0027t send us more than this. It\u0027s part of the API contract.",
+      "parentUuid": "126ea09a_b96dca04",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6c68fb9_76bb83b8",
         "filename": "src/trace_processor/dataframe/dataframe.h",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "I don\u0027t think this part is important",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb88b782_4fb6bb99",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c68fb9_76bb83b8",
       "range": {
         "startLine": 51,
         "startChar": 45,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "295ad65c_d7743e39",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Yes that\u0027s very normal for these sort of APIs. It\u0027s because you need to return std::string as the caller needs to own the returned string but we don\u0027t need to own the string to take this as input here.",
+      "parentUuid": "95cb460c_80c90194",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "750482a8_6f774cb9",
         "filename": "src/trace_processor/dataframe/dataframe.h",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "I don\u0027t think this comment adds much. I would rather explain here why we are providing the string_pool",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e000cac_70401826",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750482a8_6f774cb9",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55a05c2b_edd8ee6e",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "I think this is fine honestly. PlanQuery is a very and QueryPlan is a noun",
+      "parentUuid": "3b4783a1_16b50bf4",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efac83e5_99ba2fe1",
         "filename": "src/trace_processor/dataframe/dataframe.h",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "cols_used_bitmap. I can already see myself being confused by it, when it\u0027s cols_used",
+      "range": {
+        "startLine": 90,
+        "startChar": 47,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5e7b02_c9bf8ae6",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efac83e5_99ba2fe1",
       "range": {
         "startLine": 90,
         "startChar": 47,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c1a892_fa6be43f",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f88607_249607d4",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe65e9b2_e8a03dd9",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "Maybe SourceId or sth like that?",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e5c35e_93a93dd7",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe65e9b2_e8a03dd9",
       "range": {
         "startLine": 53,
         "startChar": 30,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f75db17_9526ea7c",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09727588_8caf1f80",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1eeb10d_85a08586",
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80edc19d_d1f6e3ad",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1eeb10d_85a08586",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cefe83c0_acb2705f",
@@ -267,6 +531,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "f, not c",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac119d5_9dd3dc12",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cefe83c0_acb2705f",
       "range": {
         "startLine": 101,
         "startChar": 20,
@@ -302,6 +590,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c13f2c3_62459684",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Rw is an extremely common abbreviation for readwrite (https://en.wikipedia.org/wiki/CD-RW)",
+      "parentUuid": "02d6d608_cdec54fa",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38a5287b_59c1cc6e",
         "filename": "src/trace_processor/dataframe/impl/query_plan.h",
         "patchSetId": 2
@@ -313,6 +625,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "Please don\u0027t use magic numbers",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92655c7_ef34123d",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a5287b_59c1cc6e",
       "range": {
         "startLine": 58,
         "startChar": 27,
@@ -336,6 +672,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 127,
+        "startChar": 30,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9a91a7_af5907ac",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00537eab_e6247ea9",
       "range": {
         "startLine": 127,
         "startChar": 30,
@@ -394,6 +754,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "231ddf9a_f7442ff2",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd19c2e_babcc659",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be22c04d_056d9c1a",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2052760_c21547da",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1506bd40_806dbd37",
         "filename": "src/trace_processor/dataframe/impl/query_plan.h",
         "patchSetId": 2
@@ -440,6 +848,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b91ec26e_5d1c7f4d",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "I like filter honestly.",
+      "parentUuid": "3e27c356_caeded8e",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06810164_e11440ef",
         "filename": "src/trace_processor/dataframe/impl/query_plan.h",
         "patchSetId": 2
@@ -451,6 +883,30 @@
       "writtenOn": "2025-03-26T16:59:02Z",
       "side": 1,
       "message": "... an empty set. Use when a filter guarantees no matches.",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79f9ded_5f28e4fc",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-26T18:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06810164_e11440ef",
       "range": {
         "startLine": 198,
         "startChar": 36,
