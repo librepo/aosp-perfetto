@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2289f07f_01677074",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "Add a todo to change this and the second one",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b726b6a4_e9cbbeb7",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "BothBounds",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3fdf94_9a357072",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "Please, don\u0027t",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2658cb_d8c86f78",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "unchecked_get please. It\u0027s a difficult code, let\u0027s not make it more difficult. Here and below",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b378419_245c1b38",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7489726e_07e42090",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "Can you please explain in a comment why it\u0027s None here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 31,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99e5661_f3105e2a",
+        "filename": "src/trace_processor/dataframe/impl/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "Please use cast, as discussed. Please change all `coertion` to `cast` everywhere",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fbf735_85dd7d88",
+        "filename": "src/trace_processor/dataframe/specs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "I understood this as: when IndexAsValue the indices always equal values.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04d56f2_1cef591c",
+        "filename": "src/trace_processor/dataframe/specs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "Index in the dataframe. Here and below",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec68c4e7_f59522b1",
+        "filename": "src/trace_processor/dataframe/specs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-26T17:18:03Z",
+      "side": 1,
+      "message": "source_index?",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "553076a33b008a954c99d3afc6bd92e4132a5e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
