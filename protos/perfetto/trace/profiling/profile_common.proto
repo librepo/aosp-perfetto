@@ -24,11 +24,6 @@ package perfetto.protos;
 // should be used. If the intered fields are present in the
 // StreamingProfilePacket proto, then the intern tables included in all of the
 // previous InternedData message with same sequence ID should be used.
-// TODO(fmayer): Move to the intern tables to a common location.
-message InternedString {
-  optional uint64 iid = 1;
-  optional bytes str = 2;
-}
 
 // Source line info.
 message Line {
