@@ -22,11 +22,11 @@ import dalvik.annotation.optimization.FastNative;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Writes trace events to the perfetto trace buffer. These trace events can be
- * collected and visualized using the Perfetto UI.
+ * Writes trace events to the perfetto trace buffer. These trace events can be collected and
+ * visualized using the Perfetto UI.
  *
- * <p>This tracing mechanism is independent of the method tracing mechanism
- * offered by {@link Debug#startMethodTracing} or {@link Trace}.
+ * <p>This tracing mechanism is independent of the method tracing mechanism offered by {@link
+ * Debug#startMethodTracing} or {@link Trace}.
  *
  * @hide
  */
@@ -45,20 +45,18 @@ public final class PerfettoTrace {
             // do nothing
             return new NativeAllocationRegistry();
         }
+
         public void registerNativeAllocation(Object obj, long ptr) {
             // do nothing
         }
     }
 
-    /**
-     * For fetching the next flow event id in a process.
-     */
+    /** For fetching the next flow event id in a process. */
     private static final AtomicInteger sFlowEventId = new AtomicInteger();
 
     /**
-     * Perfetto category a trace event belongs to.
-     * Registering a category is not sufficient to capture events within the category, it must
-     * also be enabled in the trace config.
+     * Perfetto category a trace event belongs to. Registering a category is not sufficient to
+     * capture events within the category, it must also be enabled in the trace config.
      */
     public static final class Category implements PerfettoTrackEventExtra.PerfettoPointer {
         private static final NativeAllocationRegistry sRegistry =
@@ -108,52 +106,47 @@ public final class PerfettoTrace {
 
         @FastNative
         private static native long native_init(String name, String tag, String severity);
+
         @CriticalNative
         private static native long native_delete();
+
         @CriticalNative
         private static native void native_register(long ptr);
+
         @CriticalNative
         private static native void native_unregister(long ptr);
+
         @CriticalNative
         private static native boolean native_is_enabled(long ptr);
+
         @CriticalNative
         private static native long native_get_extra_ptr(long ptr);
 
-        /**
-         * Register the category.
-         */
+        /** Register the category. */
         public Category register() {
             native_register(mPtr);
             mIsRegistered = true;
             return this;
         }
 
-        /**
-         * Unregister the category.
-         */
+        /** Unregister the category. */
         public Category unregister() {
             native_unregister(mPtr);
             mIsRegistered = false;
             return this;
         }
 
-        /**
-         * Whether the category is enabled or not.
-         */
+        /** Whether the category is enabled or not. */
         public boolean isEnabled() {
             return native_is_enabled(mPtr);
         }
 
-        /**
-         * Whether the category is registered or not.
-         */
+        /** Whether the category is registered or not. */
         public boolean isRegistered() {
             return mIsRegistered;
         }
 
-        /**
-         * Returns the native pointer for the category.
-         */
+        /** Returns the native pointer for the category. */
         @Override
         public long getPtr() {
             return mExtraPtr;
@@ -161,26 +154,22 @@ public final class PerfettoTrace {
     }
 
     /**
-     * Manages a perfetto tracing session.
-     * Constructing this object with a config automatically starts a tracing session. Each session
-     * must be closed after use and then the resulting trace bytes can be read.
+     * Manages a perfetto tracing session. Constructing this object with a config automatically
+     * starts a tracing session. Each session must be closed after use and then the resulting trace
+     * bytes can be read.
      *
-     * The session could be in process or system wide, depending on {@code isBackendInProcess}.
+     * <p>The session could be in process or system wide, depending on {@code isBackendInProcess}.
      * This functionality is intended for testing.
      */
     public static final class Session {
         private final long mPtr;
 
-        /**
-         * Session ctor.
-         */
+        /** Session ctor. */
         public Session(boolean isBackendInProcess, byte[] config) {
             mPtr = native_start_session(isBackendInProcess, config);
         }
 
-        /**
-         * Closes the session and returns the trace.
-         */
+        /** Closes the session and returns the trace. */
         public byte[] close() {
             return native_stop_session(mPtr);
         }
@@ -188,15 +177,18 @@ public final class PerfettoTrace {
 
     @CriticalNative
     private static native long native_get_process_track_uuid();
+
     @CriticalNative
     private static native long native_get_thread_track_uuid(long tid);
 
     @FastNative
     private static native void native_activate_trigger(String name, int ttlMs);
+
     @FastNative
     private static native void native_register(boolean isBackendInProcess);
 
     private static native long native_start_session(boolean isBackendInProcess, byte[] config);
+
     private static native byte[] native_stop_session(long ptr);
 
     /**
@@ -207,8 +199,8 @@ public final class PerfettoTrace {
      */
     public static PerfettoTrackEventExtra.Builder instant(Category category, String eventName) {
         return PerfettoTrackEventExtra.builder(category.isEnabled())
-            .init(PERFETTO_TE_TYPE_INSTANT, category)
-            .setEventName(eventName);
+                .init(PERFETTO_TE_TYPE_INSTANT, category)
+                .setEventName(eventName);
     }
 
     /**
@@ -219,8 +211,8 @@ public final class PerfettoTrace {
      */
     public static PerfettoTrackEventExtra.Builder begin(Category category, String eventName) {
         return PerfettoTrackEventExtra.builder(category.isEnabled())
-            .init(PERFETTO_TE_TYPE_SLICE_BEGIN, category)
-            .setEventName(eventName);
+                .init(PERFETTO_TE_TYPE_SLICE_BEGIN, category)
+                .setEventName(eventName);
     }
 
     /**
@@ -230,7 +222,7 @@ public final class PerfettoTrace {
      */
     public static PerfettoTrackEventExtra.Builder end(Category category) {
         return PerfettoTrackEventExtra.builder(category.isEnabled())
-            .init(PERFETTO_TE_TYPE_SLICE_END, category);
+                .init(PERFETTO_TE_TYPE_SLICE_END, category);
     }
 
     /**
@@ -241,8 +233,8 @@ public final class PerfettoTrace {
      */
     public static PerfettoTrackEventExtra.Builder counter(Category category, long value) {
         return PerfettoTrackEventExtra.builder(category.isEnabled())
-            .init(PERFETTO_TE_TYPE_COUNTER, category)
-            .setCounter(value);
+                .init(PERFETTO_TE_TYPE_COUNTER, category)
+                .setCounter(value);
     }
 
     /**
@@ -265,8 +257,8 @@ public final class PerfettoTrace {
      */
     public static PerfettoTrackEventExtra.Builder counter(Category category, double value) {
         return PerfettoTrackEventExtra.builder(category.isEnabled())
-            .init(PERFETTO_TE_TYPE_COUNTER, category)
-            .setCounter(value);
+                .init(PERFETTO_TE_TYPE_COUNTER, category)
+                .setCounter(value);
     }
 
     /**
@@ -281,23 +273,17 @@ public final class PerfettoTrace {
         return counter(category, value).usingProcessCounterTrack(trackName);
     }
 
-    /**
-     * Returns the next flow id to be used.
-     */
+    /** Returns the next flow id to be used. */
     public static int getFlowId() {
         return sFlowEventId.incrementAndGet();
     }
 
-    /**
-     * Returns the global track uuid that can be used as a parent track uuid.
-     */
+    /** Returns the global track uuid that can be used as a parent track uuid. */
     public static long getGlobalTrackUuid() {
         return 0;
     }
 
-    /**
-     * Returns the process track uuid that can be used as a parent track uuid.
-     */
+    /** Returns the process track uuid that can be used as a parent track uuid. */
     public static long getProcessTrackUuid() {
         return native_get_process_track_uuid();
     }
@@ -309,16 +295,12 @@ public final class PerfettoTrace {
         return native_get_thread_track_uuid(tid);
     }
 
-    /**
-     * Activates a trigger by name {@code triggerName} with expiry in {@code ttlMs}.
-     */
+    /** Activates a trigger by name {@code triggerName} with expiry in {@code ttlMs}. */
     public static void activateTrigger(String triggerName, int ttlMs) {
         native_activate_trigger(triggerName, ttlMs);
     }
 
-    /**
-     * Registers the process with Perfetto.
-     */
+    /** Registers the process with Perfetto. */
     public static void register(boolean isBackendInProcess) {
         native_register(isBackendInProcess);
     }
