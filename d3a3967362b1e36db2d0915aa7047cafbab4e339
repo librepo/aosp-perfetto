@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb4d76b_534ab158",
+        "filename": "src/trace_processor/dataframe/specs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T14:56:23Z",
+      "side": 1,
+      "message": "If the column is Id column (so has id property) it will be sorted and have the natural ordering. I\u0027m sorry, I\u0027m missing something here",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "d3a3967362b1e36db2d0915aa7047cafbab4e339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
