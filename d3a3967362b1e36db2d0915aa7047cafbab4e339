@@ -22,6 +22,30 @@
       },
       "revId": "d3a3967362b1e36db2d0915aa7047cafbab4e339",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277b0617_132d0a2a",
+        "filename": "src/trace_processor/dataframe/specs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-27T14:58:16Z",
+      "side": 1,
+      "message": "Yes you are, it\u0027s the fact that sort state needs to be set to something for id columns. It\u0027s best to be explicit that the sort state is id sorted rather than just using \"sorted\" or similar to accidentally prevent using bad algorithms.",
+      "parentUuid": "5bb4d76b_534ab158",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "d3a3967362b1e36db2d0915aa7047cafbab4e339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
