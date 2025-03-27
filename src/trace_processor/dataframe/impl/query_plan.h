@@ -36,25 +36,21 @@
 #include "src/trace_processor/dataframe/impl/bytecode_core.h"
 #include "src/trace_processor/dataframe/impl/bytecode_instructions.h"
 #include "src/trace_processor/dataframe/impl/bytecode_registers.h"
-#include "src/trace_processor/dataframe/impl/slab.h"
 #include "src/trace_processor/dataframe/impl/types.h"
 #include "src/trace_processor/dataframe/specs.h"
 
 namespace perfetto::trace_processor::dataframe::impl {
 
-static constexpr uint32_t kMaxFilters = 16;
-
 // A QueryPlan encapsulates all the information needed to execute a query,
 // including the bytecode instructions and interpreter configuration.
 struct QueryPlan {
-  // Specification for the bytecode interpreter.
-  // Contains parameters needed to execute the bytecode instructions.
-  struct InterpreterSpec {
+  // Various summary parameters
+  struct Params {
     // Number of filter values used by this query.
     uint32_t filter_value_count = 0;
 
     // Register holding the final filtered indices.
-    bytecode::reg::ReadHandle<Slab<uint32_t>> output_register;
+    bytecode::reg::ReadHandle<SlabSegment<uint32_t>> output_register;
 
     // Maps column indices to output offsets.
     std::array<uint32_t, kMaxFilters> col_to_output_offset;
@@ -62,15 +58,15 @@ struct QueryPlan {
     // Number of output indices per row.
     uint32_t output_per_row = 0;
   };
-  static_assert(std::is_trivially_copyable_v<InterpreterSpec>);
-  static_assert(std::is_trivially_destructible_v<InterpreterSpec>);
+  static_assert(std::is_trivially_copyable_v<Params>);
+  static_assert(std::is_trivially_destructible_v<Params>);
 
   // Serializes the query plan to a Base64-encoded string.
   // This allows plans to be stored or transmitted between processes.
   std::string Serialize() const {
     size_t size = sizeof(size_t) +
                   (bytecode.size() * sizeof(bytecode::Bytecode)) +
-                  sizeof(interpreter_spec);
+                  sizeof(params);
     std::string res(size, '\0');
     char* p = res.data();
     {
@@ -83,8 +79,8 @@ struct QueryPlan {
       p += bytecode.size() * sizeof(bytecode::Bytecode);
     }
     {
-      memcpy(p, &interpreter_spec, sizeof(interpreter_spec));
-      p += sizeof(interpreter_spec);
+      memcpy(p, &params, sizeof(params));
+      p += sizeof(params);
     }
     PERFETTO_CHECK(p == res.data() + res.size());
     return base::Base64Encode(base::StringView(res));
@@ -112,15 +108,15 @@ struct QueryPlan {
       p += bytecode_size * sizeof(bytecode::Bytecode);
     }
     {
-      memcpy(&res.interpreter_spec, p, sizeof(res.interpreter_spec));
-      p += sizeof(res.interpreter_spec);
+      memcpy(&res.params, p, sizeof(res.params));
+      p += sizeof(res.params);
     }
     PERFETTO_CHECK(p == raw_data->data() + raw_data->size());
     return res;
   }
 
   // Configuration for the bytecode interpreter.
-  InterpreterSpec interpreter_spec;
+  Params params;
 
   // Vector of bytecode instructions to execute.
   bytecode::BytecodeVector bytecode;
@@ -144,8 +140,9 @@ class QueryPlanBuilder {
 
  private:
   // Represents register types for holding indices.
-  using IndicesReg = std::variant<bytecode::reg::RwHandle<Range>,
-                                  bytecode::reg::RwHandle<Slab<uint32_t>>>;
+  using IndicesReg =
+      std::variant<bytecode::reg::RwHandle<Range>,
+                   bytecode::reg::RwHandle<SlabSegment<uint32_t>>>;
 
   // State information for a column during query planning.
   struct ColumnState {};
@@ -182,11 +179,11 @@ class QueryPlanBuilder {
 
   // Adds overlay translation for handling special column properties like
   // nullability.
-  bytecode::reg::RwHandle<Slab<uint32_t>> MaybeAddOverlayTranslation(
+  bytecode::reg::RwHandle<SlabSegment<uint32_t>> MaybeAddOverlayTranslation(
       const FilterSpec& c);
 
   // Ensures indices are stored in a Slab, converting from Range if necessary.
-  PERFETTO_NO_INLINE bytecode::reg::RwHandle<Slab<uint32_t>>
+  PERFETTO_NO_INLINE bytecode::reg::RwHandle<SlabSegment<uint32_t>>
   EnsureIndicesAreInSlab();
 
   // Adds a new bytecode instruction of type T to the plan.
