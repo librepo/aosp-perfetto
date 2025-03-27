@@ -122,6 +122,88 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68d2c044_b3aae33e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2025-03-27T08:58:54Z",
+      "side": 1,
+      "message": "2025?",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f86c665_1bfb8ed2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/BUILD.gn",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521a5231_b7657442",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2025-03-27T08:58:54Z",
+      "side": 1,
+      "message": "how is this relevant for slice_id description ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 98
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcb4aeb2_2f530687",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  -- Id of the CUJ slice in perfetto.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5c53bb6375388e46981b2918f49bb439577788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c98e3d0_977737a3",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
         "patchSetId": 3
