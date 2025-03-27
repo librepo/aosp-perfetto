@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd7324a9_81ef0257",
+        "filename": "src/trace_processor/dataframe/dataframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T15:00:37Z",
+      "side": 1,
+      "message": "Please mention this fact in the comment",
+      "parentUuid": "32ab974e_ba4aef28",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6c68fb9_76bb83b8",
         "filename": "src/trace_processor/dataframe/dataframe.h",
         "patchSetId": 2
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Yes that\u0027s very normal for these sort of APIs. It\u0027s because you need to return std::string as the caller needs to own the returned string but we don\u0027t need to own the string to take this as input here.",
       "parentUuid": "95cb460c_80c90194",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51675cd2_368668c4",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T15:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295ad65c_d7743e39",
       "range": {
         "startLine": 55,
         "startChar": 8,
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "I think this is fine honestly. PlanQuery is a very and QueryPlan is a noun",
       "parentUuid": "3b4783a1_16b50bf4",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1851b4_f52f9170",
+        "filename": "src/trace_processor/dataframe/dataframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T15:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a05c2b_edd8ee6e",
       "range": {
         "startLine": 89,
         "startChar": 28,
@@ -612,6 +684,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b7e661_68e99452",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T15:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c13f2c3_62459684",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a5287b_59c1cc6e",
@@ -860,6 +956,30 @@
       "side": 1,
       "message": "I like filter honestly.",
       "parentUuid": "3e27c356_caeded8e",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "4f87a032308608d79088d27507fada65e52197d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a306c75a_9ba4b795",
+        "filename": "src/trace_processor/dataframe/impl/query_plan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T15:00:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b91ec26e_5d1c7f4d",
       "range": {
         "startLine": 155,
         "startChar": 7,
