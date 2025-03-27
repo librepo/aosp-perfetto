@@ -47,7 +47,7 @@ struct InitRange : Bytecode {
 struct AllocateIndices : Bytecode {
   PERFETTO_DATAFRAME_BYTECODE_IMPL_2(uint32_t,
                                      size,
-                                     reg::WriteHandle<Slab<uint32_t>>,
+                                     reg::WriteHandle<SlabSegment<uint32_t>>,
                                      dest_register);
 };
 
@@ -55,7 +55,7 @@ struct AllocateIndices : Bytecode {
 struct Iota : Bytecode {
   PERFETTO_DATAFRAME_BYTECODE_IMPL_2(reg::ReadHandle<Range>,
                                      source_register,
-                                     reg::RwHandle<Slab<uint32_t>>,
+                                     reg::RwHandle<SlabSegment<uint32_t>>,
                                      update_register);
 };
 
@@ -102,9 +102,9 @@ struct NonStringFilterBase : TemplatedBytecode2<NonStringContent, NonStringOp> {
                                      col,
                                      reg::ReadHandle<CastFilterValueResult>,
                                      val_register,
-                                     reg::ReadHandle<Slab<uint32_t>>,
+                                     reg::ReadHandle<SlabSegment<uint32_t>>,
                                      source_register,
-                                     reg::RwHandle<Slab<uint32_t>>,
+                                     reg::RwHandle<SlabSegment<uint32_t>>,
                                      update_register);
 };
 
@@ -117,9 +117,9 @@ struct NonStringFilter : NonStringFilterBase {
 
 // Copies data with stride expansion (for joining multiple columns).
 struct StrideExpandedCopy : Bytecode {
-  PERFETTO_DATAFRAME_BYTECODE_IMPL_3(reg::ReadHandle<Slab<uint32_t>>,
+  PERFETTO_DATAFRAME_BYTECODE_IMPL_3(reg::ReadHandle<SlabSegment<uint32_t>>,
                                      source_register,
-                                     reg::RwHandle<Slab<uint32_t>>,
+                                     reg::RwHandle<SlabSegment<uint32_t>>,
                                      update_register,
                                      uint32_t,
                                      stride);

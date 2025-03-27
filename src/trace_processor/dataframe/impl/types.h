@@ -19,21 +19,23 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 #include <variant>
 
+#include "perfetto/base/logging.h"
+#include "src/trace_processor/dataframe/impl/slab.h"
 #include "src/trace_processor/dataframe/specs.h"
 #include "src/trace_processor/dataframe/type_set.h"
 
 namespace perfetto::trace_processor::dataframe::impl {
+
+static constexpr uint32_t kMaxFilters = 16;
 
 // Type categories for column content and operations.
 // These define which operations can be applied to which content types.
 
 // Set of content types that aren't string-based.
 using NonStringContent = TypeSet<Id>;
-
-// Set of content types that are numeric in nature.
-using NumericContent = TypeSet<Id>;
 
 // Set of operations applicable to non-null values.
 using NonNullOp = TypeSet<Eq>;
@@ -139,6 +141,11 @@ struct FilterValueHandle {
 
 // Result of casting a filter value for comparison during query execution.
 struct CastFilterValueResult {
+  enum Validity : uint8_t {
+    kValid,
+    kAllMatch,
+    kNoneMatch,
+  };
   // Cast value for Id columns.
   struct Id {
     uint32_t value;
@@ -149,17 +156,71 @@ struct CastFilterValueResult {
   Value value;
 
   // Status of the casting result.
-  enum { kValid, kAllMatch, kNoneMatch } valid;
+  Validity validity;
 };
 
 // Represents a contiguous range of indices [b, e).
 // Used for efficient representation of sequential row indices.
 struct Range {
-  uint32_t b;  // Beginning index (inclusive)
-  uint32_t e;  // Ending index (exclusive)
+ public:
+  Range(uint32_t b, uint32_t e) : b_(b), e_(e) {}
+
+  void set_begin(uint32_t b) {
+    PERFETTO_DCHECK(b >= b_ && b <= e_);
+    b_ = b;
+  }
+  void set_end(uint32_t e) {
+    PERFETTO_DCHECK(e >= b_ && e <= e_);
+    e_ = e;
+  }
+
+  uint32_t begin() const { return b_; }
+  uint32_t end() const { return e_; }
 
   // Get the number of elements in the range.
-  size_t size() const { return e - b; }
+  size_t size() const { return e_ - b_; }
+
+ private:
+  uint32_t b_;  // Beginning index (inclusive)
+  uint32_t e_;  // Ending index (exclusive)
+};
+static_assert(std::is_trivially_copyable_v<Range>);
+static_assert(std::is_trivially_destructible_v<Range>);
+static_assert(sizeof(Range) == 8);
+
+// A slab of memory enhanced with pointers which allow choosing how much and
+// which part of the slab to use.
+//
+// Note that this class *owns* the slab and will free it when it goes out of
+// scope.
+template <typename T, size_t kAlignment = Slab<T>::kAlignment>
+struct SlabSegment {
+ public:
+  // Creates a SlabSegment which by default uses the entire slab.
+  explicit SlabSegment(Slab<T, kAlignment> slab)
+      : slab_(slab), b_(slab.data()), e_(slab.data() + slab.size()) {}
+
+  const T* begin() const { return b_; }
+  const T* end() const { return e_; }
+
+  T* begin() { return b_; }
+  T* end() { return e_; }
+
+  void set_begin(T* b) {
+    PERFETTO_DCHECK(b >= b_ && b <= e_);
+    b_ = b;
+  }
+  void set_end(T* e) {
+    PERFETTO_DCHECK(e >= b_ && e <= e_);
+    e_ = e;
+  }
+
+  size_t size() const { return e_ - b_; }
+
+ private:
+  Slab<T, kAlignment> slab_;
+  T* b_;
+  T* e_;
 };
 
 }  // namespace perfetto::trace_processor::dataframe::impl
