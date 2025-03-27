@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc0c453_96213162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-27T02:35:04Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "67a4342a5bced388be5a10a67b483c519c1dd47d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bb0cf9_9fd84b62",
+        "filename": "tools/run_presubmit",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-27T02:35:04Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4d0d005_30a4ffa8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/run_presubmit",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2022 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67a4342a5bced388be5a10a67b483c519c1dd47d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef348d04_ee8bf130",
+        "filename": "tools/run_presubmit",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-03-27T02:35:04Z",
+      "side": 1,
+      "message": "i mean this is just \n\n```\nREPO_ROOT \u003d os.path.dirname(os.path.abspath(__file__))\n```\n\nyou don\u0027t need to query git",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c0456d13_59b0093f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/run_presubmit",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "REPO_ROOT \u003d os.path.dirname(os.path.abspath(__file__))\n"
+            },
+            {
+              "path": "tools/run_presubmit",
+              "range": {
+                "startLine": 1026,
+                "startChar": 0,
+                "endLine": 1028,
+                "endChar": 0
+              },
+              "replacement": "  os.chdir(REPO_ROOT)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67a4342a5bced388be5a10a67b483c519c1dd47d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
