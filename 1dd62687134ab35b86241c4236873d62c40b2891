@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2ebbb1_58a5bed4",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T13:28:38Z",
+      "side": 1,
+      "message": "You didn\u0027t change it here. And I\u0027m also still not sure about the name. Why not `_` something? PERFETTO_ASSUME_VALID?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1dd62687134ab35b86241c4236873d62c40b2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
