@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385a78d7_91912f68",
+        "filename": "src/trace_processor/dataframe/impl/bytecode_instructions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2025-03-27T14:57:40Z",
+      "side": 1,
+      "message": "I mean, maybe BinarySearch would be clearer?",
+      "range": {
+        "startLine": 80,
+        "startChar": 44,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "e8bea8c566ed6bd04a899bac034ea682283d07aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
