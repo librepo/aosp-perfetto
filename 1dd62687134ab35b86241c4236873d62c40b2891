@@ -22,6 +22,30 @@
       },
       "revId": "1dd62687134ab35b86241c4236873d62c40b2891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9995bcfb_040a685c",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-27T13:38:19Z",
+      "side": 1,
+      "message": "IMO it\u0027s the same reason \"why not make PERFETTO_LIKELY or PERFETTO_CHECK or PERFETTO_UNUSED more verbose\". This is consistent with the style: the assumption is that you are always asserting something is true. That\u0027s how all of these macros work and this is no exception.",
+      "parentUuid": "3c2ebbb1_58a5bed4",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1dd62687134ab35b86241c4236873d62c40b2891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
