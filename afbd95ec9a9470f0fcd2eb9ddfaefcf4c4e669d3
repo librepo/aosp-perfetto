@@ -80,6 +80,30 @@
       ],
       "revId": "afbd95ec9a9470f0fcd2eb9ddfaefcf4c4e669d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9817ebce_f11e09d4",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-28T11:03:03Z",
+      "side": 1,
+      "message": "Before this timestamp gets here, this is already converted to ToTraceTime by [1] so it is already correct.\n\nI\u0027d still like to see a broken multi-machine trace to debug this further.\n\n[1] http://google3/third_party/perfetto/src/trace_processor/importers/common/clock_tracker.h?rcl\u003d741471701\u0026l\u003d231",
+      "parentUuid": "e201da7e_bedf8b26",
+      "range": {
+        "startLine": 214,
+        "startChar": 62,
+        "endLine": 214,
+        "endChar": 64
+      },
+      "revId": "afbd95ec9a9470f0fcd2eb9ddfaefcf4c4e669d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
