@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b0bc46_0188a4ff",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-03-28T01:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "581f105c_88932194",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 61
+      },
+      "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb1890a7_e527afdd",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a8aa36_b6eacc16",
+        "filename": "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-03-28T01:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb1890a7_e527afdd",
+      "range": {
+        "startLine": 183,
+        "startChar": 56,
+        "endLine": 185,
+        "endChar": 59
+      },
       "revId": "dd2a0718ba2d96b72206ac494ccb51662903f577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
