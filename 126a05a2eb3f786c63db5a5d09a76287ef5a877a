@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720ffe52_ead103b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-28T10:54:42Z",
+      "side": 1,
+      "message": "We\u0027ve now moved our source of truth to GitHub so we cannot accept changes on AOSP anymore. Please resend on GitHub! Thanks!",
+      "revId": "126a05a2eb3f786c63db5a5d09a76287ef5a877a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
