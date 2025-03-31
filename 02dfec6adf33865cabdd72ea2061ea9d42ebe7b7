@@ -33,6 +33,24 @@
       "message": "We no longer take patches on AOSP. Please see http://g/perfetto-dev/grd47Vr26GA",
       "revId": "02dfec6adf33865cabdd72ea2061ea9d42ebe7b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99444d1b_3fd7db00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2025-03-31T13:49:06Z",
+      "side": 1,
+      "message": "Sure, i\u0027ll setup the github repo and raise the cl. Meanwhile, can you please verify if the patch meets your expectations. Thanks",
+      "parentUuid": "1288fa49_b080c160",
+      "revId": "02dfec6adf33865cabdd72ea2061ea9d42ebe7b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
