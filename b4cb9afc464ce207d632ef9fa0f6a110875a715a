@@ -16,6 +16,24 @@
       "message": "We don\u0027t take patches on AOSP anymore, the copybara script should be changed to point to Github.",
       "revId": "b4cb9afc464ce207d632ef9fa0f6a110875a715a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f75d824_388a9979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2025-03-31T11:14:58Z",
+      "side": 1,
+      "message": "Ahh, thanks for letting us know, I will check internally if we are already tracking to move it to Github.",
+      "parentUuid": "de4c9542_4f18d4ad",
+      "revId": "b4cb9afc464ce207d632ef9fa0f6a110875a715a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
