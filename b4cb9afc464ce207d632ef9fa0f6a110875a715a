@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4c9542_4f18d4ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-31T11:13:48Z",
+      "side": 1,
+      "message": "We don\u0027t take patches on AOSP anymore, the copybara script should be changed to point to Github.",
+      "revId": "b4cb9afc464ce207d632ef9fa0f6a110875a715a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
