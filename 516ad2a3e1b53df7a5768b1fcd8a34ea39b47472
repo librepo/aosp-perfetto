@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b393a851_00a7e667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-03-31T11:17:33Z",
+      "side": 1,
+      "message": "We don\u0027t accept patches on AOSP anymore: please see http://g/perfetto-dev/grd47Vr26GA",
+      "revId": "516ad2a3e1b53df7a5768b1fcd8a34ea39b47472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
