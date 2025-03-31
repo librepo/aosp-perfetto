@@ -39,6 +39,29 @@
       },
       "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f155c5_ebf5add5",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-03-31T14:18:59Z",
+      "side": 1,
+      "message": "I\u0027m picturing a race condition between registry registration and trace starting.\n\nThere should be no memory corruption, but it\u0027s possible that a registry category is never going to be enabled, while it should have been.\n\nCan we hold the mutex here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 43
+      },
+      "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
