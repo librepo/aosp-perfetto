@@ -16,6 +16,24 @@
       "message": "Thanks for sending! Unfortunately, we no longer accept patches in AOSP as our source of truth has moved to Github. Please send patches following instructions at https://perfetto.dev/docs/contributing/getting-started#contributing to send to Github. Thanks!",
       "revId": "7e5694e952566e7cd6f62a3ea04b637b7e57a2e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c0b681_e92040db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2025-04-01T00:09:29Z",
+      "side": 1,
+      "message": "Ack\n\nresubmitted under https://github.com/google/perfetto/pull/1111",
+      "parentUuid": "e6897a2f_b374c6df",
+      "revId": "7e5694e952566e7cd6f62a3ea04b637b7e57a2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
