@@ -16,6 +16,23 @@
       "message": "@lalitm@google.com @stevegolton@google.com any updates please?",
       "revId": "e76f4e0cdb59c0fadbaa0b5bb504cd74fea1ae65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e23d15_c6479eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-03T22:42:49Z",
+      "side": 1,
+      "message": "As publicised at https://groups.google.com/g/perfetto-dev/c/WgA8RgN5xHo we have moved our source of truth to Github. Please send as a pull request there.",
+      "revId": "e76f4e0cdb59c0fadbaa0b5bb504cd74fea1ae65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

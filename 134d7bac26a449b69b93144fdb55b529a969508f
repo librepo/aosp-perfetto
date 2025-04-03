@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "575a5b55_43b0f6ea",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-03T22:42:49Z",
+      "side": 1,
+      "message": "This needs to be added as an arg at https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/importers/proto/track_event_tracker.cc;l\u003d508?q\u003df:track_event_tracker.cc\u0026ss\u003dandroid",
+      "parentUuid": "0ac7880c_55a9f0ad",
+      "range": {
+        "startLine": 1577,
+        "startChar": 2,
+        "endLine": 1589,
+        "endChar": 3
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1cc934_8c399930",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "could you please provide me more details by what you mean by this?",
       "parentUuid": "1a1cc934_8c399930",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3792cbfd_709598a9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-03T22:42:49Z",
+      "side": 1,
+      "message": "We should not be modifying this table or any of the ones below, this affects all tracks, not just track_event tracks. You should run `extract_arg` in the viz query.",
+      "parentUuid": "97046797_feb8653f",
       "range": {
         "startLine": 52,
         "startChar": 14,
