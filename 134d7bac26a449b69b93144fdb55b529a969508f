@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ac7880c_55a9f0ad",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "In my second commit, I tried to move some things around, but I\u0027m still a bit confused about the right way to do it. I can\u0027t seem to find any descriptions in the args table when querying, but I could see them when I implemented it as part of the track table. Your guidance would be appreciated. Thanks!",
+      "parentUuid": "f462374a_bd426f89",
+      "range": {
+        "startLine": 1577,
+        "startChar": 2,
+        "endLine": 1589,
+        "endChar": 3
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1cc934_8c399930",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-20T22:51:49Z",
       "side": 1,
       "message": "Please don\u0027t change the track tables, add it as an arg.",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97046797_feb8653f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tables_views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "could you please provide me more details by what you mean by this?",
+      "parentUuid": "1a1cc934_8c399930",
       "range": {
         "startLine": 52,
         "startChar": 14,
@@ -101,6 +149,30 @@
           ]
         }
       ],
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7812be37_7b748631",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/track_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60ea3b6_2328d217",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 20
+      },
       "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -186,6 +258,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31377461_7aa90b16",
+        "filename": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ad914432_744f026f",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5c1794_2ca923d7",
+        "filename": "ui/src/plugins/dev.perfetto.TrackEvent/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ad914432_744f026f",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d7ef8b2_a0d0c147",
@@ -227,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93c9ff2_036ce616",
+        "filename": "ui/src/public/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7ef8b2_a0d0c147",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3cb83bc_e765fa41",
@@ -240,6 +384,30 @@
       "writtenOn": "2025-03-21T13:44:42Z",
       "side": 1,
       "message": "I don\u0027t think you need to duplicate the desrctiption field here - it\u0027s already in the `Track` interface, which should be enough.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0404ca_9a755eb4",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3958607
+      },
+      "writtenOn": "2025-04-03T22:36:15Z",
+      "side": 1,
+      "message": "I added the description field here because TrackNode doesn’t currently implement or extend the Track interface, so it needs to be defined explicitly for now",
+      "parentUuid": "d3cb83bc_e765fa41",
       "range": {
         "startLine": 92,
         "startChar": 10,
