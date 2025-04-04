@@ -464,6 +464,30 @@
       },
       "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a321ae_515fb0ad",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2025-04-04T10:53:57Z",
+      "side": 1,
+      "message": "Track nodes link to tracks via their `.uri` prop, so you can use that to resolve a Track from a TrackNode. In fact, I think a Track is actually already resolved and available wherever you\u0027re using the description anyway, so you can just use it directly.\n\nIn general please avoid duplicating state unless absolutely necessary.",
+      "parentUuid": "0d0404ca_9a755eb4",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "134d7bac26a449b69b93144fdb55b529a969508f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
