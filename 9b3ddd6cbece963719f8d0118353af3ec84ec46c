@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6880f6f_a8715003",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-08T11:17:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure this assertion is true. It\u0027s true 95%+ of the time but it\u0027s very possible that another pid renames the target. We should use the rename pid as it\u0027s the only accurate source of info.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "9b3ddd6cbece963719f8d0118353af3ec84ec46c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6933c2c_c60dc792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-08T11:17:28Z",
+      "side": 1,
+      "message": "See go/perfetto-github-instructions, we no longer accept patches in AOSP. Please send a PR to Github",
+      "revId": "9b3ddd6cbece963719f8d0118353af3ec84ec46c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
