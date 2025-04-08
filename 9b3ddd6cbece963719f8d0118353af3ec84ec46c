@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8621a96c_b1a7ed3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-08T13:34:52Z",
+      "side": 1,
+      "message": "Thanks for the context on b/407810213, I was not at all aware of this actually! From my understanding it was possible for task_rename to point to another task but that bug seems like that\u0027s not the case. That\u0027s surprising to me but as the kernel folk have themselves put a patch out for this, I will defer to their understanding.\n\nAs a compromise, we could use the pid in the event if it\u0027s available or fallback to the ftrace pid if not but that maybe seems overkill. Fine to go ahead wit hthis patch.",
+      "parentUuid": "6e2e9e69_27cfec67",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "9b3ddd6cbece963719f8d0118353af3ec84ec46c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6933c2c_c60dc792",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
