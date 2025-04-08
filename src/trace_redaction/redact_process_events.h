@@ -88,6 +88,7 @@ class RedactProcessEvents : public TransformPrimitive {
       const Context& context,
       uint64_t ts,
       int32_t cpu,
+      int32_t pid,
       protozero::ConstBytes bytes,
       std::string* shared_comm,
       protos::pbzero::FtraceEvent* parent_message) const;
