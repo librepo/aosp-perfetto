@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e2e9e69_27cfec67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2025-04-08T13:31:28Z",
+      "side": 1,
+      "message": "I feel like I\u0027m getting mixed messages. What is the correct resolution to b/407810213?\n\nMy understanding was that the rename PID was deprecated and the ftrace event should be used instead, but if I understand you correctly, I should use the rename PID. Can you clear this up for me?",
+      "parentUuid": "a6880f6f_a8715003",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "9b3ddd6cbece963719f8d0118353af3ec84ec46c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6933c2c_c60dc792",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
