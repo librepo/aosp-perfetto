@@ -73,19 +73,11 @@ void AndroidCameraEventModule::ParseTracePacketData(
   if (field_id != TracePacket::kAndroidCameraFrameEventFieldNumber) {
     return;
   }
-  InsertCameraFrameSlice(decoder.android_camera_frame_event());
+  InsertCameraFrameSlices(decoder.android_camera_frame_event());
 }
 
-void AndroidCameraEventModule::InsertCameraFrameSlice(
+void AndroidCameraEventModule::InsertCameraFrameSlices(
     protozero::ConstBytes bytes) {
-  protos::pbzero::AndroidCameraFrameEvent::Decoder evt(bytes);
-  StringId slice_name = context_->storage->InternString(
-      base::StackString<32>("Frame %" PRId64, evt.frame_number())
-          .string_view());
-  int64_t ts = evt.request_processing_started_ns();
-  int64_t dur =
-      evt.responses_all_sent_ns() - evt.request_processing_started_ns();
-
   constexpr auto kBlueprint = TrackCompressor::SliceBlueprint(
       "android_camera_event",
       tracks::Dimensions(tracks::UintDimensionBlueprint("android_camera_id")),
@@ -93,10 +85,36 @@ void AndroidCameraEventModule::InsertCameraFrameSlice(
         return base::StackString<32>("Camera %u Frames", camera_id);
       }));
 
-  TrackId track_id = context_->track_compressor->InternScoped(
-      kBlueprint, tracks::Dimensions(evt.camera_id()), ts, dur);
-  context_->slice_tracker->Scoped(ts, track_id, /*category=*/kNullStringId,
-                                  slice_name, dur);
+  protos::pbzero::AndroidCameraFrameEvent::Decoder evt(bytes);
+
+  // Slice for frame accept delay
+  StringId accept_slice_name = context_->storage->InternString(
+      base::StackString<32>("Accept Frame %" PRId64, evt.frame_number())
+          .string_view());
+  const int64_t request_received_timestamp_ns = evt.request_received_ns();
+  const int64_t accept_duration_ns =
+      evt.request_processing_started_ns() - request_received_timestamp_ns;
+  TrackId accept_track_id = context_->track_compressor->InternScoped(
+      kBlueprint, tracks::Dimensions(evt.camera_id()),
+      request_received_timestamp_ns, accept_duration_ns);
+  context_->slice_tracker->Scoped(
+      request_received_timestamp_ns, accept_track_id,
+      /*category=*/kNullStringId, accept_slice_name, accept_duration_ns);
+
+  // Slice for frame pipeline delay
+  StringId pipeline_slice_name = context_->storage->InternString(
+      base::StackString<32>("Frame %" PRId64, evt.frame_number())
+          .string_view());
+  int64_t processing_started_timestamp_ns = evt.request_processing_started_ns();
+  int64_t pipeline_duration_ns =
+      evt.responses_all_sent_ns() - evt.request_processing_started_ns();
+
+  TrackId pipeline_track_id = context_->track_compressor->InternScoped(
+      kBlueprint, tracks::Dimensions(evt.camera_id()),
+      processing_started_timestamp_ns, pipeline_duration_ns);
+  context_->slice_tracker->Scoped(
+      processing_started_timestamp_ns, pipeline_track_id,
+      /*category=*/kNullStringId, pipeline_slice_name, pipeline_duration_ns);
 }
 
 }  // namespace perfetto::trace_processor

@@ -52,7 +52,7 @@ class AndroidCameraEventModule : public ProtoImporterModule {
                             uint32_t field_id) override;
 
  private:
-  void InsertCameraFrameSlice(protozero::ConstBytes bytes);
+  void InsertCameraFrameSlices(protozero::ConstBytes bytes);
 
   TraceProcessorContext* context_;
 };
