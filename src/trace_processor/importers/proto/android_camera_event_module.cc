@@ -76,7 +76,7 @@ void AndroidCameraEventModule::ParseTracePacketData(
   InsertCameraFrameSlice(decoder.android_camera_frame_event());
 }
 
-void AndroidCameraEventModule::InsertCameraFrameSlice(
+void AndroidCameraEventModule::InsertCameraFrameSlices(
     protozero::ConstBytes bytes) {
   protos::pbzero::AndroidCameraFrameEvent::Decoder evt(bytes);
   StringId slice_name = context_->storage->InternString(
