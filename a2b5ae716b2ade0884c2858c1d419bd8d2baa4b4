@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a61f73_c8a04d46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-04-14T09:55:21Z",
+      "side": 1,
+      "message": "We can no longer accept patches on AOSP. Please see http://go/perfetto-github-instructions and resend patches on Github.",
+      "revId": "a2b5ae716b2ade0884c2858c1d419bd8d2baa4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
