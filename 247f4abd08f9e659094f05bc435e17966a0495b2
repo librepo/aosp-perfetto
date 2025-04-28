@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3635d24_0aca5319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-04-28T17:42:10Z",
+      "side": 1,
+      "message": "1. These changes should go into GitHub these days, we moved there, see https://groups.google.com/g/perfetto-dev/c/WgA8RgN5xHo\n\n2. This CL has no context. it\u0027s unclear why you\u0027d move the check on NODESRTROY. Just saying \"if i make this change it fixes electron\" is not enough. give me a reason",
+      "revId": "247f4abd08f9e659094f05bc435e17966a0495b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
