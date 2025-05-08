@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0e3b46_a67da205",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-05-08T14:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25abebc3_c900d15f",
+      "range": {
+        "startLine": 223,
+        "startChar": 37,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2f155c5_ebf5add5",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-31T14:18:59Z",
       "side": 1,
       "message": "I\u0027m picturing a race condition between registry registration and trace starting.\n\nThere should be no memory corruption, but it\u0027s possible that a registry category is never going to be enabled, while it should have been.\n\nCan we hold the mutex here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 43
+      },
+      "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf4bab7_b4e5367b",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2025-05-08T14:13:38Z",
+      "side": 1,
+      "message": "TL;DR: I don\u0027t think a lock achieves anything useful here.\n\nTrackEventInternal::GetRegistries() called from OnSetup() already takes a mutex to ensure `registries` is consistent.\nI\u0027m guessing you\u0027re suggesting to extend the scope of that lock to all of TrackEventInternal::EnableTracing().\nWhen a lock might be necessary here, this means TrackEventInternal::EnableTracing() is racing with TrackEventInternal::AddRegistry(), say\n- Thread A calls TrackEventDataSource::OnSetup() -\u003e GetRegistries()\n- Thread B calls TrackEventInternal::AddRegistry\n- Thread A calls TrackEventInternal::EnableTracing -\u003e it now has an old list of registries\n\nLet\u0027s say that we extend the scope of lock to EnableTracing(), then Thread A would be forced to finish before Thread B. However, the premise is that Thread A and B are racing; this means Thread B might win the race before Thread A takes the lock; by extending the lock scope, we simply push the barrier to a little later, but didn\u0027t eliminate a potential racy situation.",
+      "parentUuid": "a2f155c5_ebf5add5",
       "range": {
         "startLine": 257,
         "startChar": 0,
