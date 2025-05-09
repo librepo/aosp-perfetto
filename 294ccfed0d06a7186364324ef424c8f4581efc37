@@ -16,6 +16,24 @@
       "message": "Hi, sorry to revive this old CL, I forgot to submit this for ETM, PTAL!",
       "revId": "294ccfed0d06a7186364324ef424c8f4581efc37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b45318_863848e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-05-09T05:07:41Z",
+      "side": 1,
+      "message": "This has been pending for so long that we no longer work on aosp. Please go/perfetto-github-instructions",
+      "parentUuid": "fba1c1b2_fabdc621",
+      "revId": "294ccfed0d06a7186364324ef424c8f4581efc37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
