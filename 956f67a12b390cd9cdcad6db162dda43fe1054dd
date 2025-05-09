@@ -110,6 +110,30 @@
       },
       "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46f2892_94f68b02",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2025-05-09T10:20:26Z",
+      "side": 1,
+      "message": "\u003e by extending the lock scope, we simply push the barrier to a little later, but didn\u0027t eliminate a potential racy situation\n\nMmmhh, I think we can fully solve it.\n\nLet me expand on the race condition you actually described:\n\n1. Thread A calls TrackEventDataSource::OnSetup() -\u003e GetRegistries()\n2. Thread B calls TrackEventInternal::AddRegistry, with registry R\n3. Thread A calls TrackEventDataSource::EnableTracing -\u003e it now has an old list of registries\n4. The registry R is not enabled. This is a problem.\n\nIf we use a mutex for Thread A between 1 and 3, (and for Thread B in 2), We\u0027ll have this execution instead:\n\n1. Thread A calls TrackEventDataSource::OnSetup() -\u003e GetRegistries()\n2. Thread A calls TrackEventInternal::EnableTracing -\u003e it now has an old list of registries\n3. Thread B calls TrackEventDataSource::AddRegistry, with registry R. EnableTracing is done. The categories are enabled in the registries.\n\n(Please let me know if you see a problem with this)",
+      "parentUuid": "4bf4bab7_b4e5367b",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 43
+      },
+      "revId": "956f67a12b390cd9cdcad6db162dda43fe1054dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
