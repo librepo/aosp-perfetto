@@ -1,18 +1,18 @@
 /*
- * Copyright (C) 2017 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+* Copyright (C) 2017 The Android Open Source Project
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*      http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
 
 #include "perfetto/base/build_config.h"
 
@@ -107,8 +107,7 @@ bool UnixTaskRunner::QuitCalled() {
 }
 
 bool UnixTaskRunner::IsIdleForTesting() {
-  std::lock_guard<std::mutex> lock(lock_);
-  return immediate_tasks_.empty();
+  return immediate_tasks_.isEmpty();
 }
 
 void UnixTaskRunner::AdvanceTimeForTesting(uint32_t ms) {
@@ -142,18 +141,27 @@ void UnixTaskRunner::RunImmediateAndDelayedTask() {
   std::function<void()> immediate_task;
   std::function<void()> delayed_task;
   TimeMillis now = GetWallTimeMs();
-  {
-    std::lock_guard<std::mutex> lock(lock_);
-    if (!immediate_tasks_.empty()) {
-      immediate_task = std::move(immediate_tasks_.front());
-      immediate_tasks_.pop_front();
+
+  for (;;) {
+    auto task = immediate_tasks_.pop();
+    if (!task) {
+      break;
     }
-    if (!delayed_tasks_.empty()) {
-      auto it = delayed_tasks_.begin();
-      if (now + advanced_time_for_testing_ >= it->first) {
-        delayed_task = std::move(it->second);
-        delayed_tasks_.erase(it);
-      }
+
+    // Copy any delayed tasks into the delayed task queue.
+    if (task->time > now) {
+      delayed_tasks_.push(std::move(task.value()));
+    } else {
+      immediate_task = std::move(task->task);
+      break;
+    }
+  }
+
+  if (!delayed_tasks_.empty()) {
+    auto& top = delayed_tasks_.top();
+    if (now + advanced_time_for_testing_ >= top.time) {
+      delayed_task = std::move(top.task);
+      delayed_tasks_.pop();
     }
   }
 
@@ -247,10 +255,10 @@ void UnixTaskRunner::RunFileDescriptorWatch(PlatformHandle fd) {
 
 int UnixTaskRunner::GetDelayMsToNextTaskLocked() const {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!immediate_tasks_.empty())
+  if (!immediate_tasks_.isEmpty())
     return 0;
   if (!delayed_tasks_.empty()) {
-    TimeMillis diff = delayed_tasks_.begin()->first - GetWallTimeMs() -
+    TimeMillis diff = delayed_tasks_.top().time - GetWallTimeMs() -
                       advanced_time_for_testing_;
     return std::max(0, static_cast<int>(diff.count()));
   }
@@ -258,12 +266,8 @@ int UnixTaskRunner::GetDelayMsToNextTaskLocked() const {
 }
 
 void UnixTaskRunner::PostTask(std::function<void()> task) {
-  bool was_empty;
-  {
-    std::lock_guard<std::mutex> lock(lock_);
-    was_empty = immediate_tasks_.empty();
-    immediate_tasks_.push_back(std::move(task));
-  }
+  bool was_empty = immediate_tasks_.isEmpty();
+  immediate_tasks_.push({std::move(task), TimeMillis(0)});
   if (was_empty)
     WakeUp();
 }
@@ -271,11 +275,8 @@ void UnixTaskRunner::PostTask(std::function<void()> task) {
 void UnixTaskRunner::PostDelayedTask(std::function<void()> task,
                                      uint32_t delay_ms) {
   TimeMillis runtime = GetWallTimeMs() + TimeMillis(delay_ms);
-  {
-    std::lock_guard<std::mutex> lock(lock_);
-    delayed_tasks_.insert(
-        std::make_pair(runtime + advanced_time_for_testing_, std::move(task)));
-  }
+  // This will be copied to delayed_tasks_ by the main loop.
+  immediate_tasks_.push({std::move(task), runtime + advanced_time_for_testing_});
   WakeUp();
 }
 

@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_EXT_BASE_UNIX_TASK_RUNNER_H_
 #define INCLUDE_PERFETTO_EXT_BASE_UNIX_TASK_RUNNER_H_
 
+#include "non_blocking_queue.h"
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/thread_annotations.h"
@@ -25,12 +26,14 @@
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_checker.h"
+#include "perfetto/ext/base/non_blocking_queue.h"
 
 #include <chrono>
-#include <deque>
+#include <queue>
 #include <map>
 #include <mutex>
 #include <vector>
+#include <functional>
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <poll.h>
@@ -109,9 +112,19 @@ class UnixTaskRunner : public TaskRunner {
 
   std::mutex lock_;
 
-  std::deque<std::function<void()>> immediate_tasks_ PERFETTO_GUARDED_BY(lock_);
-  std::multimap<TimeMillis, std::function<void()>> delayed_tasks_
-      PERFETTO_GUARDED_BY(lock_);
+  struct PendingTask {
+    // The work to be done.
+    std::function<void()> task;
+    // When to do it (relative to MonotonicNow)
+    TimeMillis time;
+
+    bool operator>(const PendingTask& other) const { return time > other.time; }
+  };
+
+  NonBlockingQueue<PendingTask> immediate_tasks_;
+  std::priority_queue<PendingTask, std::vector<PendingTask>, std::greater<PendingTask>>
+      delayed_tasks_;
+
   bool quit_ PERFETTO_GUARDED_BY(lock_) = false;
   TimeMillis advanced_time_for_testing_ PERFETTO_GUARDED_BY(lock_) =
       TimeMillis(0);
