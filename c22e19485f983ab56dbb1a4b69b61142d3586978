@@ -74,6 +74,30 @@
       },
       "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f347b1d9_8935cee6",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-05-16T23:23:57Z",
+      "side": 1,
+      "message": "I think we\u0027re both talking about slightly different interleavings. I\u0027m worried about the situation where we go:\n```\nT1: Push(immediate)\nT1: Push(immediate)\nT1: Push(immediate)\nT1: Push(delayedtask)\nT2: Pop -\u003e immediate\nT2: Pop -\u003e immediate\nT2: Pop -\u003e immediate\nT2: Pop -\u003e delayed\n```\n\nI\u0027m not suggesting we run the task here, that\u0027s obviously not the right thing to do but I *do* think we should continue through the queue, trying to find a delayed task to run.",
+      "parentUuid": "2df09203_fe9edd1a",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
