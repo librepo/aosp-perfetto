@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123aa585_820fd36a",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-05-16T22:43:12Z",
+      "side": 1,
+      "message": "This break feels off. Does this not mean if there are delayed tasks waiting after this immediate task, we won\u0027t run them until after immediate task finishes? Does this not mean that if we keep posting immediate tasks, we can starve delayed tasks?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "559e8d96_3945d29b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_task_runner.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "  while (true) {\n"
+            },
+            {
+              "path": "src/base/unix_task_runner.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "      if (immediate_task)\n        break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
