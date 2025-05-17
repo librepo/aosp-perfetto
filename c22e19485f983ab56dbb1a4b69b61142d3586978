@@ -98,6 +98,30 @@
       },
       "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e84a314_573539b3",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1140283
+      },
+      "writtenOn": "2025-05-17T00:43:41Z",
+      "side": 1,
+      "message": "ahh i see the concern. i think the way to handle such a case would probably be to drain the entire incoming queue and maintain a temporary list of the immediate tasks to interleave with the delayed ones then. something like:\n\n```\nstd::queue\u003cstd::function\u003cvoid()\u003e\u003e immediate_tasks;\nstd::priority_queue\u003c...\u003e delayed tasks;\n\nwhile (!done) {\n  while (true) {\n    auto new_task \u003d incoming_tasks_.pop();\n    if (!new_task.has_value()) {\n      break;\n    } else if (new_task-\u003etime \u003e now()) {\n      delayed_tasks.push(std::move(new_task.value()));\n    } else {\n      immediate_tasks.push(std::move(new_task-\u003ework));\n    }\n   \n    if (!immediate_tasks.empty()) {\n      (immediate_tasks.top())();\n      immediate_tasks.pop();\n    }\n    \n    if (!delayed_tasks.empty()) {\n      if (delayed_tasks.top().time \u003c\u003d now()) {\n         delayed_tasks.top().work();\n         delayed_tasks.pop();\n      }\n     }\n     \n     ...wait logic...     \n}\n    \n```\n\ni suspect this wouldn\u0027t make a huge difference for current usage since none of the tasks themselves take long to execute, though it\u0027s certainly possible. but any given task could effectively starve out the others (barring using a thread pool for the runner, which seems likely overkill given what the typical requirements are).",
+      "parentUuid": "f347b1d9_8935cee6",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
