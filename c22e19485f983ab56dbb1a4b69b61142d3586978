@@ -122,6 +122,30 @@
       },
       "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0eeaaf_09d52b94",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2025-05-20T01:57:16Z",
+      "side": 1,
+      "message": "Yeah that seems more in the idea I was looking for.\n\n\u003e i suspect this wouldn\u0027t make a huge difference for current usage since none of the tasks themselves take long to execute\n\nFWIW, this is not necessarily true. There are cases (e.g. traced writing to disk, traced_probes reading from ftrace and stalled waiting on chunk) where tasks can take seconds. There\u0027s a watchdog at the 30s mark but multiple seconds is very very possible.",
+      "parentUuid": "4e84a314_573539b3",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "c22e19485f983ab56dbb1a4b69b61142d3586978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
