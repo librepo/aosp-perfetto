@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ebf59b_35cc2b7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2017801
+      },
+      "writtenOn": "2025-06-10T19:57:09Z",
+      "side": 1,
+      "message": "Upstreaming a data source that was added in the Android XR project.",
+      "revId": "ae4ecb0cf4e8cc59400f08ff74d8fe1af9d8c0c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
