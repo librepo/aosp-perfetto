@@ -16,6 +16,23 @@
       "message": "Upstreaming a data source that was added in the Android XR project.",
       "revId": "ae4ecb0cf4e8cc59400f08ff74d8fe1af9d8c0c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad82a73_abbf926a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-06-10T20:21:03Z",
+      "side": 1,
+      "message": "ooh I love this.\nCan I ask you to move this to GitHub? We moved our development there as per a month ago. See https://perfetto.dev/docs/contributing/getting-started and http://go/perfetto-github-instructions\n\nMy main comment after having skimmed through this is more about the security of taking a sysfs node (e.g. if you pass \"../../somethingelse\").\n\nbut let\u0027s discuss on github.\nthanks for this!",
+      "revId": "ae4ecb0cf4e8cc59400f08ff74d8fe1af9d8c0c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
