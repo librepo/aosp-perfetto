@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b1babb_0e9d7dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2025-07-01T11:43:46Z",
+      "side": 1,
+      "message": "Can you send this over to github?\nhttps://perfetto.dev/docs/contributing/getting-started and go/perfetto-github-instructions",
+      "revId": "de5a1cfa52df86ed49591cba89a615a7b839f557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
